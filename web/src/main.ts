@@ -376,7 +376,14 @@ function loginForm(): HTMLElement {
 }
 
 async function start(): Promise<void> {
-  const { data, response } = await api.GET("/v1/overview");
+  const { data, error, response } = await api.GET("/v1/overview");
+  if (response.status === 401 && error?.code === "not_allowed") {
+    topActions(null, false);
+    main().replaceChildren(
+      h("div", { class: "login card" }, h("h1", {}, t.noAccessTitle), h("p", {}, t.noAccess(error.detail ?? "")), h("a", { class: "button", href: "/oauth2/sign_out" }, t.signOut)),
+    );
+    return;
+  }
   if (response.status === 401) {
     topActions(null, false);
     main().replaceChildren(loginForm());

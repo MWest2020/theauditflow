@@ -25,7 +25,10 @@ from theauditflow.export.xlsx import build_xlsx
 from theauditflow.packs.loader import load_pack
 from theauditflow.sample.overview import build_overview
 
-PROBLEM = {"model": s.Problem, "content": {"application/problem+json": {}}}
+PROBLEM = {
+    "model": s.Problem,
+    "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}},
+}
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 SECURITY_HEADERS = {

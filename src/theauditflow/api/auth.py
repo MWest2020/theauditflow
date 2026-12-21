@@ -97,6 +97,8 @@ def principal(request: Request, settings: Annotated[Settings, Depends(get_settin
         allowed = settings.allowed_user_set()
         if user and (not allowed or user in allowed):
             return Principal(DEMO_WORKSPACE_ID, user)
+        if user:
+            raise ApiError(401, "not_allowed", "This account has no access to this instance.", detail=user)
         raise ApiError(401, "unauthenticated", "Sign in first.")
     cookie = request.cookies.get(SESSION_COOKIE)
     actor = read_session(settings, cookie) if cookie else None

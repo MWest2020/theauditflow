@@ -65,7 +65,8 @@ def test_forwarded_user_mode(make_settings) -> None:  # type: ignore[no-untyped-
     )
     c = TestClient(create_app(s))
     assert c.get("/v1/overview").status_code == 401
-    assert c.get("/v1/overview", headers={"X-Forwarded-Email": "x@example.org"}).status_code == 401
+    r = c.get("/v1/overview", headers={"X-Forwarded-Email": "x@example.org"})
+    assert r.status_code == 401 and r.json()["code"] == "not_allowed"
     r = c.get("/v1/session", headers={"X-Forwarded-Email": "b@example.org"})
     assert r.status_code == 200 and r.json()["actor"] == "b@example.org"
     o = c.get("/v1/overview", headers={"X-Forwarded-Email": "a@example.org"}).json()

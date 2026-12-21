@@ -21,6 +21,7 @@ phases:
 done_means:
   - {item: "Repository created with checks and docs", status: done, evidence: "https://github.com/MWest2020/theauditflow"}
   - {item: "Specs, ADRs, coverage, threat model and hosting page written and validated", status: done, evidence: "https://github.com/MWest2020/theauditflow/tree/main/openspec/changes"}
+  - {item: "App skeleton with green checks; screen with landscape, triage and preparation on sample data, xlsx export, live behind the login", status: done, evidence: "https://github.com/MWest2020/homelab/pull/138"}
   - {item: "Owner confirmed ADRs 0001 to 0011", status: open, evidence: ""}
   - {item: "verify.sh passes the end-to-end run on the synthetic set with the fake provider", status: open, evidence: ""}
   - {item: "Connector suite proves no request outside the allow-list", status: open, evidence: ""}

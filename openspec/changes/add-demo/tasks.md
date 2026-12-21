@@ -8,7 +8,7 @@ Order matters: 1 to 4 run without any key or external account.
 - [x] 0.2 `GET /v1/overview` in sample mode: quotes verified, priority, actions, counts and order computed by code
 - [x] 0.3 Screen with landscape, triage and preparation, sample-data banner; xlsx export of the sample
 - [x] 0.4 Sign-in through the cluster's login proxy (`AUTH_MODE=forwarded_user`)
-- [ ] 0.5 Running on the dev cluster behind the login
+- [x] 0.5 Running on the dev cluster behind the login (homelab PR #138)
 
 ## 1. Skeleton and runtime
 

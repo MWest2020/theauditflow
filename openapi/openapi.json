@@ -1209,7 +1209,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               },
-              "application/problem+json": {}
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
             },
             "description": "Service Unavailable"
           }
@@ -1248,7 +1252,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               },
-              "application/problem+json": {}
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
             },
             "description": "Unauthorized"
           },
@@ -1259,7 +1267,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               },
-              "application/problem+json": {}
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
             },
             "description": "Not Found"
           },
@@ -1301,7 +1313,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               },
-              "application/problem+json": {}
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
             },
             "description": "Unauthorized"
           }
@@ -1345,7 +1361,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               },
-              "application/problem+json": {}
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
             },
             "description": "Unauthorized"
           }
@@ -1385,7 +1405,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               },
-              "application/problem+json": {}
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
             },
             "description": "Unauthorized"
           },
@@ -1396,7 +1420,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               },
-              "application/problem+json": {}
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
             },
             "description": "Conflict"
           },
@@ -1417,7 +1445,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               },
-              "application/problem+json": {}
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
             },
             "description": "Too Many Requests"
           }

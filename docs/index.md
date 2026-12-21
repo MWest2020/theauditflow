@@ -9,7 +9,7 @@ Read-only audit preparation and triage. Stage: application skeleton with a scree
 (landscape, triage, audit preparation, xlsx export); the scan pipeline comes next.
 
 - [Start here](how-to/start-here.md): handover for the agent that builds and runs this.
-- [Run it locally](how-to/run-locally.md)
+- [Run it locally](how-to/run-locally.md) and [deploy to dev](how-to/deploy-dev.md)
 - [Configuration](reference/configuration.md), including where the provisional name lives
 - [Model provider port](reference/llm-provider.md) and the `claude -p` worker
 - [Requirements](reference/requirements.md): the owner's functional and non-functional requirements.

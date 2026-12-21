@@ -10,7 +10,8 @@ Two environments. The same image runs in both ([ADR 0001](../explanation/adr/000
 
 ## Dev: the home cluster
 
-Synthetic data only. Under theauditflow.nl, behind a login.
+Synthetic data only, behind a login. Under theauditflow.nl once that zone is moved; until then a
+preview subdomain of a domain the owner already runs ([deploy to dev](../how-to/deploy-dev.md)).
 
 | Part | In dev |
 |---|---|
@@ -18,7 +19,7 @@ Synthetic data only. Under theauditflow.nl, behind a login.
 | Workloads | `api` and `worker`, one replica each; migrations as init container |
 | Database | A database and role on the cluster's shared CloudNativePG PostgreSQL |
 | Backups | The shared cluster's scheduled backups |
-| Identity | Shared password in the demo; the cluster's Keycloak from the platform foundation |
+| Identity | The cluster's login proxy against its Keycloak (`AUTH_MODE=forwarded_user`), or the shared password; OIDC in the app from the platform foundation |
 | Key service | The cluster's OpenBao, transit engine, from the platform foundation |
 | Ingress | The cluster's tunnel pattern; a third party terminates TLS at its edge |
 | Credentials | Kubernetes Secrets created out of band; none in git |

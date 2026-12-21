@@ -13,6 +13,8 @@ export const t = {
   signInIntro: "This demo holds sample data only. Sign in with the shared demo password.",
   wrongPassword: "That password is not right.",
   tooMany: "Too many attempts. Wait a minute and try again.",
+  noAccessTitle: "No access",
+  noAccess: (who: string) => `You are signed in${who ? ` as ${who}` : ""}, but this account has no access to this instance.`,
   loadFailed: "The overview could not be loaded.",
   sources: "Sources",
   seen: "seen",
