@@ -3,9 +3,27 @@
     "schemas": {
       "Action": {
         "properties": {
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionRecord"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
           "id": {
             "title": "Id",
             "type": "string"
+          },
+          "pack_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pack Id"
           },
           "priority": {
             "$ref": "#/components/schemas/Priority"
@@ -69,9 +87,52 @@
           "role",
           "source_type",
           "source_key",
-          "status"
+          "pack_id",
+          "status",
+          "changes"
         ],
         "title": "Action",
+        "type": "object"
+      },
+      "ActionChangeRequest": {
+        "properties": {
+          "note": {
+            "default": "",
+            "maxLength": 2000,
+            "title": "Note",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "open",
+                  "done",
+                  "dropped"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 600,
+                "minLength": 3,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "title": "ActionChangeRequest",
         "type": "object"
       },
       "ActionType": {
@@ -119,20 +180,74 @@
           "priority": {
             "$ref": "#/components/schemas/Priority"
           },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "target": {
+            "$ref": "#/components/schemas/Target"
+          },
           "title": {
             "title": "Title",
+            "type": "string"
+          },
+          "tone": {
+            "enum": [
+              "major",
+              "minor",
+              "ask",
+              "covered",
+              "neutral"
+            ],
+            "title": "Tone",
             "type": "string"
           }
         },
         "required": [
+          "rank",
           "kind",
           "key",
           "title",
           "detail",
           "priority",
-          "action_id"
+          "tone",
+          "action_id",
+          "target"
         ],
         "title": "Blocker",
+        "type": "object"
+      },
+      "Capabilities": {
+        "description": "Which write operations this instance offers; the screen hides controls for the others.",
+        "properties": {
+          "change_actions": {
+            "title": "Change Actions",
+            "type": "boolean"
+          },
+          "decisions_kept": {
+            "enum": [
+              "memory",
+              "database"
+            ],
+            "title": "Decisions Kept",
+            "type": "string"
+          },
+          "record_decisions": {
+            "title": "Record Decisions",
+            "type": "boolean"
+          },
+          "start_scan": {
+            "title": "Start Scan",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "record_decisions",
+          "change_actions",
+          "start_scan",
+          "decisions_kept"
+        ],
+        "title": "Capabilities",
         "type": "object"
       },
       "Contradiction": {
@@ -140,8 +255,19 @@
           "a": {
             "$ref": "#/components/schemas/Quote"
           },
+          "action_id": {
+            "title": "Action Id",
+            "type": "string"
+          },
           "b": {
             "$ref": "#/components/schemas/Quote"
+          },
+          "decisions": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionRecord"
+            },
+            "title": "Decisions",
+            "type": "array"
           },
           "explanation": {
             "title": "Explanation",
@@ -193,7 +319,9 @@
           "b",
           "requirement_keys",
           "priority",
-          "priority_reason"
+          "priority_reason",
+          "action_id",
+          "decisions"
         ],
         "title": "Contradiction",
         "type": "object"
@@ -219,6 +347,37 @@
           "requirements_affected"
         ],
         "title": "ContradictionCounts",
+        "type": "object"
+      },
+      "ContradictionDecisionRequest": {
+        "properties": {
+          "note": {
+            "default": "",
+            "maxLength": 2000,
+            "title": "Note",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "open",
+                  "confirmed",
+                  "dismissed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "ContradictionDecisionRequest",
         "type": "object"
       },
       "Dashboard": {
@@ -256,6 +415,13 @@
           },
           "readiness": {
             "$ref": "#/components/schemas/ReadinessScore"
+          },
+          "tiles": {
+            "items": {
+              "$ref": "#/components/schemas/Tile"
+            },
+            "title": "Tiles",
+            "type": "array"
           }
         },
         "required": [
@@ -266,9 +432,51 @@
           "documents",
           "awaiting_decision",
           "open_actions",
-          "blockers"
+          "blockers",
+          "tiles"
         ],
         "title": "Dashboard",
+        "type": "object"
+      },
+      "DecisionRecord": {
+        "description": "One append-only row: an auditor decision, a note, or an action change.",
+        "properties": {
+          "actor": {
+            "title": "Actor",
+            "type": "string"
+          },
+          "at": {
+            "title": "At",
+            "type": "string"
+          },
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "field",
+          "value",
+          "note",
+          "actor",
+          "at"
+        ],
+        "title": "DecisionRecord",
         "type": "object"
       },
       "Document": {
@@ -326,6 +534,13 @@
             "title": "Primary",
             "type": "boolean"
           },
+          "quotes": {
+            "items": {
+              "$ref": "#/components/schemas/DocumentQuote"
+            },
+            "title": "Quotes",
+            "type": "array"
+          },
           "skip_reason": {
             "anyOf": [
               {
@@ -339,6 +554,10 @@
           },
           "source_id": {
             "title": "Source Id",
+            "type": "string"
+          },
+          "source_label": {
+            "title": "Source Label",
             "type": "string"
           },
           "status": {
@@ -384,7 +603,9 @@
           "primary",
           "cited_by",
           "contradiction_ids",
-          "topic_keys"
+          "topic_keys",
+          "source_label",
+          "quotes"
         ],
         "title": "Document",
         "type": "object"
@@ -425,6 +646,32 @@
           "duplicates"
         ],
         "title": "DocumentCounts",
+        "type": "object"
+      },
+      "DocumentQuote": {
+        "properties": {
+          "anchor": {
+            "title": "Anchor",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "used_by": {
+            "items": {
+              "$ref": "#/components/schemas/Use"
+            },
+            "title": "Used By",
+            "type": "array"
+          }
+        },
+        "required": [
+          "anchor",
+          "text",
+          "used_by"
+        ],
+        "title": "DocumentQuote",
         "type": "object"
       },
       "DuplicateGroup": {
@@ -618,6 +865,9 @@
             "title": "Audit Id",
             "type": "string"
           },
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
           "contradictions": {
             "items": {
               "$ref": "#/components/schemas/Contradiction"
@@ -700,6 +950,7 @@
           "audit_id",
           "standards",
           "dashboard",
+          "capabilities",
           "scan",
           "sources",
           "documents",
@@ -808,6 +1059,10 @@
             "title": "Clause",
             "type": "string"
           },
+          "pack_id": {
+            "title": "Pack Id",
+            "type": "string"
+          },
           "proposed_by_ai": {
             "title": "Proposed By Ai",
             "type": "boolean"
@@ -828,6 +1083,7 @@
         "required": [
           "text",
           "requirement_key",
+          "pack_id",
           "clause",
           "standard_short",
           "action_id",
@@ -979,6 +1235,17 @@
       },
       "Requirement": {
         "properties": {
+          "action_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action Id"
+          },
           "basis": {
             "$ref": "#/components/schemas/Basis"
           },
@@ -996,6 +1263,13 @@
           "decided": {
             "title": "Decided",
             "type": "boolean"
+          },
+          "decisions": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionRecord"
+            },
+            "title": "Decisions",
+            "type": "array"
           },
           "documented_information_required": {
             "title": "Documented Information Required",
@@ -1052,9 +1326,23 @@
             ],
             "title": "Reason Code"
           },
+          "related_keys": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Related Keys",
+            "type": "array"
+          },
           "searched_documents": {
             "title": "Searched Documents",
             "type": "integer"
+          },
+          "shares_documents_with": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Shares Documents With",
+            "type": "array"
           },
           "standard_short": {
             "title": "Standard Short",
@@ -1089,13 +1377,55 @@
           "unreadable_documents",
           "contradiction_ids",
           "priority",
-          "priority_reason"
+          "priority_reason",
+          "related_keys",
+          "shares_documents_with",
+          "action_id",
+          "decisions"
         ],
         "title": "Requirement",
         "type": "object"
       },
+      "RequirementDecisionRequest": {
+        "properties": {
+          "note": {
+            "default": "",
+            "maxLength": 2000,
+            "title": "Note",
+            "type": "string"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "enum": [
+                  "conform",
+                  "minor",
+                  "major",
+                  "unclear_interview",
+                  "not_applicable",
+                  "proposal"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "title": "RequirementDecisionRequest",
+        "type": "object"
+      },
       "RoleQuestions": {
         "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
           "label": {
             "title": "Label",
             "type": "string"
@@ -1115,6 +1445,7 @@
         "required": [
           "role",
           "label",
+          "count",
           "questions"
         ],
         "title": "RoleQuestions",
@@ -1383,6 +1714,17 @@
             "title": "Standard",
             "type": "string"
           },
+          "strip": {
+            "items": {
+              "$ref": "#/components/schemas/StripCell"
+            },
+            "title": "Strip",
+            "type": "array"
+          },
+          "tag": {
+            "title": "Tag",
+            "type": "string"
+          },
           "version": {
             "title": "Version",
             "type": "string"
@@ -1392,6 +1734,7 @@
           "pack_id",
           "standard",
           "short_name",
+          "tag",
           "version",
           "reviewed",
           "pack_total",
@@ -1402,7 +1745,8 @@
           "ready_pct",
           "by_state",
           "open_gaps",
-          "requirement_keys"
+          "requirement_keys",
+          "strip"
         ],
         "title": "Standard",
         "type": "object"
@@ -1455,6 +1799,132 @@
           "quotes"
         ],
         "title": "Statement",
+        "type": "object"
+      },
+      "StripCell": {
+        "properties": {
+          "clause": {
+            "title": "Clause",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/State"
+          }
+        },
+        "required": [
+          "key",
+          "clause",
+          "state"
+        ],
+        "title": "StripCell",
+        "type": "object"
+      },
+      "Target": {
+        "description": "Where a tile leads: a view id from the screen's route table, with exact-value filters.",
+        "properties": {
+          "params": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Params",
+            "type": "object"
+          },
+          "view": {
+            "title": "View",
+            "type": "string"
+          }
+        },
+        "required": [
+          "view",
+          "params"
+        ],
+        "title": "Target",
+        "type": "object"
+      },
+      "Tile": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "of": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Of"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/TilePart"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "target": {
+            "$ref": "#/components/schemas/Target"
+          },
+          "tone": {
+            "enum": [
+              "major",
+              "minor",
+              "ask",
+              "covered",
+              "neutral"
+            ],
+            "title": "Tone",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "value",
+          "of",
+          "parts",
+          "tone",
+          "target"
+        ],
+        "title": "Tile",
+        "type": "object"
+      },
+      "TilePart": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "value"
+        ],
+        "title": "TilePart",
         "type": "object"
       },
       "Topic": {
@@ -1526,6 +1996,29 @@
           "open_contradiction_ids"
         ],
         "title": "Triage",
+        "type": "object"
+      },
+      "Use": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "requirement",
+              "contradiction",
+              "topic"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "key"
+        ],
+        "title": "Use",
         "type": "object"
       },
       "ValidationError": {
@@ -1641,6 +2134,102 @@
         ]
       }
     },
+    "/v1/audits/{audit_id}/actions/{action_id}/changes": {
+      "post": {
+        "operationId": "change_action_v1_audits__audit_id__actions__action_id__changes_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "audit_id",
+            "required": true,
+            "schema": {
+              "title": "Audit Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "action_id",
+            "required": true,
+            "schema": {
+              "title": "Action Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionChangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Action"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Change Action",
+        "tags": [
+          "actions"
+        ]
+      }
+    },
     "/v1/audits/{audit_id}/export.xlsx": {
       "get": {
         "operationId": "export_v1_audits__audit_id__export_xlsx_get",
@@ -1706,6 +2295,189 @@
         "summary": "Export",
         "tags": [
           "export"
+        ]
+      }
+    },
+    "/v1/audits/{audit_id}/requirements/{key}/decisions": {
+      "post": {
+        "operationId": "decide_requirement_v1_audits__audit_id__requirements__key__decisions_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "audit_id",
+            "required": true,
+            "schema": {
+              "title": "Audit Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequirementDecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Requirement"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Decide Requirement",
+        "tags": [
+          "decisions"
+        ]
+      }
+    },
+    "/v1/contradictions/{contradiction_id}/decisions": {
+      "post": {
+        "operationId": "decide_contradiction_v1_contradictions__contradiction_id__decisions_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contradiction_id",
+            "required": true,
+            "schema": {
+              "title": "Contradiction Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContradictionDecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Contradiction"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Decide Contradiction",
+        "tags": [
+          "decisions"
         ]
       }
     },

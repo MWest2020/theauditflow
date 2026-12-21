@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from theauditflow.analysis.states import ActionType, Basis, Priority, State
 
@@ -14,6 +14,27 @@ class Quote(BaseModel):
     document_name: str
     anchor: str
     text: str  # the document's own characters, verified by code
+
+
+class DecisionRecord(BaseModel):
+    """One append-only row: an auditor decision, a note, or an action change."""
+
+    field: str
+    value: str | None
+    note: str
+    actor: str
+    at: str
+
+
+class Use(BaseModel):
+    kind: Literal["requirement", "contradiction", "topic"]
+    key: str
+
+
+class DocumentQuote(BaseModel):
+    anchor: str
+    text: str
+    used_by: list[Use]
 
 
 class SkipCount(BaseModel):
@@ -51,6 +72,8 @@ class Document(BaseModel):
     cited_by: list[str]  # requirement keys whose evidence quotes it
     contradiction_ids: list[str]
     topic_keys: list[str]
+    source_label: str
+    quotes: list[DocumentQuote]  # everything quoted from this document, by anchor, with what uses it
 
 
 class DuplicateGroup(BaseModel):
@@ -96,6 +119,8 @@ class Contradiction(BaseModel):
     requirement_keys: list[str]
     priority: Priority
     priority_reason: str
+    action_id: str
+    decisions: list[DecisionRecord]  # oldest first; the newest status row is effective
 
 
 class Requirement(BaseModel):
@@ -119,6 +144,10 @@ class Requirement(BaseModel):
     contradiction_ids: list[str]
     priority: Priority
     priority_reason: str
+    related_keys: list[str]  # the same clause in another standard in scope (shared structure)
+    shares_documents_with: list[str]  # other requirements whose evidence quotes the same documents
+    action_id: str | None
+    decisions: list[DecisionRecord]  # oldest first; the newest state row is effective
 
 
 class Action(BaseModel):
@@ -131,12 +160,15 @@ class Action(BaseModel):
     role: str | None
     source_type: Literal["requirement", "contradiction", "document"]
     source_key: str
+    pack_id: str | None  # set when the source is a requirement
     status: Literal["open", "done", "dropped"]
+    changes: list[DecisionRecord]
 
 
 class Question(BaseModel):
     text: str
     requirement_key: str
+    pack_id: str
     clause: str
     standard_short: str
     action_id: str
@@ -146,6 +178,7 @@ class Question(BaseModel):
 class RoleQuestions(BaseModel):
     role: str
     label: str
+    count: int
     questions: list[Question]
 
 
@@ -180,12 +213,19 @@ class Triage(BaseModel):
     open_contradiction_ids: list[str]
 
 
+class StripCell(BaseModel):
+    key: str
+    clause: str
+    state: State
+
+
 class Standard(BaseModel):
     """One standard in the audit: its pack and how much of it is in scope and covered."""
 
     pack_id: str
     standard: str
     short_name: str
+    tag: str  # shortest name for tags, e.g. "27001"
     version: str
     reviewed: bool  # pack wording checked against a licensed copy
     pack_total: int
@@ -197,6 +237,7 @@ class Standard(BaseModel):
     by_state: list[StateCount]
     open_gaps: int  # major, minor or unclear
     requirement_keys: list[str]  # in clause order
+    strip: list[StripCell]  # one cell per requirement in scope, clause order
 
 
 class ReadinessPart(BaseModel):
@@ -244,13 +285,42 @@ class DocumentCounts(BaseModel):
     duplicates: int  # copies and older versions that are not the primary of their group
 
 
+Tone = Literal["major", "minor", "ask", "covered", "neutral"]
+
+
+class Target(BaseModel):
+    """Where a tile leads: a view id from the screen's route table, with exact-value filters."""
+
+    view: str
+    params: dict[str, str]
+
+
+class TilePart(BaseModel):
+    key: str
+    label: str
+    value: int
+
+
+class Tile(BaseModel):
+    id: str
+    label: str
+    value: int
+    of: int | None  # denominator, written "12 of 20"
+    parts: list[TilePart]  # the sub-line
+    tone: Tone
+    target: Target
+
+
 class Blocker(BaseModel):
+    rank: int
     kind: Literal["requirement", "contradiction", "document"]
     key: str  # requirement key, contradiction id or document id
     title: str
     detail: str
     priority: Priority
+    tone: Tone
     action_id: str
+    target: Target
 
 
 class Dashboard(BaseModel):
@@ -264,6 +334,16 @@ class Dashboard(BaseModel):
     awaiting_decision: int
     open_actions: list[OpenByPriority]
     blockers: list[Blocker]  # at most five, highest priority first
+    tiles: list[Tile]  # in display order
+
+
+class Capabilities(BaseModel):
+    """Which write operations this instance offers; the screen hides controls for the others."""
+
+    record_decisions: bool
+    change_actions: bool
+    start_scan: bool
+    decisions_kept: Literal["memory", "database"]
 
 
 class Scan(BaseModel):
@@ -293,6 +373,7 @@ class Overview(BaseModel):
     audit_id: str
     standards: list[Standard]
     dashboard: Dashboard
+    capabilities: Capabilities
     scan: Scan
     sources: list[Source]
     documents: list[Document]
@@ -302,6 +383,23 @@ class Overview(BaseModel):
     triage: Triage
     preparation: Preparation
     links: Links
+
+
+class RequirementDecisionRequest(BaseModel):
+    # A new effective state, "proposal" to go back to the AI proposal, or null for a note alone.
+    state: Literal["conform", "minor", "major", "unclear_interview", "not_applicable", "proposal"] | None
+    note: str = Field("", max_length=2000)
+
+
+class ContradictionDecisionRequest(BaseModel):
+    status: Literal["open", "confirmed", "dismissed"] | None
+    note: str = Field("", max_length=2000)
+
+
+class ActionChangeRequest(BaseModel):
+    text: str | None = Field(None, min_length=3, max_length=600)
+    status: Literal["open", "done", "dropped"] | None = None
+    note: str = Field("", max_length=2000)
 
 
 class SessionRequest(BaseModel):

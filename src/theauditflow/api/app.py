@@ -21,6 +21,7 @@ from theauditflow.api.auth import (
 )
 from theauditflow.api.errors import ApiError, handle_api_error
 from theauditflow.config import AuthMode, Settings, get_settings
+from theauditflow.decisions import DecisionLog
 from theauditflow.export.xlsx import build_xlsx
 from theauditflow.packs.loader import load_packs
 from theauditflow.sample.overview import build_overview
@@ -50,10 +51,38 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def export_url(audit_id: str) -> str:
         return f"/v1/audits/{audit_id}/export.xlsx"
 
-    # Sample mode: answers are fixed, so the overview is built (and its quotes verified) once, at start.
-    first = build_overview(settings.sample_dir, packs, settings.display_name, "")
+    # Sample mode: answers are fixed. The overview is built (and its quotes verified) at start, and again
+    # after each decision or action change, which go to an append-only log kept in memory.
+    log = DecisionLog()
+    caps = s.Capabilities(record_decisions=True, change_actions=True, start_scan=False, decisions_kept="memory")
     sign_out = "/oauth2/sign_out" if settings.auth_mode is AuthMode.FORWARDED_USER else None
-    overview = first.model_copy(update={"links": s.Links(export_xlsx=export_url(first.audit_id), sign_out=sign_out)})
+
+    def rebuild() -> s.Overview:
+        o = build_overview(settings.sample_dir, packs, settings.display_name, "", log, caps)
+        return o.model_copy(update={"links": s.Links(export_xlsx=export_url(o.audit_id), sign_out=sign_out)})
+
+    state = {"overview": rebuild()}
+
+    def current() -> s.Overview:
+        return state["overview"]
+
+    def check_audit(audit_id: str) -> None:
+        if audit_id != current().audit_id:
+            raise ApiError(404, "audit_not_found", "No such audit.")
+
+    allowed_origin = _origin(settings.base_url)
+
+    @app.middleware("http")
+    async def same_origin_writes(request: Request, call_next):  # type: ignore[no-untyped-def]
+        # Writes from a browser must come from our own page. Scripts with the bearer token send no Origin.
+        origin = request.headers.get("origin")
+        if request.method not in ("GET", "HEAD", "OPTIONS") and origin is not None and origin != allowed_origin:
+            return JSONResponse(
+                {"type": "about:blank", "title": "Forbidden", "status": 403, "code": "cross_origin"},
+                status_code=403,
+                media_type="application/problem+json",
+            )
+        return await call_next(request)
 
     @app.middleware("http")
     async def security_headers(request: Request, call_next):  # type: ignore[no-untyped-def]
@@ -114,7 +143,65 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/v1/overview", tags=["overview"], response_model=s.Overview, responses={401: PROBLEM})
     def get_overview(_: CurrentPrincipal) -> s.Overview:
-        return overview
+        return current()
+
+    @app.post(
+        "/v1/audits/{audit_id}/requirements/{key}/decisions",
+        tags=["decisions"],
+        response_model=s.Requirement,
+        responses={401: PROBLEM, 404: PROBLEM, 422: PROBLEM},
+    )
+    def decide_requirement(
+        audit_id: str, key: str, body: s.RequirementDecisionRequest, who: CurrentPrincipal
+    ) -> s.Requirement:
+        check_audit(audit_id)
+        if not any(r.key == key for r in current().triage.requirements):
+            raise ApiError(404, "requirement_not_found", "No such requirement in this audit's scope.")
+        if body.state == "not_applicable" and not body.note.strip():
+            raise ApiError(422, "note_required", "Not applicable needs a note that says why.")
+        if body.state is None and not body.note.strip():
+            raise ApiError(422, "empty_decision", "Give a state, a note, or both.")
+        log.add("requirement", key, "state", body.state, body.note.strip(), who.actor)
+        state["overview"] = rebuild()
+        return next(r for r in current().triage.requirements if r.key == key)
+
+    @app.post(
+        "/v1/contradictions/{contradiction_id}/decisions",
+        tags=["decisions"],
+        response_model=s.Contradiction,
+        responses={401: PROBLEM, 404: PROBLEM, 422: PROBLEM},
+    )
+    def decide_contradiction(
+        contradiction_id: str, body: s.ContradictionDecisionRequest, who: CurrentPrincipal
+    ) -> s.Contradiction:
+        if not any(c.id == contradiction_id for c in current().contradictions):
+            raise ApiError(404, "contradiction_not_found", "No such contradiction.")
+        if body.status == "dismissed" and not body.note.strip():
+            raise ApiError(422, "note_required", "Dismissing a contradiction needs a note that says why.")
+        if body.status is None and not body.note.strip():
+            raise ApiError(422, "empty_decision", "Give a status, a note, or both.")
+        log.add("contradiction", contradiction_id, "status", body.status, body.note.strip(), who.actor)
+        state["overview"] = rebuild()
+        return next(c for c in current().contradictions if c.id == contradiction_id)
+
+    @app.post(
+        "/v1/audits/{audit_id}/actions/{action_id}/changes",
+        tags=["actions"],
+        response_model=s.Action,
+        responses={401: PROBLEM, 404: PROBLEM, 422: PROBLEM},
+    )
+    def change_action(audit_id: str, action_id: str, body: s.ActionChangeRequest, who: CurrentPrincipal) -> s.Action:
+        check_audit(audit_id)
+        if not any(a.id == action_id for a in current().preparation.actions):
+            raise ApiError(404, "action_not_found", "No such action.")
+        if body.text is None and body.status is None:
+            raise ApiError(422, "empty_change", "Change the text, the status, or both.")
+        if body.text is not None:
+            log.add("action", action_id, "text", body.text.strip(), body.note.strip(), who.actor)
+        if body.status is not None:
+            log.add("action", action_id, "status", body.status, body.note.strip(), who.actor)
+        state["overview"] = rebuild()
+        return next(a for a in current().preparation.actions if a.id == action_id)
 
     @app.get(
         "/v1/audits/{audit_id}/export.xlsx",
@@ -123,17 +210,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         response_class=Response,
     )
     def export(audit_id: str, _: CurrentPrincipal) -> Response:
-        if audit_id != overview.audit_id:
-            raise ApiError(404, "audit_not_found", "No such audit.")
-        prefix = "sample-" if overview.data_origin == "sample" else ""
+        check_audit(audit_id)
+        o = current()
+        prefix = "sample-" if o.data_origin == "sample" else ""
         return Response(
-            build_xlsx(overview),
+            build_xlsx(o),
             media_type=XLSX,
             headers={"Content-Disposition": f'attachment; filename="{prefix}audit-preparation.xlsx"'},
         )
 
     _mount_web(app, settings)
     return app
+
+
+def _origin(url: str) -> str:
+    parts = urlsplit(url)
+    return f"{parts.scheme}://{parts.netloc}"
 
 
 def _reachable(url: str) -> bool:

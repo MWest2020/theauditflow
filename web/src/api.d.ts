@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/audits/{audit_id}/actions/{action_id}/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change Action */
+        post: operations["change_action_v1_audits__audit_id__actions__action_id__changes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/audits/{audit_id}/export.xlsx": {
         parameters: {
             query?: never;
@@ -49,6 +66,40 @@ export interface paths {
         get: operations["export_v1_audits__audit_id__export_xlsx_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/audits/{audit_id}/requirements/{key}/decisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Requirement */
+        post: operations["decide_requirement_v1_audits__audit_id__requirements__key__decisions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contradictions/{contradiction_id}/decisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Contradiction */
+        post: operations["decide_contradiction_v1_contradictions__contradiction_id__decisions_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -97,8 +148,12 @@ export interface components {
     schemas: {
         /** Action */
         Action: {
+            /** Changes */
+            changes: components["schemas"]["DecisionRecord"][];
             /** Id */
             id: string;
+            /** Pack Id */
+            pack_id: string | null;
             priority: components["schemas"]["Priority"];
             /** Priority Reason */
             priority_reason: string;
@@ -121,6 +176,18 @@ export interface components {
             /** Text */
             text: string;
             type: components["schemas"]["ActionType"];
+        };
+        /** ActionChangeRequest */
+        ActionChangeRequest: {
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Status */
+            status?: ("open" | "done" | "dropped") | null;
+            /** Text */
+            text?: string | null;
         };
         /**
          * ActionType
@@ -146,13 +213,42 @@ export interface components {
              */
             kind: "requirement" | "contradiction" | "document";
             priority: components["schemas"]["Priority"];
+            /** Rank */
+            rank: number;
+            target: components["schemas"]["Target"];
             /** Title */
             title: string;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "major" | "minor" | "ask" | "covered" | "neutral";
+        };
+        /**
+         * Capabilities
+         * @description Which write operations this instance offers; the screen hides controls for the others.
+         */
+        Capabilities: {
+            /** Change Actions */
+            change_actions: boolean;
+            /**
+             * Decisions Kept
+             * @enum {string}
+             */
+            decisions_kept: "memory" | "database";
+            /** Record Decisions */
+            record_decisions: boolean;
+            /** Start Scan */
+            start_scan: boolean;
         };
         /** Contradiction */
         Contradiction: {
             a: components["schemas"]["Quote"];
+            /** Action Id */
+            action_id: string;
             b: components["schemas"]["Quote"];
+            /** Decisions */
+            decisions: components["schemas"]["DecisionRecord"][];
             /** Explanation */
             explanation: string;
             /** Id */
@@ -181,6 +277,16 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** ContradictionDecisionRequest */
+        ContradictionDecisionRequest: {
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Status */
+            status: ("open" | "confirmed" | "dismissed") | null;
+        };
         /**
          * Dashboard
          * @description Where the audit stands, computed by the API; the screen only renders it.
@@ -197,6 +303,24 @@ export interface components {
             /** Open Actions */
             open_actions: components["schemas"]["OpenByPriority"][];
             readiness: components["schemas"]["ReadinessScore"];
+            /** Tiles */
+            tiles: components["schemas"]["Tile"][];
+        };
+        /**
+         * DecisionRecord
+         * @description One append-only row: an auditor decision, a note, or an action change.
+         */
+        DecisionRecord: {
+            /** Actor */
+            actor: string;
+            /** At */
+            at: string;
+            /** Field */
+            field: string;
+            /** Note */
+            note: string;
+            /** Value */
+            value: string | null;
         };
         /** Document */
         Document: {
@@ -220,10 +344,14 @@ export interface components {
             path: string;
             /** Primary */
             primary: boolean;
+            /** Quotes */
+            quotes: components["schemas"]["DocumentQuote"][];
             /** Skip Reason */
             skip_reason: string | null;
             /** Source Id */
             source_id: string;
+            /** Source Label */
+            source_label: string;
             /**
              * Status
              * @enum {string}
@@ -248,6 +376,15 @@ export interface components {
             sources: number;
             /** Unreadable */
             unreadable: number;
+        };
+        /** DocumentQuote */
+        DocumentQuote: {
+            /** Anchor */
+            anchor: string;
+            /** Text */
+            text: string;
+            /** Used By */
+            used_by: components["schemas"]["Use"][];
         };
         /** DuplicateGroup */
         DuplicateGroup: {
@@ -318,6 +455,7 @@ export interface components {
         Overview: {
             /** Audit Id */
             audit_id: string;
+            capabilities: components["schemas"]["Capabilities"];
             /** Contradictions */
             contradictions: components["schemas"]["Contradiction"][];
             dashboard: components["schemas"]["Dashboard"];
@@ -383,6 +521,8 @@ export interface components {
             action_id: string;
             /** Clause */
             clause: string;
+            /** Pack Id */
+            pack_id: string;
             /** Proposed By Ai */
             proposed_by_ai: boolean;
             /** Requirement Key */
@@ -447,6 +587,8 @@ export interface components {
         };
         /** Requirement */
         Requirement: {
+            /** Action Id */
+            action_id: string | null;
             basis: components["schemas"]["Basis"];
             /** Clause */
             clause: string;
@@ -454,6 +596,8 @@ export interface components {
             contradiction_ids: string[];
             /** Decided */
             decided: boolean;
+            /** Decisions */
+            decisions: components["schemas"]["DecisionRecord"][];
             /** Documented Information Required */
             documented_information_required: boolean;
             effective_state: components["schemas"]["State"];
@@ -475,8 +619,12 @@ export interface components {
             rationale: string;
             /** Reason Code */
             reason_code: string | null;
+            /** Related Keys */
+            related_keys: string[];
             /** Searched Documents */
             searched_documents: number;
+            /** Shares Documents With */
+            shares_documents_with: string[];
             /** Standard Short */
             standard_short: string;
             /** Theme */
@@ -484,8 +632,20 @@ export interface components {
             /** Unreadable Documents */
             unreadable_documents: number;
         };
+        /** RequirementDecisionRequest */
+        RequirementDecisionRequest: {
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** State */
+            state: ("conform" | "minor" | "major" | "unclear_interview" | "not_applicable" | "proposal") | null;
+        };
         /** RoleQuestions */
         RoleQuestions: {
+            /** Count */
+            count: number;
             /** Label */
             label: string;
             /** Questions */
@@ -602,6 +762,10 @@ export interface components {
             short_name: string;
             /** Standard */
             standard: string;
+            /** Strip */
+            strip: components["schemas"]["StripCell"][];
+            /** Tag */
+            tag: string;
             /** Version */
             version: string;
         };
@@ -622,6 +786,54 @@ export interface components {
             quotes: components["schemas"]["Quote"][];
             /** Text */
             text: string;
+        };
+        /** StripCell */
+        StripCell: {
+            /** Clause */
+            clause: string;
+            /** Key */
+            key: string;
+            state: components["schemas"]["State"];
+        };
+        /**
+         * Target
+         * @description Where a tile leads: a view id from the screen's route table, with exact-value filters.
+         */
+        Target: {
+            /** Params */
+            params: {
+                [key: string]: string;
+            };
+            /** View */
+            view: string;
+        };
+        /** Tile */
+        Tile: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Of */
+            of: number | null;
+            /** Parts */
+            parts: components["schemas"]["TilePart"][];
+            target: components["schemas"]["Target"];
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "major" | "minor" | "ask" | "covered" | "neutral";
+            /** Value */
+            value: number;
+        };
+        /** TilePart */
+        TilePart: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Value */
+            value: number;
         };
         /** Topic */
         Topic: {
@@ -644,6 +856,16 @@ export interface components {
             open_contradiction_ids: string[];
             /** Requirements */
             requirements: components["schemas"]["Requirement"][];
+        };
+        /** Use */
+        Use: {
+            /** Key */
+            key: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "requirement" | "contradiction" | "topic";
         };
         /** ValidationError */
         ValidationError: {
@@ -721,6 +943,63 @@ export interface operations {
             };
         };
     };
+    change_action_v1_audits__audit_id__actions__action_id__changes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                audit_id: string;
+                action_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActionChangeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Action"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     export_v1_audits__audit_id__export_xlsx_get: {
         parameters: {
             query?: never;
@@ -768,6 +1047,119 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decide_requirement_v1_audits__audit_id__requirements__key__decisions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                audit_id: string;
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequirementDecisionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Requirement"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    decide_contradiction_v1_contradictions__contradiction_id__decisions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contradiction_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContradictionDecisionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contradiction"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
                 };
             };
         };
