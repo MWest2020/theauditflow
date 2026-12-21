@@ -22,7 +22,7 @@ from theauditflow.api.auth import (
 from theauditflow.api.errors import ApiError, handle_api_error
 from theauditflow.config import AuthMode, Settings, get_settings
 from theauditflow.export.xlsx import build_xlsx
-from theauditflow.packs.loader import load_pack
+from theauditflow.packs.loader import load_packs
 from theauditflow.sample.overview import build_overview
 
 PROBLEM = {
@@ -42,7 +42,7 @@ SECURITY_HEADERS = {
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
-    pack = load_pack(settings.normpack_dir)
+    packs = load_packs(settings.normpack_dir)
     app = FastAPI(title="Audit preparation API", version="0.1.0", docs_url=None, redoc_url=None)
     app.add_exception_handler(ApiError, handle_api_error)
     app.dependency_overrides[get_settings] = lambda: settings
@@ -51,7 +51,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return f"/v1/audits/{audit_id}/export.xlsx"
 
     # Sample mode: answers are fixed, so the overview is built (and its quotes verified) once, at start.
-    first = build_overview(settings.sample_dir, pack, settings.display_name, "")
+    first = build_overview(settings.sample_dir, packs, settings.display_name, "")
     sign_out = "/oauth2/sign_out" if settings.auth_mode is AuthMode.FORWARDED_USER else None
     overview = first.model_copy(update={"links": s.Links(export_xlsx=export_url(first.audit_id), sign_out=sign_out)})
 

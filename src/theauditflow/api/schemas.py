@@ -36,14 +36,21 @@ class Source(BaseModel):
 class Document(BaseModel):
     id: str
     source_id: str
+    path: str
     name: str
     media_type: str
     modified: str
     author: str
     status: Literal["read", "skipped", "unreadable"]
     skip_reason: str | None
+    # SHA-256 of the extracted text: lets anyone check that a quote came from this exact version.
+    text_sha256: str | None
     duplicate_group: str | None
     primary: bool
+    # Where this document is used, computed by the API for the drill-down.
+    cited_by: list[str]  # requirement keys whose evidence quotes it
+    contradiction_ids: list[str]
+    topic_keys: list[str]
 
 
 class DuplicateGroup(BaseModel):
@@ -86,13 +93,17 @@ class Contradiction(BaseModel):
     status: Literal["open", "confirmed", "dismissed"]
     a: Quote
     b: Quote
-    requirement_clauses: list[str]
+    requirement_keys: list[str]
     priority: Priority
     priority_reason: str
 
 
 class Requirement(BaseModel):
+    key: str  # "<pack id>:<clause>": a clause number alone is ambiguous across standards
+    pack_id: str
+    standard_short: str
     clause: str
+    theme: str
     label: str
     question: str
     documented_information_required: bool
@@ -125,7 +136,9 @@ class Action(BaseModel):
 
 class Question(BaseModel):
     text: str
+    requirement_key: str
     clause: str
+    standard_short: str
     action_id: str
     proposed_by_ai: bool
 
@@ -163,16 +176,94 @@ class StateCount(BaseModel):
 
 class Triage(BaseModel):
     by_state: list[StateCount]
-    requirements: list[Requirement]
+    requirements: list[Requirement]  # highest priority first
     open_contradiction_ids: list[str]
 
 
-class Pack(BaseModel):
-    id: str
-    version: str
+class Standard(BaseModel):
+    """One standard in the audit: its pack and how much of it is in scope and covered."""
+
+    pack_id: str
     standard: str
-    subset_note: str
-    reviewed: bool
+    short_name: str
+    version: str
+    reviewed: bool  # pack wording checked against a licensed copy
+    pack_total: int
+    in_scope: int
+    scope_note: str
+    covered: int  # conform or not applicable
+    ready: int  # covered and not linked to an open contradiction
+    ready_pct: int
+    by_state: list[StateCount]
+    open_gaps: int  # major, minor or unclear
+    requirement_keys: list[str]  # in clause order
+
+
+class ReadinessPart(BaseModel):
+    key: Literal["ready", "contradicted", "major", "minor", "unclear", "not_assessed"]
+    label: str
+    count: int
+
+
+class ReadinessScore(BaseModel):
+    score: int  # 0-100: ready requirements over requirements in scope
+    ready: int
+    in_scope: int
+    verdict: str
+    explanation: str
+    parts: list[ReadinessPart]  # add up to in_scope
+    confirmed_by_auditor: int
+
+
+class GapCounts(BaseModel):
+    major: int
+    minor: int
+    unclear: int
+    not_assessed: int
+    total: int
+
+
+class ContradictionCounts(BaseModel):
+    open: int
+    total: int
+    requirements_affected: int
+
+
+class InterviewCounts(BaseModel):
+    questions: int
+    roles: int
+    requirements: int
+
+
+class DocumentCounts(BaseModel):
+    sources: int
+    seen: int
+    read: int
+    unreadable: int
+    skipped: int
+    duplicates: int  # copies and older versions that are not the primary of their group
+
+
+class Blocker(BaseModel):
+    kind: Literal["requirement", "contradiction", "document"]
+    key: str  # requirement key, contradiction id or document id
+    title: str
+    detail: str
+    priority: Priority
+    action_id: str
+
+
+class Dashboard(BaseModel):
+    """Where the audit stands, computed by the API; the screen only renders it."""
+
+    readiness: ReadinessScore
+    gaps: GapCounts
+    contradictions: ContradictionCounts
+    interviews: InterviewCounts
+    documents: DocumentCounts
+    awaiting_decision: int
+    open_actions: list[OpenByPriority]
+    blockers: list[Blocker]  # at most five, highest priority first
 
 
 class Scan(BaseModel):
@@ -200,7 +291,8 @@ class Overview(BaseModel):
     display_name: str
     workspace_name: str
     audit_id: str
-    pack: Pack
+    standards: list[Standard]
+    dashboard: Dashboard
     scan: Scan
     sources: list[Source]
     documents: list[Document]

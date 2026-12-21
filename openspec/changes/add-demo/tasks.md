@@ -45,7 +45,7 @@ Order matters: 1 to 4 run without any key or external account.
 ## 4. Analysis with the fake provider
 
 - [ ] 4.1 Provider port, fake provider, configuration rules, `llm_call` record
-- [ ] 4.2 Pack loader and lint; `normpacks/iso27001-2022-demo/pack.yaml` (15 requirements)
+- [x] 4.2 Pack loader and lint; full packs `normpacks/iso27001-2022/` (120) and `normpacks/iso9001-2015/` (53); demo scope 15 + 12 in `eval/demo/sample.yaml`
 - [x] 4.3 Quote verifier
 - [ ] 4.4 Claims and contradiction steps with the acceptance rules
 - [ ] 4.4a Landscape step: documents per topic, statements tied to claims, silent topics

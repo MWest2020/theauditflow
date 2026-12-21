@@ -57,7 +57,7 @@ src/theauditflow/
   export/       xlsx.py
   db/           helper, migrations
 web/            index.html, src/*.ts, generated types
-normpacks/iso27001-2022-demo/pack.yaml
+normpacks/iso27001-2022/pack.yaml, normpacks/iso9001-2015/pack.yaml
 eval/demo/      documents/, expected.yaml, build scripts
 deploy/base, deploy/dev
 openapi/openapi.json

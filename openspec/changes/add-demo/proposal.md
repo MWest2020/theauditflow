@@ -23,7 +23,9 @@ NFO-001, NFO-004, NFO-009, NFO-011, NFO-016, NFO-018, NFO-019 (each in demo form
 - Pipeline as one background job: list, fetch, extract with anchors (PDF, DOCX, XLSX, MD, TXT; Google
   Docs and Sheets through export), exact and near duplicates, claims, landscape and contradictions, triage,
   audit preparation.
-- Norm pack with 15 requirements of ISO/IEC 27001:2022: clause numbers and our own questions.
+- Norm packs for ISO/IEC 27001:2022 and ISO 9001:2015, every requirement in our own words; the demo
+  audit scopes 15 requirements of 27001 and 12 of 9001 (extended at the owner's request, 2026-12-22:
+  "in the demo we must work with ISO 9001 and 27001").
 - Landscape: documents per topic, a summary per topic built only from verified claims, topics without
   any statement.
 - Audit preparation: one action per open item, with type, priority and proposed text; interview

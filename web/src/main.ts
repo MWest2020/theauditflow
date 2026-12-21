@@ -149,7 +149,7 @@ function contradictionCard(c: Contradiction): HTMLElement {
     h("header", {}, h("h4", {}, `${c.id} · ${c.topic_label}`), badge("prio", c.priority, t.priority[c.priority] ?? c.priority)),
     h("p", {}, c.explanation),
     h("div", { class: "pair" }, quoteBlock(c.a), h("span", { class: "versus", "aria-hidden": "true" }, "≠"), quoteBlock(c.b)),
-    c.requirement_clauses.length ? h("p", { class: "small muted" }, `Affects ${c.requirement_clauses.join(", ")}`) : null,
+    c.requirement_keys.length ? h("p", { class: "small muted" }, `Affects ${c.requirement_keys.join(", ")}`) : null,
   );
 }
 
@@ -198,7 +198,7 @@ function triagePanel(o: Overview): HTMLElement {
       "section",
       { "aria-labelledby": "h-reqs" },
       h("h3", { id: "h-reqs" }, `${t.requirements} (${o.triage.requirements.length})`),
-      h("p", { class: "small muted" }, `${o.pack.standard}: ${o.pack.subset_note}. Highest priority first.`),
+      h("p", { class: "small muted" }, `${o.standards.map((x) => `${x.standard}: ${x.scope_note}`).join(" · ")}. Highest priority first.`),
       h("ul", { class: "chips states" }, ...counts.map((s) => h("li", {}, badge("state", s.state, t.state[s.state] ?? s.state), ` ${s.count}`))),
       h("ul", { class: "reqs" }, ...o.triage.requirements.map(requirementRow)),
     ),
@@ -271,7 +271,7 @@ function summary(o: Overview): HTMLElement {
   return h(
     "section",
     { class: "summary", "aria-label": "Summary" },
-    h("div", {}, h("p", { class: "eyebrow" }, o.workspace_name), h("h1", {}, "Audit preparation"), h("p", { class: "small muted" }, `${o.pack.standard} · ${o.pack.subset_note}`)),
+    h("div", {}, h("p", { class: "eyebrow" }, o.workspace_name), h("h1", {}, "Audit preparation"), h("p", { class: "small muted" }, o.standards.map((x) => `${x.standard} · ${x.scope_note}`).join(" | "))),
     h(
       "dl",
       { class: "stats" },

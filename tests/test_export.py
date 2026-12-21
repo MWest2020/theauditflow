@@ -9,14 +9,14 @@ from theauditflow.export.xlsx import build_xlsx
 SHEETS = ["Scan", "Landscape", "Actions", "Interview", "Requirements", "Contradictions", "Documents"]
 
 
-def test_export_has_seven_sheets_and_fifteen_requirements(signed_in: TestClient) -> None:
+def test_export_has_seven_sheets_and_all_requirements_in_scope(signed_in: TestClient) -> None:
     o = signed_in.get("/v1/overview").json()
     r = signed_in.get(o["links"]["export_xlsx"])
     assert r.status_code == 200
     assert "sample-" in r.headers["content-disposition"]
     wb = load_workbook(io.BytesIO(r.content))
     assert wb.sheetnames == SHEETS
-    assert wb["Requirements"].max_row == 16
+    assert wb["Requirements"].max_row == 28
     scan = [str(c.value) for c in wb["Scan"]["B"]]
     assert scan[1].startswith("SAMPLE DATA")
     assert any("synthetic data" in v for v in scan)

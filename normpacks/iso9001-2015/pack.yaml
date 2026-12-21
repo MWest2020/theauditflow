@@ -1,0 +1,288 @@
+# Norm pack for ISO 9001:2015 by clause number, in our own words; no text of the standard is included. Use with your own licensed copy.
+id: iso9001-2015
+version: "1.0.0"
+standard: "ISO 9001:2015"
+short_name: "ISO 9001"
+licence: "EUPL-1.2 (our wording only; the standard itself is not included)"
+reviewer:
+  name: "pending"
+  checked_against_licensed_copy: false
+  note: "Wording and documented-information flags are the pack author's reading; to be checked against a licensed copy before use outside the demo."
+requirements:
+  - clause: "4.1"
+    theme: "Organisation, setting and scope"
+    label: "Outside and inside factors that shape quality"
+    question: "Has the organisation identified the internal and external factors that affect its ability to deliver good results, and does it keep track of them?"
+    documented_information_required: false
+  - clause: "4.2"
+    theme: "Organisation, setting and scope"
+    label: "Stakeholders and what they expect"
+    question: "Does the organisation know which parties matter for its quality system, what they require, and does it keep that view current?"
+    documented_information_required: false
+  - clause: "4.3"
+    theme: "Organisation, setting and scope"
+    label: "What the quality system covers"
+    question: "Is it written down which sites, products and services the quality system covers, and is any requirement left out explained?"
+    documented_information_required: true
+    search_terms: [scope, toepassingsgebied, reikwijdte, uitsluitingen, vestigingen, dienstverlening, kwaliteitshandboek]
+  - clause: "4.4"
+    theme: "Organisation, setting and scope"
+    label: "Processes mapped, linked and managed"
+    question: "Are the main processes known with their inputs, outputs, owners and measures, and is enough recorded to run them and show they ran as planned?"
+    documented_information_required: true
+  - clause: "5.1.1"
+    theme: "Management direction and roles"
+    label: "Top management takes charge of quality"
+    question: "Does top management take responsibility for the quality system, make sure it fits the business and has resources, and promote its use?"
+    documented_information_required: false
+  - clause: "5.1.2"
+    theme: "Management direction and roles"
+    label: "Customers stay at the centre"
+    question: "Does management make sure customer and legal requirements are met and that the aim of satisfying customers stays in view?"
+    documented_information_required: false
+  - clause: "5.2"
+    theme: "Management direction and roles"
+    label: "Quality policy set and shared by management"
+    question: "Is there a written quality policy that fits the business, gives a basis for goals, is known to staff and available to stakeholders?"
+    documented_information_required: true
+    search_terms: [kwaliteitsbeleid, beleidsverklaring, directie, missie, visie, gecommuniceerd, ondertekend]
+  - clause: "5.3"
+    theme: "Management direction and roles"
+    label: "Who is responsible for what in quality"
+    question: "Are quality tasks and authority given to named people and made known, including who reports on how the system performs?"
+    documented_information_required: false
+  - clause: "6.1"
+    theme: "Planning for risks and objectives"
+    label: "Acting on risks and opportunities"
+    question: "Has the organisation decided which risks and opportunities need action, planned that action, and does it check whether it worked?"
+    documented_information_required: false
+  - clause: "6.2"
+    theme: "Planning for risks and objectives"
+    label: "Measurable quality goals with a plan behind them"
+    question: "Are there measurable quality goals for the relevant functions, and a plan saying what will be done, by whom, when and how results are judged?"
+    documented_information_required: true
+    search_terms: [kwaliteitsdoelstellingen, doelstellingen, KPI, prestatie-indicatoren, jaarplan, actieplan, meetbaar]
+  - clause: "6.3"
+    theme: "Planning for risks and objectives"
+    label: "Changes to the system are made on purpose"
+    question: "When the quality system changes, are the purpose, consequences, resources and responsibilities thought through first?"
+    documented_information_required: false
+  - clause: "7.1.1"
+    theme: "People, resources and documents"
+    label: "Enough means to run the system"
+    question: "Has the organisation decided what resources it needs, internally and from outside, and made them available?"
+    documented_information_required: false
+  - clause: "7.1.2"
+    theme: "People, resources and documents"
+    label: "Enough staff to run the processes"
+    question: "Are there enough people to run the processes and the quality system effectively?"
+    documented_information_required: false
+  - clause: "7.1.3"
+    theme: "People, resources and documents"
+    label: "Buildings, vehicles, equipment and IT in order"
+    question: "Is the infrastructure needed for the work, such as buildings, vehicles, equipment and IT, available and maintained?"
+    documented_information_required: false
+  - clause: "7.1.4"
+    theme: "People, resources and documents"
+    label: "Suitable working conditions"
+    question: "Are the physical and social working conditions suitable for doing the work well?"
+    documented_information_required: false
+  - clause: "7.1.5"
+    theme: "People, resources and documents"
+    label: "Measuring equipment that can be trusted"
+    question: "Is measuring and monitoring equipment fit for purpose, and where needed calibrated, identified and protected, with records of that kept?"
+    documented_information_required: true
+  - clause: "7.1.6"
+    theme: "People, resources and documents"
+    label: "Know-how kept and shared"
+    question: "Does the organisation know which knowledge it needs to run its processes, keep it available, and add to it when needs change?"
+    documented_information_required: false
+  - clause: "7.2"
+    theme: "People, resources and documents"
+    label: "People are able to do their quality tasks"
+    question: "Is it clear what skills each role needs, have people got them through training or experience, and is proof of that kept?"
+    documented_information_required: true
+    search_terms: [competentie, opleidingsregistratie, opleidingsplan, certificaten, rijbewijs, code 95, functieprofiel, vakbekwaamheid]
+  - clause: "7.3"
+    theme: "People, resources and documents"
+    label: "Staff know the policy and their own part"
+    question: "Do staff know the quality policy and goals, how their work contributes, and what happens if they do not follow the system?"
+    documented_information_required: false
+  - clause: "7.4"
+    theme: "People, resources and documents"
+    label: "Who says what about quality, to whom and when"
+    question: "Has the organisation decided what to communicate about quality, inside and outside, when, to whom, how and by whom?"
+    documented_information_required: false
+  - clause: "7.5.1"
+    theme: "People, resources and documents"
+    label: "Documents and records the system relies on"
+    question: "Does the system hold the documents the standard asks for, plus those the organisation itself considers necessary?"
+    documented_information_required: true
+  - clause: "7.5.2"
+    theme: "People, resources and documents"
+    label: "Documents are identifiable and approved before use"
+    question: "Do documents carry a title, date, owner or reference, and are they checked and approved before they are used?"
+    documented_information_required: true
+  - clause: "7.5.3"
+    theme: "People, resources and documents"
+    label: "Documents are available, protected and versioned"
+    question: "Can people find the current version when needed, are documents protected, kept for a set period, and are outside documents controlled too?"
+    documented_information_required: true
+    search_terms: [versiebeheer, documentbeheer, archivering, bewaartermijn, revisie, wijzigingshistorie, goedkeuring]
+  - clause: "8.1"
+    theme: "Planning and delivering the work"
+    label: "Work is planned and kept under control"
+    question: "Are the processes for delivering products and services planned with criteria and resources, controlled in practice, and is enough recorded to show that?"
+    documented_information_required: true
+  - clause: "8.2.1"
+    theme: "Planning and delivering the work"
+    label: "Talking with customers"
+    question: "Is there a clear way to inform customers, handle their orders and changes, collect their feedback and complaints, and agree on handling their property?"
+    documented_information_required: false
+    search_terms: [klantcommunicatie, klantcontact, offerte, orderbevestiging, vervoersopdracht, klachten, feedback]
+  - clause: "8.2.2"
+    theme: "Planning and delivering the work"
+    label: "Knowing what the offer must meet"
+    question: "Before offering a product or service, does the organisation know the requirements it must meet, including legal ones, and can it meet its claims?"
+    documented_information_required: false
+  - clause: "8.2.3"
+    theme: "Planning and delivering the work"
+    label: "Checking an order before saying yes"
+    question: "Is each order or contract reviewed before acceptance to confirm the organisation can deliver it, and is the outcome of that review kept?"
+    documented_information_required: true
+  - clause: "8.2.4"
+    theme: "Planning and delivering the work"
+    label: "Handling changed customer requirements"
+    question: "When requirements change, are the related documents updated and do the people involved learn about the change?"
+    documented_information_required: true
+  - clause: "8.3.1"
+    theme: "Planning and delivering the work"
+    label: "A process for designing new products or services"
+    question: "If the organisation designs its own products or services, is there a defined design process?"
+    documented_information_required: false
+  - clause: "8.3.2"
+    theme: "Planning and delivering the work"
+    label: "Design work is planned in stages"
+    question: "Are design projects planned with stages, reviews, responsibilities and resources, and is it recorded how design requirements were met?"
+    documented_information_required: true
+  - clause: "8.3.3"
+    theme: "Planning and delivering the work"
+    label: "What the design must achieve"
+    question: "Are the functional, legal and other requirements for a design gathered, complete and clear, and are they recorded?"
+    documented_information_required: true
+  - clause: "8.3.4"
+    theme: "Planning and delivering the work"
+    label: "Design reviews, checks and tests"
+    question: "Is the design reviewed, verified and validated along the way, are problems acted on, and are records of this kept?"
+    documented_information_required: true
+  - clause: "8.3.5"
+    theme: "Planning and delivering the work"
+    label: "Design results meet the input"
+    question: "Do design results meet the requirements, give what is needed for production and checking, and are they recorded?"
+    documented_information_required: true
+  - clause: "8.3.6"
+    theme: "Planning and delivering the work"
+    label: "Changes to designs are controlled"
+    question: "Are changes to a design identified, reviewed and authorised, and are records of them kept?"
+    documented_information_required: true
+  - clause: "8.4.1"
+    theme: "Planning and delivering the work"
+    label: "Choosing and rating suppliers"
+    question: "Are suppliers and subcontractors selected, evaluated and re-evaluated against set criteria, and are the results and follow-up actions recorded?"
+    documented_information_required: true
+    search_terms: [leveranciersbeoordeling, leveranciersselectie, leverancierslijst, inkoop, onderaannemers, charters, evaluatie]
+  - clause: "8.4.2"
+    theme: "Planning and delivering the work"
+    label: "How much control over outsourced work"
+    question: "Is it decided how tightly bought-in products, services and outsourced processes are checked, based on their impact on the result?"
+    documented_information_required: false
+  - clause: "8.4.3"
+    theme: "Planning and delivering the work"
+    label: "Clear requirements sent to suppliers"
+    question: "Do suppliers receive clear, checked requirements on what to deliver, approvals, competence, interaction and any checks the organisation will do?"
+    documented_information_required: false
+  - clause: "8.5.1"
+    theme: "Planning and delivering the work"
+    label: "Delivery runs under controlled conditions"
+    question: "Is the work done under controlled conditions: work instructions available, suitable equipment, competent people, checks at the right stages?"
+    documented_information_required: true
+  - clause: "8.5.2"
+    theme: "Planning and delivering the work"
+    label: "Knowing what is what and where it came from"
+    question: "Can outputs and their status be identified, and where traceability is needed, is it recorded?"
+    documented_information_required: true
+  - clause: "8.5.3"
+    theme: "Planning and delivering the work"
+    label: "Care for property of customers or suppliers"
+    question: "Is property belonging to customers or suppliers identified and protected, and is the owner told and a record kept if something goes wrong?"
+    documented_information_required: true
+  - clause: "8.5.4"
+    theme: "Planning and delivering the work"
+    label: "Keeping goods in good condition"
+    question: "Are outputs handled, packed, stored and transported so that they stay as required until delivery?"
+    documented_information_required: false
+  - clause: "8.5.5"
+    theme: "Planning and delivering the work"
+    label: "Service after delivery"
+    question: "Are activities after delivery, such as warranty, support or follow-up, determined and carried out?"
+    documented_information_required: false
+  - clause: "8.5.6"
+    theme: "Planning and delivering the work"
+    label: "Unplanned changes during delivery"
+    question: "Are changes made during production or service delivery reviewed and approved, and is a record kept of who approved what?"
+    documented_information_required: true
+  - clause: "8.6"
+    theme: "Planning and delivering the work"
+    label: "Approval before handing over to the customer"
+    question: "Is it checked that requirements are met before release, and is it recorded who released it and against which criteria?"
+    documented_information_required: true
+  - clause: "8.7"
+    theme: "Planning and delivering the work"
+    label: "Dealing with output that is not right"
+    question: "Is output that does not meet requirements recognised and stopped, handled by correction or concession, and recorded with the decision made?"
+    documented_information_required: true
+    search_terms: [afwijking, non-conformiteit, schademelding, vertraging, blokkeren, herstel, concessie]
+  - clause: "9.1.1"
+    theme: "Measuring, auditing and reviewing"
+    label: "Quality performance is measured"
+    question: "Has the organisation decided what to measure, how and when, when to analyse it, and is evidence of the results kept?"
+    documented_information_required: true
+  - clause: "9.1.2"
+    theme: "Measuring, auditing and reviewing"
+    label: "How customers feel about the service"
+    question: "Does the organisation find out how customers experience its service, for example through surveys or feedback, and use the results?"
+    documented_information_required: false
+    search_terms: [klanttevredenheid, klanttevredenheidsonderzoek, enquête, klantfeedback, NPS, klachten]
+  - clause: "9.1.3"
+    theme: "Measuring, auditing and reviewing"
+    label: "Making sense of the data"
+    question: "Is the data analysed to judge product conformity, customer satisfaction, process and supplier performance, and whether actions worked?"
+    documented_information_required: false
+  - clause: "9.2"
+    theme: "Measuring, auditing and reviewing"
+    label: "Planned audits of the system by the organisation itself"
+    question: "Are internal audits planned in a programme, done by objective auditors against criteria, reported to management, and are results kept?"
+    documented_information_required: true
+    search_terms: [interne audit, auditprogramma, auditplanning, auditrapport, auditor, bevindingen]
+  - clause: "9.3"
+    theme: "Measuring, auditing and reviewing"
+    label: "Management looks at the system"
+    question: "Does management review the quality system at planned times, with the agreed inputs, and record decisions and actions?"
+    documented_information_required: true
+    search_terms: [directiebeoordeling, managementreview, jaarevaluatie, besluiten, acties, verbetermaatregelen]
+  - clause: "10.1"
+    theme: "Fixing and getting better"
+    label: "Looking for ways to improve"
+    question: "Does the organisation look for and act on chances to improve products, services and results, and to raise customer satisfaction?"
+    documented_information_required: false
+  - clause: "10.2"
+    theme: "Fixing and getting better"
+    label: "Fixing what went wrong and why it happened"
+    question: "When something falls short or a complaint comes in, is it fixed, is the cause found, is recurrence prevented, and is all of that recorded?"
+    documented_information_required: true
+    search_terms: [afwijking, corrigerende maatregel, oorzaakanalyse, klacht, klachtenprocedure, verbeteractie, incident]
+  - clause: "10.3"
+    theme: "Fixing and getting better"
+    label: "The system gets better over time"
+    question: "Is there evidence that the quality system becomes more suitable and effective, using analysis and review results to choose improvements?"
+    documented_information_required: false

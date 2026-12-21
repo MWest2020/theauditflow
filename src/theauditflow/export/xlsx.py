@@ -65,8 +65,9 @@ def build_xlsx(o: s.Overview) -> bytes:
         ("Statement 3", RETENTION_NOTE),
         ("Workspace", o.workspace_name),
         ("Product", o.display_name),
-        ("Pack", f"{o.pack.id} {o.pack.version} ({o.pack.standard})"),
-        ("Scope", o.pack.subset_note),
+        *((f"Standard {st.short_name}", f"{st.standard}; pack {st.pack_id} {st.version}") for st in o.standards),
+        *((f"Scope {st.short_name}", st.scope_note) for st in o.standards),
+        ("Readiness", f"{o.dashboard.readiness.score}%: {o.dashboard.readiness.explanation}"),
         ("Started", o.scan.started_at),
         ("Finished", o.scan.finished_at),
         ("Provider", o.scan.provider),
@@ -114,15 +115,21 @@ def build_xlsx(o: s.Overview) -> bytes:
     _sheet(
         wb,
         "Interview",
-        ("Role", "Question", "Clause", "Source"),
-        ((g.label, q.text, q.clause, q.action_id) for g in o.preparation.questions_by_role for q in g.questions),
+        ("Role", "Question", "Standard", "Clause", "Source"),
+        (
+            (g.label, q.text, q.standard_short, q.clause, q.action_id)
+            for g in o.preparation.questions_by_role
+            for q in g.questions
+        ),
     )
 
     _sheet(
         wb,
         "Requirements",
         (
+            "Standard",
             "Clause",
+            "Label",
             "Question",
             "AI proposal",
             "Auditor decision",
@@ -137,7 +144,9 @@ def build_xlsx(o: s.Overview) -> bytes:
         ),
         (
             (
+                r.standard_short,
                 r.clause,
+                r.label,
                 r.question,
                 r.proposed_state,
                 "",
@@ -166,6 +175,7 @@ def build_xlsx(o: s.Overview) -> bytes:
             "Document B",
             "Anchor B",
             "Status",
+            "Affects",
             "Note",
         ),
         (
@@ -180,6 +190,7 @@ def build_xlsx(o: s.Overview) -> bytes:
                 c.b.document_name,
                 c.b.anchor,
                 c.status,
+                ", ".join(c.requirement_keys),
                 "",
             )
             for c in o.contradictions
@@ -194,7 +205,7 @@ def build_xlsx(o: s.Overview) -> bytes:
         (
             (
                 sources[d.source_id],
-                "",
+                d.path,
                 d.name,
                 d.modified,
                 d.author,

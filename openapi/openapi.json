@@ -93,6 +93,48 @@
         "title": "Basis",
         "type": "string"
       },
+      "Blocker": {
+        "properties": {
+          "action_id": {
+            "title": "Action Id",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "requirement",
+              "contradiction",
+              "document"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/Priority"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "key",
+          "title",
+          "detail",
+          "priority",
+          "action_id"
+        ],
+        "title": "Blocker",
+        "type": "object"
+      },
       "Contradiction": {
         "properties": {
           "a": {
@@ -116,11 +158,11 @@
             "title": "Priority Reason",
             "type": "string"
           },
-          "requirement_clauses": {
+          "requirement_keys": {
             "items": {
               "type": "string"
             },
-            "title": "Requirement Clauses",
+            "title": "Requirement Keys",
             "type": "array"
           },
           "status": {
@@ -149,11 +191,84 @@
           "status",
           "a",
           "b",
-          "requirement_clauses",
+          "requirement_keys",
           "priority",
           "priority_reason"
         ],
         "title": "Contradiction",
+        "type": "object"
+      },
+      "ContradictionCounts": {
+        "properties": {
+          "open": {
+            "title": "Open",
+            "type": "integer"
+          },
+          "requirements_affected": {
+            "title": "Requirements Affected",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "open",
+          "total",
+          "requirements_affected"
+        ],
+        "title": "ContradictionCounts",
+        "type": "object"
+      },
+      "Dashboard": {
+        "description": "Where the audit stands, computed by the API; the screen only renders it.",
+        "properties": {
+          "awaiting_decision": {
+            "title": "Awaiting Decision",
+            "type": "integer"
+          },
+          "blockers": {
+            "items": {
+              "$ref": "#/components/schemas/Blocker"
+            },
+            "title": "Blockers",
+            "type": "array"
+          },
+          "contradictions": {
+            "$ref": "#/components/schemas/ContradictionCounts"
+          },
+          "documents": {
+            "$ref": "#/components/schemas/DocumentCounts"
+          },
+          "gaps": {
+            "$ref": "#/components/schemas/GapCounts"
+          },
+          "interviews": {
+            "$ref": "#/components/schemas/InterviewCounts"
+          },
+          "open_actions": {
+            "items": {
+              "$ref": "#/components/schemas/OpenByPriority"
+            },
+            "title": "Open Actions",
+            "type": "array"
+          },
+          "readiness": {
+            "$ref": "#/components/schemas/ReadinessScore"
+          }
+        },
+        "required": [
+          "readiness",
+          "gaps",
+          "contradictions",
+          "interviews",
+          "documents",
+          "awaiting_decision",
+          "open_actions",
+          "blockers"
+        ],
+        "title": "Dashboard",
         "type": "object"
       },
       "Document": {
@@ -161,6 +276,20 @@
           "author": {
             "title": "Author",
             "type": "string"
+          },
+          "cited_by": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Cited By",
+            "type": "array"
+          },
+          "contradiction_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Contradiction Ids",
+            "type": "array"
           },
           "duplicate_group": {
             "anyOf": [
@@ -187,6 +316,10 @@
           },
           "name": {
             "title": "Name",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
             "type": "string"
           },
           "primary": {
@@ -216,21 +349,82 @@
             ],
             "title": "Status",
             "type": "string"
+          },
+          "text_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text Sha256"
+          },
+          "topic_keys": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Topic Keys",
+            "type": "array"
           }
         },
         "required": [
           "id",
           "source_id",
+          "path",
           "name",
           "media_type",
           "modified",
           "author",
           "status",
           "skip_reason",
+          "text_sha256",
           "duplicate_group",
-          "primary"
+          "primary",
+          "cited_by",
+          "contradiction_ids",
+          "topic_keys"
         ],
         "title": "Document",
+        "type": "object"
+      },
+      "DocumentCounts": {
+        "properties": {
+          "duplicates": {
+            "title": "Duplicates",
+            "type": "integer"
+          },
+          "read": {
+            "title": "Read",
+            "type": "integer"
+          },
+          "seen": {
+            "title": "Seen",
+            "type": "integer"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "integer"
+          },
+          "sources": {
+            "title": "Sources",
+            "type": "integer"
+          },
+          "unreadable": {
+            "title": "Unreadable",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sources",
+          "seen",
+          "read",
+          "unreadable",
+          "skipped",
+          "duplicates"
+        ],
+        "title": "DocumentCounts",
         "type": "object"
       },
       "DuplicateGroup": {
@@ -276,6 +470,39 @@
         "title": "DuplicateGroup",
         "type": "object"
       },
+      "GapCounts": {
+        "properties": {
+          "major": {
+            "title": "Major",
+            "type": "integer"
+          },
+          "minor": {
+            "title": "Minor",
+            "type": "integer"
+          },
+          "not_assessed": {
+            "title": "Not Assessed",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "unclear": {
+            "title": "Unclear",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "major",
+          "minor",
+          "unclear",
+          "not_assessed",
+          "total"
+        ],
+        "title": "GapCounts",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -287,6 +514,29 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "InterviewCounts": {
+        "properties": {
+          "questions": {
+            "title": "Questions",
+            "type": "integer"
+          },
+          "requirements": {
+            "title": "Requirements",
+            "type": "integer"
+          },
+          "roles": {
+            "title": "Roles",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "questions",
+          "roles",
+          "requirements"
+        ],
+        "title": "InterviewCounts",
         "type": "object"
       },
       "Landscape": {
@@ -375,6 +625,9 @@
             "title": "Contradictions",
             "type": "array"
           },
+          "dashboard": {
+            "$ref": "#/components/schemas/Dashboard"
+          },
           "data_notice": {
             "title": "Data Notice",
             "type": "string"
@@ -411,9 +664,6 @@
           "links": {
             "$ref": "#/components/schemas/Links"
           },
-          "pack": {
-            "$ref": "#/components/schemas/Pack"
-          },
           "preparation": {
             "$ref": "#/components/schemas/Preparation"
           },
@@ -425,6 +675,13 @@
               "$ref": "#/components/schemas/Source"
             },
             "title": "Sources",
+            "type": "array"
+          },
+          "standards": {
+            "items": {
+              "$ref": "#/components/schemas/Standard"
+            },
+            "title": "Standards",
             "type": "array"
           },
           "triage": {
@@ -441,7 +698,8 @@
           "display_name",
           "workspace_name",
           "audit_id",
-          "pack",
+          "standards",
+          "dashboard",
           "scan",
           "sources",
           "documents",
@@ -453,39 +711,6 @@
           "links"
         ],
         "title": "Overview",
-        "type": "object"
-      },
-      "Pack": {
-        "properties": {
-          "id": {
-            "title": "Id",
-            "type": "string"
-          },
-          "reviewed": {
-            "title": "Reviewed",
-            "type": "boolean"
-          },
-          "standard": {
-            "title": "Standard",
-            "type": "string"
-          },
-          "subset_note": {
-            "title": "Subset Note",
-            "type": "string"
-          },
-          "version": {
-            "title": "Version",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "version",
-          "standard",
-          "subset_note",
-          "reviewed"
-        ],
-        "title": "Pack",
         "type": "object"
       },
       "Preparation": {
@@ -587,6 +812,14 @@
             "title": "Proposed By Ai",
             "type": "boolean"
           },
+          "requirement_key": {
+            "title": "Requirement Key",
+            "type": "string"
+          },
+          "standard_short": {
+            "title": "Standard Short",
+            "type": "string"
+          },
           "text": {
             "title": "Text",
             "type": "string"
@@ -594,7 +827,9 @@
         },
         "required": [
           "text",
+          "requirement_key",
           "clause",
+          "standard_short",
           "action_id",
           "proposed_by_ai"
         ],
@@ -665,6 +900,83 @@
         "title": "Readiness",
         "type": "object"
       },
+      "ReadinessPart": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "key": {
+            "enum": [
+              "ready",
+              "contradicted",
+              "major",
+              "minor",
+              "unclear",
+              "not_assessed"
+            ],
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "count"
+        ],
+        "title": "ReadinessPart",
+        "type": "object"
+      },
+      "ReadinessScore": {
+        "properties": {
+          "confirmed_by_auditor": {
+            "title": "Confirmed By Auditor",
+            "type": "integer"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "in_scope": {
+            "title": "In Scope",
+            "type": "integer"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/ReadinessPart"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "ready": {
+            "title": "Ready",
+            "type": "integer"
+          },
+          "score": {
+            "title": "Score",
+            "type": "integer"
+          },
+          "verdict": {
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "score",
+          "ready",
+          "in_scope",
+          "verdict",
+          "explanation",
+          "parts",
+          "confirmed_by_auditor"
+        ],
+        "title": "ReadinessScore",
+        "type": "object"
+      },
       "Requirement": {
         "properties": {
           "basis": {
@@ -692,8 +1004,16 @@
           "effective_state": {
             "$ref": "#/components/schemas/State"
           },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
           "label": {
             "title": "Label",
+            "type": "string"
+          },
+          "pack_id": {
+            "title": "Pack Id",
             "type": "string"
           },
           "priority": {
@@ -736,13 +1056,25 @@
             "title": "Searched Documents",
             "type": "integer"
           },
+          "standard_short": {
+            "title": "Standard Short",
+            "type": "string"
+          },
+          "theme": {
+            "title": "Theme",
+            "type": "string"
+          },
           "unreadable_documents": {
             "title": "Unreadable Documents",
             "type": "integer"
           }
         },
         "required": [
+          "key",
+          "pack_id",
+          "standard_short",
           "clause",
+          "theme",
           "label",
           "question",
           "documented_information_required",
@@ -988,6 +1320,91 @@
           "skipped_by_reason"
         ],
         "title": "Source",
+        "type": "object"
+      },
+      "Standard": {
+        "description": "One standard in the audit: its pack and how much of it is in scope and covered.",
+        "properties": {
+          "by_state": {
+            "items": {
+              "$ref": "#/components/schemas/StateCount"
+            },
+            "title": "By State",
+            "type": "array"
+          },
+          "covered": {
+            "title": "Covered",
+            "type": "integer"
+          },
+          "in_scope": {
+            "title": "In Scope",
+            "type": "integer"
+          },
+          "open_gaps": {
+            "title": "Open Gaps",
+            "type": "integer"
+          },
+          "pack_id": {
+            "title": "Pack Id",
+            "type": "string"
+          },
+          "pack_total": {
+            "title": "Pack Total",
+            "type": "integer"
+          },
+          "ready": {
+            "title": "Ready",
+            "type": "integer"
+          },
+          "ready_pct": {
+            "title": "Ready Pct",
+            "type": "integer"
+          },
+          "requirement_keys": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Requirement Keys",
+            "type": "array"
+          },
+          "reviewed": {
+            "title": "Reviewed",
+            "type": "boolean"
+          },
+          "scope_note": {
+            "title": "Scope Note",
+            "type": "string"
+          },
+          "short_name": {
+            "title": "Short Name",
+            "type": "string"
+          },
+          "standard": {
+            "title": "Standard",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pack_id",
+          "standard",
+          "short_name",
+          "version",
+          "reviewed",
+          "pack_total",
+          "in_scope",
+          "scope_note",
+          "covered",
+          "ready",
+          "ready_pct",
+          "by_state",
+          "open_gaps",
+          "requirement_keys"
+        ],
+        "title": "Standard",
         "type": "object"
       },
       "State": {

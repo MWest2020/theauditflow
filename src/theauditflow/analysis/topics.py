@@ -14,6 +14,13 @@ TOPICS: dict[str, str] = {
     "logging": "Logging and monitoring",
     "continuity": "ICT continuity",
     "secure_development": "Secure development",
+    "complaint_handling": "Complaint handling",
+    "quality_objectives": "Quality objectives",
+    "competence": "Competence and qualifications",
+    "document_control": "Document control",
+    "customer_satisfaction": "Customer satisfaction",
+    "internal_audit": "Internal audit",
+    "nonconforming_output": "Faulty or damaged deliveries",
 }
 
 ROLES: dict[str, str] = {
@@ -23,4 +30,6 @@ ROLES: dict[str, str] = {
     "it": "IT",
     "process_owner": "Process owner",
     "supplier_manager": "Supplier manager",
+    "quality_coordinator": "Quality coordinator",
+    "operations": "Operations (planning and drivers)",
 }

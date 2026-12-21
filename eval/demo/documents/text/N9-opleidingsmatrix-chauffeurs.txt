@@ -1,0 +1,10 @@
+Opleidingsmatrix chauffeurs Noordwal Demo B.V. (tabblad Chauffeurs)
+Medewerker	Rijbewijs	Code 95 geldig tot	ADR geldig tot	Laatste toolbox
+CH-01	CE	12-05-2027	03-03-2026	02-09-2025
+CH-02	CE	30-11-2025	-	02-09-2025
+CH-03	C	18-02-2028	-	02-09-2025
+CH-04	CE	01-08-2025	14-06-2027	-
+CH-05	CE	22-09-2026	-	02-09-2025
+
+Opleidingsmatrix chauffeurs Noordwal Demo B.V. (tabblad Toelichting)
+HR houdt deze matrix bij. Een chauffeur met een verlopen Code 95 wordt niet ingepland.

@@ -1,0 +1,635 @@
+# Norm pack for ISO/IEC 27001:2022 by clause number, in our own words; no text of the standard is included. Use with your own licensed copy.
+id: iso27001-2022
+version: "1.0.0"
+standard: "ISO/IEC 27001:2022"
+short_name: "ISO 27001"
+licence: "EUPL-1.2 (our wording only; the standard itself is not included)"
+reviewer:
+  name: "pending"
+  checked_against_licensed_copy: false
+  note: "Wording and documented-information flags are the pack author's reading; to be checked against a licensed copy before use outside the demo."
+requirements:
+  # --- Main body -----------------------------------------------------------
+  - clause: "4.1"
+    theme: "Organisation, setting and scope"
+    label: "Outside and inside factors that shape security"
+    question: "Has the organisation worked out which internal and external factors matter for what its security system has to achieve?"
+    documented_information_required: false
+  - clause: "4.2"
+    theme: "Organisation, setting and scope"
+    label: "Stakeholders and what they expect on security"
+    question: "Does the organisation know who has a stake in its security, what they expect, and which of those expectations the system will cover?"
+    documented_information_required: false
+  - clause: "4.3"
+    theme: "Organisation, setting and scope"
+    label: "Where the security system starts and stops"
+    question: "Is the scope written down, including its boundaries and the links and dependencies with other parties?"
+    documented_information_required: true
+  - clause: "4.4"
+    theme: "Organisation, setting and scope"
+    label: "A working security system that is kept up"
+    question: "Is there a management system with defined processes that interact, and is it run, maintained and improved?"
+    documented_information_required: false
+  - clause: "5.1"
+    theme: "Management direction and roles"
+    label: "Top management visibly backs security"
+    question: "Does top management give direction, provide resources, tie security into business processes and support the people who run it?"
+    documented_information_required: false
+  - clause: "5.2"
+    theme: "Management direction and roles"
+    label: "Security policy set by top management"
+    question: "Is there a security policy that management approved, that fits the organisation, and that staff know about?"
+    documented_information_required: true
+    search_terms: [beleid, informatiebeveiligingsbeleid, directie, goedgekeurd]
+  - clause: "5.3"
+    theme: "Management direction and roles"
+    label: "Who is responsible for what in security"
+    question: "Are security tasks and authority given to named roles and made known, including who keeps the system working and who reports on it to management?"
+    documented_information_required: false
+  - clause: "6.1.1"
+    theme: "Planning for risks and objectives"
+    label: "Deciding which risks and opportunities to act on"
+    question: "When planning the system, did the organisation use its context and stakeholder needs to choose risks and opportunities to act on, and plan how?"
+    documented_information_required: false
+  - clause: "6.1.2"
+    theme: "Planning for risks and objectives"
+    label: "How risks are assessed"
+    question: "Is there a written, repeatable way to find, analyse and rate information security risks, with criteria for accepting them?"
+    documented_information_required: true
+    search_terms: [risico, risicoregister, methode, criteria, kans, impact]
+  - clause: "6.1.3"
+    theme: "Planning for risks and objectives"
+    label: "How risks are treated"
+    question: "Is there a treatment plan per risk, a list of chosen controls with reasons, and approval of the remaining risk by the risk owners?"
+    documented_information_required: true
+    search_terms: [behandeling, maatregelen, restrisico, verklaring van toepasselijkheid]
+  - clause: "6.2"
+    theme: "Planning for risks and objectives"
+    label: "Measurable security goals with a plan behind them"
+    question: "Are there security goals that can be measured where practical, are they tracked, and does a plan say who does what by when?"
+    documented_information_required: true
+  - clause: "6.3"
+    theme: "Planning for risks and objectives"
+    label: "Changes to the system are made on purpose"
+    question: "When the management system itself is changed, is that planned and carried out in a controlled way?"
+    documented_information_required: false
+  - clause: "7.1"
+    theme: "People, resources and documents"
+    label: "Enough people, money and tools"
+    question: "Has the organisation made available what it needs to set up, run and improve the system?"
+    documented_information_required: false
+  - clause: "7.2"
+    theme: "People, resources and documents"
+    label: "People are able to do their security tasks"
+    question: "Is it clear what skills security roles need, have people got them through training or experience, and is proof of that kept?"
+    documented_information_required: true
+  - clause: "7.3"
+    theme: "People, resources and documents"
+    label: "Staff know the policy and their own part"
+    question: "Do staff know the security policy, how their work contributes, and what follows if they do not keep to the rules?"
+    documented_information_required: false
+  - clause: "7.4"
+    theme: "People, resources and documents"
+    label: "Who says what about security, to whom and when"
+    question: "Has the organisation decided what to communicate on security, inside and outside, when, to whom and through which channel?"
+    documented_information_required: false
+  - clause: "7.5.1"
+    theme: "People, resources and documents"
+    label: "Documents and records the system relies on"
+    question: "Does the system hold the documents the standard asks for, plus those the organisation itself considers necessary?"
+    documented_information_required: true
+  - clause: "7.5.2"
+    theme: "People, resources and documents"
+    label: "Documents are identifiable and approved before use"
+    question: "Do documents carry a title, date, owner or reference, and are they checked and approved before they are used?"
+    documented_information_required: true
+  - clause: "7.5.3"
+    theme: "People, resources and documents"
+    label: "Documents are available, protected and versioned"
+    question: "Can people find the current version when needed, is it protected from loss or misuse, and are external documents handled the same way?"
+    documented_information_required: true
+  - clause: "8.1"
+    theme: "Running the security processes"
+    label: "Security processes are planned and kept under control"
+    question: "Are the processes needed for security planned, run against set criteria and controlled, including outsourced work and changes?"
+    documented_information_required: true
+  - clause: "8.2"
+    theme: "Running the security processes"
+    label: "Risk assessments are repeated"
+    question: "Are risk assessments done at planned intervals and after major changes, and are the results kept?"
+    documented_information_required: true
+  - clause: "8.3"
+    theme: "Running the security processes"
+    label: "The treatment plan is carried out"
+    question: "Is the risk treatment plan actually being put into practice, and are the results kept?"
+    documented_information_required: true
+  - clause: "9.1"
+    theme: "Measuring, auditing and reviewing"
+    label: "Security performance is measured and evaluated"
+    question: "Has the organisation decided what to measure, how and when, who looks at the results, and is evidence of the results kept?"
+    documented_information_required: true
+  - clause: "9.2"
+    theme: "Measuring, auditing and reviewing"
+    label: "Planned audits of the system by the organisation itself"
+    question: "Are internal audits planned and carried out, with a programme, criteria, and results reported to management?"
+    documented_information_required: true
+    search_terms: [interne audit, auditprogramma, auditrapport]
+  - clause: "9.3"
+    theme: "Measuring, auditing and reviewing"
+    label: "Management looks at the system"
+    question: "Does management review the security system at planned times, with the agreed inputs, and record decisions and actions?"
+    documented_information_required: true
+    search_terms: [directiebeoordeling, management review, besluiten, acties]
+  - clause: "10.1"
+    theme: "Fixing and getting better"
+    label: "The system gets better over time"
+    question: "Is there evidence that the system is becoming more suitable and more effective over time?"
+    documented_information_required: false
+  - clause: "10.2"
+    theme: "Fixing and getting better"
+    label: "Fixing what went wrong and why it happened"
+    question: "When something falls short, is it fixed, is the cause found, is recurrence prevented, and is all of that recorded?"
+    documented_information_required: true
+
+  # --- Annex A: organisational measures --------------------------------------
+  - clause: "A.5.1"
+    theme: "Organisational measures"
+    label: "Written security policies, approved and kept current"
+    question: "Are the security policies written down, approved, published to the people concerned, and reviewed at set times?"
+    documented_information_required: true
+    search_terms: [beleid, jaarlijks herzien, gecommuniceerd]
+  - clause: "A.5.2"
+    theme: "Organisational measures"
+    label: "Security tasks given to named roles"
+    question: "Is it clear for each security task who carries it out, and do those people know it?"
+    documented_information_required: false
+  - clause: "A.5.3"
+    theme: "Organisational measures"
+    label: "Tasks that clash kept with different people"
+    question: "Are tasks that should not sit with one person, such as requesting and approving, split between different people?"
+    documented_information_required: false
+  - clause: "A.5.4"
+    theme: "Organisational measures"
+    label: "Managers hold their teams to the security rules"
+    question: "Do managers expect their staff to follow the security policy and procedures, and do they follow up when that does not happen?"
+    documented_information_required: false
+  - clause: "A.5.5"
+    theme: "Organisational measures"
+    label: "Known contacts at authorities and regulators"
+    question: "Does the organisation know whom to call at police, regulators or the data protection authority, and is that list current?"
+    documented_information_required: false
+  - clause: "A.5.6"
+    theme: "Organisational measures"
+    label: "Links with security communities and peers"
+    question: "Does the organisation stay in touch with security forums, sector groups or experts to keep its knowledge current?"
+    documented_information_required: false
+  - clause: "A.5.7"
+    theme: "Organisational measures"
+    label: "Collecting and acting on threat information"
+    question: "Is information about current threats gathered, analysed and used to adjust the protection in place?"
+    documented_information_required: false
+  - clause: "A.5.8"
+    theme: "Organisational measures"
+    label: "Security considered in every project"
+    question: "Do projects of any kind look at security risks and requirements from the start and through to delivery?"
+    documented_information_required: false
+  - clause: "A.5.9"
+    theme: "Organisational measures"
+    label: "Register of information and assets with owners"
+    question: "Is there an up-to-date list of information, systems and other assets, each with a named owner?"
+    documented_information_required: false
+  - clause: "A.5.10"
+    theme: "Organisational measures"
+    label: "Rules for using information and equipment properly"
+    question: "Are there written rules on how information and equipment may be used and handled, and do users know them?"
+    documented_information_required: true
+  - clause: "A.5.11"
+    theme: "Organisational measures"
+    label: "Company property handed back on leaving"
+    question: "Do staff and contractors hand in laptops, passes and other company property when their job or contract ends or changes?"
+    documented_information_required: false
+  - clause: "A.5.12"
+    theme: "Organisational measures"
+    label: "Information sorted by how sensitive it is"
+    question: "Is there an agreed scheme for rating information by sensitivity and importance, and is it actually applied?"
+    documented_information_required: false
+  - clause: "A.5.13"
+    theme: "Organisational measures"
+    label: "Marking information with its sensitivity class"
+    question: "Is information marked so people can see its class, following agreed procedures?"
+    documented_information_required: false
+  - clause: "A.5.14"
+    theme: "Organisational measures"
+    label: "Safe ways to send and share information"
+    question: "Are there rules or agreements for exchanging information with others, covering email, file transfer, paper and other channels?"
+    documented_information_required: false
+  - clause: "A.5.15"
+    theme: "Organisational measures"
+    label: "Rules for granting access"
+    question: "Are there rules for who may get access to information and systems, based on business need, and are they followed?"
+    documented_information_required: false
+    search_terms: [toegang, autorisatie, aanvragen, goedkeuren]
+  - clause: "A.5.16"
+    theme: "Organisational measures"
+    label: "User identities from creation to removal"
+    question: "Are user accounts created, changed and removed in a controlled way, so that each identity can be traced to a person or system?"
+    documented_information_required: false
+  - clause: "A.5.17"
+    theme: "Organisational measures"
+    label: "Looking after passwords and other secrets"
+    question: "Is handing out and resetting passwords or tokens controlled, and are users told how to keep them secret?"
+    documented_information_required: false
+  - clause: "A.5.18"
+    theme: "Organisational measures"
+    label: "Granting, reviewing and removing access rights"
+    question: "Are access rights granted on approval, reviewed at a fixed interval, and removed promptly when someone leaves or changes role?"
+    documented_information_required: false
+    search_terms: [toegangsrechten, review, herbeoordeling, uitdienst, intrekken]
+  - clause: "A.5.19"
+    theme: "Organisational measures"
+    label: "Managing risks that come with suppliers"
+    question: "Does the organisation look at the security risks of each supplier it relies on and act on them?"
+    documented_information_required: false
+  - clause: "A.5.20"
+    theme: "Organisational measures"
+    label: "Security terms written into supplier contracts"
+    question: "Do supplier contracts set out the security requirements that fit what the supplier does and can reach?"
+    documented_information_required: false
+  - clause: "A.5.21"
+    theme: "Organisational measures"
+    label: "Security further down the ICT supply chain"
+    question: "Are security risks from sub-suppliers of ICT products and services identified and handled?"
+    documented_information_required: false
+  - clause: "A.5.22"
+    theme: "Organisational measures"
+    label: "Following up on suppliers' security"
+    question: "Are suppliers' security practices checked from time to time, and are changes to their services handled in a controlled way?"
+    documented_information_required: false
+  - clause: "A.5.23"
+    theme: "Organisational measures"
+    label: "Choosing, using and leaving cloud services safely"
+    question: "Are there security requirements for picking, running and exiting cloud services, and are they applied?"
+    documented_information_required: false
+  - clause: "A.5.24"
+    theme: "Organisational measures"
+    label: "Being ready for incidents"
+    question: "Are roles, steps and reporting lines for security incidents defined, so that people know what to do and whom to tell?"
+    documented_information_required: false
+    search_terms: [incident, melden, securityofficer, classificatie]
+  - clause: "A.5.25"
+    theme: "Organisational measures"
+    label: "Deciding whether an event counts as an incident"
+    question: "Are reported events assessed, and is there a clear decision on which ones are treated as incidents?"
+    documented_information_required: false
+  - clause: "A.5.26"
+    theme: "Organisational measures"
+    label: "Incidents handled by the written procedure"
+    question: "Are incidents dealt with according to the written procedures, and do incident records show that this happened?"
+    documented_information_required: true
+  - clause: "A.5.27"
+    theme: "Organisational measures"
+    label: "Lessons from incidents put to use"
+    question: "After an incident, are the lessons recorded and used to strengthen controls?"
+    documented_information_required: false
+  - clause: "A.5.28"
+    theme: "Organisational measures"
+    label: "Securing evidence after a security event"
+    question: "Are there procedures to collect and keep evidence intact, so it can be used later, for example in a legal case?"
+    documented_information_required: false
+  - clause: "A.5.29"
+    theme: "Organisational measures"
+    label: "Staying secure during a crisis or outage"
+    question: "Is it planned how security stays at an acceptable level while the organisation deals with a disruption?"
+    documented_information_required: false
+  - clause: "A.5.30"
+    theme: "Organisational measures"
+    label: "ICT continuity"
+    question: "Is it planned and tested how critical ICT services keep running or come back after a disruption?"
+    documented_information_required: false
+    search_terms: [continuïteit, uitwijk, herstel, calamiteit]
+  - clause: "A.5.31"
+    theme: "Organisational measures"
+    label: "Knowing which laws and contracts apply"
+    question: "Is there a current, written overview of the laws, regulations and contract terms that affect security, and of how the organisation meets them?"
+    documented_information_required: true
+  - clause: "A.5.32"
+    theme: "Organisational measures"
+    label: "Respecting licences and copyright"
+    question: "Does the organisation make sure software licences and other people's intellectual property are respected?"
+    documented_information_required: false
+  - clause: "A.5.33"
+    theme: "Organisational measures"
+    label: "Keeping important records safe"
+    question: "Are important records kept safe from being lost, altered or seen by the wrong people, for as long as they must be kept?"
+    documented_information_required: false
+  - clause: "A.5.34"
+    theme: "Organisational measures"
+    label: "Protecting personal data"
+    question: "Does the organisation know its privacy obligations for personal data and can it show that it meets them?"
+    documented_information_required: false
+  - clause: "A.5.35"
+    theme: "Organisational measures"
+    label: "Independent look at how security is run"
+    question: "Is the security approach reviewed by someone independent at planned times and after big changes?"
+    documented_information_required: false
+  - clause: "A.5.36"
+    theme: "Organisational measures"
+    label: "Checking that the security rules are kept"
+    question: "Does the organisation regularly check that its security policy and rules are actually followed, and act on gaps?"
+    documented_information_required: false
+  - clause: "A.5.37"
+    theme: "Organisational measures"
+    label: "Written instructions for running systems"
+    question: "Are operating procedures for IT systems written down and available to the people who need them?"
+    documented_information_required: true
+
+  # --- Annex A: people measures ----------------------------------------------
+  - clause: "A.6.1"
+    theme: "People measures"
+    label: "Background checks on new staff"
+    question: "Are candidates checked before they start, in proportion to the role and within the law, and are checks repeated where needed?"
+    documented_information_required: false
+  - clause: "A.6.2"
+    theme: "People measures"
+    label: "Security duties in employment contracts"
+    question: "Do employment contracts say what both the employee and the organisation are responsible for regarding security?"
+    documented_information_required: false
+  - clause: "A.6.3"
+    theme: "People measures"
+    label: "Awareness and training"
+    question: "Do staff get security awareness training when they start and regularly after that?"
+    documented_information_required: false
+    search_terms: [training, bewustwording, awareness]
+  - clause: "A.6.4"
+    theme: "People measures"
+    label: "Consequences for breaking the security rules"
+    question: "Is there a known, formal way of dealing with staff who break the security policy?"
+    documented_information_required: false
+  - clause: "A.6.5"
+    theme: "People measures"
+    label: "Duties that continue after someone leaves"
+    question: "Is it clear which security duties still apply after a person leaves or changes job, and are they told so?"
+    documented_information_required: false
+  - clause: "A.6.6"
+    theme: "People measures"
+    label: "Signed secrecy agreements, reviewed regularly"
+    question: "Are confidentiality agreements that fit the organisation's needs written down, signed by staff and other parties, and reviewed now and then?"
+    documented_information_required: true
+  - clause: "A.6.7"
+    theme: "People measures"
+    label: "Security when working from home or on the road"
+    question: "Are there measures to protect information that people use or keep while working outside the office?"
+    documented_information_required: false
+  - clause: "A.6.8"
+    theme: "People measures"
+    label: "Staff can quickly report what looks wrong"
+    question: "Is there an easy channel for staff to report suspected security events promptly, and is it used?"
+    documented_information_required: false
+
+  # --- Annex A: physical measures --------------------------------------------
+  - clause: "A.7.1"
+    theme: "Physical measures"
+    label: "Secure zones with defined boundaries"
+    question: "Are the areas that hold information and equipment marked out and protected at their edges?"
+    documented_information_required: false
+  - clause: "A.7.2"
+    theme: "Physical measures"
+    label: "Who can get into secure areas"
+    question: "Is entry to secure areas restricted with locks, badges or reception, and is it controlled?"
+    documented_information_required: false
+  - clause: "A.7.3"
+    theme: "Physical measures"
+    label: "Offices and rooms set up with security in mind"
+    question: "Were offices, rooms and other facilities designed and fitted out so that information in them is protected?"
+    documented_information_required: false
+  - clause: "A.7.4"
+    theme: "Physical measures"
+    label: "Watching the premises for intruders"
+    question: "Are premises watched, for example by cameras, alarms or guards, so that unauthorised entry is noticed?"
+    documented_information_required: false
+  - clause: "A.7.5"
+    theme: "Physical measures"
+    label: "Protection against fire, water and other hazards"
+    question: "Has protection against fire, flooding, power surges, deliberate damage and similar threats been designed and put in place?"
+    documented_information_required: false
+  - clause: "A.7.6"
+    theme: "Physical measures"
+    label: "Behaviour inside secure areas"
+    question: "Are there rules for how people work in secure areas, and are they followed?"
+    documented_information_required: false
+  - clause: "A.7.7"
+    theme: "Physical measures"
+    label: "Nothing left on desks, screens locked"
+    question: "Are papers and media put away and screens locked when people leave their workplace?"
+    documented_information_required: false
+  - clause: "A.7.8"
+    theme: "Physical measures"
+    label: "Placing equipment where it is safe"
+    question: "Is equipment located and shielded so that it is protected from environmental damage and unauthorised access?"
+    documented_information_required: false
+  - clause: "A.7.9"
+    theme: "Physical measures"
+    label: "Protecting equipment taken off site"
+    question: "Are laptops, phones and other assets used outside the premises protected against theft, loss and prying eyes?"
+    documented_information_required: false
+  - clause: "A.7.10"
+    theme: "Physical measures"
+    label: "USB sticks, disks and other media"
+    question: "Are storage media handled safely from purchase through use and transport to disposal, according to how sensitive the data is?"
+    documented_information_required: false
+  - clause: "A.7.11"
+    theme: "Physical measures"
+    label: "Power, cooling and other supplies"
+    question: "Are systems protected against outages of power, cooling, network or other supplies they depend on?"
+    documented_information_required: false
+  - clause: "A.7.12"
+    theme: "Physical measures"
+    label: "Protecting power and network cables"
+    question: "Are cables protected against tapping, interference and damage?"
+    documented_information_required: false
+  - clause: "A.7.13"
+    theme: "Physical measures"
+    label: "Equipment kept in good repair"
+    question: "Is equipment maintained on schedule, by authorised people, so that it stays available and the data on it stays safe?"
+    documented_information_required: false
+  - clause: "A.7.14"
+    theme: "Physical measures"
+    label: "Wiping devices before disposal or reuse"
+    question: "Before equipment is thrown away or reused, is sensitive data and licensed software removed or securely overwritten?"
+    documented_information_required: false
+
+  # --- Annex A: technical measures -------------------------------------------
+  - clause: "A.8.1"
+    theme: "Technical measures"
+    label: "Protecting laptops, phones and other user devices"
+    question: "Is information stored on or reached through user devices protected, for example by encryption, locking and remote wipe?"
+    documented_information_required: false
+  - clause: "A.8.2"
+    theme: "Technical measures"
+    label: "Admin rights kept few and watched"
+    question: "Are administrator and other powerful rights given only to those who need them, and are they managed and reviewed?"
+    documented_information_required: false
+  - clause: "A.8.3"
+    theme: "Technical measures"
+    label: "Systems only show what each user may see"
+    question: "Do applications and systems technically restrict access to data and functions in line with the access rules?"
+    documented_information_required: false
+  - clause: "A.8.4"
+    theme: "Technical measures"
+    label: "Who can read and change source code"
+    question: "Is access to source code, development tools and libraries limited and managed?"
+    documented_information_required: false
+  - clause: "A.8.5"
+    theme: "Technical measures"
+    label: "Strong log-in methods"
+    question: "Do log-ins use secure methods, such as multi-factor authentication where the risk calls for it?"
+    documented_information_required: false
+  - clause: "A.8.6"
+    theme: "Technical measures"
+    label: "Enough capacity now and later"
+    question: "Is resource use monitored and adjusted so that systems keep up with current and expected demand?"
+    documented_information_required: false
+  - clause: "A.8.7"
+    theme: "Technical measures"
+    label: "Defence against viruses and other malicious software"
+    question: "Is there technical protection against malicious software, and do users know how to avoid it?"
+    documented_information_required: false
+  - clause: "A.8.8"
+    theme: "Technical measures"
+    label: "Finding and fixing technical weaknesses"
+    question: "Does the organisation learn about vulnerabilities in its systems, judge how exposed it is, and patch or mitigate in time?"
+    documented_information_required: false
+  - clause: "A.8.9"
+    theme: "Technical measures"
+    label: "Secure settings recorded and kept in place"
+    question: "Are the settings of hardware, software, services and networks, including security settings, written down, applied, monitored and reviewed?"
+    documented_information_required: true
+  - clause: "A.8.10"
+    theme: "Technical measures"
+    label: "Deleting data that is no longer needed"
+    question: "Is information removed from systems, devices and services once it is no longer required?"
+    documented_information_required: false
+  - clause: "A.8.11"
+    theme: "Technical measures"
+    label: "Hiding sensitive data where required"
+    question: "Is sensitive data masked or pseudonymised where policy, business or law calls for it?"
+    documented_information_required: false
+  - clause: "A.8.12"
+    theme: "Technical measures"
+    label: "Stopping sensitive data from leaking out"
+    question: "Are there measures on systems, networks and devices to detect and stop sensitive information from leaving without permission?"
+    documented_information_required: false
+  - clause: "A.8.13"
+    theme: "Technical measures"
+    label: "Backups"
+    question: "Are backups made, kept for an agreed period, and restored as a test at set times?"
+    documented_information_required: false
+    search_terms: [back-up, bewaartermijn, hersteltest]
+  - clause: "A.8.14"
+    theme: "Technical measures"
+    label: "Spare systems to keep services available"
+    question: "Is there enough duplication of systems and components to meet the availability the business needs?"
+    documented_information_required: false
+  - clause: "A.8.15"
+    theme: "Technical measures"
+    label: "Security-relevant events recorded and kept"
+    question: "Are events that matter for security logged, protected, kept and looked at?"
+    documented_information_required: false
+    search_terms: [logging, logbestanden, monitoring]
+  - clause: "A.8.16"
+    theme: "Technical measures"
+    label: "Watching systems for unusual behaviour"
+    question: "Are networks, systems and applications watched for odd behaviour, and are possible incidents followed up?"
+    documented_information_required: false
+  - clause: "A.8.17"
+    theme: "Technical measures"
+    label: "All systems on the same correct time"
+    question: "Do systems take their time from an agreed, reliable source, so that logs can be compared?"
+    documented_information_required: false
+  - clause: "A.8.18"
+    theme: "Technical measures"
+    label: "Tight control of powerful system tools"
+    question: "Is the use of tools that can bypass system or application controls restricted and closely watched?"
+    documented_information_required: false
+  - clause: "A.8.19"
+    theme: "Technical measures"
+    label: "Controlled installation of software on live systems"
+    question: "Is installing software on production systems limited to approved people and done by a set procedure?"
+    documented_information_required: false
+  - clause: "A.8.20"
+    theme: "Technical measures"
+    label: "Securing networks and network devices"
+    question: "Are networks and network equipment secured and managed so that the information passing through them is protected?"
+    documented_information_required: false
+  - clause: "A.8.21"
+    theme: "Technical measures"
+    label: "Security agreed for network services"
+    question: "For each network service, in-house or bought in, are the security features and service levels set, put in place and monitored?"
+    documented_information_required: false
+  - clause: "A.8.22"
+    theme: "Technical measures"
+    label: "Splitting the network into separate zones"
+    question: "Are users, systems and services grouped into separate network segments according to need and risk?"
+    documented_information_required: false
+  - clause: "A.8.23"
+    theme: "Technical measures"
+    label: "Blocking harmful websites"
+    question: "Is access to outside websites managed so that users are less exposed to malicious content?"
+    documented_information_required: false
+  - clause: "A.8.24"
+    theme: "Technical measures"
+    label: "Rules for encryption and key handling"
+    question: "Are there rules for when and how encryption is used, and for managing the keys?"
+    documented_information_required: false
+    search_terms: [encryptie, versleuteling, sleutelbeheer, cryptografie]
+  - clause: "A.8.25"
+    theme: "Technical measures"
+    label: "Security rules for the whole build process"
+    question: "Are there rules for developing software and systems securely, and are they applied from design to release?"
+    documented_information_required: false
+  - clause: "A.8.26"
+    theme: "Technical measures"
+    label: "Security requirements set before building or buying"
+    question: "When an application is built or bought, are its security requirements identified, specified and approved first?"
+    documented_information_required: false
+  - clause: "A.8.27"
+    theme: "Technical measures"
+    label: "Design principles for secure systems"
+    question: "Are principles for designing secure systems written down, kept current and applied in development work?"
+    documented_information_required: true
+  - clause: "A.8.28"
+    theme: "Technical measures"
+    label: "Writing secure code"
+    question: "If the organisation develops software, does it follow secure coding practices?"
+    documented_information_required: false
+    search_terms: [ontwikkeling, code, secure coding]
+  - clause: "A.8.29"
+    theme: "Technical measures"
+    label: "Security testing before go-live"
+    question: "Is security tested during development and before a system is accepted into use?"
+    documented_information_required: false
+  - clause: "A.8.30"
+    theme: "Technical measures"
+    label: "Steering development done by others"
+    question: "When development is outsourced, does the organisation set requirements, follow the work and check the result?"
+    documented_information_required: false
+  - clause: "A.8.31"
+    theme: "Technical measures"
+    label: "Development, test and live kept apart"
+    question: "Are development, test and production environments separated and each protected?"
+    documented_information_required: false
+  - clause: "A.8.32"
+    theme: "Technical measures"
+    label: "Changes to systems go through a procedure"
+    question: "Are changes to systems and facilities requested, assessed, approved, tested and recorded before going live?"
+    documented_information_required: false
+  - clause: "A.8.33"
+    theme: "Technical measures"
+    label: "Careful use of data for testing"
+    question: "Is test data chosen with care, and is it protected, for example by not using live personal data unprotected?"
+    documented_information_required: false
+  - clause: "A.8.34"
+    theme: "Technical measures"
+    label: "Audits that do not disrupt live systems"
+    question: "Are audit tests on live systems planned and agreed with management so that they do not disrupt operations?"
+    documented_information_required: false

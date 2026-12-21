@@ -132,6 +132,23 @@ export interface components {
          * @enum {string}
          */
         Basis: "quote" | "absence";
+        /** Blocker */
+        Blocker: {
+            /** Action Id */
+            action_id: string;
+            /** Detail */
+            detail: string;
+            /** Key */
+            key: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "requirement" | "contradiction" | "document";
+            priority: components["schemas"]["Priority"];
+            /** Title */
+            title: string;
+        };
         /** Contradiction */
         Contradiction: {
             a: components["schemas"]["Quote"];
@@ -143,8 +160,8 @@ export interface components {
             priority: components["schemas"]["Priority"];
             /** Priority Reason */
             priority_reason: string;
-            /** Requirement Clauses */
-            requirement_clauses: string[];
+            /** Requirement Keys */
+            requirement_keys: string[];
             /**
              * Status
              * @enum {string}
@@ -155,10 +172,40 @@ export interface components {
             /** Topic Label */
             topic_label: string;
         };
+        /** ContradictionCounts */
+        ContradictionCounts: {
+            /** Open */
+            open: number;
+            /** Requirements Affected */
+            requirements_affected: number;
+            /** Total */
+            total: number;
+        };
+        /**
+         * Dashboard
+         * @description Where the audit stands, computed by the API; the screen only renders it.
+         */
+        Dashboard: {
+            /** Awaiting Decision */
+            awaiting_decision: number;
+            /** Blockers */
+            blockers: components["schemas"]["Blocker"][];
+            contradictions: components["schemas"]["ContradictionCounts"];
+            documents: components["schemas"]["DocumentCounts"];
+            gaps: components["schemas"]["GapCounts"];
+            interviews: components["schemas"]["InterviewCounts"];
+            /** Open Actions */
+            open_actions: components["schemas"]["OpenByPriority"][];
+            readiness: components["schemas"]["ReadinessScore"];
+        };
         /** Document */
         Document: {
             /** Author */
             author: string;
+            /** Cited By */
+            cited_by: string[];
+            /** Contradiction Ids */
+            contradiction_ids: string[];
             /** Duplicate Group */
             duplicate_group: string | null;
             /** Id */
@@ -169,6 +216,8 @@ export interface components {
             modified: string;
             /** Name */
             name: string;
+            /** Path */
+            path: string;
             /** Primary */
             primary: boolean;
             /** Skip Reason */
@@ -180,6 +229,25 @@ export interface components {
              * @enum {string}
              */
             status: "read" | "skipped" | "unreadable";
+            /** Text Sha256 */
+            text_sha256: string | null;
+            /** Topic Keys */
+            topic_keys: string[];
+        };
+        /** DocumentCounts */
+        DocumentCounts: {
+            /** Duplicates */
+            duplicates: number;
+            /** Read */
+            read: number;
+            /** Seen */
+            seen: number;
+            /** Skipped */
+            skipped: number;
+            /** Sources */
+            sources: number;
+            /** Unreadable */
+            unreadable: number;
         };
         /** DuplicateGroup */
         DuplicateGroup: {
@@ -197,10 +265,32 @@ export interface components {
             /** Primary Document Id */
             primary_document_id: string;
         };
+        /** GapCounts */
+        GapCounts: {
+            /** Major */
+            major: number;
+            /** Minor */
+            minor: number;
+            /** Not Assessed */
+            not_assessed: number;
+            /** Total */
+            total: number;
+            /** Unclear */
+            unclear: number;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** InterviewCounts */
+        InterviewCounts: {
+            /** Questions */
+            questions: number;
+            /** Requirements */
+            requirements: number;
+            /** Roles */
+            roles: number;
         };
         /** Landscape */
         Landscape: {
@@ -230,6 +320,7 @@ export interface components {
             audit_id: string;
             /** Contradictions */
             contradictions: components["schemas"]["Contradiction"][];
+            dashboard: components["schemas"]["Dashboard"];
             /** Data Notice */
             data_notice: string;
             /**
@@ -245,27 +336,15 @@ export interface components {
             duplicate_groups: components["schemas"]["DuplicateGroup"][];
             landscape: components["schemas"]["Landscape"];
             links: components["schemas"]["Links"];
-            pack: components["schemas"]["Pack"];
             preparation: components["schemas"]["Preparation"];
             scan: components["schemas"]["Scan"];
             /** Sources */
             sources: components["schemas"]["Source"][];
+            /** Standards */
+            standards: components["schemas"]["Standard"][];
             triage: components["schemas"]["Triage"];
             /** Workspace Name */
             workspace_name: string;
-        };
-        /** Pack */
-        Pack: {
-            /** Id */
-            id: string;
-            /** Reviewed */
-            reviewed: boolean;
-            /** Standard */
-            standard: string;
-            /** Subset Note */
-            subset_note: string;
-            /** Version */
-            version: string;
         };
         /** Preparation */
         Preparation: {
@@ -306,6 +385,10 @@ export interface components {
             clause: string;
             /** Proposed By Ai */
             proposed_by_ai: boolean;
+            /** Requirement Key */
+            requirement_key: string;
+            /** Standard Short */
+            standard_short: string;
             /** Text */
             text: string;
         };
@@ -333,6 +416,35 @@ export interface components {
             /** Summary */
             summary: string;
         };
+        /** ReadinessPart */
+        ReadinessPart: {
+            /** Count */
+            count: number;
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "ready" | "contradicted" | "major" | "minor" | "unclear" | "not_assessed";
+            /** Label */
+            label: string;
+        };
+        /** ReadinessScore */
+        ReadinessScore: {
+            /** Confirmed By Auditor */
+            confirmed_by_auditor: number;
+            /** Explanation */
+            explanation: string;
+            /** In Scope */
+            in_scope: number;
+            /** Parts */
+            parts: components["schemas"]["ReadinessPart"][];
+            /** Ready */
+            ready: number;
+            /** Score */
+            score: number;
+            /** Verdict */
+            verdict: string;
+        };
         /** Requirement */
         Requirement: {
             basis: components["schemas"]["Basis"];
@@ -345,8 +457,12 @@ export interface components {
             /** Documented Information Required */
             documented_information_required: boolean;
             effective_state: components["schemas"]["State"];
+            /** Key */
+            key: string;
             /** Label */
             label: string;
+            /** Pack Id */
+            pack_id: string;
             priority: components["schemas"]["Priority"];
             /** Priority Reason */
             priority_reason: string;
@@ -361,6 +477,10 @@ export interface components {
             reason_code: string | null;
             /** Searched Documents */
             searched_documents: number;
+            /** Standard Short */
+            standard_short: string;
+            /** Theme */
+            theme: string;
             /** Unreadable Documents */
             unreadable_documents: number;
         };
@@ -450,6 +570,40 @@ export interface components {
             skipped: number;
             /** Skipped By Reason */
             skipped_by_reason: components["schemas"]["SkipCount"][];
+        };
+        /**
+         * Standard
+         * @description One standard in the audit: its pack and how much of it is in scope and covered.
+         */
+        Standard: {
+            /** By State */
+            by_state: components["schemas"]["StateCount"][];
+            /** Covered */
+            covered: number;
+            /** In Scope */
+            in_scope: number;
+            /** Open Gaps */
+            open_gaps: number;
+            /** Pack Id */
+            pack_id: string;
+            /** Pack Total */
+            pack_total: number;
+            /** Ready */
+            ready: number;
+            /** Ready Pct */
+            ready_pct: number;
+            /** Requirement Keys */
+            requirement_keys: string[];
+            /** Reviewed */
+            reviewed: boolean;
+            /** Scope Note */
+            scope_note: string;
+            /** Short Name */
+            short_name: string;
+            /** Standard */
+            standard: string;
+            /** Version */
+            version: string;
         };
         /**
          * State

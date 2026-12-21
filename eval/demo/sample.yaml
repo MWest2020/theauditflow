@@ -10,8 +10,8 @@ scan:
   state: succeeded
   provider: "none: fixed sample answers"
 sources:
-  - {id: nextcloud, kind: nextcloud, label: "Nextcloud share 'Noordwal demo'", check: ok, can_write: false}
-  - {id: drive, kind: drive, label: "Google Drive folder 'Noordwal demo'", check: ok, can_write: false}
+  - {id: nextcloud, kind: nextcloud, label: "Nextcloud share 'Noordwal demo'", root: "Noordwal demo", check: ok, can_write: false}
+  - {id: drive, kind: drive, label: "Google Drive folder 'Noordwal demo'", root: "Noordwal demo", check: ok, can_write: false}
 documents:
   - {id: D1, source: drive, name: "Informatiebeveiligingsbeleid v3.1", media_type: google-doc, modified: "2025-03-14", author: "Directie", text: D1-informatiebeveiligingsbeleid-v3.1.md}
   - {id: D2, source: drive, name: "Risicoregister", media_type: google-sheet, modified: "2025-10-02", author: "Securityofficer", text: D2-risicoregister.txt}
@@ -25,6 +25,12 @@ documents:
   - {id: N6, source: nextcloud, name: "Getekende verklaring.pdf", media_type: pdf, modified: "2025-04-01", author: "", status: unreadable, skip_reason: no_text_layer}
   - {id: N7, source: nextcloud, name: "Leveranciersoverzicht.txt", media_type: text, modified: "2025-08-15", author: "Inkoop", text: N7-leveranciersoverzicht.txt}
   - {id: N8, source: nextcloud, name: "logo.png", media_type: png, modified: "2023-05-09", author: "", status: skipped, skip_reason: unsupported_type}
+  - {id: D5, source: drive, name: "Kwaliteitshandboek v2.0", media_type: google-doc, modified: "2025-01-10", author: "Kwaliteitscoördinator", text: D5-kwaliteitshandboek-v2.0.md}
+  - {id: D6, source: drive, name: "Kwaliteitsdoelstellingen 2025", media_type: google-sheet, modified: "2025-10-06", author: "Kwaliteitscoördinator", text: D6-kwaliteitsdoelstellingen-2025.txt}
+  - {id: D7, source: drive, name: "Klanttevredenheidsonderzoek 2025.pdf", media_type: pdf, modified: "2025-10-15", author: "Directie", text: D7-klanttevredenheidsonderzoek-2025.txt}
+  - {id: N9, source: nextcloud, name: "Opleidingsmatrix chauffeurs.xlsx", media_type: xlsx, modified: "2025-09-03", author: "HR", text: N9-opleidingsmatrix-chauffeurs.txt}
+  - {id: N10, source: nextcloud, name: "Procedure klachtenafhandeling v1.2.docx", media_type: docx, modified: "2024-06-20", author: "Kwaliteitscoördinator", text: N10-procedure-klachtenafhandeling-v1.2.md}
+  - {id: N11, source: nextcloud, name: "Procedure inkoop en leveranciersbeoordeling v1.0.docx", media_type: docx, modified: "2023-11-08", author: "Inkoop", text: N11-procedure-inkoop-en-leveranciersbeoordeling-v1.0.md}
 duplicate_groups:
   - {id: G1, kind: exact, primary: N2, members: [N2, D4], differences: []}
   - id: G2
@@ -93,135 +99,293 @@ landscape:
       - text: "Three suppliers are listed with their service and contract end date."
         quotes:
           - {doc: N7, anchor: "Lines 3-6", text: "Fictief Hosting B.V.	Hosting transportplanningssysteem	31-12-2026"}
+      - text: "Critical suppliers are evaluated on quality, delivery time and cooperation: yearly according to the quality handbook, every two years according to the purchasing procedure."
+        quotes:
+          - {doc: D5, anchor: "Heading: 5 Leveranciers", text: "Kritieke leveranciers worden elk jaar beoordeeld op kwaliteit, levertijd en samenwerking."}
+          - {doc: N11, anchor: "Heading: 2 Beoordeling", text: "Kritieke leveranciers worden elke twee jaar beoordeeld door de inkoper, op kwaliteit, levertijd en samenwerking."}
+  - topic: complaint_handling
+    statements:
+      - text: "Every complaint goes into a register the same day; the deadline for a reply is 5 working days in the handbook and 10 in the procedure."
+        quotes:
+          - {doc: N10, anchor: "Heading: 1 Ontvangst", text: "De ontvanger zet de klacht dezelfde dag in het klachtenregister."}
+          - {doc: D5, anchor: "Heading: 3 Klachten", text: "Klachten worden binnen 5 werkdagen inhoudelijk beantwoord."}
+          - {doc: N10, anchor: "Heading: 2 Behandeling", text: "De kwaliteitscoördinator stuurt binnen 10 werkdagen een inhoudelijke reactie aan de klant."}
+      - text: "For a justified complaint the cause and the corrective measure are recorded, and checked again after three months."
+        quotes:
+          - {doc: N10, anchor: "Heading: 3 Oorzaak en maatregel", text: "Bij een terechte klacht registreert de kwaliteitscoördinator de oorzaak en de corrigerende maatregel in het klachtenregister."}
+  - topic: quality_objectives
+    statements:
+      - text: "Four measurable quality objectives for 2025 have a norm, an owner and quarterly results; two missed their norm in one quarter."
+        quotes:
+          - {doc: D6, anchor: "Sheet Doelen, row 2", text: "Leveringen op tijd	minimaal 96%	Hoofd Planning	maandelijks	95,1%	96,4%	97,0%"}
+          - {doc: D6, anchor: "Sheet Doelen, row 3", text: "Klachten per 1.000 zendingen	maximaal 4	Kwaliteitscoördinator	maandelijks	3,8	4,6	3,1"}
+  - topic: competence
+    statements:
+      - text: "HR keeps a training matrix for drivers; two drivers' Code 95 certificates have expired."
+        quotes:
+          - {doc: N9, anchor: "Sheet Chauffeurs, row 3", text: "CH-02	CE	30-11-2025	-	02-09-2025"}
+          - {doc: N9, anchor: "Sheet Chauffeurs, row 5", text: "CH-04	CE	01-08-2025	14-06-2027	-"}
+          - {doc: N9, anchor: "Sheet Toelichting", text: "Een chauffeur met een verlopen Code 95 wordt niet ingepland."}
+  - topic: document_control
+    statements:
+      - text: "Documents are released by the process owner before use, and superseded versions are archived."
+        quotes:
+          - {doc: D5, anchor: "Heading: 4 Documentbeheer", text: "Documenten worden vóór gebruik vrijgegeven door de proceseigenaar."}
+          - {doc: D5, anchor: "Heading: 4 Documentbeheer", text: "vervallen versies worden gearchiveerd en zijn niet meer in gebruik."}
+  - topic: customer_satisfaction
+    statements:
+      - text: "A yearly survey among regular customers gave a 7.8 in 2025; the results were discussed by management with one action."
+        quotes:
+          - {doc: D7, anchor: "Page 2", text: "Gemiddeld rapportcijfer: 7,8."}
+          - {doc: D7, anchor: "Page 3", text: "De uitkomsten zijn op 14 oktober 2025 besproken in het managementoverleg."}
+  - topic: internal_audit
+    statements:
+      - text: "The handbook plans internal audits every year; the 2025 management review records no audit results."
+        quotes:
+          - {doc: D5, anchor: "Heading: 6 Interne audits", text: "Interne audits worden jaarlijks gepland volgens het auditprogramma."}
+          - {doc: N5, anchor: "Heading: Inbreng", text: "Resultaten van audits: geen dit jaar."}
 contradictions:
   - id: C1
     topic: access_review
     explanation: "The policy has access rights reviewed every year; the access procedure every two years."
-    requirements: ["A.5.18"]
+    requirements: ["iso27001-2022:A.5.18"]
     a: {doc: D1, anchor: "Heading: 4 Toegang", text: "Toegangsrechten worden elk jaar beoordeeld door de eigenaar van het systeem."}
     b: {doc: N1, anchor: "Heading: 2 Herbeoordeling", text: "De toegangsrechten worden elke twee jaar herbeoordeeld door de systeemeigenaar."}
   - id: C2
     topic: backup_retention
     explanation: "The policy keeps backups 30 days; the backup procedure 14 days."
-    requirements: ["A.8.13"]
+    requirements: ["iso27001-2022:A.8.13"]
     a: {doc: D1, anchor: "Heading: 6 Back-ups", text: "Back-ups worden 30 dagen bewaard."}
     b: {doc: N2, anchor: "Page 2", text: "Back-ups worden 14 dagen bewaard op een aparte locatie."}
   - id: C3
     topic: incident_reporting
     explanation: "The staff handbook says report within 72 hours to your manager; the incident procedure says within 24 hours to the security officer."
-    requirements: ["A.5.24"]
+    requirements: ["iso27001-2022:A.5.24"]
     a: {doc: D3, anchor: "Page 4", text: "meld dit dan binnen 72 uur bij je leidinggevende"}
     b: {doc: N3, anchor: "Heading: 1 Melden", text: "Ieder beveiligingsincident wordt binnen 24 uur gemeld bij de securityofficer"}
-requirements:
-  "5.2":
-    state: conform
-    basis: quote
-    rationale: "The policy names management as approver with a date, and says it was made known to all staff."
-    quotes:
-      - {doc: D1, anchor: "Heading: Informatiebeveiligingsbeleid", text: "Vastgesteld door de directie op 14 maart 2025."}
-      - {doc: D1, anchor: "Heading: 7 Bekendmaking en herziening", text: "Dit beleid is bekendgemaakt aan alle medewerkers via het intranet"}
-  "6.1.2":
-    state: minor
-    basis: quote
-    rationale: "There is a risk register with owners and scores, but no written method or acceptance criteria explaining how a score is set."
-    quotes:
-      - {doc: D2, anchor: "Sheet Risico's, row 1", text: "Nr	Risico	Eigenaar	Score	Behandeling"}
-    action: "Write down how risks are scored (likelihood, impact, scale) and when a risk may be accepted; link the register to it."
-    questions:
-      - {role: security_officer, text: "How did you arrive at the scores in the risk register, and who agreed on them?"}
-  "6.1.3":
-    state: minor
-    basis: absence
-    rationale: "Treatments are named per risk in the register, but no treatment plan, list of chosen controls with reasons, or acceptance of remaining risk was found."
-    quotes: []
-    action: "Find or write the risk treatment plan and the overview of chosen controls with reasons, and get the risk owners' approval of the remaining risk."
-    questions:
-      - {role: management, text: "Who decided which risks are accepted, and where is that recorded?"}
-      - {role: security_officer, text: "Is there an overview of the controls you chose and why? Where is it kept?"}
-  "9.2":
-    state: major
-    basis: absence
-    rationale: "No audit programme or audit report was found, and the management review states that there were no audit results this year."
-    quotes:
-      - {doc: N5, anchor: "Heading: Inbreng", text: "Resultaten van audits: geen dit jaar."}
-    action: "Plan an internal audit programme, carry out at least one internal audit before the certification audit, and report the results to management."
-    questions:
-      - {role: management, text: "When was the last internal audit, and who carried it out?"}
-      - {role: security_officer, text: "Is there a planning of internal audits for the coming year?"}
-  "9.3":
-    state: conform
-    basis: quote
-    rationale: "The minutes of the 2025 management review show inputs (audits, incidents, risks), decisions and actions with owners."
-    quotes:
-      - {doc: N5, anchor: "Heading: Directiebeoordeling 2025", text: "Datum: 18 november 2025. Aanwezig: directeur, securityofficer, hoofd IT, hoofd HR."}
-      - {doc: N5, anchor: "Heading: Besluiten", text: "De directie besluit dat de opfristraining voortaan ook een phishingoefening bevat."}
-  "A.5.1":
-    state: conform
-    basis: quote
-    rationale: "The policy is approved, made known to staff and reviewed yearly by management."
-    quotes:
-      - {doc: D1, anchor: "Heading: 7 Bekendmaking en herziening", text: "Het beleid wordt jaarlijks herzien door de directie."}
-  "A.5.15":
-    state: conform
-    basis: quote
-    rationale: "Access is requested by the manager and approved by the system owner."
-    quotes:
-      - {doc: N1, anchor: "Heading: 1 Aanvragen", text: "Toegang tot een systeem wordt aangevraagd door de leidinggevende van de medewerker en goedgekeurd door de eigenaar van het systeem."}
-  "A.5.18":
-    state: minor
-    basis: quote
-    rationale: "Access rights are reviewed and removed on leaving, but the review interval differs between the policy (yearly) and the procedure (every two years)."
-    quotes:
-      - {doc: N1, anchor: "Heading: 2 Herbeoordeling", text: "De toegangsrechten worden elke twee jaar herbeoordeeld door de systeemeigenaar."}
-    action: "Align the access procedure with the policy on the review interval, and keep a record of the last review per system."
-  "A.5.24":
-    state: conform
-    basis: quote
-    rationale: "The incident procedure defines reporting, roles, classes and evaluation."
-    quotes:
-      - {doc: N3, anchor: "Heading: 2 Rollen", text: "De securityofficer registreert het incident en stelt een behandelaar aan."}
-  "A.5.30":
-    state: unclear_interview
-    basis: absence
-    rationale: "No document addresses how critical ICT services continue or recover after a disruption."
-    quotes: []
-    action: "Ask how ICT continuity is arranged and tested, and whether it is written down anywhere."
-    questions:
-      - {role: it, text: "If the transport planning system is down for a day, what happens, and has that been tested?"}
-      - {role: supplier_manager, text: "What recovery times are agreed with the hosting supplier?"}
-  "A.6.3":
-    state: conform
-    basis: quote
-    rationale: "Training at the start of employment and a yearly refresher are described."
-    quotes:
-      - {doc: D3, anchor: "Page 3", text: "Iedere nieuwe medewerker volgt in de eerste maand een training informatiebeveiliging."}
-  "A.8.13":
-    state: conform
-    basis: quote
-    rationale: "Daily backups and a quarterly restore test are described; the retention period is contradicted between documents."
-    quotes:
-      - {doc: N2, anchor: "Page 2", text: "Ieder kwartaal voert IT een hersteltest uit en legt de uitkomst vast."}
-  "A.8.15":
-    state: unclear_interview
-    basis: absence
-    rationale: "No document addresses logging of security events."
-    quotes: []
-    action: "Ask which systems log security events, how long logs are kept, and who looks at them."
-    questions:
-      - {role: it, text: "Which systems log logins and changes, and who reviews those logs?"}
-  "A.8.24":
-    state: unclear_interview
-    basis: absence
-    rationale: "No rules for encryption or key management were found; the risk register mentions disk encryption on laptops only."
-    quotes: []
-    action: "Ask where encryption is used and who manages the keys."
-    questions:
-      - {role: it, text: "Where do you use encryption (laptops, backups, connections), and who manages the keys?"}
-  "A.8.28":
-    state: unclear_interview
-    basis: absence
-    rationale: "No document addresses software development; the organisation may not develop software at all."
-    quotes: []
-    action: "Ask whether the organisation develops or changes software itself; if not, the auditor may mark this not applicable."
-    questions:
-      - {role: management, text: "Does Noordwal develop or customise software itself, or is all software bought?"}
+  - id: C4
+    topic: complaint_handling
+    explanation: "The quality handbook answers complaints within 5 working days; the complaint procedure within 10."
+    requirements: ["iso9001-2015:8.2.1"]
+    a: {doc: D5, anchor: "Heading: 3 Klachten", text: "Klachten worden binnen 5 werkdagen inhoudelijk beantwoord."}
+    b: {doc: N10, anchor: "Heading: 2 Behandeling", text: "De kwaliteitscoördinator stuurt binnen 10 werkdagen een inhoudelijke reactie aan de klant."}
+  - id: C5
+    topic: supplier_management
+    explanation: "The quality handbook evaluates critical suppliers every year; the purchasing procedure every two years."
+    requirements: ["iso9001-2015:8.4.1"]
+    a: {doc: D5, anchor: "Heading: 5 Leveranciers", text: "Kritieke leveranciers worden elk jaar beoordeeld op kwaliteit, levertijd en samenwerking."}
+    b: {doc: N11, anchor: "Heading: 2 Beoordeling", text: "Kritieke leveranciers worden elke twee jaar beoordeeld door de inkoper, op kwaliteit, levertijd en samenwerking."}
+# Audit scope per standard: the clauses looked at, with the fixed sample answer for each.
+standards:
+- pack: iso27001-2022
+  requirements:
+    "5.2":
+      state: conform
+      basis: quote
+      rationale: "The policy names management as approver with a date, and says it was made known to all staff."
+      quotes:
+        - {doc: D1, anchor: "Heading: Informatiebeveiligingsbeleid", text: "Vastgesteld door de directie op 14 maart 2025."}
+        - {doc: D1, anchor: "Heading: 7 Bekendmaking en herziening", text: "Dit beleid is bekendgemaakt aan alle medewerkers via het intranet"}
+    "6.1.2":
+      state: minor
+      basis: quote
+      rationale: "There is a risk register with owners and scores, but no written method or acceptance criteria explaining how a score is set."
+      quotes:
+        - {doc: D2, anchor: "Sheet Risico's, row 1", text: "Nr	Risico	Eigenaar	Score	Behandeling"}
+      action: "Write down how risks are scored (likelihood, impact, scale) and when a risk may be accepted; link the register to it."
+      questions:
+        - {role: security_officer, text: "How did you arrive at the scores in the risk register, and who agreed on them?"}
+    "6.1.3":
+      state: minor
+      basis: absence
+      rationale: "Treatments are named per risk in the register, but no treatment plan, list of chosen controls with reasons, or acceptance of remaining risk was found."
+      quotes: []
+      action: "Find or write the risk treatment plan and the overview of chosen controls with reasons, and get the risk owners' approval of the remaining risk."
+      questions:
+        - {role: management, text: "Who decided which risks are accepted, and where is that recorded?"}
+        - {role: security_officer, text: "Is there an overview of the controls you chose and why? Where is it kept?"}
+    "9.2":
+      state: major
+      basis: absence
+      rationale: "No audit programme or audit report was found, and the management review states that there were no audit results this year."
+      quotes:
+        - {doc: N5, anchor: "Heading: Inbreng", text: "Resultaten van audits: geen dit jaar."}
+      action: "Plan an internal audit programme, carry out at least one internal audit before the certification audit, and report the results to management."
+      questions:
+        - {role: management, text: "When was the last internal audit, and who carried it out?"}
+        - {role: security_officer, text: "Is there a planning of internal audits for the coming year?"}
+    "9.3":
+      state: conform
+      basis: quote
+      rationale: "The minutes of the 2025 management review show inputs (audits, incidents, risks), decisions and actions with owners."
+      quotes:
+        - {doc: N5, anchor: "Heading: Directiebeoordeling 2025", text: "Datum: 18 november 2025. Aanwezig: directeur, securityofficer, hoofd IT, hoofd HR."}
+        - {doc: N5, anchor: "Heading: Besluiten", text: "De directie besluit dat de opfristraining voortaan ook een phishingoefening bevat."}
+    "A.5.1":
+      state: conform
+      basis: quote
+      rationale: "The policy is approved, made known to staff and reviewed yearly by management."
+      quotes:
+        - {doc: D1, anchor: "Heading: 7 Bekendmaking en herziening", text: "Het beleid wordt jaarlijks herzien door de directie."}
+    "A.5.15":
+      state: conform
+      basis: quote
+      rationale: "Access is requested by the manager and approved by the system owner."
+      quotes:
+        - {doc: N1, anchor: "Heading: 1 Aanvragen", text: "Toegang tot een systeem wordt aangevraagd door de leidinggevende van de medewerker en goedgekeurd door de eigenaar van het systeem."}
+    "A.5.18":
+      state: minor
+      basis: quote
+      rationale: "Access rights are reviewed and removed on leaving, but the review interval differs between the policy (yearly) and the procedure (every two years)."
+      quotes:
+        - {doc: N1, anchor: "Heading: 2 Herbeoordeling", text: "De toegangsrechten worden elke twee jaar herbeoordeeld door de systeemeigenaar."}
+      action: "Align the access procedure with the policy on the review interval, and keep a record of the last review per system."
+    "A.5.24":
+      state: conform
+      basis: quote
+      rationale: "The incident procedure defines reporting, roles, classes and evaluation."
+      quotes:
+        - {doc: N3, anchor: "Heading: 2 Rollen", text: "De securityofficer registreert het incident en stelt een behandelaar aan."}
+    "A.5.30":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document addresses how critical ICT services continue or recover after a disruption."
+      quotes: []
+      action: "Ask how ICT continuity is arranged and tested, and whether it is written down anywhere."
+      questions:
+        - {role: it, text: "If the transport planning system is down for a day, what happens, and has that been tested?"}
+        - {role: supplier_manager, text: "What recovery times are agreed with the hosting supplier?"}
+    "A.6.3":
+      state: conform
+      basis: quote
+      rationale: "Training at the start of employment and a yearly refresher are described."
+      quotes:
+        - {doc: D3, anchor: "Page 3", text: "Iedere nieuwe medewerker volgt in de eerste maand een training informatiebeveiliging."}
+    "A.8.13":
+      state: conform
+      basis: quote
+      rationale: "Daily backups and a quarterly restore test are described; the retention period is contradicted between documents."
+      quotes:
+        - {doc: N2, anchor: "Page 2", text: "Ieder kwartaal voert IT een hersteltest uit en legt de uitkomst vast."}
+    "A.8.15":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document addresses logging of security events."
+      quotes: []
+      action: "Ask which systems log security events, how long logs are kept, and who looks at them."
+      questions:
+        - {role: it, text: "Which systems log logins and changes, and who reviews those logs?"}
+    "A.8.24":
+      state: unclear_interview
+      basis: absence
+      rationale: "No rules for encryption or key management were found; the risk register mentions disk encryption on laptops only."
+      quotes: []
+      action: "Ask where encryption is used and who manages the keys."
+      questions:
+        - {role: it, text: "Where do you use encryption (laptops, backups, connections), and who manages the keys?"}
+    "A.8.28":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document addresses software development; the organisation may not develop software at all."
+      quotes: []
+      action: "Ask whether the organisation develops or changes software itself; if not, the auditor may mark this not applicable."
+      questions:
+        - {role: management, text: "Does Noordwal develop or customise software itself, or is all software bought?"}
+- pack: iso9001-2015
+  requirements:
+    "4.3":
+      state: conform
+      basis: quote
+      rationale: "The quality handbook states what the system covers (road transport and storage for business customers, office and warehouse) and why design is left out."
+      quotes:
+        - {doc: D5, anchor: "Heading: 1 Toepassingsgebied", text: "Ontwerp en ontwikkeling vallen buiten het systeem: Noordwal ontwerpt geen producten of diensten voor klanten."}
+    "5.2":
+      state: conform
+      basis: quote
+      rationale: "A quality policy is in the handbook, approved by management with a date, and made known to all staff."
+      quotes:
+        - {doc: D5, anchor: "Heading: 2 Kwaliteitsbeleid", text: "Noordwal levert op tijd, schadevrij en zoals afgesproken."}
+        - {doc: D5, anchor: "Heading: 2 Kwaliteitsbeleid", text: "Het kwaliteitsbeleid is bekendgemaakt aan alle medewerkers via het intranet en hangt in de kantine."}
+    "6.2":
+      state: conform
+      basis: quote
+      rationale: "Quality objectives for 2025 are measurable, have an owner and a measuring frequency, and are reviewed every quarter."
+      quotes:
+        - {doc: D6, anchor: "Sheet Doelen, row 2", text: "Leveringen op tijd	minimaal 96%	Hoofd Planning	maandelijks"}
+        - {doc: D6, anchor: "Sheet Toelichting", text: "worden ieder kwartaal besproken in het managementoverleg."}
+    "7.2":
+      state: minor
+      basis: quote
+      rationale: "Driver qualifications are recorded, but two drivers' Code 95 certificates have expired and one driver has no recorded toolbox session."
+      quotes:
+        - {doc: N9, anchor: "Sheet Chauffeurs, row 3", text: "CH-02	CE	30-11-2025	-	02-09-2025"}
+        - {doc: N9, anchor: "Sheet Chauffeurs, row 5", text: "CH-04	CE	01-08-2025	14-06-2027	-"}
+      action: "Renew or stop scheduling the two drivers with an expired Code 95, and show how expiry dates are monitored."
+      questions:
+        - {role: hr, text: "How do you notice that a driver's Code 95 or ADR certificate is about to expire, and who acts on it?"}
+        - {role: operations, text: "Were CH-02 and CH-04 scheduled for trips after their Code 95 expired?"}
+    "7.5.3":
+      state: minor
+      basis: quote
+      rationale: "The handbook says superseded versions are archived and no longer used, yet two versions of the security policy (v3.0 on Nextcloud, v3.1 on Drive) are both in circulation."
+      quotes:
+        - {doc: D5, anchor: "Heading: 4 Documentbeheer", text: "vervallen versies worden gearchiveerd en zijn niet meer in gebruik."}
+        - {doc: N4, anchor: "Heading: Informatiebeveiligingsbeleid", text: "Versie 3.0. Vastgesteld door de directie op 2 februari 2024."}
+      action: "Withdraw version 3.0 of the security policy from the Nextcloud share and show where the current version of each document is kept."
+      questions:
+        - {role: quality_coordinator, text: "Which version of the security policy is current, and how are old versions withdrawn from the shares?"}
+    "8.2.1":
+      state: conform
+      basis: quote
+      rationale: "Complaints are received, registered the same day and answered; the reply deadline is contradicted between handbook and procedure."
+      quotes:
+        - {doc: N10, anchor: "Heading: 1 Ontvangst", text: "De ontvanger zet de klacht dezelfde dag in het klachtenregister."}
+    "8.4.1":
+      state: minor
+      basis: quote
+      rationale: "Critical suppliers are defined and evaluated, but the interval differs (yearly against every two years) and no evaluation results were found."
+      quotes:
+        - {doc: N11, anchor: "Heading: 2 Beoordeling", text: "Kritieke leveranciers worden elke twee jaar beoordeeld door de inkoper, op kwaliteit, levertijd en samenwerking."}
+      action: "Agree one evaluation interval for critical suppliers, align handbook and procedure, and record the results of the last evaluation."
+      questions:
+        - {role: supplier_manager, text: "When were the critical suppliers last evaluated, and where are the results kept?"}
+    "8.7":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document describes what happens with a damaged, late or wrongly delivered shipment."
+      quotes: []
+      action: "Ask how damaged or wrong deliveries are handled, who decides, and where it is recorded."
+      questions:
+        - {role: operations, text: "A pallet arrives damaged at the customer: what happens next, who decides, and where is it recorded?"}
+    "9.1.2":
+      state: conform
+      basis: quote
+      rationale: "Customer satisfaction is measured yearly by survey; the 2025 results were discussed by management with an action."
+      quotes:
+        - {doc: D7, anchor: "Page 1", text: "In september 2025 is een enquête gestuurd aan alle 42 vaste klanten."}
+        - {doc: D7, anchor: "Page 3", text: "De uitkomsten zijn op 14 oktober 2025 besproken in het managementoverleg."}
+    "9.2":
+      state: major
+      basis: absence
+      rationale: "The handbook plans yearly internal audits, but no audit programme or report was found and the management review records no audit results this year."
+      quotes:
+        - {doc: N5, anchor: "Heading: Inbreng", text: "Resultaten van audits: geen dit jaar."}
+      action: "Carry out an internal audit of the quality system (it can be combined with the security audit) before the certification audit, and report it to management."
+      questions:
+        - {role: quality_coordinator, text: "Who would carry out the internal quality audit, and is there a programme for the coming year?"}
+    "9.3":
+      state: minor
+      basis: quote
+      rationale: "The 2025 management review covers audits, incidents and risks, but not customer satisfaction, quality objectives or supplier performance."
+      quotes:
+        - {doc: N5, anchor: "Heading: Directiebeoordeling 2025", text: "Datum: 18 november 2025. Aanwezig: directeur, securityofficer, hoofd IT, hoofd HR."}
+      action: "Add the quality inputs (customer satisfaction, objectives, complaints, supplier performance) to the management review, or hold a separate quality review."
+      questions:
+        - {role: management, text: "Where did management discuss customer satisfaction, the quality objectives and supplier performance this year?"}
+    "10.2":
+      state: conform
+      basis: quote
+      rationale: "For justified complaints the cause and the corrective measure are recorded, and the effect is checked after three months."
+      quotes:
+        - {doc: N10, anchor: "Heading: 3 Oorzaak en maatregel", text: "Bij een terechte klacht registreert de kwaliteitscoördinator de oorzaak en de corrigerende maatregel in het klachtenregister."}
+        - {doc: N10, anchor: "Heading: 3 Oorzaak en maatregel", text: "Na drie maanden controleert hij of de maatregel heeft gewerkt."}
