@@ -22,7 +22,7 @@ Synthetic data only. Under theauditflow.nl, behind a login.
 | Key service | The cluster's OpenBao, transit engine, from the platform foundation |
 | Ingress | The cluster's tunnel pattern; a third party terminates TLS at its edge |
 | Credentials | Kubernetes Secrets created out of band; none in git |
-| Model endpoint | Anthropic API or Bedrock EU, by configuration; data class `synthetic` |
+| Model endpoint | Claude Code in a worker on the operator's machine, or Anthropic API or Bedrock EU, by configuration; data class `synthetic` |
 
 Owner steps before first deployment are listed in the demo's how-to (task 8.4 of `add-demo`).
 

@@ -55,6 +55,7 @@ Order matters: 1 to 4 run without any key or external account.
 
 ## 6. Real providers
 
+- [ ] 6.0 Claude Code implementation (`claude_cli`), first; refuses to start in the container image or unless `DATA_CLASS=synthetic`
 - [ ] 6.1 Anthropic API implementation; refuses to start unless `DATA_CLASS=synthetic`
 - [ ] 6.2 Bedrock implementation with EU region check
 - [ ] 6.3 Run the evaluation; iterate prompts until the thresholds hold; commit the results page

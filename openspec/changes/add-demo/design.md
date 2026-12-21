@@ -190,11 +190,25 @@ class LlmProvider(Protocol):
 # LlmResponse: parsed, input_tokens, output_tokens, stop_reason, model_id
 ```
 
-Configuration: `LLM_PROVIDER` (`anthropic` | `bedrock` | `fake`), model id per role (`claims`,
+Configuration: `LLM_PROVIDER` (`claude_cli` | `anthropic` | `bedrock` | `fake`), model id per role (`claims`,
 `compare`, `triage`), `LLM_REGION` for Bedrock, `DATA_CLASS` (`synthetic` | `customer`).
-Start-up rules: `anthropic` requires `DATA_CLASS=synthetic`; `DATA_CLASS=customer` requires `bedrock`
+Start-up rules: `claude_cli` and `anthropic` require `DATA_CLASS=synthetic`; `DATA_CLASS=customer` requires `bedrock`
 with an EU region and a model entry marked as having no provider-side retention. No model id appears
 in code; a test fails on a model-id-shaped string literal outside configuration examples.
+
+`claude_cli` is the first real provider, because it needs no key. The worker runs on the operator's
+machine, outside the container, under the operator's own login:
+
+```
+claude -p --model <id> --tools "" --setting-sources "" --strict-mcp-config \
+  --no-session-persistence --system-prompt <prompt> --output-format json --json-schema <schema>
+```
+
+Document text goes in on standard input; the answer is `structured_output`, the tokens are in `usage`.
+Tried once on 2026-12-21 with one passage: schema-valid output and a literal quote. The provider's terms
+allow a subscription for the operator's own ordinary use, not for serving other people. So the operator
+runs and evaluates with it; scans that others can start use an API key or Bedrock. Another vendor's
+model is one more implementation of the port, and must pass the same evaluation thresholds.
 
 No batch interface is used (not available on the EU endpoint). Calls run with a small concurrency
 limit. A response cut off by the output limit, or that fails the schema, is retried once, then counted

@@ -4,8 +4,9 @@
 
 ### Requirement: One provider port
 
-The system SHALL make every model call through one port, with implementations for the Anthropic API,
-Amazon Bedrock and a deterministic fake, selected by configuration. Serves: NFO-006, FO-022 (groundwork).
+The system SHALL make every model call through one port, with implementations for the Claude Code
+command line (`claude -p`), the Anthropic API, Amazon Bedrock and a deterministic fake, selected by
+configuration. Serves: NFO-006, FO-022 (groundwork).
 
 #### Scenario: Swap by configuration
 
@@ -19,8 +20,8 @@ Amazon Bedrock and a deterministic fake, selected by configuration. Serves: NFO-
 
 ### Requirement: Provider allowed by data class
 
-The system SHALL refuse to start when the Anthropic API provider is configured and the data class is
-not `synthetic`, and when the data class is `customer` and the provider is not Bedrock in an EU region
+The system SHALL refuse to start when the Claude Code or Anthropic API provider is configured and the
+data class is not `synthetic`, and when the data class is `customer` and the provider is not Bedrock in an EU region
 with a model marked as having no provider-side retention. Serves: NFO-006, NFO-004.
 
 #### Scenario: Direct API with customer data
@@ -37,6 +38,27 @@ with a model marked as having no provider-side retention. Serves: NFO-006, NFO-0
 
 - **WHEN** data class is `customer` and the configured model entry is marked as requiring provider-side retention
 - **THEN** the process exits at start with a configuration error
+
+### Requirement: Claude Code provider is for the operator only
+
+The system SHALL offer the `claude_cli` provider only in a worker that the operator runs on a machine
+where they signed in to the unmodified Claude Code themselves, SHALL run it without tools, project
+settings or stored sessions, and SHALL never copy or store its login. Serves: NFO-003, FO-014.
+
+#### Scenario: Container image
+
+- **WHEN** the worker starts from the container image with provider `claude_cli`
+- **THEN** it exits at start with a configuration error
+
+#### Scenario: Document text cannot reach a tool
+
+- **WHEN** the provider makes a call
+- **THEN** the command line disables all tools, MCP servers and settings files, passes the document text on standard input, and requests the closed output schema
+
+#### Scenario: Plan limit reached
+
+- **WHEN** the command reports that the usage limit is reached
+- **THEN** the call is recorded as failed with that reason and the scan ends `partial`
 
 ### Requirement: Model ids live in configuration
 

@@ -24,10 +24,14 @@ checked against the providers' official documentation in December 2026; re-check
 ## Decision
 
 - All model calls go through one small port. Implementations: Bedrock (EU region), Anthropic API,
-  and a deterministic fake for tests.
+  Claude Code on the operator's machine, and a deterministic fake for tests.
+- Claude Code (`claude -p`) runs under the operator's own subscription and only for the operator's own
+  development and evaluation. The provider's terms (read 2026-12-21) do not permit routing other
+  people's requests through a subscription, or storing its login. Scans started by others use an API
+  key or Bedrock.
 - Configuration carries a data class. `customer` requires Bedrock in an EU region and a model entry
   marked as having no provider-side retention; anything else stops the process at start.
-  `synthetic` may use the Anthropic API.
+  `synthetic` may use the Anthropic API or Claude Code.
 - A model tier that requires provider-side retention never processes customer documents. The rule is
   enforced on the model entry in configuration, not by convention.
 - Model ids exist only in configuration. A check fails the build on a model id in code.

@@ -35,7 +35,8 @@ Secrets go straight into the cluster as out-of-band Secrets. Never in git, an is
 |---|---|---|
 | Nextcloud | On the owner's existing Nextcloud: a new account without groups or other shares, and one new folder shared to it with read permission only. App password made while logged in as that account. Never an app password of the owner: no read-only app password was found, so it would open all their files. | Agent; owner if admin rights are missing |
 | Google Drive | Project with the Drive API on, a service account, JSON key. One new folder shared with the service account as Viewer. | Owner, or agent if it can already manage a project |
-| AI provider | A key for the Anthropic API (allowed for synthetic data only), or Bedrock in an EU region. | Owner |
+| AI provider, now | None needed: `claude -p` under the owner's own login on the machine, in a worker outside the cluster (task 6.0). Synthetic data only, runs started by the owner or by you for them. Do not copy that login into the cluster. | Agent |
+| AI provider, before others can start a scan | A key for the Anthropic API (synthetic data only), or Bedrock in an EU region. | Owner |
 | Database | Own database and role on the shared PostgreSQL cluster. | Agent |
 | Domain | `theauditflow.nl` is registered and parked at its registrar. Zone as code in `homelab`, like the other domains; turn DNSSEC off at the registrar before the nameservers move. | Agent prepares, owner switches at the registrar |
 | Deployment | An application in `homelab`, following the existing pattern: tunnel, digest-pinned image. | Agent |
@@ -50,6 +51,8 @@ The connectors cannot write. Someone else puts the synthetic documents in both f
 - No text of ISO, NEN or VCA standards in this repository, in a prompt or on the screen.
 - A finding without a quote that code has verified is never shown as supported.
 - The demo is not reachable without a login.
+- The product name is provisional. Keep the display name and base URL in one configuration value each,
+  and out of table names, routes and API fields.
 
 ## The demo is done when
 
