@@ -1,0 +1,65 @@
+"""LLM provider port (ADR 0003). Every model call goes through `LlmProvider.complete`.
+
+Implementations: `fake` (deterministic, tests and CI), `claude_cli` (Claude Code under the operator's
+own login, synthetic data, operator's machine only), `anthropic` and `bedrock` (to come, task 6.1/6.2).
+Another vendor is one more implementation of this protocol and must pass the same evaluation.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from enum import StrEnum
+from typing import Any, Protocol
+
+
+class Role(StrEnum):
+    CLAIMS = "claims"
+    SUMMARIZE = "summarize"
+    COMPARE = "compare"
+    TRIAGE = "triage"
+    PREPARE = "prepare"
+
+
+@dataclass(frozen=True)
+class LlmRequest:
+    role: Role
+    system: str
+    # Untrusted document text goes here, never in `system`.
+    user_content: str
+    json_schema: dict[str, Any]
+    max_output_tokens: int = 2000
+
+
+@dataclass(frozen=True)
+class LlmResponse:
+    parsed: dict[str, Any]
+    input_tokens: int
+    output_tokens: int
+    stop_reason: str
+    model_id: str
+
+
+class LlmFailure(StrEnum):
+    TRUNCATED = "truncated"
+    SCHEMA = "schema"
+    USAGE_LIMIT = "usage_limit"
+    PROVIDER_ERROR = "provider_error"
+    TIMEOUT = "timeout"
+
+
+@dataclass
+class LlmError(Exception):
+    failure: LlmFailure
+    detail: str = ""
+    input_tokens: int = 0
+    output_tokens: int = 0
+    extra: dict[str, Any] = field(default_factory=dict)
+
+    def __str__(self) -> str:
+        return f"{self.failure}: {self.detail}"
+
+
+class LlmProvider(Protocol):
+    name: str
+
+    def complete(self, req: LlmRequest) -> LlmResponse: ...

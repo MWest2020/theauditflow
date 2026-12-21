@@ -33,6 +33,8 @@ Non-goals: customer documents, more than one workspace, self-service connection 
 | Backoff | Three retries, honours `Retry-After` | Jitter, per-source concurrency, budgets | In the client factory |
 | Secrets | Kubernetes Secrets, read at start | KMS port | Nothing secret is written to the database |
 | UI | One static page, TypeScript, no framework, English | Product UI, Dutch | All data comes from `GET /v1/overview` and list endpoints |
+| Screen before the pipeline | `DATA_MODE=sample`: fixed, hand-written answers on the synthetic set, labelled as sample data; quotes verified, priority and actions computed by the same code | Scan results | The screen reads only `/v1`; the overview payload says `data_origin: sample` or `scan` |
+| Login in dev | Shared password, or the cluster's login proxy (OIDC) passing the user's e-mail address (`AUTH_MODE=forwarded_user`), API reachable only from the proxy | OIDC in the app | Same auth dependency |
 | Screen language and rationale language | English | nl and en | Strings in one catalog file |
 
 Not shortcut: no raw file is persisted, quotes are verified by code, auditor decisions are
@@ -90,9 +92,10 @@ All tables carry `workspace_id`. `workspace`, `source`, `scan`, `scan_source_cou
 ```python
 class Connector(Protocol):
     kind: str
-    def check(self) -> CheckResult: ...            # reachable, roots visible, write-capable?
-    def list(self) -> Iterator[Entry]: ...          # metadata only
-    def fetch(self, entry: Entry) -> bytes: ...     # size-capped, in memory
+
+    def check(self) -> CheckResult: ...  # reachable, roots visible, write-capable?
+    def list(self) -> Iterator[Entry]: ...  # metadata only
+    def fetch(self, entry: Entry) -> bytes: ...  # size-capped, in memory
 ```
 
 No write method exists. `Entry`: native id, path, name, media type, size, modified, author, revision
@@ -232,6 +235,8 @@ to those sent, quote verification, no tools, no model output used as an instruct
 ```python
 class LlmProvider(Protocol):
     def complete(self, req: LlmRequest) -> LlmResponse: ...
+
+
 # LlmRequest: role, system, messages, json_schema, max_output_tokens
 # LlmResponse: parsed, input_tokens, output_tokens, stop_reason, model_id
 ```

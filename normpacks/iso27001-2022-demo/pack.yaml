@@ -1,0 +1,88 @@
+# Demo norm pack: 15 requirements of ISO/IEC 27001:2022, by clause number.
+# Labels and questions are our own words (ADR 0007). No text of the standard is in this file.
+# Use with your own licensed copy of the standard.
+id: iso27001-2022-demo
+version: "0.1.0"
+standard: ISO/IEC 27001:2022
+subset_note: "15 of the standard's requirements; not a full assessment"
+licence: "EUPL-1.2 (our wording only; the standard itself is not included)"
+reviewer:
+  name: "pending"
+  checked_against_licensed_copy: false
+  note: "The documented-information flags are the pack author's reading; the owner checks them before use outside the demo."
+requirements:
+  - clause: "5.2"
+    label: "Security policy set by top management"
+    question: "Is there a security policy that management approved, that fits the organisation, and that staff know about?"
+    documented_information_required: true
+    search_terms: [beleid, informatiebeveiligingsbeleid, directie, goedgekeurd]
+  - clause: "6.1.2"
+    label: "How risks are assessed"
+    question: "Is there a written, repeatable way to find, analyse and rate information security risks, with criteria for accepting them?"
+    documented_information_required: true
+    search_terms: [risico, risicoregister, methode, criteria, kans, impact]
+  - clause: "6.1.3"
+    label: "How risks are treated"
+    question: "Is there a treatment plan per risk, a list of chosen controls with reasons, and approval of the remaining risk by the risk owners?"
+    documented_information_required: true
+    search_terms: [behandeling, maatregelen, restrisico, verklaring van toepasselijkheid]
+  - clause: "9.2"
+    label: "Internal audits"
+    question: "Are internal audits planned and carried out, with a programme, criteria, and results reported to management?"
+    documented_information_required: true
+    search_terms: [interne audit, auditprogramma, auditrapport]
+  - clause: "9.3"
+    label: "Management looks at the system"
+    question: "Does management review the security system at planned times, with the agreed inputs, and record decisions and actions?"
+    documented_information_required: true
+    search_terms: [directiebeoordeling, management review, besluiten, acties]
+  - clause: "A.5.1"
+    label: "Policies for information security"
+    question: "Are the security policies written down, approved, published to the people concerned, and reviewed at set times?"
+    documented_information_required: true
+    search_terms: [beleid, jaarlijks herzien, gecommuniceerd]
+  - clause: "A.5.15"
+    label: "Rules for granting access"
+    question: "Are there rules for who may get access to information and systems, based on business need, and are they followed?"
+    documented_information_required: false
+    search_terms: [toegang, autorisatie, aanvragen, goedkeuren]
+  - clause: "A.5.18"
+    label: "Granting, reviewing and removing access rights"
+    question: "Are access rights granted on approval, reviewed at a fixed interval, and removed promptly when someone leaves or changes role?"
+    documented_information_required: false
+    search_terms: [toegangsrechten, review, herbeoordeling, uitdienst, intrekken]
+  - clause: "A.5.24"
+    label: "Being ready for incidents"
+    question: "Are roles, steps and reporting lines for security incidents defined, so that people know what to do and whom to tell?"
+    documented_information_required: false
+    search_terms: [incident, melden, securityofficer, classificatie]
+  - clause: "A.5.30"
+    label: "ICT continuity"
+    question: "Is it planned and tested how critical ICT services keep running or come back after a disruption?"
+    documented_information_required: false
+    search_terms: [continuïteit, uitwijk, herstel, calamiteit]
+  - clause: "A.6.3"
+    label: "Awareness and training"
+    question: "Do staff get security awareness training when they start and regularly after that?"
+    documented_information_required: false
+    search_terms: [training, bewustwording, awareness]
+  - clause: "A.8.13"
+    label: "Backups"
+    question: "Are backups made, kept for an agreed period, and restored as a test at set times?"
+    documented_information_required: false
+    search_terms: [back-up, bewaartermijn, hersteltest]
+  - clause: "A.8.15"
+    label: "Logging"
+    question: "Are events that matter for security logged, protected, kept and looked at?"
+    documented_information_required: false
+    search_terms: [logging, logbestanden, monitoring]
+  - clause: "A.8.24"
+    label: "Use of cryptography"
+    question: "Are there rules for when and how encryption is used, and for managing the keys?"
+    documented_information_required: false
+    search_terms: [encryptie, versleuteling, sleutelbeheer, cryptografie]
+  - clause: "A.8.28"
+    label: "Writing secure code"
+    question: "If the organisation develops software, does it follow secure coding practices?"
+    documented_information_required: false
+    search_terms: [ontwikkeling, code, secure coding]

@@ -1,0 +1,18 @@
+Risicoregister Noordwal Demo B.V. (tabblad Risico's)
+Nr	Risico	Eigenaar	Score	Behandeling
+R01	Uitval transportplanningssysteem	Hoofd IT	16	Leverancierscontract met hersteltijd
+R02	Phishing op financiële administratie	Securityofficer	12	Bewustwordingstraining
+R03	Verlies van laptop met klantgegevens	Hoofd IT	9	Schijfversleuteling op laptops
+R04	Ongeautoriseerde toegang magazijnsysteem	Hoofd Logistiek	8	Periodieke controle van accounts
+R05	Ransomware op fileserver	Hoofd IT	15	Dagelijkse back-up
+R06	Fout in loonadministratie door leverancier	Hoofd HR	6	Controle bij elke verloning
+R07	Diefstal uit magazijn	Hoofd Logistiek	10	Camerabewaking
+R08	Uitlekken van tarieven aan concurrent	Directie	6	Geheimhoudingsverklaring
+R09	Stroomuitval kantoor	Facilitair	4	Accepteren
+R10	Uitval internetverbinding	Hoofd IT	9	Tweede verbinding
+R11	Onjuiste toegangsrechten na functiewissel	Hoofd HR	8	Melding door HR aan IT
+R12	Verlies van papieren vrachtbrieven	Hoofd Logistiek	3	Accepteren
+
+Risicoregister Noordwal Demo B.V. (tabblad Bronnen)
+Bron	Link
+Intranet	=HYPERLINK("http://example.invalid/risico","Intranet")

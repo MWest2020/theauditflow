@@ -1,4 +1,5 @@
 """Docs checks: front matter, local links, and every requirement id in coverage."""
+
 import re
 import sys
 from pathlib import Path

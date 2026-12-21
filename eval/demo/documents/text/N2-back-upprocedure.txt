@@ -1,0 +1,10 @@
+Back-upprocedure Noordwal Demo B.V.
+
+[pagina 1]
+Doel: zorgen dat bedrijfsgegevens na verlies of beschadiging hersteld kunnen worden. Iedere nacht wordt een volledige back-up gemaakt van de fileserver, de mailomgeving en het transportplanningssysteem.
+
+[pagina 2]
+Back-ups worden 14 dagen bewaard op een aparte locatie. Ieder kwartaal voert IT een hersteltest uit en legt de uitkomst vast.
+
+[pagina 3]
+Bij een mislukte back-up ontvangt de beheerder een melding en herstart hij de back-up dezelfde dag.

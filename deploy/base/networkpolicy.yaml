@@ -1,0 +1,24 @@
+# Default deny. The API accepts traffic only from the login proxy (it trusts the proxy's user
+# header in forwarded_user mode) and may only resolve names until the pipeline needs egress.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: api
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/name: audit, app.kubernetes.io/component: api }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app.kubernetes.io/name: audit, app.kubernetes.io/component: auth }
+      ports:
+        - { port: 8000, protocol: TCP }
+  egress:
+    - to:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels: { k8s-app: kube-dns }
+      ports:
+        - { port: 53, protocol: UDP }
+        - { port: 53, protocol: TCP }

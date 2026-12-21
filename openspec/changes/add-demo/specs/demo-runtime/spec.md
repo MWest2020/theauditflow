@@ -23,6 +23,23 @@ Serves: NFO-020 (demo form), FO-027.
 - **WHEN** five wrong passwords arrive within a minute
 - **THEN** further attempts are delayed
 
+### Requirement: Sign-in through the cluster's login proxy
+
+The system SHALL offer, as an alternative to the shared password, a mode in which the cluster's
+login proxy signs people in with OIDC and passes the user's e-mail address; the system SHALL then
+accept only that header, optionally restricted to a configured list of addresses, and the
+deployment SHALL allow traffic to the API only from the proxy. Serves: NFO-020 (demo form).
+
+#### Scenario: Header missing
+
+- **WHEN** `AUTH_MODE=forwarded_user` and a `/v1` request arrives without the user header
+- **THEN** the response is 401
+
+#### Scenario: User not on the list
+
+- **WHEN** the header names an address outside `ALLOWED_USERS`
+- **THEN** the response is 401
+
 ### Requirement: One workspace, workspace id everywhere
 
 The system SHALL run with one seeded workspace and SHALL carry a non-null `workspace_id` on every

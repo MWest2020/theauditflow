@@ -2,15 +2,23 @@
 
 Order matters: 1 to 4 run without any key or external account.
 
+## 0. Sample screen (pulled forward at the owner's request, 2026-12-21)
+
+- [x] 0.1 Synthetic document texts under `eval/demo/documents/text/`; hand-written answers in `eval/demo/sample.yaml`
+- [x] 0.2 `GET /v1/overview` in sample mode: quotes verified, priority, actions, counts and order computed by code
+- [x] 0.3 Screen with landscape, triage and preparation, sample-data banner; xlsx export of the sample
+- [x] 0.4 Sign-in through the cluster's login proxy (`AUTH_MODE=forwarded_user`)
+- [ ] 0.5 Running on the dev cluster behind the login
+
 ## 1. Skeleton and runtime
 
-- [ ] 1.1 `pyproject.toml` (uv, Python 3.12+), `src/theauditflow/`, lint, types, tests
-- [ ] 1.2 Typed configuration from environment; fail at start on missing or contradictory values
+- [x] 1.1 `pyproject.toml` (uv, Python 3.12+), `src/theauditflow/`, lint, types, tests
+- [x] 1.2 Typed configuration from environment; fail at start on missing or contradictory values
 - [ ] 1.3 Migrations; all tables with `workspace_id NOT NULL`; seed one workspace and one audit
 - [ ] 1.4 Database helper that takes a workspace id; test that fails on a table without `workspace_id`
 - [ ] 1.5 Job table, worker loop with lease, retry, progress; close interrupted scans at start
-- [ ] 1.6 Shared login (session cookie), operator bearer token, auth dependency
-- [ ] 1.7 `/healthz`, `/readyz`; OpenAPI 3.1 generation, committed copy, drift check
+- [x] 1.6 Shared login (session cookie), operator bearer token, auth dependency
+- [x] 1.7 `/healthz`, `/readyz`; OpenAPI 3.1 generation, committed copy, drift check
 - [ ] 1.8 Extend `verify.sh`: lint, types, tests with a PostgreSQL service, drift check
 
 ## 2. Connectors
@@ -38,11 +46,11 @@ Order matters: 1 to 4 run without any key or external account.
 
 - [ ] 4.1 Provider port, fake provider, configuration rules, `llm_call` record
 - [ ] 4.2 Pack loader and lint; `normpacks/iso27001-2022-demo/pack.yaml` (15 requirements)
-- [ ] 4.3 Quote verifier
+- [x] 4.3 Quote verifier
 - [ ] 4.4 Claims and contradiction steps with the acceptance rules
 - [ ] 4.4a Landscape step: documents per topic, statements tied to claims, silent topics
 - [ ] 4.5 Triage step: candidates, schema, state rules, budget, partial scans
-- [ ] 4.5a Priority rule, one table-driven function with a test per row
+- [x] 4.5a Priority rule, one table-driven function with a test per row
 - [ ] 4.6 Decisions on requirements and contradictions; effective state; changed-since-decision flag
 - [ ] 4.6a Preparation step: actions by rule, proposed texts, questions per role; append-only changes; behaviour when the auditor overrules
 - [ ] 4.7 Tests for every scripted misbehaviour of the fake provider
@@ -58,7 +66,7 @@ Order matters: 1 to 4 run without any key or external account.
 
 ## 6. Real providers
 
-- [ ] 6.0 Claude Code implementation (`claude_cli`), first; refuses to start in the container image or unless `DATA_CLASS=synthetic`
+- [x] 6.0 Claude Code implementation (`claude_cli`), first; refuses to start in the container image or unless `DATA_CLASS=synthetic`
 - [ ] 6.1 Anthropic API implementation; refuses to start unless `DATA_CLASS=synthetic`
 - [ ] 6.2 Bedrock implementation with EU region check
 - [ ] 6.3 Run the evaluation; iterate prompts until the thresholds hold; commit the results page
@@ -76,7 +84,7 @@ Order matters: 1 to 4 run without any key or external account.
 
 - [ ] 8.1 Dockerfile: non-root, read-only root filesystem, three entrypoints, `web/` build included
 - [ ] 8.2 `deploy/base`, `deploy/dev`
-- [ ] 8.3 Manifest check: digest-pinned images, no Secret data, `runAsNonRoot`
+- [x] 8.3 Manifest check: digest-pinned images, no Secret data, `runAsNonRoot`
 - [ ] 8.4 `docs/how-to/deploy-dev.md` with the owner's steps: service account and shared folder, Nextcloud account and share, provider key, database role, hostname, registry, publish workflow
 - [ ] 8.5 Place the synthetic set in the Drive folder and the Nextcloud share as specified; run `preflight`
 - [ ] 8.6 Demo walkthrough in dev; record it in `docs/how-to/run-the-demo.md`

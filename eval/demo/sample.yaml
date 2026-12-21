@@ -1,0 +1,227 @@
+# Fixed example answers for the sample screen (DATA_MODE=sample). Written by hand, not by an AI call.
+# Every quote below must be found literally in its document text (tests/test_sample.py checks it);
+# priorities, action types, counts and ordering are computed by code, not stored here.
+workspace: "Noordwal Demo B.V."
+audit_id: "6f1c2b1e-0d3a-4c55-9a51-000000000001"
+scan:
+  id: "6f1c2b1e-0d3a-4c55-9a51-0000000000a1"
+  started_at: "2026-12-21T21:40:00Z"
+  finished_at: "2026-12-21T21:46:30Z"
+  state: succeeded
+  provider: "none: fixed sample answers"
+sources:
+  - {id: nextcloud, kind: nextcloud, label: "Nextcloud share 'Noordwal demo'", check: ok, can_write: false}
+  - {id: drive, kind: drive, label: "Google Drive folder 'Noordwal demo'", check: ok, can_write: false}
+documents:
+  - {id: D1, source: drive, name: "Informatiebeveiligingsbeleid v3.1", media_type: google-doc, modified: "2025-03-14", author: "Directie", text: D1-informatiebeveiligingsbeleid-v3.1.md}
+  - {id: D2, source: drive, name: "Risicoregister", media_type: google-sheet, modified: "2025-10-02", author: "Securityofficer", text: D2-risicoregister.txt}
+  - {id: D3, source: drive, name: "Personeelshandboek.pdf", media_type: pdf, modified: "2025-01-20", author: "HR", text: D3-personeelshandboek.txt}
+  - {id: D4, source: drive, name: "Back-upprocedure.pdf", media_type: pdf, modified: "2025-06-11", author: "Hoofd IT", status: skipped, skip_reason: duplicate_exact}
+  - {id: N1, source: nextcloud, name: "Procedure toegangsbeheer v2.0.docx", media_type: docx, modified: "2024-09-05", author: "Hoofd IT", text: N1-procedure-toegangsbeheer-v2.0.md}
+  - {id: N2, source: nextcloud, name: "Back-upprocedure.pdf", media_type: pdf, modified: "2025-06-11", author: "Hoofd IT", text: N2-back-upprocedure.txt}
+  - {id: N3, source: nextcloud, name: "Incidentprocedure v1.0.docx", media_type: docx, modified: "2024-11-30", author: "Securityofficer", text: N3-incidentprocedure-v1.0.md}
+  - {id: N4, source: nextcloud, name: "Informatiebeveiligingsbeleid v3.0.docx", media_type: docx, modified: "2024-02-02", author: "Directie", text: N4-informatiebeveiligingsbeleid-v3.0.md}
+  - {id: N5, source: nextcloud, name: "Directiebeoordeling 2025.md", media_type: markdown, modified: "2025-11-18", author: "Directie", text: N5-directiebeoordeling-2025.md}
+  - {id: N6, source: nextcloud, name: "Getekende verklaring.pdf", media_type: pdf, modified: "2025-04-01", author: "", status: unreadable, skip_reason: no_text_layer}
+  - {id: N7, source: nextcloud, name: "Leveranciersoverzicht.txt", media_type: text, modified: "2025-08-15", author: "Inkoop", text: N7-leveranciersoverzicht.txt}
+  - {id: N8, source: nextcloud, name: "logo.png", media_type: png, modified: "2023-05-09", author: "", status: skipped, skip_reason: unsupported_type}
+duplicate_groups:
+  - {id: G1, kind: exact, primary: N2, members: [N2, D4], differences: []}
+  - id: G2
+    kind: version
+    primary: D1
+    members: [D1, N4]
+    differences:
+      - "Approval date: 2 February 2024 (v3.0) against 14 March 2025 (v3.1)"
+      - "Password length: at least 8 characters (v3.0) against at least 12 (v3.1)"
+landscape:
+  - topic: policy_approval
+    statements:
+      - text: "Management approved the security policy in March 2025 and reviews it every year."
+        quotes:
+          - {doc: D1, anchor: "Heading: Informatiebeveiligingsbeleid", text: "Vastgesteld door de directie op 14 maart 2025."}
+          - {doc: D1, anchor: "Heading: 7 Bekendmaking en herziening", text: "Het beleid wordt jaarlijks herzien door de directie."}
+  - topic: access_review
+    statements:
+      - text: "Access rights are reviewed by the system owner, yearly according to the policy and every two years according to the procedure."
+        quotes:
+          - {doc: D1, anchor: "Heading: 4 Toegang", text: "Toegangsrechten worden elk jaar beoordeeld door de eigenaar van het systeem."}
+          - {doc: N1, anchor: "Heading: 2 Herbeoordeling", text: "De toegangsrechten worden elke twee jaar herbeoordeeld door de systeemeigenaar."}
+      - text: "Leavers lose their access within one working day."
+        quotes:
+          - {doc: N1, anchor: "Heading: 3 Uit dienst", text: "Bij uitdiensttreding worden alle rechten binnen één werkdag ingetrokken door IT"}
+  - topic: backup_retention
+    statements:
+      - text: "Backups are made daily; the policy keeps them 30 days, the procedure 14 days."
+        quotes:
+          - {doc: D1, anchor: "Heading: 6 Back-ups", text: "Back-ups worden 30 dagen bewaard."}
+          - {doc: N2, anchor: "Page 2", text: "Back-ups worden 14 dagen bewaard op een aparte locatie."}
+      - text: "IT tests a restore every quarter and records the outcome."
+        quotes:
+          - {doc: N2, anchor: "Page 2", text: "Ieder kwartaal voert IT een hersteltest uit en legt de uitkomst vast."}
+  - topic: incident_reporting
+    statements:
+      - text: "Incidents must be reported, but the documents disagree on the deadline and on whom to tell."
+        quotes:
+          - {doc: D3, anchor: "Page 4", text: "meld dit dan binnen 72 uur bij je leidinggevende"}
+          - {doc: N3, anchor: "Heading: 1 Melden", text: "Ieder beveiligingsincident wordt binnen 24 uur gemeld bij de securityofficer"}
+  - topic: password_rules
+    statements:
+      - text: "Passwords have at least 12 characters, and two-step verification is required for e-mail and transport planning."
+        quotes:
+          - {doc: D1, anchor: "Heading: 5 Wachtwoorden", text: "Wachtwoorden bestaan uit minimaal 12 tekens."}
+          - {doc: D1, anchor: "Heading: 5 Wachtwoorden", text: "Voor e-mail en het transportplanningssysteem is tweestapsverificatie verplicht."}
+  - topic: security_awareness
+    statements:
+      - text: "New staff get security training in their first month, and everyone gets a refresher every year."
+        quotes:
+          - {doc: D3, anchor: "Page 3", text: "Iedere nieuwe medewerker volgt in de eerste maand een training informatiebeveiliging."}
+          - {doc: D3, anchor: "Page 3", text: "Daarna volgt iedereen elk jaar een opfristraining."}
+  - topic: risk_assessment
+    statements:
+      - text: "A register lists twelve risks with an owner, a score and a treatment; it does not say how the scores are set."
+        quotes:
+          - {doc: D2, anchor: "Sheet Risico's, rows 2-13", text: "R05	Ransomware op fileserver	Hoofd IT	15	Dagelijkse back-up"}
+  - topic: management_review
+    statements:
+      - text: "Management reviewed the system in November 2025, with incidents and risks as input, and recorded decisions and actions."
+        quotes:
+          - {doc: N5, anchor: "Heading: Directiebeoordeling 2025", text: "Datum: 18 november 2025. Aanwezig: directeur, securityofficer, hoofd IT, hoofd HR."}
+          - {doc: N5, anchor: "Heading: Besluiten", text: "De directie besluit dat de back-uptermijn opnieuw wordt bekeken."}
+  - topic: supplier_management
+    statements:
+      - text: "Three suppliers are listed with their service and contract end date."
+        quotes:
+          - {doc: N7, anchor: "Lines 3-6", text: "Fictief Hosting B.V.	Hosting transportplanningssysteem	31-12-2026"}
+contradictions:
+  - id: C1
+    topic: access_review
+    explanation: "The policy has access rights reviewed every year; the access procedure every two years."
+    requirements: ["A.5.18"]
+    a: {doc: D1, anchor: "Heading: 4 Toegang", text: "Toegangsrechten worden elk jaar beoordeeld door de eigenaar van het systeem."}
+    b: {doc: N1, anchor: "Heading: 2 Herbeoordeling", text: "De toegangsrechten worden elke twee jaar herbeoordeeld door de systeemeigenaar."}
+  - id: C2
+    topic: backup_retention
+    explanation: "The policy keeps backups 30 days; the backup procedure 14 days."
+    requirements: ["A.8.13"]
+    a: {doc: D1, anchor: "Heading: 6 Back-ups", text: "Back-ups worden 30 dagen bewaard."}
+    b: {doc: N2, anchor: "Page 2", text: "Back-ups worden 14 dagen bewaard op een aparte locatie."}
+  - id: C3
+    topic: incident_reporting
+    explanation: "The staff handbook says report within 72 hours to your manager; the incident procedure says within 24 hours to the security officer."
+    requirements: ["A.5.24"]
+    a: {doc: D3, anchor: "Page 4", text: "meld dit dan binnen 72 uur bij je leidinggevende"}
+    b: {doc: N3, anchor: "Heading: 1 Melden", text: "Ieder beveiligingsincident wordt binnen 24 uur gemeld bij de securityofficer"}
+requirements:
+  "5.2":
+    state: conform
+    basis: quote
+    rationale: "The policy names management as approver with a date, and says it was made known to all staff."
+    quotes:
+      - {doc: D1, anchor: "Heading: Informatiebeveiligingsbeleid", text: "Vastgesteld door de directie op 14 maart 2025."}
+      - {doc: D1, anchor: "Heading: 7 Bekendmaking en herziening", text: "Dit beleid is bekendgemaakt aan alle medewerkers via het intranet"}
+  "6.1.2":
+    state: minor
+    basis: quote
+    rationale: "There is a risk register with owners and scores, but no written method or acceptance criteria explaining how a score is set."
+    quotes:
+      - {doc: D2, anchor: "Sheet Risico's, row 1", text: "Nr	Risico	Eigenaar	Score	Behandeling"}
+    action: "Write down how risks are scored (likelihood, impact, scale) and when a risk may be accepted; link the register to it."
+    questions:
+      - {role: security_officer, text: "How did you arrive at the scores in the risk register, and who agreed on them?"}
+  "6.1.3":
+    state: minor
+    basis: absence
+    rationale: "Treatments are named per risk in the register, but no treatment plan, list of chosen controls with reasons, or acceptance of remaining risk was found."
+    quotes: []
+    action: "Find or write the risk treatment plan and the overview of chosen controls with reasons, and get the risk owners' approval of the remaining risk."
+    questions:
+      - {role: management, text: "Who decided which risks are accepted, and where is that recorded?"}
+      - {role: security_officer, text: "Is there an overview of the controls you chose and why? Where is it kept?"}
+  "9.2":
+    state: major
+    basis: absence
+    rationale: "No audit programme or audit report was found, and the management review states that there were no audit results this year."
+    quotes:
+      - {doc: N5, anchor: "Heading: Inbreng", text: "Resultaten van audits: geen dit jaar."}
+    action: "Plan an internal audit programme, carry out at least one internal audit before the certification audit, and report the results to management."
+    questions:
+      - {role: management, text: "When was the last internal audit, and who carried it out?"}
+      - {role: security_officer, text: "Is there a planning of internal audits for the coming year?"}
+  "9.3":
+    state: conform
+    basis: quote
+    rationale: "The minutes of the 2025 management review show inputs (audits, incidents, risks), decisions and actions with owners."
+    quotes:
+      - {doc: N5, anchor: "Heading: Directiebeoordeling 2025", text: "Datum: 18 november 2025. Aanwezig: directeur, securityofficer, hoofd IT, hoofd HR."}
+      - {doc: N5, anchor: "Heading: Besluiten", text: "De directie besluit dat de opfristraining voortaan ook een phishingoefening bevat."}
+  "A.5.1":
+    state: conform
+    basis: quote
+    rationale: "The policy is approved, made known to staff and reviewed yearly by management."
+    quotes:
+      - {doc: D1, anchor: "Heading: 7 Bekendmaking en herziening", text: "Het beleid wordt jaarlijks herzien door de directie."}
+  "A.5.15":
+    state: conform
+    basis: quote
+    rationale: "Access is requested by the manager and approved by the system owner."
+    quotes:
+      - {doc: N1, anchor: "Heading: 1 Aanvragen", text: "Toegang tot een systeem wordt aangevraagd door de leidinggevende van de medewerker en goedgekeurd door de eigenaar van het systeem."}
+  "A.5.18":
+    state: minor
+    basis: quote
+    rationale: "Access rights are reviewed and removed on leaving, but the review interval differs between the policy (yearly) and the procedure (every two years)."
+    quotes:
+      - {doc: N1, anchor: "Heading: 2 Herbeoordeling", text: "De toegangsrechten worden elke twee jaar herbeoordeeld door de systeemeigenaar."}
+    action: "Align the access procedure with the policy on the review interval, and keep a record of the last review per system."
+  "A.5.24":
+    state: conform
+    basis: quote
+    rationale: "The incident procedure defines reporting, roles, classes and evaluation."
+    quotes:
+      - {doc: N3, anchor: "Heading: 2 Rollen", text: "De securityofficer registreert het incident en stelt een behandelaar aan."}
+  "A.5.30":
+    state: unclear_interview
+    basis: absence
+    rationale: "No document addresses how critical ICT services continue or recover after a disruption."
+    quotes: []
+    action: "Ask how ICT continuity is arranged and tested, and whether it is written down anywhere."
+    questions:
+      - {role: it, text: "If the transport planning system is down for a day, what happens, and has that been tested?"}
+      - {role: supplier_manager, text: "What recovery times are agreed with the hosting supplier?"}
+  "A.6.3":
+    state: conform
+    basis: quote
+    rationale: "Training at the start of employment and a yearly refresher are described."
+    quotes:
+      - {doc: D3, anchor: "Page 3", text: "Iedere nieuwe medewerker volgt in de eerste maand een training informatiebeveiliging."}
+  "A.8.13":
+    state: conform
+    basis: quote
+    rationale: "Daily backups and a quarterly restore test are described; the retention period is contradicted between documents."
+    quotes:
+      - {doc: N2, anchor: "Page 2", text: "Ieder kwartaal voert IT een hersteltest uit en legt de uitkomst vast."}
+  "A.8.15":
+    state: unclear_interview
+    basis: absence
+    rationale: "No document addresses logging of security events."
+    quotes: []
+    action: "Ask which systems log security events, how long logs are kept, and who looks at them."
+    questions:
+      - {role: it, text: "Which systems log logins and changes, and who reviews those logs?"}
+  "A.8.24":
+    state: unclear_interview
+    basis: absence
+    rationale: "No rules for encryption or key management were found; the risk register mentions disk encryption on laptops only."
+    quotes: []
+    action: "Ask where encryption is used and who manages the keys."
+    questions:
+      - {role: it, text: "Where do you use encryption (laptops, backups, connections), and who manages the keys?"}
+  "A.8.28":
+    state: unclear_interview
+    basis: absence
+    rationale: "No document addresses software development; the organisation may not develop software at all."
+    quotes: []
+    action: "Ask whether the organisation develops or changes software itself; if not, the auditor may mark this not applicable."
+    questions:
+      - {role: management, text: "Does Noordwal develop or customise software itself, or is all software bought?"}

@@ -1,0 +1,8 @@
+# Generic manifests: the API behind a login proxy, one replica, default-deny network.
+# An environment overlay (for dev: in the homelab GitOps repository) adds the namespace, the login
+# proxy, the tunnel, Secrets created out of band, and pins the image by digest with `images:`.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - api.yaml
+  - networkpolicy.yaml

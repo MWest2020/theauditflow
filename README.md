@@ -12,8 +12,10 @@ auditor decides.
 
 **Building this? Start at [the handover](docs/how-to/start-here.md).**
 
-**Status: specification.** There is no application code yet. What gets built is
-decided in [`openspec/changes/`](openspec/changes/).
+**Status: skeleton.** The API and one screen run on sample data: made-up documents of a fictional
+company and fixed example answers, clearly labelled. The scan pipeline and the Google Drive and
+Nextcloud connectors come next. What gets built is decided in [`openspec/changes/`](openspec/changes/).
+[Run it locally](docs/how-to/run-locally.md).
 
 - [Requirements](docs/reference/requirements.md) and [where each one lands](docs/reference/coverage.md)
 - [Architecture](docs/explanation/architecture.md) and [threat model](docs/explanation/threat-model.md)

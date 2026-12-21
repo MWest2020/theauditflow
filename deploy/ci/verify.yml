@@ -1,0 +1,37 @@
+# Proposed replacement for .github/workflows/verify.yml (adds the image publish job).
+# The agent token cannot change workflow files; the owner moves this file into place.
+name: verify
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: bash verify.sh
+  # After verify passes on main: build the one image and publish it, tagged by commit.
+  # Deployments pin it by digest (the digest is printed in the job summary).
+  image:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build and push
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          tag="sha-${GITHUB_SHA::7}"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
+          docker build --pull --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --label "org.opencontainers.image.licenses=EUPL-1.2" -t "$image:$tag" .
+          docker push "$image:$tag"
+          digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$image:$tag")
+          echo "image: $image:$tag@${digest#*@}" | tee -a "$GITHUB_STEP_SUMMARY"

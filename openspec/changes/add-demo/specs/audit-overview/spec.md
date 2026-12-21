@@ -66,3 +66,20 @@ customer documents. Serves: NFO-006, NFO-007.
 
 - **WHEN** any page is opened
 - **THEN** the banner is visible
+
+### Requirement: Sample data before the first scan
+
+The system SHALL be able to show the screen on fixed example answers over the synthetic set before
+the scan pipeline exists, SHALL mark the payload and every page as sample data, SHALL verify every
+sample quote with the same code as real quotes, and SHALL compute priorities, action types, counts
+and order with the same code as for a scan. Serves: FO-030, NFO-006, NFO-007.
+
+#### Scenario: Sample payload
+
+- **WHEN** `GET /v1/overview` is called with `DATA_MODE=sample`
+- **THEN** the payload says `data_origin: sample`, the banner says sample data, and no model call was made
+
+#### Scenario: Sample quote not in its document
+
+- **WHEN** a quote in the sample answers is not found literally in its document text
+- **THEN** the API refuses to start
