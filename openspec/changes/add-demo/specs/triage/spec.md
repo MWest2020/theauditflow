@@ -4,8 +4,8 @@
 
 ### Requirement: Scan as one visible job
 
-The system SHALL run a scan as one background job with steps sync, extract, dedup, claims,
-contradictions and triage, SHALL allow one active scan per workspace, and SHALL end every scan as
+The system SHALL run a scan as one background job with steps sync, extract, dedup, claims, landscape,
+contradictions, triage and prepare, SHALL allow one active scan per workspace, and SHALL end every scan as
 `succeeded`, `partial` or `failed` with a reason. Serves: NFO-009, FO-014.
 
 #### Scenario: Second start
@@ -125,6 +125,27 @@ and SHALL show when a limit cut the set. Serves: NFO-011, FO-015.
 
 - **WHEN** 40 passages are candidates and the limit is 25
 - **THEN** the finding shows "25 of 40 passages assessed"
+
+### Requirement: Priority set by rule
+
+The system SHALL give every requirement and open contradiction a priority `high`, `medium`, `low` or
+none, computed by code from the effective state, open contradictions and the pack's
+documented-information flag, and SHALL show the reason. Serves: FO-017, FO-014.
+
+#### Scenario: Minor with a contradiction
+
+- **WHEN** a requirement is `minor` and has an open contradiction
+- **THEN** its priority is `high` and the reason names the contradiction
+
+#### Scenario: Conform but contradicted
+
+- **WHEN** a requirement is `conform` and has an open contradiction
+- **THEN** its priority is `medium`, not none
+
+#### Scenario: Same input
+
+- **WHEN** the same states and contradictions are evaluated twice
+- **THEN** the priorities are identical
 
 ### Requirement: Token budget per scan
 

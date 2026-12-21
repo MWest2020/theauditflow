@@ -62,7 +62,8 @@ settings or stored sessions, and SHALL never copy or store its login. Serves: NF
 
 ### Requirement: Model ids live in configuration
 
-The system SHALL take the model id for each role (`claims`, `compare`, `triage`) from configuration
+The system SHALL take the model id for each role (`claims`, `summarize`, `compare`, `triage`,
+`prepare`) from configuration
 and SHALL record the id used on every call. Serves: FO-023, NFO-006.
 
 #### Scenario: Literal in code

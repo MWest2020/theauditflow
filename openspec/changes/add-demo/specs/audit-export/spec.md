@@ -4,12 +4,14 @@
 
 ### Requirement: Complete xlsx export
 
-The system SHALL export one xlsx with four sheets: Requirements (every requirement of the pack with
-clause, question, AI proposal, auditor decision, effective state, rationale, quote, document, anchor,
+The system SHALL export one xlsx with seven sheets: Landscape (topic, statement, quote, document,
+anchor, and the silent topics), Actions (priority, reason, type, text, role, due date, status, source,
+whether reviewed), Interview (role, question, clause, source), Requirements (every requirement of the pack with
+clause, question, AI proposal, auditor decision, effective state, priority, rationale, quote, document, anchor,
 note, decided at), Contradictions (both quotes, documents, anchors, status, note), Documents (source,
 path, name, modified, author, size, status, skip reason, duplicate group, primary), and Scan (time,
 pack id and version, counts per source and reason, model ids, token totals, scan state).
-Serves: FO-020, FO-015.
+Serves: FO-020, FO-015, FO-009, FO-017, FO-018.
 
 #### Scenario: Every requirement is present
 

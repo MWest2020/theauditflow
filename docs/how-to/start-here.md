@@ -57,6 +57,7 @@ The connectors cannot write. Someone else puts the synthetic documents in both f
 ## The demo is done when
 
 - One scan reads both the Drive folder and the Nextcloud share.
+- It shows all three parts: landscape, triage and audit preparation. Two out of three is not a demo.
 - The planted contradictions, duplicate and gaps are found, within the thresholds of the
   `demo-evaluation` spec, with a real AI provider.
 - An override with a note survives a second scan, and the xlsx export opens.

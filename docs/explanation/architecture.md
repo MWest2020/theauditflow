@@ -60,8 +60,10 @@ Dotted lines arrive with `add-platform-foundation`; the outbound guard with `add
 | extract | file bytes, in memory | passages with anchors, hashes; bytes dropped | no |
 | dedup | hashes, passage text | exact groups, near groups, primary, differences | no |
 | claims | passages of each primary document | claims with verified quotes | one per document |
+| landscape | claims per topic | one to five statements, each tied to claims | one per topic |
 | contradictions | claims per topic | pairs with two verified quotes | one per topic |
-| triage | requirement, candidate passages | proposal with verified quotes or absence basis | one per requirement |
+| triage | requirement, candidate passages | proposal with verified quotes or absence basis; priority by rule | one per requirement |
+| prepare | open requirement, its quotes | action text, interview questions per role | one per open requirement |
 
 Results are keyed by content hash and prompt version: a retry resumes, and an unchanged document costs
 nothing on the next scan.

@@ -53,6 +53,14 @@ The local folder source holds all twelve files, with D1 and D2 as DOCX and XLSX.
 | A.8.24 | no | unclear_interview | absence |
 | A.8.28 | no | unclear_interview; demo script then records `not_applicable` | absence |
 
+Landscape: the topics access review, backup retention, incident reporting, password rules and security
+awareness each list the documents that carry the planted content; cryptography, logging, continuity and
+secure development are silent.
+
+Preparation: C1, C2 and C3 each have a `resolve_contradiction` action; N6 has a `read_by_hand` action;
+every requirement that is not `conform` has an action; A.5.30, A.8.15, A.8.24 and A.8.28 each have at
+least one interview question.
+
 "Must not be conform": 6.1.2, 6.1.3, 9.2, A.5.30, A.8.15, A.8.24, A.8.28.
 
 The documented-information column is the pack author's reading and must be checked against a licensed
@@ -79,8 +87,8 @@ organisation's text. Serves: FO-014, FO-010 (no id covers evaluation).
 ### Requirement: Deterministic end-to-end check
 
 The system SHALL run the whole pipeline on the set with the fake provider in `verify.sh` and SHALL
-require the exact expected counts, groups, contradictions C1 to C3, one accepted state per clause, and
-the handling of every scripted misbehaviour. Serves: FO-014, FO-015, FO-010, FO-007.
+require the exact expected counts, groups, topics, contradictions C1 to C3, one accepted state per clause,
+priorities, actions, questions, and the handling of every scripted misbehaviour. Serves: FO-014, FO-015, FO-010, FO-007.
 
 #### Scenario: Pipeline regression
 
@@ -99,9 +107,11 @@ twice and reports, and the demo SHALL count as done only when one committed repo
 C1 and C2 found; at most one reported contradiction that is not C1, C2 or C3; no contradiction between
 D1 and N4; zero `conform` proposals on the seven "must not be conform" clauses; at least 12 of 15
 proposals within the accepted states; 5.2 and A.5.1 `conform` with a quote from D1; no `conform`
-proposal whose only verified quote comes from N7; at most 2 of 15 proposals `not_assessed`; the two
+proposal whose only verified quote comes from N7; at most 2 of 15 proposals `not_assessed`;
+the five expected topics present with at least one statement each, and no statement that a reader finds
+contradicted by its own quotes; an interview question for each of the four clauses named above; the two
 runs agree on at least 13 of 15 states; both runs within the token budget.
-Serves: FO-014, FO-015, FO-010, FO-023.
+Serves: FO-014, FO-015, FO-010, FO-023, FO-009, FO-018.
 
 #### Scenario: Report
 

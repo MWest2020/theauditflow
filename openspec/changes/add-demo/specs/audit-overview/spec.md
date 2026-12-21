@@ -2,17 +2,18 @@
 
 ## ADDED Requirements
 
-### Requirement: One screen, three questions
+### Requirement: One screen, three parts
 
-The system SHALL offer one screen with three sections: what is connected (sources, check result, seen,
-read and skipped with reasons, duplicate groups), where the gaps and contradictions are (open
-contradictions, requirements by effective state), and what to do next (requirements and contradictions
-awaiting a decision, ordered by state). Serves: FO-030, NFO-019.
+The system SHALL offer one screen with three parts: landscape (sources with check result, seen, read and
+skipped with reasons, duplicate groups, topics with their statements, silent topics), triage (open
+contradictions and requirements by effective state and priority), and preparation (readiness, the action
+list with the highest priority first, interview questions per role, items awaiting a decision).
+Serves: FO-030, FO-009, FO-017, FO-018, NFO-019.
 
 #### Scenario: After a scan of the synthetic set
 
 - **WHEN** the screen is opened
-- **THEN** it shows two sources with counts, the open contradictions with both quotes, 15 requirements grouped by state, and the list of undecided items
+- **THEN** it shows two sources with counts, the topics with their statements, the open contradictions with both quotes, 15 requirements with state and priority, the action list, the questions per role, and the undecided items
 
 #### Scenario: Before any scan
 
@@ -22,12 +23,12 @@ awaiting a decision, ordered by state). Serves: FO-030, NFO-019.
 ### Requirement: Three clicks to each core action
 
 The system SHALL make each of these reachable from the screen in at most three clicks: start a scan,
-see a requirement's quote with document and anchor, record a decision, see a contradiction's two
-quotes, download the export. Serves: NFO-019.
+see a topic's statement with its quote, see a requirement's quote with document and anchor, record a decision, see a contradiction's two
+quotes, change an action, see the questions for one role, download the export. Serves: NFO-019.
 
 #### Scenario: Click-count test
 
-- **WHEN** the browser test performs each of the five actions from the loaded screen
+- **WHEN** the browser test performs each of the eight actions from the loaded screen
 - **THEN** none takes more than three clicks
 
 ### Requirement: The screen holds no logic
@@ -54,7 +55,7 @@ Serves: NFO-015.
 #### Scenario: Tablet width
 
 - **WHEN** the screen is rendered 768 pixels wide
-- **THEN** all three sections and the decision form are usable without horizontal scrolling
+- **THEN** all three parts and the decision form are usable without horizontal scrolling
 
 ### Requirement: The demo says it is a demo
 

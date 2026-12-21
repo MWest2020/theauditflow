@@ -3,17 +3,17 @@
 # Schema: project, goal, current (a phase id), phases [id, name, summary], and
 # done_means for the current phase [item, status done|open, evidence].
 project: theauditflow
-goal: "Read-only audit preparation and triage: reads scattered policies and procedures, finds contradictions, and tests them against a standard with a verifiable quote per finding."
+goal: "Read-only landscaping, triage and audit preparation: shows what scattered policies and procedures say and where they contradict, tests them against a standard with a verifiable quote per finding, and prepares the audit."
 current: phase-1
 phases:
-  - {id: phase-1, name: "Demo", summary: "Change add-demo: Google Drive and Nextcloud read-only on synthetic documents, duplicates, contradictions, triage of 15 ISO/IEC 27001:2022 requirements with code-verified quotes, override, xlsx, one screen, in dev behind a login"}
+  - {id: phase-1, name: "Demo", summary: "Change add-demo: Google Drive and Nextcloud read-only on synthetic documents, landscape per topic with contradictions, triage of 15 ISO/IEC 27001:2022 requirements with code-verified quotes and priority, audit preparation with action list and interview questions, override, xlsx, one screen, in dev behind a login"}
   - {id: phase-2, name: "Platform foundation", summary: "Change add-platform-foundation: OIDC sign-in, workspaces and roles, scoped tokens, row-level security, event log, secrets port, connector credentials per workspace"}
   - {id: phase-3, name: "Source onboarding", summary: "Change add-source-onboarding: customers connect Nextcloud and Google Drive themselves, upload, outbound guard, include and exclude, coverage report, production-grade backoff, extraction sandbox"}
   - {id: phase-4, name: "Full norm packs", summary: "Complete ISO/IEC 27001:2022 and ISO 9001:2015 packs in own words, reviewed against licensed copies; larger evaluation set; candidate selection that scales"}
   - {id: phase-5, name: "Production and pilot", summary: "Managed EU host chosen and running, backups and restore tested, zero-retention mode, processing agreement, Dutch and English, first real documents with a pilot user"}
-  - {id: phase-6, name: "Landscape and delta", summary: "Topic clustering, per-topic summary of what the organisation says it does, delta scan between scans"}
+  - {id: phase-6, name: "Delta", summary: "Comparison between scans: what changed, what got better or worse"}
   - {id: phase-7, name: "Microsoft 365 and public Google Drive", summary: "SharePoint and OneDrive through Graph read scopes; Google verification and security assessment completed"}
-  - {id: phase-8, name: "Actions, interviews, PDF", summary: "Action list with priority, interview questions per role, PDF report, CSV, e-mail when a scan is ready"}
+  - {id: phase-8, name: "Reports", summary: "PDF report, CSV, e-mail when a scan is ready"}
   - {id: phase-9, name: "MCP server and BYOK", summary: "Read-only MCP server on the same API; customer model keys with explicit acceptance for non-EU endpoints; usage dashboard"}
   - {id: phase-10, name: "Public website", summary: "Static site with product page, security page that states retention as it is, API docs link, comparison page, SEO basics"}
   - {id: phase-11, name: "Billing and tiers", summary: "Plans, monthly token limits per plan, limits on workspaces and features"}

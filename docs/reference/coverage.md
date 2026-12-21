@@ -24,8 +24,8 @@ the rest is ordered behind them.
 | FO-005 | add-source-onboarding | As asked. The demo reads one configured root per source |
 | FO-006 | add-demo | Changed because author is filled only when the source provides it; never guessed |
 | FO-007 | add-demo | As asked |
-| FO-008 | phase-6 | Changed because it is not needed to prove the idea. The demo labels claims with a topic from a fixed list; it does not cluster documents |
-| FO-009 | phase-6; partly add-demo | Changed because the demo delivers claims with quotes per topic, not a summary |
+| FO-008 | add-demo | Changed because documents are grouped by the topics of their verified claims, from a configured list, instead of free clustering |
+| FO-009 | add-demo | As asked, with one limit: a statement without a verified quote behind it is dropped |
 | FO-010 | add-demo | As asked, with two limits: a contradiction is shown only with a verified quote from each of two documents, and differences between versions of one document are shown as version differences |
 | FO-011 | phase-6 | As asked (sheet: V2). Groundwork in add-demo: hashes, revision markers, results keyed by content hash |
 | FO-012 | add-demo (15 requirements of ISO/IEC 27001:2022); phase-4 (full 27001:2022, ISO 9001:2015); phase-12 (14001, NEN, VCA) | Changed because standard text cannot be used: packs hold clause numbers and our own questions (ADR 0007), and writing them is domain work per standard |
@@ -33,10 +33,10 @@ the rest is ordered behind them.
 | FO-014 | add-demo | Changed because four states are not enough: `not_applicable` (auditor only) and `not_assessed` are added, and absence of documents alone gives `unclear_interview` (ADR 0006) |
 | FO-015 | add-demo | Changed because the quote is verified by code and shown from the source text (ADR 0005); the anchor is a page for PDF, a heading path for DOCX, sheet and rows for XLSX |
 | FO-016 | add-demo; add-platform-foundation (named author) | As asked. Decisions are append-only; the demo records actor `demo` |
-| FO-017 | phase-8 | Changed because the sheet has it as MVP. The demo lists undecided requirements and open contradictions, without proposed actions |
-| FO-018 | phase-8 | Changed because it follows the action list. `unclear_interview` findings are its input |
+| FO-017 | add-demo | As asked. Priority is set by rule, not by the model, and shows its reason |
+| FO-018 | add-demo | As asked. Available to everyone until plans exist (phase-11) |
 | FO-019 | phase-12 | As asked (sheet: V2, Could). Candidate to drop |
-| FO-020 | add-demo (xlsx); phase-8 (csv) | Changed because xlsx comes first; the action list sheet follows FO-017 |
+| FO-020 | add-demo (xlsx); phase-8 (csv) | Changed because xlsx comes first; it includes the landscape, actions and interview questions |
 | FO-021 | phase-8 | Changed because it is not needed to prove the idea |
 | FO-022 | phase-9 | Changed because the sheet has it as MVP. A key for a non-EU endpoint needs explicit admin acceptance (ADR 0003). The provider port exists from add-demo |
 | FO-023 | add-demo (token budget and usage per scan); phase-9 (dashboard); phase-11 (monthly limit per plan) | Changed because it is split. Usage is shown in tokens; amounts need a price table in configuration |
@@ -46,7 +46,7 @@ the rest is ordered behind them.
 | FO-027 | add-demo onwards | As asked. Every change adds its endpoints to the same OpenAPI 3.1 document |
 | FO-028 | phase-9 | Changed because the sheet has it as MVP. Read-only first, on the same API |
 | FO-029 | phase-10 | Changed because it is later, and the sheet says .com while the reserved domain is theauditflow.nl. The security page must state retention as ADR 0004 words it |
-| FO-030 | add-demo | As asked. "What next" is the list of undecided items until phase-8 |
+| FO-030 | add-demo | As asked |
 | FO-031 | phase-10 | Changed because it is later. Statements about other products need the owner's review |
 | FO-032 | phase-10 | As asked |
 

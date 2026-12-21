@@ -1,9 +1,14 @@
 # theauditflow
 
-Read-only audit preparation and triage. It reads the policies and procedures an
-organisation already has, wherever they are, finds what contradicts what, and
-tests the whole against a standard. Every finding carries a quote that code has
-checked against the source; the auditor decides.
+Read-only landscaping, triage and audit preparation, on the policies and
+procedures an organisation already has, wherever they are.
+
+- **Landscape:** what the documents say, per topic, and where they contradict.
+- **Triage:** how that compares to a standard, and what matters most.
+- **Preparation:** what to do before the audit, and what to ask whom.
+
+Every finding carries a quote that code has checked against the source; the
+auditor decides.
 
 **Building this? Start at [the handover](docs/how-to/start-here.md).**
 

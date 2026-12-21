@@ -10,8 +10,9 @@ complete; close orphaned runs; one run at a time; model ids in one place.
 ## Goals / Non-Goals
 
 Goal: in dev, an operator starts a scan and within minutes the screen shows the connected sources, the
-planted contradictions with both quotes, 15 triaged requirements with verified quotes, accepts an
-override with a note, and downloads an xlsx. `verify.sh` proves the same path with the fake provider.
+landscape per topic, the planted contradictions with both quotes, 15 triaged requirements with verified
+quotes and a priority, the action list and the interview questions per role; it accepts an override with
+a note, and downloads an xlsx. `verify.sh` proves the same path with the fake provider.
 
 Non-goals: customer documents, more than one workspace, self-service connection of sources.
 
@@ -47,7 +48,8 @@ src/theauditflow/
   worker/       job loop, scan pipeline
   connectors/   base.py (contract, client factory), drive.py, nextcloud.py, folder.py
   extract/      pdf.py, docx.py, xlsx.py, text.py, anchors.py
-  analysis/     dedup.py, claims.py, contradictions.py, triage.py, quotes.py
+  analysis/     dedup.py, claims.py, landscape.py, contradictions.py, triage.py, priority.py,
+                preparation.py, quotes.py
   llm/          port.py, anthropic_api.py, bedrock.py, fake.py, config.py
   packs/        loader.py, lint.py
   export/       xlsx.py
@@ -63,7 +65,8 @@ openapi/openapi.json
 
 All tables carry `workspace_id`. `workspace`, `source`, `scan`, `scan_source_count`, `document`,
 `passage`, `duplicate_group`, `duplicate_member`, `claim`, `contradiction`, `pack_requirement`,
-`audit`, `proposal`, `quote`, `decision`, `llm_call`, `job`, `session`.
+`topic_summary`, `summary_statement`, `audit`, `proposal`, `quote`, `decision`, `action`,
+`action_change`, `interview_question`, `llm_call`, `job`, `session`.
 
 - `document`: source id, source-native id, path, name, media type, size, modified, author, revision
   marker (etag or Drive version), `bytes_sha256`, `text_sha256`, status, skip reason, extractor version.
@@ -75,6 +78,11 @@ All tables carry `workspace_id`. `workspace`, `source`, `scan`, `scan_source_cou
   searched document count, truncated flag. New rows per scan; old ones stay.
 - `decision`: target type (`requirement` or `contradiction`), target key, state, note, actor, time.
   Insert only.
+- `summary_statement`: topic summary id, text, claim ids (at least one).
+- `action`: source type (`requirement`, `contradiction`, `document`) and key, type, proposed text,
+  proposed priority and reason. One per source key; a scan updates the proposal only.
+- `action_change`: action id, field, value, actor, time. Insert only; the newest value is effective.
+- `interview_question`: action id, role, text, prompt version.
 - `llm_call`: scan id, role, provider, model id, input and output tokens, stop reason, outcome.
 
 ### Connector contract
@@ -112,8 +120,10 @@ which raises before sending anything outside the allow-list.
    characters: status `unreadable`, reason `no_text_layer` or `empty`; never an empty document.
 3. `dedup`: exact groups by `bytes_sha256` and by `text_sha256`; near groups by similarity.
 4. `claims`: one call per primary document that has no claims for its `text_sha256` and prompt version.
-5. `contradictions`: compare claims per topic.
-6. `triage`: one call per applicable requirement.
+5. `landscape`: one call per topic that has claims.
+6. `contradictions`: compare claims per topic.
+7. `triage`: one call per applicable requirement; code sets the priority.
+8. `prepare`: one call per open requirement; actions for contradictions and documents need no call.
 
 Each step stores results keyed by content hash and prompt version, so a retry resumes and an
 unchanged document costs nothing on the next scan. A scan row is written at start and closed at the
@@ -170,6 +180,42 @@ Rejected: comparing all document pairs directly (quadratic in tokens); embedding
 keep in step; not needed at this size). Known limit: a contradiction is found only if both claims
 were extracted and got the same topic. The evaluation set measures this.
 
+### Landscape
+
+The claims step already labels what each document says, so the landscape needs no clustering of its
+own: a document belongs to the topics of its verified claims. One call per topic turns the claims into
+one to five statements, each `{text, claim_ids}`. Code drops a statement without a claim id from the
+request. A summary therefore rests on quotes that were verified before it was written. It can still
+word them badly; the quotes are one click away and the evaluation reads the statements.
+
+Rejected: clustering with embeddings (topics without names, a second index); letting the model
+summarise whole documents (nothing to check it against).
+
+### Priority
+
+Set by code from facts, never by the model, so that it can be explained and does not vary per run:
+
+| Priority | When |
+|---|---|
+| high | `major`; or `minor` with an open contradiction |
+| medium | `minor`; `conform` or `unclear_interview` with an open contradiction; `unclear_interview` where the pack requires documented information; an open contradiction linked to no requirement; `not_assessed` |
+| low | other `unclear_interview`; an unreadable document |
+| none | `conform` without an open contradiction; `not_applicable` |
+
+The reason is the row that applied, in words. The auditor can change it per action.
+
+### Audit preparation
+
+Actions are derived by code: which items need one, and of which type. `major` and `minor` with basis
+`quote` give `change_document`; with basis `absence`, and `not_assessed`, give `find_evidence`;
+`unclear_interview` gives `interview`. For each open requirement one call proposes the action text (at
+most 300 characters) and zero to three questions `{role, text}`, from our question, the state, the
+rationale and the verified quotes. Roles come from configuration: management, security officer, HR, IT,
+process owner, supplier manager. Contradictions and unreadable documents use standard texts.
+
+Rejected: letting the triage call return the action as well. It is cheaper, but the action would then
+belong to a state the auditor may have overruled.
+
 ### Triage
 
 One call per requirement: clause number, our question, whether documented information is required,
@@ -191,7 +237,7 @@ class LlmProvider(Protocol):
 ```
 
 Configuration: `LLM_PROVIDER` (`claude_cli` | `anthropic` | `bedrock` | `fake`), model id per role (`claims`,
-`compare`, `triage`), `LLM_REGION` for Bedrock, `DATA_CLASS` (`synthetic` | `customer`).
+`summarize`, `compare`, `triage`, `prepare`), `LLM_REGION` for Bedrock, `DATA_CLASS` (`synthetic` | `customer`).
 Start-up rules: `claude_cli` and `anthropic` require `DATA_CLASS=synthetic`; `DATA_CLASS=customer` requires `bedrock`
 with an EU region and a model entry marked as having no provider-side retention. No model id appears
 in code; a test fails on a model-id-shaped string literal outside configuration examples.
@@ -231,17 +277,21 @@ tokens, failures and model ids. No prices are stored or shown in the demo.
 ```
 POST   /v1/session                         shared login
 DELETE /v1/session
-GET    /v1/overview                        the three questions, one payload
+GET    /v1/overview                        landscape, triage and preparation, one payload
 GET    /v1/sources                         kind, root label, check result, counts
 POST   /v1/scans                           202, job id; 409 when one is active
 GET    /v1/scans/{id}                      state, step, progress, counts, usage
 GET    /v1/documents                       filter by source, status, group
 GET    /v1/documents/{id}                  metadata and passages
 GET    /v1/duplicate-groups
+GET    /v1/landscape                       topics, documents, statements with claims and quotes
 GET    /v1/contradictions
 POST   /v1/contradictions/{id}/decisions
 GET    /v1/audits/{id}/requirements        proposal, decisions, effective state, quotes
 POST   /v1/audits/{id}/requirements/{clause}/decisions
+GET    /v1/audits/{id}/actions             filter by priority, type, role, status
+POST   /v1/audits/{id}/actions/{id}/changes
+GET    /v1/audits/{id}/interview-questions grouped by role
 GET    /v1/audits/{id}/export.xlsx
 GET    /healthz  /readyz  /openapi.json
 ```
@@ -260,6 +310,8 @@ the session or the bearer token.
 
 ## Risks / Trade-offs
 
+- Three parts instead of one make the demo larger. Order of work limits the risk: landscape, triage and
+  preparation each end in something that can be shown, in that order.
 - Triage and contradiction quality is unproven. The evaluation set with thresholds is part of this
   change; a demo that misses its planted answers is not done.
 - A shared login gives no record of who decided what. Decisions store the actor `demo`. Acceptable

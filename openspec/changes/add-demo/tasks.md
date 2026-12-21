@@ -40,8 +40,11 @@ Order matters: 1 to 4 run without any key or external account.
 - [ ] 4.2 Pack loader and lint; `normpacks/iso27001-2022-demo/pack.yaml` (15 requirements)
 - [ ] 4.3 Quote verifier
 - [ ] 4.4 Claims and contradiction steps with the acceptance rules
+- [ ] 4.4a Landscape step: documents per topic, statements tied to claims, silent topics
 - [ ] 4.5 Triage step: candidates, schema, state rules, budget, partial scans
+- [ ] 4.5a Priority rule, one table-driven function with a test per row
 - [ ] 4.6 Decisions on requirements and contradictions; effective state; changed-since-decision flag
+- [ ] 4.6a Preparation step: actions by rule, proposed texts, questions per role; append-only changes; behaviour when the auditor overrules
 - [ ] 4.7 Tests for every scripted misbehaviour of the fake provider
 - [ ] 4.8 Extend `verify.sh`: pack lint, model-id literal check, analysis tests
 
@@ -63,10 +66,10 @@ Order matters: 1 to 4 run without any key or external account.
 
 ## 7. Export and screen
 
-- [ ] 7.1 xlsx export with four sheets; formula-injection test using the planted document
+- [ ] 7.1 xlsx export with seven sheets; formula-injection test using the planted document
 - [ ] 7.2 `GET /v1/overview`
-- [ ] 7.3 `web/`: types generated from `openapi/openapi.json`, one page, three sections, decision form, export link, synthetic-data banner
-- [ ] 7.4 Check that `web/` makes no call outside the generated client; click-count test for the five core actions
+- [ ] 7.3 `web/`: types generated from `openapi/openapi.json`, one page with landscape, triage and preparation, decision form, action form, export link, synthetic-data banner
+- [ ] 7.4 Check that `web/` makes no call outside the generated client; click-count test for the eight core actions
 - [ ] 7.5 Extend `verify.sh` with web build, the call check and export tests
 
 ## 8. Image and dev deployment
