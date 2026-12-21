@@ -1,0 +1,47 @@
+schema: spec-driven
+
+context: |
+  theauditflow: Read-only audit preparation and triage: reads scattered policies and procedures, finds contradictions, and tests them against a standard with a verifiable quote per finding.
+  Checks: bash verify.sh (CI runs only that). Docs move with code (docs gate).
+
+  Inputs: docs/reference/requirements.md (FO-xxx, NFO-xxx). Where each id lands: docs/reference/coverage.md.
+  Decisions: docs/explanation/adr/ (all "proposed" until the owner confirms). Language: English.
+
+  Stack (ADR 0001, 0002): containers on Kubernetes, one image (api, worker, migrate). Python 3.12+ with uv,
+  FastAPI, OpenAPI 3.1. PostgreSQL is the only datastore, including the job queue. Web UI is a thin TypeScript
+  client generated from the OpenAPI document (web/). Public site is static Astro. No Cloudflare Workers.
+
+  Invariants. A change that breaks one needs a new ADR first.
+  1. Read-only: no connector can write to a source. The connector contract has no write operation and the
+     shared HTTP client enforces a per-connector verb allow-list (ADR 0008).
+  2. No source files stored: raw file bytes are never persisted after processing. Quotes, metadata and hashes
+     are kept. Never write "nothing is stored" (ADR 0004).
+  3. Quotes are verified by code: a quote is shown as evidence only when found literally, after the defined
+     normalisation, in the extracted text of the cited passage. Shown text is the source slice (ADR 0005).
+  4. AI output is a proposal. Auditor decisions are stored separately, append-only; a re-run never
+     overwrites or hides them (ADR 0006).
+  5. Triage states: conform, minor, major, unclear_interview, not_applicable (auditor only), not_assessed
+     (with reason). Missing documents alone give unclear_interview, unless the pack marks documented
+     information as required for that requirement (ADR 0006).
+  6. No literal standard text (ISO, NEN, VCA) in the repository, in a prompt or on screen. Norm packs carry
+     clause numbers and our own short questions (ADR 0007).
+  7. Document text, file content and customer-supplied URLs are untrusted input (ADR 0009).
+  8. Tenant isolation: workspace_id on every tenant row plus forced PostgreSQL row-level security (ADR 0009).
+  9. Customer documents are processed only by an LLM endpoint inside the EU with no provider-side
+     retention. Model IDs live in configuration only. A non-EU BYOK endpoint needs explicit admin
+     acceptance per workspace (ADR 0003).
+  10. Secrets are envelope-encrypted through the KMS port, write-only in the API, never logged (ADR 0010).
+  11. All business logic is in the API; UI and other clients hold none (NFO-018).
+  12. The dev environment holds synthetic data only (ADR 0011).
+
+  This repository is public: no price amounts, no internal hostnames or addresses, no secret names.
+
+rules:
+  proposal:
+    - State what is out of scope.
+  specs:
+    - Every requirement names the FO/NFO ids it serves, or says "no id" when the sheet has none.
+    - Requirements use SHALL; every requirement has at least one WHEN/THEN scenario that a test can check.
+  tasks:
+    - Every task group ends with a task that extends verify.sh.
+    - Docs under docs/ change in the same change as the code they describe.

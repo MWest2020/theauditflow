@@ -1,0 +1,85 @@
+# Tasks: add-demo
+
+Order matters: 1 to 4 run without any key or external account.
+
+## 1. Skeleton and runtime
+
+- [ ] 1.1 `pyproject.toml` (uv, Python 3.12+), `src/theauditflow/`, lint, types, tests
+- [ ] 1.2 Typed configuration from environment; fail at start on missing or contradictory values
+- [ ] 1.3 Migrations; all tables with `workspace_id NOT NULL`; seed one workspace and one audit
+- [ ] 1.4 Database helper that takes a workspace id; test that fails on a table without `workspace_id`
+- [ ] 1.5 Job table, worker loop with lease, retry, progress; close interrupted scans at start
+- [ ] 1.6 Shared login (session cookie), operator bearer token, auth dependency
+- [ ] 1.7 `/healthz`, `/readyz`; OpenAPI 3.1 generation, committed copy, drift check
+- [ ] 1.8 Extend `verify.sh`: lint, types, tests with a PostgreSQL service, drift check
+
+## 2. Connectors
+
+- [ ] 2.1 Contract, `Entry`, skip-reason enum, client factory with host and method allow-list
+- [ ] 2.2 Folder connector
+- [ ] 2.3 Nextcloud connector: `PROPFIND` depth 1, `GET`, hardened XML parsing, permission check, stop on 401
+- [ ] 2.4 Drive connector: service-account token source, list, get, export for Docs and Sheets
+- [ ] 2.5 Retry with `Retry-After`, three attempts
+- [ ] 2.6 Contract tests against in-process fake servers; test that no request outside the allow-list leaves any connector across the whole suite; test that the client refuses PUT, POST, DELETE, MKCOL, MOVE, COPY, PROPPATCH, LOCK and PATCH on a source host
+- [ ] 2.7 `theauditflow preflight`: run `check()` and list ten entries per configured source, against the real services
+- [ ] 2.8 Extend `verify.sh` with the connector tests
+
+## 3. Extraction and duplicates
+
+- [ ] 3.1 Choose extraction libraries; record licence check in `docs/reference/dependencies.md`
+- [ ] 3.2 Extractors for PDF, DOCX, XLSX, MD, TXT with anchors; size, zip and XML limits; timeouts
+- [ ] 3.3 Unreadable and unsupported files get a status and reason
+- [ ] 3.4 Normalisation `N` with offset map; property tests (idempotent; offsets map back to the slice)
+- [ ] 3.5 Exact groups, near groups, primary selection, difference list by anchor
+- [ ] 3.6 Test: no file bytes in any table after a scan of the synthetic set
+- [ ] 3.7 Extend `verify.sh` with extraction and dedup tests
+
+## 4. Analysis with the fake provider
+
+- [ ] 4.1 Provider port, fake provider, configuration rules, `llm_call` record
+- [ ] 4.2 Pack loader and lint; `normpacks/iso27001-2022-demo/pack.yaml` (15 requirements)
+- [ ] 4.3 Quote verifier
+- [ ] 4.4 Claims and contradiction steps with the acceptance rules
+- [ ] 4.5 Triage step: candidates, schema, state rules, budget, partial scans
+- [ ] 4.6 Decisions on requirements and contradictions; effective state; changed-since-decision flag
+- [ ] 4.7 Tests for every scripted misbehaviour of the fake provider
+- [ ] 4.8 Extend `verify.sh`: pack lint, model-id literal check, analysis tests
+
+## 5. Synthetic set
+
+- [ ] 5.1 Write the twelve files of `specs/demo-evaluation/spec.md` under `eval/demo/documents/`, with a build script for the PDF, DOCX and XLSX forms
+- [ ] 5.2 `eval/demo/expected.yaml`
+- [ ] 5.3 Fake-provider script for the set; end-to-end test with exact expected results
+- [ ] 5.4 `theauditflow eval`: run against a real provider, write `docs/reference/evaluation.md` with results per threshold
+- [ ] 5.5 Extend `verify.sh` with the end-to-end test
+
+## 6. Real providers
+
+- [ ] 6.1 Anthropic API implementation; refuses to start unless `DATA_CLASS=synthetic`
+- [ ] 6.2 Bedrock implementation with EU region check
+- [ ] 6.3 Run the evaluation; iterate prompts until the thresholds hold; commit the results page
+- [ ] 6.4 Extend `verify.sh` with the start-up rule tests
+
+## 7. Export and screen
+
+- [ ] 7.1 xlsx export with four sheets; formula-injection test using the planted document
+- [ ] 7.2 `GET /v1/overview`
+- [ ] 7.3 `web/`: types generated from `openapi/openapi.json`, one page, three sections, decision form, export link, synthetic-data banner
+- [ ] 7.4 Check that `web/` makes no call outside the generated client; click-count test for the five core actions
+- [ ] 7.5 Extend `verify.sh` with web build, the call check and export tests
+
+## 8. Image and dev deployment
+
+- [ ] 8.1 Dockerfile: non-root, read-only root filesystem, three entrypoints, `web/` build included
+- [ ] 8.2 `deploy/base`, `deploy/dev`
+- [ ] 8.3 Manifest check: digest-pinned images, no Secret data, `runAsNonRoot`
+- [ ] 8.4 `docs/how-to/deploy-dev.md` with the owner's steps: service account and shared folder, Nextcloud account and share, provider key, database role, hostname, registry, publish workflow
+- [ ] 8.5 Place the synthetic set in the Drive folder and the Nextcloud share as specified; run `preflight`
+- [ ] 8.6 Demo walkthrough in dev; record it in `docs/how-to/run-the-demo.md`
+- [ ] 8.7 Extend `verify.sh` with the manifest check
+
+## 9. Docs
+
+- [ ] 9.1 `docs/reference/api.md`, `docs/reference/connectors.md`, `docs/reference/norm-packs.md`
+- [ ] 9.2 Update `docs/reference/roadmap.yml` `done_means` with evidence
+- [ ] 9.3 Extend `verify.sh`: every docs page has front matter
