@@ -1,0 +1,245 @@
+"""What the API and the worker read and write in PostgreSQL. Every call takes a workspace id.
+
+Decisions and events are insert-only (a trigger refuses UPDATE and DELETE). Scans add rows; a new scan
+never replaces an older scan's results.
+"""
+
+from __future__ import annotations
+
+import uuid
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import psycopg
+import yaml
+
+from theauditflow.config import Settings
+from theauditflow.connectors import ConfiguredSource
+from theauditflow.db import Database, Tx, jsonb
+from theauditflow.decisions import DecisionLog, Row, TargetType
+
+# The demo's one workspace and audit (design: one seeded workspace).
+DEMO_WORKSPACE = uuid.UUID("6f1c2b1e-0d3a-4c55-9a51-000000000000")
+DEMO_WORKSPACE_NAME = "Noordwal Demo B.V."
+ACTIVE = ("queued", "running")
+
+
+class ActiveScan(Exception):
+    def __init__(self, scan_id: str) -> None:
+        super().__init__(scan_id)
+        self.scan_id = scan_id
+
+
+@dataclass(frozen=True)
+class Audit:
+    id: uuid.UUID
+    name: str
+    scope: dict[str, list[str]]  # pack id -> clauses in scope
+
+
+def sample_scope(sample_dir: Path) -> tuple[uuid.UUID, dict[str, list[str]]]:
+    raw = yaml.safe_load((sample_dir / "sample.yaml").read_text(encoding="utf-8"))
+    return uuid.UUID(raw["audit_id"]), {std["pack"]: list(std["requirements"]) for std in raw["standards"]}
+
+
+def seed(db: Database, settings: Settings, sources: Sequence[ConfiguredSource]) -> Audit:
+    """Create the demo workspace and audit when missing, and register the configured sources."""
+    audit_id, scope = sample_scope(settings.sample_dir)
+    with db.global_tx() as conn:
+        conn.execute(
+            "insert into workspace (id, name) values (%s, %s) on conflict (id) do nothing",
+            [DEMO_WORKSPACE, DEMO_WORKSPACE_NAME],
+        )
+    with db.tx(DEMO_WORKSPACE) as tx:
+        tx.execute(
+            "insert into audit (workspace_id, id, name, scope) values (%(ws)s, %(id)s, %(name)s, %(scope)s) "
+            "on conflict (workspace_id, id) do update set scope = excluded.scope",
+            {"id": audit_id, "name": "Demo audit", "scope": jsonb(scope)},
+        )
+        for pos, src in enumerate(sources):
+            tx.execute(
+                "insert into source (workspace_id, id, kind, label, position) "
+                "values (%(ws)s, %(id)s, %(kind)s, %(label)s, %(pos)s) "
+                "on conflict (workspace_id, id) do update set label = excluded.label, position = excluded.position",
+                {"id": src.id, "kind": src.kind, "label": src.label, "pos": pos},
+            )
+    return Audit(audit_id, "Demo audit", scope)
+
+
+def get_audit(tx: Tx) -> Audit:
+    row = tx.one("select id, name, scope from audit where workspace_id = %(ws)s order by created_at limit 1")
+    if row is None:
+        raise LookupError("no audit; run `theauditflow migrate`")
+    return Audit(row["id"], row["name"], row["scope"])
+
+
+def event(tx: Tx, actor: str, action: str, object_type: str, object_id: str, outcome: str = "ok") -> None:
+    tx.execute(
+        "insert into event (workspace_id, actor, action, object_type, object_id, outcome) "
+        "values (%(ws)s, %(actor)s, %(action)s, %(ot)s, %(oid)s, %(outcome)s)",
+        {"actor": actor, "action": action, "ot": object_type, "oid": object_id, "outcome": outcome},
+    )
+
+
+# --- decisions ------------------------------------------------------------------------------------
+
+
+class DbDecisionLog(DecisionLog):
+    """The append-only log in PostgreSQL. `load()` reads it once per overview build."""
+
+    def __init__(self, db: Database, workspace_id: uuid.UUID) -> None:
+        super().__init__()
+        self.db, self.workspace_id = db, workspace_id
+
+    def load(self) -> DbDecisionLog:
+        with self.db.tx(self.workspace_id) as tx:
+            rows = tx.all(
+                "select target_type, target_key, field, value, note, actor, at from decision "
+                "where workspace_id = %(ws)s order by id"
+            )
+        fresh = DbDecisionLog(self.db, self.workspace_id)
+        fresh.rows = [
+            Row(r["target_type"], r["target_key"], r["field"], r["value"], r["note"], r["actor"], _ts(r["at"]))
+            for r in rows
+        ]
+        return fresh
+
+    def add(
+        self, target_type: TargetType, target_key: str, field_name: str, value: str | None, note: str, actor: str
+    ) -> Row:
+        with self.db.tx(self.workspace_id) as tx:
+            got = tx.one(
+                "insert into decision (workspace_id, target_type, target_key, field, value, note, actor) "
+                "values (%(ws)s, %(tt)s, %(tk)s, %(f)s, %(v)s, %(n)s, %(a)s) returning at",
+                {"tt": target_type, "tk": target_key, "f": field_name, "v": value, "n": note, "a": actor},
+            )
+            event(tx, actor, f"decision.{field_name}", target_type, target_key)
+        row = Row(target_type, target_key, field_name, value, note, actor, _ts(got["at"] if got else None))
+        self.rows.append(row)
+        return row
+
+    def version(self) -> int:
+        with self.db.tx(self.workspace_id) as tx:
+            got = tx.one("select coalesce(max(id), 0) as v from decision where workspace_id = %(ws)s")
+        return int(got["v"]) if got else 0
+
+
+def _ts(at: datetime | None) -> str:
+    return (at or datetime.now(UTC)).astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# --- scans ----------------------------------------------------------------------------------------
+
+
+def start_scan(
+    db: Database, settings: Settings, audit: Audit, sources: Sequence[ConfiguredSource], actor: str, provider: str
+) -> uuid.UUID:
+    """Insert a scan and one job per source. Raises ActiveScan when one is queued or running."""
+    scan_id = uuid.uuid4()
+    try:
+        with db.tx(DEMO_WORKSPACE) as tx:
+            tx.execute(
+                "insert into scan (workspace_id, id, audit_id, state, step, provider, data_class, started_by, "
+                "token_budget) values (%(ws)s, %(id)s, %(audit)s, 'queued', 'queued', %(provider)s, %(dc)s, "
+                "%(actor)s, %(budget)s)",
+                {
+                    "id": scan_id,
+                    "audit": audit.id,
+                    "provider": provider,
+                    "dc": str(settings.data_class),
+                    "actor": actor,
+                    "budget": settings.token_budget,
+                },
+            )
+            for src in sources:
+                tx.execute(
+                    "insert into scan_source (workspace_id, scan_id, source_id, state) "
+                    "values (%(ws)s, %(scan)s, %(src)s, 'queued')",
+                    {"scan": scan_id, "src": src.id},
+                )
+                tx.execute(
+                    "insert into job (id, workspace_id, scan_id, kind, source_id, state) "
+                    "values (%(id)s, %(ws)s, %(scan)s, 'source', %(src)s, 'queued')",
+                    {"id": uuid.uuid4(), "scan": scan_id, "src": src.id},
+                )
+            if not sources:
+                tx.execute(
+                    "insert into job (id, workspace_id, scan_id, kind, state) "
+                    "values (%(id)s, %(ws)s, %(scan)s, 'analyse', 'queued')",
+                    {"id": uuid.uuid4(), "scan": scan_id},
+                )
+            event(tx, actor, "scan.start", "scan", str(scan_id))
+    except psycopg.errors.UniqueViolation:
+        active = active_scan(db)
+        raise ActiveScan(str(active or "")) from None
+    return scan_id
+
+
+def active_scan(db: Database) -> uuid.UUID | None:
+    with db.tx(DEMO_WORKSPACE) as tx:
+        row = tx.one("select id from scan where workspace_id = %(ws)s and state in ('queued', 'running')")
+    return row["id"] if row else None
+
+
+def scan_status(db: Database, scan_id: uuid.UUID) -> dict[str, Any] | None:
+    with db.tx(DEMO_WORKSPACE) as tx:
+        scan = tx.one("select * from scan where workspace_id = %(ws)s and id = %(id)s", {"id": scan_id})
+        if scan is None:
+            return None
+        sources = tx.all(
+            "select ss.source_id, s.label, s.kind, ss.state, ss.check_ok, ss.stop_code from scan_source ss "
+            "join source s on s.workspace_id = ss.workspace_id and s.id = ss.source_id "
+            "where ss.workspace_id = %(ws)s and ss.scan_id = %(id)s order by s.position",
+            {"id": scan_id},
+        )
+        docs = tx.all(
+            "select sd.document_id, d.source_id, d.path, d.name, sd.status, sd.skip_reason, sd.detail, sd.is_primary "
+            "from scan_document sd join document d on d.workspace_id = sd.workspace_id and d.id = sd.document_id "
+            "where sd.workspace_id = %(ws)s and sd.scan_id = %(id)s order by d.source_id, d.path",
+            {"id": scan_id},
+        )
+        usage = tx.one(
+            "select count(*) filter (where not cached) as calls, count(*) filter (where cached) as cached, "
+            "coalesce(sum(input_tokens) filter (where not cached), 0) as tin, "
+            "coalesce(sum(output_tokens) filter (where not cached), 0) as tout, "
+            "count(*) filter (where outcome <> 'ok') as failed from llm_call "
+            "where workspace_id = %(ws)s and scan_id = %(id)s",
+            {"id": scan_id},
+        )
+        models = tx.all(
+            "select role, min(model_id) as model_id from llm_call where workspace_id = %(ws)s and scan_id = %(id)s "
+            "and outcome = 'ok' group by role",
+            {"id": scan_id},
+        )
+    return {"scan": scan, "sources": sources, "documents": docs, "usage": usage, "models": models}
+
+
+def latest_scan(db: Database, finished_only: bool = True) -> dict[str, Any] | None:
+    states = ("succeeded", "partial") if finished_only else ("queued", "running", "succeeded", "partial", "failed")
+    with db.tx(DEMO_WORKSPACE) as tx:
+        return tx.one(
+            "select * from scan where workspace_id = %(ws)s and state = any(%(states)s) "
+            "order by started_at desc limit 1",
+            {"states": list(states)},
+        )
+
+
+def set_scan(tx: Tx, scan_id: uuid.UUID, **fields: Any) -> None:
+    allowed = {"state", "reason", "step", "progress", "prompt_versions", "finished_at"}
+    if not fields or set(fields) - allowed:
+        raise ValueError(f"unknown scan fields: {set(fields) - allowed}")
+    sets = ", ".join(f"{k} = %({k})s" for k in fields)
+    values = {k: jsonb(v) if isinstance(v, dict) else v for k, v in fields.items()}
+    tx.execute(f"update scan set {sets} where workspace_id = %(ws)s and id = %(id)s", {**values, "id": scan_id})  # noqa: S608 - fixed column names
+
+
+def progress(tx: Tx, scan_id: uuid.UUID, step: str, done: int, total: int) -> None:
+    tx.execute(
+        "update scan set step = %(step)s, progress = progress || jsonb_build_object(%(step)s::text, "
+        "jsonb_build_object('done', %(done)s::int, 'total', %(total)s::int)) "
+        "where workspace_id = %(ws)s and id = %(id)s",
+        {"id": scan_id, "step": step, "done": done, "total": total},
+    )

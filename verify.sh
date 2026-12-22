@@ -14,6 +14,21 @@ if ! command -v uv >/dev/null 2>&1; then
   export PATH="$HOME/.local/bin:$PATH"
 fi
 uv sync --frozen --quiet
+
+# Tests need PostgreSQL. Without TEST_DATABASE_URL a throwaway server is started from the local
+# PostgreSQL binaries (installed on the CI runner image) and removed at exit.
+if [ -z "${TEST_DATABASE_URL:-}" ]; then
+  PGBIN="$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)"
+  [ -n "$PGBIN" ] || PGBIN="$(dirname "$(command -v initdb 2>/dev/null || echo /nonexistent/initdb)")"
+  [ -x "$PGBIN/initdb" ] || { echo "verify: PostgreSQL binaries not found; set TEST_DATABASE_URL"; exit 1; }
+  PGTMP="$(mktemp -d)"
+  PGPORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')"
+  "$PGBIN/initdb" -D "$PGTMP/data" -U verify --auth=trust -E UTF8 >/dev/null
+  "$PGBIN/pg_ctl" -D "$PGTMP/data" -l "$PGTMP/log" -w -o "-p $PGPORT -k $PGTMP -c listen_addresses=127.0.0.1 -c fsync=off -c shared_buffers=32MB" start >/dev/null
+  trap '"$PGBIN/pg_ctl" -D "$PGTMP/data" -m immediate stop >/dev/null 2>&1; rm -rf "$PGTMP"' EXIT
+  export TEST_DATABASE_URL="postgresql://verify@127.0.0.1:$PGPORT/postgres"
+fi
+export REQUIRE_DB=1
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy

@@ -27,8 +27,10 @@ class ConfigError(Exception):
 
 
 class DataMode(StrEnum):
-    # Fixed example answers on synthetic documents, until the scan pipeline exists.
+    # Fixed example answers on synthetic documents (the gold set of the evaluation).
     SAMPLE = "sample"
+    # Results of the scan pipeline, stored in PostgreSQL.
+    SCAN = "scan"
 
 
 class DataClass(StrEnum):
@@ -85,6 +87,8 @@ class DriveSource(_SourceLimits):
 
 class FolderSource(_SourceLimits):
     path: Path
+    # Source id and label; several folder sources may be configured (FOLDER_SOURCE_PATH, comma-separated).
+    name: str = "folder"
 
 
 class SourceSettings(BaseSettings):
@@ -101,8 +105,9 @@ class SourceSettings(BaseSettings):
     drive_folder_id: str | None = None
 
     # Off by default, so the bundled set is not counted next to the same files in Drive and Nextcloud.
+    # One path, or several separated by commas: each becomes its own source, in the order given.
     folder_source_enabled: bool = False
-    folder_source_path: Path | None = None
+    folder_source_path: str | Path | None = None
 
     @model_validator(mode="after")
     def _check_sources(self) -> SourceSettings:
@@ -131,10 +136,24 @@ class SourceSettings(BaseSettings):
             return None
         return DriveSource(service_account_file=self.drive_service_account_file, folder_id=self.drive_folder_id)
 
+    def folder_paths(self) -> list[Path]:
+        if self.folder_source_path is None:
+            return []
+        if isinstance(self.folder_source_path, Path):
+            return [self.folder_source_path]
+        return [Path(p.strip()) for p in self.folder_source_path.split(",") if p.strip()]
+
+    def folder_sources(self) -> list[FolderSource]:
+        if not self.folder_source_enabled:
+            return []
+        paths = self.folder_paths()
+        if len(paths) == 1:
+            return [FolderSource(path=paths[0])]
+        return [FolderSource(path=p, name=f"folder-{p.name}") for p in paths]
+
     def folder_source(self) -> FolderSource | None:
-        if not self.folder_source_enabled or self.folder_source_path is None:
-            return None
-        return FolderSource(path=self.folder_source_path)
+        found = self.folder_sources()
+        return found[0] if found else None
 
 
 def source_problems(s: SourceSettings) -> list[str]:
@@ -159,10 +178,13 @@ def source_problems(s: SourceSettings) -> list[str]:
     if s.drive_service_account_file is not None and not s.drive_service_account_file.is_file():
         out.append("DRIVE_SERVICE_ACCOUNT_FILE does not name a readable file")
     if s.folder_source_enabled:
-        if s.folder_source_path is None:
+        paths = s.folder_paths()
+        if not paths:
             out.append("FOLDER_SOURCE_ENABLED needs FOLDER_SOURCE_PATH")
-        elif not s.folder_source_path.is_dir():
+        elif any(not p.is_dir() for p in paths):
             out.append("FOLDER_SOURCE_PATH is not a directory")
+        elif len({p.name for p in paths}) != len(paths):
+            out.append("FOLDER_SOURCE_PATH: two folders with the same name")
     return out
 
 
@@ -215,6 +237,15 @@ class Settings(SourceSettings):
 
     database_url: SecretStr | None = None
 
+    # Scan limits (design: token budget). The estimate before any call, and the running total, stay under this.
+    token_budget: int = Field(3_000_000, ge=1)
+    # Model calls in flight at once. Claude Code starts one process per call; keep this small.
+    llm_concurrency: int = Field(2, ge=1, le=8)
+    # Candidate passages sent per triage call (design: candidate passages); the cut is recorded.
+    triage_max_passages: int = Field(200, ge=5)
+    # Near duplicates: Jaccard over five-word shingles at or above this joins a version group.
+    near_duplicate_threshold: float = Field(0.80, gt=0, le=1)
+
     normpack_dir: Path = REPO_ROOT / "normpacks"
     sample_dir: Path = REPO_ROOT / "eval" / "demo"
     web_dir: Path = REPO_ROOT / "web" / "dist"
@@ -259,6 +290,8 @@ def startup_problems(s: Settings) -> list[str]:
             out.append("DATA_CLASS=customer requires a model entry without provider-side retention")
     if s.data_class is DataClass.CUSTOMER and s.data_mode is DataMode.SAMPLE:
         out.append("DATA_MODE=sample shows synthetic data only; it cannot run with DATA_CLASS=customer")
+    if s.data_mode is DataMode.SCAN and s.database_url is None:
+        out.append("DATA_MODE=scan requires DATABASE_URL")
     return out
 
 
