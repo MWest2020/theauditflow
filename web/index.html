@@ -10,21 +10,27 @@
 <script type="module" src="/assets/app.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="banner" role="note" id="banner">
+<a class="skip" id="skip" href="#main">Skip to content</a>
+<div class="banner" role="note" aria-label="Data notice" id="banner">
   <strong>Sample data · Voorbeelddata.</strong>
   <span>Made-up documents of a fictional company and fixed example answers. No AI call, no real documents. Do not upload customer documents.</span>
 </div>
 <header class="top">
-  <div class="brand"><span class="mark" aria-hidden="true"></span><span class="name">{{DISPLAY_NAME}}</span></div>
-  <div class="top-actions" id="top-actions"></div>
+  <div class="top-in">
+    <a class="brand" href="#/dashboard"><span class="mark" aria-hidden="true"></span><span class="name">{{DISPLAY_NAME}}</span></a>
+    <nav class="nav" id="nav" aria-label="Primary"></nav>
+    <nav class="view-switch" id="view-switch" aria-label="View"></nav>
+    <div class="top-actions" id="top-actions"></div>
+  </div>
+  <nav class="subnav" id="subnav" aria-label="Analysis" hidden></nav>
 </header>
 <main id="main" tabindex="-1">
   <p class="loading" id="loading">Loading…</p>
 </main>
+<p class="vh" id="live" role="status" aria-live="polite"></p>
 <footer class="foot">
-  <p>Read-only: this tool cannot change your documents. Quotes are checked by code against the source text; the auditor decides.</p>
-  <p>No text of the standard is shown here. Use your own licensed copy next to this tool.</p>
+  <p>Read-only: this tool cannot change your documents. They stay in Nextcloud and Google Drive. Quotes are checked by code against the source text; the auditor decides.</p>
+  <p>No text of the standards is shown or used; clause numbers and our own questions only. Scope is a subset.</p>
 </footer>
 </body>
 </html>

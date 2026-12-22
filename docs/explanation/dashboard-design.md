@@ -13,7 +13,8 @@ the design needs something from the API that is not planned yet, section 10 list
 The product name is provisional. Every place that shows it reads `display_name` from the payload or
 the `{{DISPLAY_NAME}}` placeholder in `index.html`; this page calls it "the tool".
 
-All numbers in the wireframes are illustrative. The screen shows what the API sends.
+All numbers in the wireframes are illustrative. The screen shows what the API sends. The wireframes
+in section 4 are the first draft; where the built screens differ, section 11 says how and why.
 
 ## 1. Information architecture
 
@@ -43,7 +44,8 @@ Top to bottom, always in this order:
 
 ### Route table
 
-Hash routes. The path selects the view, the query selects filters and the view preference. Keys are
+Hash routes. The path selects the view, the query selects filters and the view (`view=auditor` or
+`view=director`, always present, left out of the examples below). Keys are
 URL-encoded (`iso27001-2022:A.5.18` becomes `iso27001-2022%3AA.5.18`).
 
 | Route | View id (tile `target.view`) | Shows |
@@ -55,11 +57,10 @@ URL-encoded (`iso27001-2022:A.5.18` becomes `iso27001-2022%3AA.5.18`).
 | `#/analysis/landscape?list=documents&status=unreadable&source=nextcloud` | `landscape.documents` | Document table: name, source, status with reason, modified, author. `status` and `source` are optional exact-value filters |
 | `#/analysis/landscape?list=duplicates` | `landscape.duplicates` | Duplicate and version groups with the primary marked and the differences |
 | `#/analysis/landscape?list=sources` | `landscape.sources` | Sources with check result, read-only check, seen / read / skipped and skip reasons |
-| `#/analysis/triage?list=requirements&standard=iso27001-2022&state=major&priority=high&decided=false` | `triage.requirements` | Requirement table in API order (highest priority first). All four filters optional. Default list |
+| `#/analysis/triage?list=requirements&standard=iso27001-2022&state=major&priority=high&decided=false&q=backup` | `triage.requirements` | Requirement table in API order (highest priority first). All filters optional; `q` is the text box above the table (substring of clause, label or standard). Default list |
 | `#/analysis/triage?list=contradictions&standard=iso27001-2022` | `triage.contradictions` | Contradiction cards, each with both quotes side by side |
 | `#/analysis/interviews?list=actions&type=interview&standard=…&priority=high` | `interviews.actions` | Action table, one per open gap: priority with reason, type, text, source link, role, status. Default list |
 | `#/analysis/interviews?list=questions&role=it` | `interviews.questions` | Interview questions grouped by role; `role` narrows to one role |
-| `#/analysis/interviews?list=decisions` | `interviews.decisions` | Requirements awaiting a decision (links to the requirement) |
 | `#/requirement/<key>` | `requirement` | One requirement: state, decision, our question, rationale, quotes with document and anchor, linked contradictions, actions, questions, other requirements citing the same documents |
 | `#/document/<id>` | `document` | One document: name, source, path, modified, author, status; the quotes taken from it by anchor; requirements, contradictions and topics citing it; duplicate group |
 | `#/contradiction/<id>` | `contradiction` | Both quotes, explanation, topic, affected requirements (all standards), linked action |
@@ -80,14 +81,15 @@ with the table above. The expected mapping:
 
 | Tile | Leads to |
 | --- | --- |
-| Readiness | `#/report` |
+| Requirements ready | `#/report` |
 | Coverage, one tile per standard | `#/analysis/triage?list=requirements&standard=<pack>` |
 | Major gaps | `#/analysis/triage?list=requirements&state=major` |
 | Minor gaps | `#/analysis/triage?list=requirements&state=minor` |
 | Unclear: ask | `#/analysis/triage?list=requirements&state=unclear_interview` |
 | Open contradictions | `#/analysis/triage?list=contradictions` |
-| Interviews open | `#/analysis/interviews?list=questions` |
-| Awaiting decision | `#/analysis/interviews?list=decisions` |
+| Interviews to hold | `#/analysis/interviews?list=questions` |
+| Awaiting a decision | `#/analysis/triage?list=requirements&decided=false` |
+| Open actions | `#/analysis/interviews?list=actions` |
 | Documents | `#/analysis/landscape?list=documents` |
 | Each top blocker | The record it is about: `#/requirement/<key>`, `#/contradiction/<id>` or `#/document/<id>` |
 | Sources line | `#/analysis/landscape?list=sources` |
@@ -119,12 +121,12 @@ Counted from the loaded dashboard.
 | # | Action | Path | Clicks |
 | --- | --- | --- | --- |
 | 1 | Start a scan | `Start scan` button in the dashboard header (before the first scan it is the primary button of the empty state) | 1 |
-| 2 | See a topic's statement with its quote | `Analysis` (director view lands on Landscape; auditor view: `Landscape` in the sub-navigation is the second click) → topic row → topic record, quotes open | 2 or 3 |
+| 2 | See a topic's statement with its quote | `Analysis` → `Landscape` in the sub-navigation (the director view lands there directly) → topic title → topic record, quotes open | 3 (director 2) |
 | 3 | See a requirement's quote with document and anchor | Any gap or coverage tile → requirement row → record shows quotes, document name and anchor without expanding anything | 2 |
-| 4 | Record a decision | `Awaiting decision` tile → requirement row → one of the state buttons in the decision block (each is a submit button; the proposed state is marked "Proposed") | 3 |
+| 4 | Record a decision | `Awaiting a decision` tile → requirement → `Save decision` (the proposed state is preselected in the radio group, so saving confirms the proposal). Choosing another state first is one more click; that is deliberate: a decision is never recorded by a single stray click | 3 |
 | 5 | See a contradiction's two quotes | `Open contradictions` tile; each card in the list shows both quotes | 1 |
-| 6 | Change an action | `All actions` link in the heading of the dashboard's "Open work" section → `Edit` on the action row (the row becomes an inline form, focus in the text field) → `Save`. Marking it `Done` or `Drop` is the second click | 3 (2 for status) |
-| 7 | See the questions for one role | `Interviews open` tile → role chip | 2 |
+| 6 | Change an action | `Open actions` tile (or `All actions`) → `Edit` on the action row (the row becomes an inline form, focus in the text field) → `Save`. `Done` or `Drop` is the second click | 3 (2 for status) |
+| 7 | See the questions for one role | `Interviews to hold` tile → role chip | 2 |
 | 8 | Download the export | `Export to Excel` in the top bar | 1 |
 
 Decision and action controls are rendered only when the API offers the write operation (section 10).
@@ -139,24 +141,23 @@ both views can reach everything.
 
 - A two-option control in the top bar: `Auditor | Director`. It is a pair of links with
   `aria-current="true"` on the active one, not a form control.
-- The preference is the query parameter `view=director`. Auditor is the default and is left out of
-  the URL. The link builder carries the parameter into every internal link, so a shared URL opens in
-  the same view.
-- The last choice is kept in `localStorage` (`view`). When a URL has no `view` and the stored value is
-  `director`, the router adds the parameter with a history replace. If storage is unavailable the
-  URL alone decides.
+- The view is the query parameter `view=auditor` or `view=director`, and it is always in the URL:
+  the link builder writes it into every internal link, so a shared link opens in the same view.
+- The last choice made with the switch is kept in `localStorage` (`view`) and is read only on a bare
+  entry (`#/` or no hash). A URL with a path but no `view` is the auditor view; the router adds the
+  parameter with a history replace.
 - Switching keeps the current route and filters.
 
 ### What differs
 
 | Place | Auditor | Director |
 | --- | --- | --- |
-| Dashboard order | 1 Open work tiles (awaiting decision, major, minor, ask, contradictions, interviews, documents). 2 Top blockers. 3 Readiness and coverage as a compact row. 4 Sources and scan | 1 Readiness. 2 Coverage per standard. 3 Top blockers. 4 Open work tiles. 5 Sources and scan |
-| Tile labels and sub-lines | Working terms: "Major gaps", "Unclear: ask", "Awaiting decision" | Plain language from a second label set: "Serious gaps", "Needs a conversation", "Waiting for the auditor" |
-| Readiness tile | Compact: value and meter | Large: value, meter, the formula in words, the components as a list |
-| Top blockers | Title, reason, clause and standard tag | Title and reason only; clause numbers move to the sub-line |
+| Dashboard order | 1 Open work tiles. 2 Top blockers with the sources beside them. 3 Readiness and coverage | 1 Readiness and coverage. 2 Top blockers with the sources beside them. 3 Open work tiles |
+| Tile labels and sub-lines | The API's labels | The same labels: one vocabulary for both roles |
+| Readiness tile | "n of m ready", the verdict, "n of m confirmed by the auditor", the score meter, the explanation | The same, with a larger value and the components as a list |
+| Top blockers | Title, detail, state badge, priority | Title, detail, state badge |
 | `#/analysis` lands on | Triage | Landscape |
-| Triage table | Clause column first | Requirement label first; clause in the sub-line |
+| Triage table | Clause before the label | Label first; clause in the sub-line |
 | Report | Same content and order for both | Same |
 
 Records (requirement, document, contradiction, topic) are identical in both views: evidence does not
@@ -269,21 +270,21 @@ rule and its caption). Clause numbers use the same font with tabular numerals, n
 | M | 640 to 1099 px | 768 | 6 | 12 px | 24 px |
 | L | 1100 px and up | 1280 | 12 | 16 px | 24 px, content max 1232 px, centred |
 
-Dashboard spans (auditor order shown; director order moves the blocks, spans stay):
+Dashboard spans (the director order moves the blocks, spans stay):
 
 | Block | L | M | S |
 | --- | --- | --- | --- |
-| Open-work tiles | six count tiles span 2 each in one row; the Documents tile spans 4 beside the blockers | span 2 each (3 per row) | span 1 each (2 per row) |
-| Top blockers | span 8 | span 6 | span 2 |
-| Readiness | span 4 (director: span 4, taller) | span 6 | span 2 |
-| Coverage per standard | span 4 each | span 3 each | span 2 each |
-| Sources and scan | span 12, one line | span 6 | span 2 |
+| Open-work tiles (eight, in API order) | 4 per row | 2 per row | 1 per row |
+| Blocker list | span 8 | full width | full width |
+| Sources | span 4, beside the blockers | full width | full width |
+| Requirements ready | one third | full width | full width |
+| Coverage per standard | one third each | half each | full width |
 
 With three or more standards the coverage tiles wrap, 3 per row at L, 2 at M, 1 at S. Nothing scrolls
 horizontally at any width from 390 px.
 
-The top bar is one row of 48 px at L and M. At S the primary navigation and the view switch move
-into a `Menu` disclosure (`details` / `summary`); `Export` and `Sign out` move into the same menu.
+The top bar is one row of 48 px at L and M. At S it wraps to three short rows (brand with `Export`
+and `Sign out`; the primary navigation; the view switch); nothing is hidden behind a menu.
 The sub-navigation is a single wrapping row of links at every width.
 
 ### Tile anatomy
@@ -328,9 +329,11 @@ them. No chart library, no canvas.
   Real `table` at every width. At S the low-value columns are hidden and their content moves into the
   first cell's sub-line (standard, basis); at most three columns remain.
 - Cards for things with a prose body: contradictions, topics, blockers, quotes, statements.
-- A table row's first-column link is stretched over the row (`a::after { position: absolute;
-  inset: 0 }`); a row has exactly one link and no buttons, except the action table, where the row
-  is not a link and `Edit`, `Done`, `Drop` are buttons in the last cell.
+- A table row has exactly one link: the name in its first cell (clause and label, or the document
+  name). The link is not stretched over the row, so the text of a row stays selectable. The action
+  table has no row link; `Edit`, `Done`, `Drop` are buttons in the last cell.
+- The requirement and document tables have a plain text box above them that hides rows not
+  containing the typed text. It never reorders.
 - Filter chips above a table are links (`aria-current="true"` when active) with the count the API
   gives for that value; a chip without an API count shows no number. The screen does not count rows.
 - Standard is shown as a neutral outlined tag with the short name (`9001`, `27001`), never a hue.
@@ -706,12 +709,16 @@ Only `#/report` is designed for paper; printing any other view prints that view 
   strip is replaced by the counts table.
 - Every quote prints with document name, source, path and anchor. Links print as text; no URLs are
   appended.
-- Footer on every page: two lines. Line one is the data notice ("Sample data: …" when
-  `data_origin` is `sample`). Line two is "No text of the standard; subset only, not a full
-  assessment." plus the workspace name and scan date. Mechanism: the report body sits in a
-  `table role="presentation"` whose `tfoot` holds the footer; browsers repeat `tfoot` on every
-  printed page. On screen the same `tfoot` shows once at the end. The sample-data banner itself
-  also prints at the top of page one.
+- Header on every page: workspace, standards, scan date, and "Prepared for review; not a
+  certification decision". Footer on every page: the data notice ("Sample data · …" when
+  `data_origin` is `sample`) and "No text of the standards is shown or used; clause numbers and our
+  own questions only. Scope is a subset, not a full assessment." The page number comes from an
+  `@page` margin box (`counter(page)`), which browsers without margin boxes skip.
+- Mechanism: the report body sits in a `table role="presentation"`; its `thead` and `tfoot` hold
+  the header and footer, which browsers repeat on every printed page while keeping the text clear
+  of them. Fixed-position blocks were tried first, as the simpler option: they repeat too, but
+  they print on top of the text, and with negative offsets they land on the neighbouring page.
+  On screen `thead` and `tfoot` are hidden (the banner and the page footer say the same).
 - Check: a browser test prints the report to PDF and asserts that each page's text contains both
   footer lines and that each standard's heading is the first heading on its page.
 
@@ -803,20 +810,19 @@ Mapping to the constraints of `web/`.
     `href(viewId, params)` (the only place that builds internal URLs; it carries `view`), listens to
     `hashchange`, keeps a scroll and focus-key map per history entry, replaces history for redirects
     and filter changes.
-  - `icons.ts`: path data for the state, priority, contradiction, document, interview and decision
-    glyphs (16 px grid, 1.5 px stroke, `currentColor`).
-  - `views/dashboard.ts`, `views/landscape.ts`, `views/triage.ts`, `views/interviews.ts`,
-    `views/requirement.ts`, `views/document.ts`, `views/contradiction.ts`, `views/topic.ts`,
-    `views/report.ts`, and `components.ts` (tile, badge, quote, table, chips, breadcrumb, strip,
-    meter, status card).
+  - Icons live in `dom.ts`: path data for the state, priority, contradiction, document, interview
+    and decision glyphs (16 px grid, 1.5 px stroke, `currentColor`).
+  - `view-dashboard.ts`, `view-analysis.ts` (landscape, triage, interviews and gaps),
+    `view-records.ts` (requirement, document, contradiction, topic), `view-report.ts`, and
+    `components.ts` (badge, quote, tables, chips, breadcrumb, text filter, awaiting navigation).
+    All files sit directly in `web/src`, because `check-calls.mjs` scans that folder only.
   - `main.ts`: session handling as now, the frame, and the route-to-view switch.
 - A view is a function `(overview, params) => HTMLElement`. The router calls
   `main.replaceChildren(view)`; there is no diffing. Lists at demo size render in well under a frame.
 - Lookups: build `Map`s once per payload (requirements by key, documents by id, contradictions by
   id, topics by key, standards by pack id). These are lookups, not derivations.
-- Tiles: render from `dashboard.tiles` by `id`; the layout order per view is a constant array of
-  ids in `views/dashboard.ts`; ids the screen does not know are appended in API order with the
-  API's label, so a new tile never disappears.
+- Tiles: render from `dashboard.tiles` in API order with the API's labels; `readiness` and
+  `coverage:<pack>` go to their own block. A tile id the screen does not know still shows.
 - Strings: everything visible goes in `web/src/strings.ts`. New groups: `nav`, `views` (title and
   intro per view id), `tiles` (per tile id: `auditor` and `director` label, sub-line templates as
   functions taking API values), `targets` (the "Open …" names), `filters`, `empty`, `report`,
@@ -855,3 +861,34 @@ Mapping to the constraints of `web/`.
 11. Readiness: `score`, `formula` (words) and `components[]` (`label`, `value`), with no band or
     colour.
 12. The awaiting-decision list as requirement keys, and `quote.lang` if documents are not all Dutch.
+
+Status on 2026-12-22: items 1 to 8, 11 and 12 are in the API, and so are the decision and action
+writes of item 10. Still open: starting a scan from the screen (item 10), a nullable `scan` and
+`dashboard` for the state before the first scan, and `checked_at` with a reason per source (item 9).
+
+## 11. As built
+
+What the screens in `web/` do differently from the first draft above, after an independent review.
+
+- One vocabulary for both roles. The director view changes order and emphasis only.
+- The readiness tile leads with "n of m requirements ready" and the verdict, takes the major tone
+  while a major gap is open, and states how many requirements the auditor has confirmed. The 0 to
+  100 score stays as the meter with its number written beside it; it never stands alone.
+- Open-work tiles are four per row at 1280, two per row at 768 and one per row at 390, so no label
+  wraps inside a word.
+- A decision is a radio group with a note and an explicit `Save decision` button; `Back to the
+  proposal` undoes it. Contradictions get the same form (confirmed, dismissed, open). After a save
+  the focus returns to the button that was used and the result is announced in the live region.
+- Requirement and contradiction records carry `Previous` and `Next awaiting decision` links, in
+  the order of the API's awaiting list.
+- "Awaiting a decision" is a filter on the triage table, not a third list under Interviews and
+  gaps, which holds actions and interview questions.
+- Quotes show document, source, path and anchor. On the document record itself they show the
+  anchor only, because source, path and text hash are in the details beside them, with the line
+  "Evidence is the source document. Open it at <path> and check the quote."
+- Documents that were not changed in the year before the scan carry a quiet "Review due" tag.
+- At narrow widths a record shows state and evidence first and the decision form after it.
+- The report's state table has one column per standard and one row per state, so it fits 390 px.
+- Not built, because the API does not offer it yet: the start-scan button, the state before the
+  first scan, polling during a scan, and the unreachable-source reason.
+
