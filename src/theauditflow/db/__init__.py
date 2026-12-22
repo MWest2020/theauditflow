@@ -119,7 +119,7 @@ def migrate(db: Database, app_role: str | None = None) -> list[str]:
     `app_role`: run as a separate migration role that owns the schema, and leave the application role
     with row access only (select, insert, update, delete). A role that does not own a table cannot
     disable or un-force its row-level security, drop its policy or change its triggers. Objects the
-    application role still owns (a deployment from before the split) are reassigned to the migration
+    application role still owns (a deployment from before the split) move to the migration
     role first; that needs the migration role to be a member of the application role."""
     applied: list[str] = []
     with db.connect() as conn:
@@ -152,18 +152,32 @@ def _hand_over(conn: psycopg.Connection[Row], app_role: str) -> None:
     if me is None or me["u"] == app_role:
         raise ValueError("the migration role must differ from the application role")
     role = sql.Identifier(app_role)
-    owned = conn.execute(
-        "select (select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace "
-        "        where n.nspname = 'public' and c.relowner = r.oid) "
-        "     + (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace "
-        "        where n.nspname = 'public' and p.proowner = r.oid) as n "
-        "from pg_roles r where r.rolname = %s",
-        [app_role],
-    ).fetchone()
-    if owned is None:
+    # Objects in the public schema the application role still owns move to the migration role, one by
+    # one (not REASSIGN OWNED, which would also try to move the database itself). Sequences owned by a
+    # column, policies and triggers follow their table.
+    if conn.execute("select 1 from pg_roles where rolname = %s", [app_role]).fetchone() is None:
         raise ValueError(f"no database role {app_role!r}")
-    if owned["n"]:
-        conn.execute(sql.SQL("reassign owned by {} to current_user").format(role))
+    tables = conn.execute(
+        "select c.relname, c.relkind from pg_class c join pg_namespace n on n.oid = c.relnamespace "
+        "where n.nspname = 'public' and c.relkind in ('r', 'p', 'v', 'm', 'S') "
+        "and pg_get_userbyid(c.relowner) = %s "
+        "and not exists (select 1 from pg_depend d where d.objid = c.oid and d.deptype in ('a', 'i'))",
+        [app_role],
+    ).fetchall()
+    kinds = {"r": "table", "p": "table", "v": "view", "m": "materialized view", "S": "sequence"}
+    for t in tables:
+        conn.execute(
+            sql.SQL("alter {} {} owner to current_user").format(
+                sql.SQL(kinds[t["relkind"]]), sql.Identifier("public", t["relname"])
+            )
+        )
+    funcs = conn.execute(
+        "select p.oid::regprocedure::text as sig from pg_proc p join pg_namespace n on n.oid = p.pronamespace "
+        "where n.nspname = 'public' and pg_get_userbyid(p.proowner) = %s",
+        [app_role],
+    ).fetchall()
+    for f in funcs:
+        conn.execute(sql.SQL("alter function {} owner to current_user").format(sql.SQL(f["sig"])))
     for stmt in (
         "grant usage on schema public to {}",
         "grant select, insert, update, delete on all tables in schema public to {}",
@@ -172,6 +186,15 @@ def _hand_over(conn: psycopg.Connection[Row], app_role: str) -> None:
         "alter default privileges in schema public grant usage, select, update on sequences to {}",
     ):
         conn.execute(sql.SQL(stmt).format(role))
+
+
+def database_owned_by(db: Database, role: str) -> bool:
+    """Whether the current database belongs to `role` (then that role can still create objects)."""
+    with db.connect() as conn:
+        row = conn.execute(
+            "select pg_get_userbyid(datdba) = %s as own from pg_database where datname = current_database()", [role]
+        ).fetchone()
+    return bool(row and row["own"])
 
 
 def app_role_of(url: str) -> str | None:

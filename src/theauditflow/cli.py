@@ -102,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
 def _migrate() -> int:
     from theauditflow.config import get_settings
     from theauditflow.connectors import configured_sources
-    from theauditflow.db import Database, app_role_of, migrate
+    from theauditflow.db import Database, app_role_of, database_owned_by, migrate
     from theauditflow.store import seed
 
     settings = get_settings()
@@ -120,6 +120,8 @@ def _migrate() -> int:
     applied = migrate(db, app_role)
     seed(db, settings, configured_sources(settings))
     owner = f"; row access granted to {app_role}" if app_role else ""
+    if app_role and database_owned_by(db, app_role):
+        print(f"migrate: warning: the database still belongs to {app_role}; make the migration role its owner")
     print(f"migrate: applied {len(applied)} migration(s){': ' + ', '.join(applied) if applied else ''}; seeded{owner}")
     return 0
 
