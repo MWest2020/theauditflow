@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import html
 import socket
+import uuid
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request, Response
@@ -13,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 
 from theauditflow.api import schemas as s
 from theauditflow.api.auth import (
+    DEMO_WORKSPACE_ID,
     SESSION_COOKIE,
     CurrentPrincipal,
     check_password,
@@ -20,11 +23,15 @@ from theauditflow.api.auth import (
     throttle,
 )
 from theauditflow.api.errors import ApiError, handle_api_error
-from theauditflow.config import AuthMode, Settings, get_settings
+from theauditflow.config import AuthMode, DataMode, LlmProviderKind, Settings, get_settings
+from theauditflow.connectors import configured_sources
+from theauditflow.db import Database
 from theauditflow.decisions import DecisionLog
 from theauditflow.export.xlsx import build_xlsx
 from theauditflow.packs.loader import load_packs
 from theauditflow.sample.overview import build_overview
+from theauditflow.scan_overview import scan_overview
+from theauditflow.store import ActiveScan, DbDecisionLog, latest_scan, scan_status, seed, start_scan
 
 PROBLEM = {
     "model": s.Problem,
@@ -53,20 +60,52 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def export_url(audit_id: str) -> str:
         return f"/v1/audits/{audit_id}/export.xlsx"
 
-    # Sample mode: answers are fixed. The overview is built (and its quotes verified) at start, and again
-    # after each decision or action change, which go to an append-only log kept in memory.
-    log = DecisionLog()
-    caps = s.Capabilities(record_decisions=True, change_actions=True, start_scan=False, decisions_kept="memory")
+    # Sample mode: fixed answers. Scan mode: the latest finished scan in PostgreSQL. Either way decisions and
+    # action changes go to an append-only log: PostgreSQL when DATABASE_URL is set, else process memory.
+    # The overview is rebuilt (and its quotes verified again) when a scan finishes or a decision is added.
+    db = Database(settings.database_url.get_secret_value()) if settings.database_url is not None else None
+    scanning = settings.data_mode is DataMode.SCAN and db is not None
+    log: DecisionLog = DbDecisionLog(db, uuid.UUID(DEMO_WORKSPACE_ID)) if db is not None else DecisionLog()
+    provider_label = "fake" if settings.llm_provider is LlmProviderKind.FAKE else str(settings.llm_provider)
+    caps = s.Capabilities(
+        record_decisions=True,
+        change_actions=True,
+        start_scan=scanning,
+        decisions_kept="database" if db is not None else "memory",
+        scan_provider=provider_label if scanning else "",
+    )
     sign_out = "/oauth2/sign_out" if settings.auth_mode is AuthMode.FORWARDED_USER else None
+    sources = configured_sources(settings) if scanning else []
+
+    seeded: list[bool] = []
 
     def rebuild() -> s.Overview:
-        o = build_overview(settings.sample_dir, packs, settings.display_name, "", log, caps)
+        if db is not None and not seeded:  # the workspace and audit rows exist before anything reads them
+            seed(db, settings, sources)
+            seeded.append(True)
+        current_log = log.load() if isinstance(log, DbDecisionLog) else log
+        if scanning and db is not None:
+            o = scan_overview(db, packs, settings.display_name, "", current_log, caps, provider_label)
+        else:
+            o = build_overview(settings.sample_dir, packs, settings.display_name, "", current_log, caps)
         return o.model_copy(update={"links": s.Links(export_xlsx=export_url(o.audit_id), sign_out=sign_out)})
 
-    state = {"overview": rebuild()}
+    def version() -> tuple[Any, ...]:
+        if db is None:
+            return (len(log.rows),)
+        scan = latest_scan(db) if scanning else None
+        return (scan["id"] if scan else None, log.version() if isinstance(log, DbDecisionLog) else 0)
+
+    state: dict[str, Any] = {"overview": None, "version": None}
+    if db is None:
+        state["overview"], state["version"] = rebuild(), version()
 
     def current() -> s.Overview:
-        return state["overview"]
+        v = version()
+        if state["overview"] is None or v != state["version"]:
+            state["overview"], state["version"] = rebuild(), v
+        overview: s.Overview = state["overview"]
+        return overview
 
     def check_audit(audit_id: str) -> None:
         if audit_id != current().audit_id:
@@ -103,6 +142,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def readyz() -> dict[str, str]:
         if settings.database_url is not None and not _reachable(settings.database_url.get_secret_value()):
             raise ApiError(503, "database_unreachable", "The database cannot be reached.")
+        if db is not None and not db.ping():
+            raise ApiError(503, "database_unreachable", "The database does not answer.")
         return {"status": "ready"}
 
     @app.post(
@@ -164,7 +205,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if body.state is None and not body.note.strip():
             raise ApiError(422, "empty_decision", "Give a state, a note, or both.")
         log.add("requirement", key, "state", body.state, body.note.strip(), who.actor)
-        state["overview"] = rebuild()
         return next(r for r in current().triage.requirements if r.key == key)
 
     @app.post(
@@ -183,7 +223,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if body.status is None and not body.note.strip():
             raise ApiError(422, "empty_decision", "Give a status, a note, or both.")
         log.add("contradiction", contradiction_id, "status", body.status, body.note.strip(), who.actor)
-        state["overview"] = rebuild()
         return next(c for c in current().contradictions if c.id == contradiction_id)
 
     @app.post(
@@ -202,7 +241,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             log.add("action", action_id, "text", body.text.strip(), body.note.strip(), who.actor)
         if body.status is not None:
             log.add("action", action_id, "status", body.status, body.note.strip(), who.actor)
-        state["overview"] = rebuild()
         return next(a for a in current().preparation.actions if a.id == action_id)
 
     @app.get(
@@ -219,6 +257,88 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             build_xlsx(o),
             media_type=XLSX,
             headers={"Content-Disposition": f'attachment; filename="{prefix}audit-preparation.xlsx"'},
+        )
+
+    @app.post(
+        "/v1/scans",
+        tags=["scans"],
+        status_code=202,
+        response_model=s.ScanStarted,
+        responses={401: PROBLEM, 409: PROBLEM},
+    )
+    def post_scan(who: CurrentPrincipal) -> s.ScanStarted:
+        if not scanning or db is None:
+            raise ApiError(409, "scans_off", "This instance shows fixed sample answers; it does not scan.")
+        audit = seed(db, settings, sources)
+        try:
+            scan_id = start_scan(db, settings, audit, sources, who.actor, provider_label)
+        except ActiveScan as exc:
+            raise ApiError(409, "scan_active", f"Scan {exc.scan_id} is still running.") from None
+        return s.ScanStarted(id=str(scan_id), state="queued")
+
+    @app.get("/v1/scans/latest", tags=["scans"], response_model=s.ScanStatus, responses={401: PROBLEM, 404: PROBLEM})
+    def get_latest_scan(_: CurrentPrincipal) -> s.ScanStatus:
+        row = latest_scan(db, finished_only=False) if scanning and db is not None else None
+        if row is None:
+            raise ApiError(404, "scan_not_found", "No scan has run yet.")
+        return _scan_status(row["id"])
+
+    @app.get("/v1/scans/{scan_id}", tags=["scans"], response_model=s.ScanStatus, responses={401: PROBLEM, 404: PROBLEM})
+    def get_scan(scan_id: str, _: CurrentPrincipal) -> s.ScanStatus:
+        try:
+            sid = uuid.UUID(scan_id)
+        except ValueError:
+            raise ApiError(404, "scan_not_found", "No such scan.") from None
+        return _scan_status(sid)
+
+    def _scan_status(sid: uuid.UUID) -> s.ScanStatus:
+        got = scan_status(db, sid) if scanning and db is not None else None
+        if got is None:
+            raise ApiError(404, "scan_not_found", "No such scan.")
+        scan, usage = got["scan"], got["usage"]
+        order = ["extract", "dedup", "claims", "landscape", "contradictions", "triage", "prepare"]
+        prog = scan["progress"] or {}
+        return s.ScanStatus(
+            id=str(scan["id"]),
+            state=scan["state"],
+            step=scan["step"],
+            reason=scan["reason"],
+            started_at=scan["started_at"].strftime("%Y-%m-%dT%H:%M:%SZ"),
+            finished_at=scan["finished_at"].strftime("%Y-%m-%dT%H:%M:%SZ") if scan["finished_at"] else None,
+            started_by=scan["started_by"],
+            provider=scan["provider"],
+            steps=[s.ScanStep(step=k, done=prog[k]["done"], total=prog[k]["total"]) for k in order if k in prog],
+            sources=[
+                s.ScanSourceStatus(
+                    id=r["source_id"],
+                    kind=r["kind"],
+                    label=r["label"],
+                    state=r["state"],
+                    check_ok=r["check_ok"],
+                    stop_code=r["stop_code"],
+                )
+                for r in got["sources"]
+            ],
+            documents=[
+                s.ScanDocumentStatus(
+                    id=r["document_id"],
+                    source_id=r["source_id"],
+                    path="/" + r["path"],
+                    name=r["name"],
+                    status=r["status"],
+                    skip_reason=r["skip_reason"],
+                    detail=r["detail"],
+                    primary=r["is_primary"],
+                )
+                for r in got["documents"]
+            ],
+            llm_calls=int(usage["calls"]),
+            cached_calls=int(usage["cached"]),
+            input_tokens=int(usage["tin"]),
+            output_tokens=int(usage["tout"]),
+            failed_calls=int(usage["failed"]),
+            token_budget=int(scan["token_budget"]),
+            model_ids={r["role"]: r["model_id"] for r in got["models"]},
         )
 
     _mount_web(app, settings)

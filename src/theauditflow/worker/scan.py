@@ -1,0 +1,639 @@
+"""The two kinds of scan job (design: scan pipeline).
+
+- `source`: one per configured source: check, list, fetch into memory, hash, extract, store passages,
+  drop the bytes. Same bytes and extractor version as before: the stored version is reused.
+- `analyse`: one per scan, once every source job has ended: dedup, claims, landscape, contradictions,
+  triage, prepare; then the scan is closed as succeeded, partial or failed.
+
+Both are idempotent: a retried job redoes its work from stored versions and cached model answers.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import threading
+import uuid
+from collections.abc import Sequence
+from typing import Any
+
+from theauditflow.analysis import pipeline as pl
+from theauditflow.analysis.dedup import DocText, find_groups, text_sha256
+from theauditflow.analysis.states import Basis, State
+from theauditflow.config import Settings
+from theauditflow.connectors import ConfiguredSource
+from theauditflow.connectors.base import FetchFailed, SkipReason, SourceStopped
+from theauditflow.db import Database, Tx, jsonb
+from theauditflow.extract import EXTRACTOR_VERSION, addresses_model, extract_isolated, kind_of
+from theauditflow.llm.port import LlmError, LlmFailure, LlmProvider, LlmRequest
+from theauditflow.packs.loader import Pack
+from theauditflow.prompts import Prompt, versions
+from theauditflow.store import DEMO_WORKSPACE, get_audit, progress, set_scan
+
+WS = DEMO_WORKSPACE
+
+
+def document_id(source_id: str, native_id: str) -> str:
+    return "d" + hashlib.sha256(f"{source_id}\x00{native_id}".encode()).hexdigest()[:10]
+
+
+# --- source job -----------------------------------------------------------------------------------
+
+
+def run_source(db: Database, scan_id: uuid.UUID, src: ConfiguredSource) -> None:
+    with db.tx(WS) as tx:
+        set_scan(tx, scan_id, state="running", step="sync")
+        tx.execute(
+            "update scan_source set state = 'running' where workspace_id = %(ws)s and scan_id = %(s)s "
+            "and source_id = %(src)s",
+            {"s": scan_id, "src": src.id},
+        )
+    check = src.connector.check()
+    stop: str | None = None if check.ok else str(check.error or "unreachable")
+    entries = []
+    if stop is None:
+        try:
+            entries = list(src.connector.list())
+        except SourceStopped as exc:
+            stop = str(exc.code)
+    with db.tx(WS) as tx:
+        tx.execute(
+            "update scan_source set check_ok = %(ok)s, can_write = %(cw)s, stop_code = %(stop)s, "
+            "warnings = %(w)s where workspace_id = %(ws)s and scan_id = %(s)s and source_id = %(src)s",
+            {
+                "ok": check.ok,
+                "cw": check.can_write,
+                "stop": stop,
+                "w": jsonb(list(check.warnings)),
+                "s": scan_id,
+                "src": src.id,
+            },
+        )
+        for e in entries:
+            did = document_id(src.id, e.native_id)
+            tx.execute(
+                "insert into document (workspace_id, id, source_id, native_id, path, name, media_type, size, "
+                "modified, author, revision) values (%(ws)s, %(id)s, %(src)s, %(nid)s, %(path)s, %(name)s, %(mt)s, "
+                "%(size)s, %(mod)s, %(author)s, %(rev)s) on conflict (workspace_id, id) do update set "
+                "path = excluded.path, name = excluded.name, media_type = excluded.media_type, size = excluded.size, "
+                "modified = excluded.modified, author = excluded.author, revision = excluded.revision",
+                {
+                    "id": did,
+                    "src": src.id,
+                    "nid": e.native_id,
+                    "path": e.path,
+                    "name": e.name,
+                    "mt": e.media_type,
+                    "size": e.size,
+                    "mod": e.modified,
+                    "author": e.author,
+                    "rev": e.revision,
+                },
+            )
+            # A type no extractor reads is not fetched at all.
+            skip = e.skip or (SkipReason.UNSUPPORTED_TYPE if kind_of(e.name, e.media_type) is None else None)
+            tx.execute(
+                "insert into scan_document (workspace_id, scan_id, document_id, status, skip_reason, detail) "
+                "values (%(ws)s, %(s)s, %(d)s, %(st)s, %(r)s, %(det)s) on conflict do nothing",
+                {
+                    "s": scan_id,
+                    "d": did,
+                    "st": "skipped" if skip else "queued",
+                    "r": skip,
+                    "det": e.media_type if skip is SkipReason.UNSUPPORTED_TYPE else None,
+                },
+            )
+    done = 0
+    for e in entries:
+        done += 1
+        if e.skip is not None or kind_of(e.name, e.media_type) is None:
+            continue
+        did = document_id(src.id, e.native_id)
+        _read_document(db, scan_id, src, e, did)
+        with db.tx(WS) as tx:
+            _bump_extract(tx, scan_id)
+    with db.tx(WS) as tx:
+        tx.execute(
+            "update scan_source set state = %(st)s where workspace_id = %(ws)s and scan_id = %(s)s "
+            "and source_id = %(src)s",
+            {"st": "failed" if stop else "done", "s": scan_id, "src": src.id},
+        )
+
+
+def _bump_extract(tx: Tx, scan_id: uuid.UUID) -> None:
+    row = tx.one(
+        "select count(*) filter (where status not in ('queued', 'reading')) as done, count(*) as total "
+        "from scan_document where workspace_id = %(ws)s and scan_id = %(s)s",
+        {"s": scan_id},
+    )
+    if row:
+        progress(tx, scan_id, "extract", int(row["done"]), int(row["total"]))
+
+
+def _read_document(db: Database, scan_id: uuid.UUID, src: ConfiguredSource, e: Any, did: str) -> None:
+    with db.tx(WS) as tx:
+        tx.execute(
+            "update scan_document set status = 'reading' where workspace_id = %(ws)s and scan_id = %(s)s "
+            "and document_id = %(d)s",
+            {"s": scan_id, "d": did},
+        )
+    try:
+        data = src.connector.fetch(e)
+    except FetchFailed as exc:
+        _doc_status(db, scan_id, did, None, "skipped", str(exc.reason), exc.detail[:300])
+        return
+    except SourceStopped as exc:
+        _doc_status(db, scan_id, did, None, "failed", str(SkipReason.FETCH_ERROR), str(exc)[:300])
+        return
+    digest = hashlib.sha256(data).hexdigest()
+    with db.tx(WS) as tx:
+        known = tx.one(
+            "select id, status, skip_reason, detail, properties from document_version where workspace_id = %(ws)s "
+            "and document_id = %(d)s and bytes_sha256 = %(h)s and extractor_version = %(v)s",
+            {"d": did, "h": digest, "v": EXTRACTOR_VERSION},
+        )
+        if known is not None:
+            _apply_properties(tx, did, known["properties"])
+    if known is not None:
+        del data
+        _doc_status(db, scan_id, did, known["id"], known["status"], known["skip_reason"], known["detail"] or "")
+        return
+    result = extract_isolated(e.name, e.media_type, data)
+    del data  # the bytes go no further than this function (ADR 0004)
+    version_id = uuid.uuid4()
+    text = "\n\n".join(p.text for p in result.passages)
+    with db.tx(WS) as tx:
+        tx.execute(
+            "insert into document_version (workspace_id, id, document_id, bytes_sha256, text_sha256, "
+            "extractor_version, status, skip_reason, detail, properties) values (%(ws)s, %(id)s, %(d)s, %(h)s, "
+            "%(th)s, %(v)s, %(st)s, %(r)s, %(det)s, %(props)s)",
+            {
+                "id": version_id,
+                "d": did,
+                "h": digest,
+                "th": text_sha256(text) if result.passages else None,
+                "v": EXTRACTOR_VERSION,
+                "st": result.status,
+                "r": result.skip_reason,
+                "det": result.detail,
+                "props": jsonb(result.properties),
+            },
+        )
+        tx.many(
+            "insert into passage (workspace_id, version_id, ordinal, anchor, label, text, addresses_model) "
+            "values (%(ws)s, %(v)s, %(o)s, %(a)s, %(l)s, %(t)s, %(am)s)",
+            [
+                {
+                    "v": version_id,
+                    "o": p.ordinal,
+                    "a": jsonb(p.anchor),
+                    "l": p.label,
+                    "t": p.text,
+                    "am": addresses_model(p.text),
+                }
+                for p in result.passages
+            ],
+        )
+        _apply_properties(tx, did, result.properties)
+    _doc_status(db, scan_id, did, version_id, result.status, result.skip_reason, result.detail)
+
+
+def _apply_properties(tx: Tx, did: str, props: dict[str, str]) -> None:
+    """The document's own properties: its author when the source gave none, and its modified date, because
+    the time of a copied or checked-out file says when it was copied, not when the document changed."""
+    if props:
+        tx.execute(
+            "update document set author = coalesce(nullif(author, ''), %(a)s), "
+            "modified = coalesce(%(m)s::date, modified) where workspace_id = %(ws)s and id = %(d)s",
+            {"a": props.get("author"), "m": props.get("modified"), "d": did},
+        )
+
+
+def _doc_status(
+    db: Database, scan_id: uuid.UUID, did: str, version: uuid.UUID | None, status: str, reason: str | None, detail: str
+) -> None:
+    with db.tx(WS) as tx:
+        tx.execute(
+            "update scan_document set status = %(st)s, skip_reason = %(r)s, detail = %(det)s, version_id = %(v)s "
+            "where workspace_id = %(ws)s and scan_id = %(s)s and document_id = %(d)s",
+            {"st": status, "r": reason, "det": detail or None, "v": version, "s": scan_id, "d": did},
+        )
+
+
+# --- model calls: cache, budget, retry, record ----------------------------------------------------
+
+
+class DbCaller:
+    def __init__(
+        self, db: Database, scan_id: uuid.UUID, provider: LlmProvider, settings: Settings, budget: int
+    ) -> None:
+        self.db, self.scan_id, self.provider, self.settings = db, scan_id, provider, settings
+        self.budget = budget
+        self.lock = threading.Lock()
+        with db.tx(WS) as tx:
+            row = tx.one(
+                "select coalesce(sum(input_tokens + output_tokens), 0) as used from llm_call "
+                "where workspace_id = %(ws)s and scan_id = %(s)s and not cached",
+                {"s": scan_id},
+            )
+        self.used = int(row["used"]) if row else 0
+
+    def _key(self, p: Prompt, content: str) -> str:
+        model = self.settings.model_for(str(p.role)) or ""
+        body = json.dumps([self.provider.name, model, p.version, p.system, p.schema, content], ensure_ascii=False)
+        return hashlib.sha256(body.encode("utf-8")).hexdigest()
+
+    def __call__(self, p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]:
+        key = self._key(p, content)
+        with self.db.tx(WS) as tx:
+            hit = tx.one(
+                "select parsed, model_id from llm_result where workspace_id = %(ws)s and request_sha256 = %(k)s",
+                {"k": key},
+            )
+            if hit is not None:
+                self._record(tx, p, hit["model_id"], 0, 0, "end_turn", "ok", cached=True)
+                parsed: dict[str, Any] = hit["parsed"]
+                return parsed
+        with self.lock:
+            if self.used + len(content) // 4 > self.budget:
+                raise pl.BudgetExhausted(f"{self.used} of {self.budget} tokens used")
+        req = LlmRequest(
+            role=p.role,
+            system=p.system,
+            user_content=content,
+            json_schema=p.schema,
+            prompt_version=p.version,
+            meta=meta,
+        )
+        last: LlmError | None = None
+        for _attempt in range(2):  # one retry for a cut-off or schema-failing answer
+            try:
+                res = self.provider.complete(req)
+            except LlmError as exc:
+                last = exc
+                with self.lock:
+                    self.used += exc.input_tokens + exc.output_tokens
+                with self.db.tx(WS) as tx:
+                    self._record(tx, p, "", exc.input_tokens, exc.output_tokens, str(exc.failure), str(exc.failure))
+                if exc.failure not in (LlmFailure.TRUNCATED, LlmFailure.SCHEMA, LlmFailure.TIMEOUT):
+                    raise
+                continue
+            with self.lock:
+                self.used += res.input_tokens + res.output_tokens
+            with self.db.tx(WS) as tx:
+                self._record(tx, p, res.model_id, res.input_tokens, res.output_tokens, res.stop_reason, "ok")
+                tx.execute(
+                    "insert into llm_result (workspace_id, request_sha256, role, prompt_version, provider, model_id, "
+                    "parsed, input_tokens, output_tokens) values (%(ws)s, %(k)s, %(r)s, %(pv)s, %(p)s, %(m)s, "
+                    "%(parsed)s, %(ti)s, %(to)s) on conflict do nothing",
+                    {
+                        "k": key,
+                        "r": str(p.role),
+                        "pv": p.version,
+                        "p": self.provider.name,
+                        "m": res.model_id,
+                        "parsed": jsonb(res.parsed),
+                        "ti": res.input_tokens,
+                        "to": res.output_tokens,
+                    },
+                )
+            return res.parsed
+        assert last is not None
+        raise last
+
+    def _record(
+        self, tx: Tx, p: Prompt, model: str, tin: int, tout: int, stop: str, outcome: str, cached: bool = False
+    ) -> None:
+        tx.execute(
+            "insert into llm_call (workspace_id, scan_id, role, provider, model_id, prompt_version, input_tokens, "
+            "output_tokens, stop_reason, outcome, cached) values (%(ws)s, %(s)s, %(r)s, %(p)s, %(m)s, %(pv)s, "
+            "%(ti)s, %(to)s, %(stop)s, %(o)s, %(c)s)",
+            {
+                "s": self.scan_id,
+                "r": str(p.role),
+                "p": self.provider.name,
+                "m": model or "-",
+                "pv": p.version,
+                "ti": tin,
+                "to": tout,
+                "stop": stop,
+                "o": outcome,
+                "c": cached,
+            },
+        )
+
+
+# --- analyse job ----------------------------------------------------------------------------------
+
+DERIVED = ("action_proposal", "proposal", "contradiction", "topic_statement", "claim", "duplicate_group")
+
+
+def scope_items(packs: dict[str, Pack], scope: dict[str, list[str]]) -> list[pl.ScopeItem]:
+    out = []
+    for pack_id, clauses in scope.items():
+        pack = packs[pack_id]
+        wanted = set(clauses)
+        for req in pack.requirements:
+            if req.clause in wanted:
+                out.append(pl.ScopeItem(f"{pack_id}:{req.clause}", pack_id, pack.short_name, req))
+    return out
+
+
+def run_analyse(
+    db: Database, scan_id: uuid.UUID, settings: Settings, provider: LlmProvider, packs: dict[str, Pack]
+) -> str:
+    """Returns the final state: succeeded, partial or failed."""
+    with db.tx(WS) as tx:
+        audit = get_audit(tx)
+        scan = tx.one("select * from scan where workspace_id = %(ws)s and id = %(s)s", {"s": scan_id})
+        for table in DERIVED:  # a retried job starts the analysis again; cached answers make that cheap
+            tx.execute(f"delete from {table} where workspace_id = %(ws)s and scan_id = %(s)s", {"s": scan_id})  # noqa: S608
+        set_scan(tx, scan_id, state="running", step="dedup", prompt_versions=versions())
+        docs_rows = tx.all(
+            "select sd.document_id, sd.version_id, sd.status, sd.skip_reason, d.name, d.media_type, d.modified, "
+            "d.source_id, d.path, s.position, v.bytes_sha256 from scan_document sd "
+            "join document d on d.workspace_id = sd.workspace_id and d.id = sd.document_id "
+            "join source s on s.workspace_id = d.workspace_id and s.id = d.source_id "
+            "left join document_version v on v.workspace_id = sd.workspace_id and v.id = sd.version_id "
+            "where sd.workspace_id = %(ws)s and sd.scan_id = %(s)s order by s.position, d.path",
+            {"s": scan_id},
+        )
+        read_ids = [r["version_id"] for r in docs_rows if r["status"] == "read"]
+        passages = tx.all(
+            "select version_id, ordinal, label, text, addresses_model from passage where workspace_id = %(ws)s "
+            "and version_id = any(%(v)s) order by version_id, ordinal",
+            {"v": read_ids},
+        )
+        sources_failed = tx.one(
+            "select count(*) as n from scan_source where workspace_id = %(ws)s and scan_id = %(s)s "
+            "and state = 'failed'",
+            {"s": scan_id},
+        )
+    assert scan is not None
+    by_version: dict[Any, list[dict[str, Any]]] = {}
+    for p in passages:
+        by_version.setdefault(p["version_id"], []).append(p)
+    names = {r["document_id"]: r["name"] for r in docs_rows}
+
+    # 3. dedup
+    texts = [
+        DocText(
+            id=r["document_id"],
+            order=i,
+            modified=r["modified"].isoformat() if r["modified"] else "",
+            bytes_sha256=r["bytes_sha256"],
+            passages=tuple((p["label"], p["text"]) for p in by_version.get(r["version_id"], [])),
+        )
+        for i, r in enumerate(docs_rows)
+        if r["status"] == "read"
+    ]
+    groups = find_groups(texts, settings.near_duplicate_threshold, names)
+    group_of = {m: g.id for g in groups for m in g.members}
+    not_primary = {m for g in groups for m in g.members if m != g.primary}
+    exact_copies = {m for g in groups if g.kind == "exact" for m in g.members if m != g.primary}
+    with db.tx(WS) as tx:
+        tx.many(
+            "insert into duplicate_group (workspace_id, scan_id, id, kind, primary_document_id, document_ids, "
+            "differences) values (%(ws)s, %(s)s, %(id)s, %(k)s, %(p)s, %(m)s, %(d)s)",
+            [
+                {
+                    "s": scan_id,
+                    "id": g.id,
+                    "k": g.kind,
+                    "p": g.primary,
+                    "m": jsonb(g.members),
+                    "d": jsonb(g.differences),
+                }
+                for g in groups
+            ],
+        )
+        for r in docs_rows:
+            did = r["document_id"]
+            tx.execute(
+                "update scan_document set duplicate_group = %(g)s, is_primary = %(p)s, "
+                "status = case when %(copy)s then 'skipped' else status end, "
+                "skip_reason = case when %(copy)s then 'duplicate_exact' else skip_reason end "
+                "where workspace_id = %(ws)s and scan_id = %(s)s and document_id = %(d)s",
+                {
+                    "g": group_of.get(did),
+                    "p": did not in not_primary,
+                    "copy": did in exact_copies,
+                    "s": scan_id,
+                    "d": did,
+                },
+            )
+        progress(tx, scan_id, "dedup", 1, 1)
+
+    primaries = [
+        pl.DocInput(
+            id=r["document_id"],
+            name=r["name"],
+            media_type=r["media_type"],
+            passages=tuple(
+                pl.PassageRef(
+                    r["document_id"], str(r["version_id"]), p["ordinal"], p["label"], p["text"], p["addresses_model"]
+                )
+                for p in by_version.get(r["version_id"], [])
+            ),
+        )
+        for r in docs_rows
+        if r["status"] == "read" and r["document_id"] not in not_primary
+    ]
+    searched = len(primaries)
+    unreadable = sum(1 for r in docs_rows if r["status"] == "unreadable")
+    scope = scope_items(packs, audit.scope)
+    counters = pl.Counters()
+    call = DbCaller(db, scan_id, provider, settings, int(scan["token_budget"]))
+    workers = settings.llm_concurrency
+
+    # Budget estimate before any call: claims read every document once, triage sends the corpus per requirement.
+    corpus = sum(len(p.text) for d in primaries for p in d.passages)
+    estimate = (
+        corpus + 3000 * len(primaries) + len(scope) * (min(corpus, 6000 * settings.triage_max_passages) + 3000)
+    ) // 4
+    if estimate > call.budget:
+        _finish(db, scan_id, "failed", f"over_budget: estimate {estimate} tokens, budget {call.budget}")
+        return "failed"
+
+    def step(name: str, done: int, total: int) -> None:
+        with db.tx(WS) as tx:
+            progress(tx, scan_id, name, done, total)
+
+    try:
+        # 4. claims
+        step("claims", 0, len(primaries))
+        claims = pl.extract_claims(call, primaries, counters, workers)
+        step("claims", len(primaries), len(primaries))
+        # 5. landscape
+        statements = pl.build_landscape(call, claims, names, counters, workers)
+        step("landscape", 1, 1)
+        # 6. contradictions
+        found = pl.find_contradictions(call, claims, names, group_of, scope, counters, workers)
+        step("contradictions", 1, 1)
+    except pl.BudgetExhausted as exc:
+        _finish(db, scan_id, "partial", f"budget_exhausted: {exc}")
+        return "partial"
+    with db.tx(WS) as tx:
+        tx.many(
+            "insert into claim (workspace_id, scan_id, id, document_id, version_id, ordinal, topic, statement, "
+            "quote_start, quote_end) values (%(ws)s, %(s)s, %(id)s, %(d)s, %(v)s, %(o)s, %(t)s, %(st)s, %(a)s, %(b)s)",
+            [
+                {
+                    "s": scan_id,
+                    "id": c.id,
+                    "d": c.document_id,
+                    "v": c.quote.version_id,
+                    "o": c.quote.ordinal,
+                    "t": c.topic,
+                    "st": c.statement,
+                    "a": c.quote.start,
+                    "b": c.quote.end,
+                }
+                for c in claims
+            ],
+        )
+        order: dict[str, int] = {}
+        rows = []
+        for st in statements:
+            order[st.topic] = order.get(st.topic, 0) + 1
+            rows.append(
+                {"s": scan_id, "t": st.topic, "o": order[st.topic], "x": st.text, "c": jsonb(list(st.claim_ids))}
+            )
+        tx.many(
+            "insert into topic_statement (workspace_id, scan_id, topic, ordinal, text, claim_ids) "
+            "values (%(ws)s, %(s)s, %(t)s, %(o)s, %(x)s, %(c)s)",
+            rows,
+        )
+        tx.many(
+            "insert into contradiction (workspace_id, scan_id, id, topic, claim_a, claim_b, explanation, "
+            "requirement_keys) values (%(ws)s, %(s)s, %(id)s, %(t)s, %(a)s, %(b)s, %(e)s, %(r)s)",
+            [
+                {
+                    "s": scan_id,
+                    "id": c.id,
+                    "t": c.topic,
+                    "a": c.claim_a,
+                    "b": c.claim_b,
+                    "e": c.explanation,
+                    "r": jsonb(list(c.requirement_keys)),
+                }
+                for c in found
+            ],
+        )
+
+    # 7. triage
+    exhausted = threading.Event()
+    done_n = [0]
+
+    def triage(item: pl.ScopeItem) -> pl.Proposal:
+        if exhausted.is_set():
+            return pl.Proposal(
+                item.key, State.NOT_ASSESSED, "budget_exhausted", Basis.ABSENCE, pl.BUDGET_TEXT, (), 0, 0
+            )
+        try:
+            prop = pl.triage_requirement(
+                call, item, primaries, names, searched, unreadable, settings.triage_max_passages, counters
+            )
+        except pl.BudgetExhausted:
+            exhausted.set()
+            return pl.Proposal(
+                item.key, State.NOT_ASSESSED, "budget_exhausted", Basis.ABSENCE, pl.BUDGET_TEXT, (), 0, 0
+            )
+        done_n[0] += 1
+        step("triage", done_n[0], len(scope))
+        return prop
+
+    step("triage", 0, len(scope))
+    proposals = pl.run_parallel(scope, triage, workers)
+    with db.tx(WS) as tx:
+        tx.many(
+            "insert into proposal (workspace_id, scan_id, requirement_key, state, reason_code, basis, rationale, "
+            "model_answer, quotes, candidates, sent, dropped_quotes) values (%(ws)s, %(s)s, %(k)s, %(st)s, %(rc)s, "
+            "%(b)s, %(r)s, %(m)s, %(q)s, %(c)s, %(n)s, %(d)s)",
+            [
+                {
+                    "s": scan_id,
+                    "k": p.key,
+                    "st": str(p.state),
+                    "rc": p.reason_code,
+                    "b": str(p.basis),
+                    "r": p.rationale,
+                    "m": jsonb(p.model_answer) if p.model_answer is not None else None,
+                    "q": jsonb(
+                        [
+                            {
+                                "document_id": q.document_id,
+                                "version_id": q.version_id,
+                                "ordinal": q.ordinal,
+                                "start": q.start,
+                                "end": q.end,
+                            }
+                            for q in p.quotes
+                        ]
+                    ),
+                    "c": p.candidates,
+                    "n": p.sent,
+                    "d": p.dropped_quotes,
+                }
+                for p in proposals
+            ],
+        )
+
+    # 8. prepare: one call per requirement that needs an action and was assessed
+    items = {s.key: s for s in scope}
+    open_props = [p for p in proposals if p.state in (State.MINOR, State.MAJOR, State.UNCLEAR_INTERVIEW)]
+
+    def prepare(p: pl.Proposal) -> pl.ActionProposal | None:
+        if exhausted.is_set():
+            return None
+        try:
+            return pl.prepare_requirement(call, items[p.key], p, names, counters)
+        except pl.BudgetExhausted:
+            exhausted.set()
+            return None
+
+    step("prepare", 0, len(open_props))
+    actions = [a for a in pl.run_parallel(open_props, prepare, workers) if a is not None]
+    step("prepare", len(open_props), len(open_props))
+    with db.tx(WS) as tx:
+        tx.many(
+            "insert into action_proposal (workspace_id, scan_id, requirement_key, text, questions) "
+            "values (%(ws)s, %(s)s, %(k)s, %(t)s, %(q)s)",
+            [
+                {"s": scan_id, "k": a.key, "t": a.text, "q": jsonb([{"role": r, "text": t} for r, t in a.questions])}
+                for a in actions
+            ],
+        )
+    failed_triage = sum(1 for p in proposals if p.reason_code in ("failed", "budget_exhausted"))
+    reasons = []
+    if exhausted.is_set():
+        reasons.append("budget_exhausted")
+    if counters.failed_calls:
+        reasons.append(f"{counters.failed_calls} model calls failed")
+    if sources_failed and sources_failed["n"]:
+        reasons.append(f"{sources_failed['n']} sources failed")
+    state = "partial" if reasons or failed_triage else "succeeded"
+    note = "; ".join(reasons) or None
+    if counters.dropped_quotes or counters.dropped_ids:
+        note = (note + "; " if note else "") + (
+            f"{counters.dropped_quotes} quotes and {counters.dropped_ids} ids from the model were dropped by the checks"
+        )
+    _finish(db, scan_id, state, note)
+    return state
+
+
+def _finish(db: Database, scan_id: uuid.UUID, state: str, reason: str | None) -> None:
+    with db.tx(WS) as tx:
+        tx.execute(
+            "update scan set state = %(st)s, reason = %(r)s, step = 'done', finished_at = now() "
+            "where workspace_id = %(ws)s and id = %(s)s",
+            {"st": state, "r": reason, "s": scan_id},
+        )
+
+
+def fail_scan(db: Database, scan_id: uuid.UUID, reason: str) -> None:
+    _finish(db, scan_id, "failed", reason)
+
+
+def sources_by_id(sources: Sequence[ConfiguredSource]) -> dict[str, ConfiguredSource]:
+    return {s.id: s for s in sources}

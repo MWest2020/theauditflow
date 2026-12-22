@@ -351,11 +351,13 @@ class Capabilities(BaseModel):
     change_actions: bool
     start_scan: bool
     decisions_kept: Literal["memory", "database"]
+    # What a scan here calls: "fake" replays the hand-written answers; "claude_cli" is a model.
+    scan_provider: str = ""
 
 
 class Scan(BaseModel):
     id: str
-    state: Literal["succeeded", "partial", "failed", "running"]
+    state: Literal["queued", "running", "succeeded", "partial", "failed", "none"]
     started_at: str
     finished_at: str | None
     provider: str
@@ -364,6 +366,8 @@ class Scan(BaseModel):
     input_tokens: int
     output_tokens: int
     failed_calls: int
+    reason: str | None = None  # why a scan ended partial or failed
+    prompt_versions: dict[str, str] = Field(default_factory=dict)
 
 
 class Links(BaseModel):
@@ -424,3 +428,60 @@ class Problem(BaseModel):
     status: int
     code: str
     detail: str | None = None
+
+
+# --- scans ----------------------------------------------------------------------------------------
+
+
+class ScanStarted(BaseModel):
+    id: str
+    state: Literal["queued"]
+
+
+class ScanStep(BaseModel):
+    step: Literal["extract", "dedup", "claims", "landscape", "contradictions", "triage", "prepare"]
+    done: int
+    total: int
+
+
+class ScanSourceStatus(BaseModel):
+    id: str
+    kind: str
+    label: str
+    state: Literal["queued", "running", "done", "failed"]
+    check_ok: bool | None
+    stop_code: str | None
+
+
+class ScanDocumentStatus(BaseModel):
+    id: str
+    source_id: str
+    path: str
+    name: str
+    status: Literal["queued", "reading", "read", "unreadable", "skipped", "failed"]
+    skip_reason: str | None
+    detail: str | None  # why it was skipped or failed, in a few words
+    primary: bool
+
+
+class ScanStatus(BaseModel):
+    """A scan while it runs and after: step, counters per step, per source and per document."""
+
+    id: str
+    state: Literal["queued", "running", "succeeded", "partial", "failed"]
+    step: str
+    reason: str | None
+    started_at: str
+    finished_at: str | None
+    started_by: str
+    provider: str
+    steps: list[ScanStep]
+    sources: list[ScanSourceStatus]
+    documents: list[ScanDocumentStatus]
+    llm_calls: int
+    cached_calls: int
+    input_tokens: int
+    output_tokens: int
+    failed_calls: int
+    token_budget: int
+    model_ids: dict[str, str]

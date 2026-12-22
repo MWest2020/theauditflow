@@ -1,17 +1,29 @@
-"""Worker. For now: a smoke call through the configured provider on one synthetic passage.
+"""Worker: claims scan jobs from PostgreSQL and runs them; `--smoke` makes one provider call and exits.
 
-The scan pipeline (add-demo groups 2 to 5) comes next. The smoke run proves the provider port end to
-end: closed schema in, quote back, quote verified by code. It never reads real documents.
+Where it runs (ADR 0011, design: LLM provider port): in the cluster with LLM_PROVIDER=fake (the gold
+answers; no model is called there); on the operator's machine with LLM_PROVIDER=claude_cli against a
+local database, for development and evaluation on the synthetic set only.
 """
 
 from __future__ import annotations
 
+import os
+import socket
 import sys
+import time
+import traceback
+from collections.abc import Sequence
 
 from theauditflow.analysis.quotes import verify_quote
-from theauditflow.config import get_settings
-from theauditflow.llm.port import LlmError, LlmRequest, Role
+from theauditflow.config import Settings, get_settings
+from theauditflow.connectors import ConfiguredSource, configured_sources
+from theauditflow.db import Database
+from theauditflow.llm.port import LlmError, LlmProvider, LlmRequest, Role
 from theauditflow.llm.select import provider_from_settings
+from theauditflow.packs.loader import Pack, load_packs
+from theauditflow.store import seed
+from theauditflow.worker import queue
+from theauditflow.worker.scan import fail_scan, run_analyse, run_source, sources_by_id
 
 SYNTHETIC_PASSAGE = (
     "Back-upprocedure Noordwal Demo B.V. (synthetisch testdocument). Back-ups worden 14 dagen bewaard "
@@ -34,12 +46,10 @@ SCHEMA = {
     },
 }
 
+IDLE_S = 1.0
 
-def run(smoke: bool) -> int:
-    settings = get_settings()
-    if not smoke:
-        print("worker: the scan pipeline is not built yet; use --smoke", file=sys.stderr)
-        return 2
+
+def smoke_call(settings: Settings) -> int:
     provider = provider_from_settings(
         settings,
         fake_script={
@@ -65,3 +75,74 @@ def run(smoke: bool) -> int:
     print(f"smoke: statement={res.parsed['statement']!r}")
     print(f"smoke: quote verified={verified is not None}")
     return 0 if verified else 1
+
+
+def run_job(
+    db: Database,
+    job: dict[str, object],
+    settings: Settings,
+    provider: LlmProvider,
+    packs: dict[str, Pack],
+    sources: Sequence[ConfiguredSource],
+) -> None:
+    scan_id = job["scan_id"]
+    try:
+        with queue.lease(db, job["id"]):  # type: ignore[arg-type]
+            if job["kind"] == "source":
+                src = sources_by_id(sources).get(str(job["source_id"]))
+                if src is None:
+                    raise RuntimeError(f"source {job['source_id']} is no longer configured")
+                run_source(db, scan_id, src)  # type: ignore[arg-type]
+            else:
+                run_analyse(db, scan_id, settings, provider, packs)  # type: ignore[arg-type]
+    except Exception as exc:
+        detail = f"{type(exc).__name__}: {exc}"
+        print(f"worker: job {job['id']} ({job['kind']}) failed: {detail}", file=sys.stderr)
+        traceback.print_exc()
+        final = queue.failed(db, job, detail)
+        if final and job["kind"] == "analyse":
+            fail_scan(db, scan_id, f"failed: {detail[:200]}")  # type: ignore[arg-type]
+        return
+    queue.done(db, job)
+
+
+def drain(
+    db: Database,
+    settings: Settings,
+    provider: LlmProvider,
+    packs: dict[str, Pack],
+    sources: Sequence[ConfiguredSource],
+    worker: str = "drain",
+) -> int:
+    """Run jobs until none is ready (tests and the `scan --wait` command)."""
+    n = 0
+    while (job := queue.claim(db, worker)) is not None:
+        run_job(db, job, settings, provider, packs, sources)
+        n += 1
+    return n
+
+
+def run(smoke: bool) -> int:
+    settings = get_settings()
+    if smoke:
+        return smoke_call(settings)
+    if settings.database_url is None:
+        print("worker: DATABASE_URL is not set", file=sys.stderr)
+        return 2
+    db = Database(settings.database_url.get_secret_value())
+    sources = configured_sources(settings)
+    seed(db, settings, sources)
+    provider = provider_from_settings(settings)
+    packs = load_packs(settings.normpack_dir)
+    name = f"{socket.gethostname()}:{os.getpid()}"
+    closed = queue.close_interrupted(db)
+    for scan_id in closed:
+        print(f"worker: scan {scan_id} was open without a job; closed as failed: interrupted")
+    print(f"worker: {name} provider={provider.name} sources={[s.id for s in sources]}", flush=True)
+    while True:
+        job = queue.claim(db, name)
+        if job is None:
+            time.sleep(IDLE_S)
+            continue
+        print(f"worker: job {job['id']} {job['kind']} {job['source_id'] or ''} scan {job['scan_id']}", flush=True)
+        run_job(db, job, settings, provider, packs, sources)

@@ -1,0 +1,122 @@
+"""Job queue in PostgreSQL (design: job queue): claim with FOR UPDATE SKIP LOCKED, a 60 s lease renewed
+every 15 s, three attempts with exponential delay. Job rows hold ids and counters only.
+
+On start the worker closes scans that are open without a live job (`failed: interrupted`); a job whose
+lease ran out is claimed again and resumes from stored results.
+"""
+
+from __future__ import annotations
+
+import threading
+import time
+import uuid
+from contextlib import contextmanager
+from typing import Any
+
+from theauditflow.db import Database, Row
+from theauditflow.store import DEMO_WORKSPACE
+
+LEASE_S = 60
+RENEW_S = 15
+BACKOFF_S = 10
+
+
+def claim(db: Database, worker: str) -> Row | None:
+    with db.global_tx() as conn:
+        job = conn.execute(
+            "select * from job where (state = 'queued' and run_after <= now()) "
+            "or (state = 'running' and lease_until < now()) "
+            "order by created_at for update skip locked limit 1"
+        ).fetchone()
+        if job is None:
+            return None
+        conn.execute(
+            "update job set state = 'running', attempts = attempts + 1, "
+            "lease_until = now() + make_interval(secs => %s), updated_at = now(), error = null where id = %s",
+            [LEASE_S, job["id"]],
+        )
+        job["attempts"] += 1
+        return job
+
+
+@contextmanager
+def lease(db: Database, job_id: uuid.UUID) -> Any:
+    stop = threading.Event()
+
+    def renew() -> None:
+        while not stop.wait(RENEW_S):
+            try:
+                with db.global_tx() as conn:
+                    conn.execute(
+                        "update job set lease_until = now() + make_interval(secs => %s) "
+                        "where id = %s and state = 'running'",
+                        [LEASE_S, job_id],
+                    )
+            except Exception:  # noqa: S110 - the next renewal tries again; an expired lease is safe
+                pass
+
+    t = threading.Thread(target=renew, name=f"lease-{job_id}", daemon=True)
+    t.start()
+    try:
+        yield
+    finally:
+        stop.set()
+        t.join(1)
+
+
+def done(db: Database, job: Row) -> None:
+    with db.global_tx() as conn:
+        conn.execute("update job set state = 'done', lease_until = null, updated_at = now() where id = %s", [job["id"]])
+        if job["kind"] == "source":
+            _maybe_analyse(conn, job)
+
+
+def failed(db: Database, job: Row, error: str) -> bool:
+    """Record a failed attempt. Returns True when the job will not be tried again."""
+    final = bool(job["attempts"] >= job["max_attempts"])
+    with db.global_tx() as conn:
+        conn.execute(
+            "update job set state = %s, error = %s, lease_until = null, updated_at = now(), "
+            "run_after = now() + make_interval(secs => %s) where id = %s",
+            ["failed" if final else "queued", error[:500], BACKOFF_S * 2 ** job["attempts"], job["id"]],
+        )
+        if final and job["kind"] == "source":
+            _maybe_analyse(conn, job)
+    return final
+
+
+def _maybe_analyse(conn: Any, job: Row) -> None:
+    """When every source job of a scan has ended, enqueue its analysis once (unique per scan)."""
+    left = conn.execute(
+        "select count(*) as n from job where scan_id = %s and kind = 'source' and state in ('queued', 'running')",
+        [job["scan_id"]],
+    ).fetchone()
+    if left["n"] == 0:
+        conn.execute(
+            "insert into job (id, workspace_id, scan_id, kind, state) values (%s, %s, %s, 'analyse', 'queued') "
+            "on conflict (scan_id, kind, source_id) do nothing",
+            [uuid.uuid4(), job["workspace_id"], job["scan_id"]],
+        )
+
+
+def close_interrupted(db: Database) -> list[uuid.UUID]:
+    """Scans open without any job that can still run them end as failed: interrupted."""
+    with db.global_tx() as conn:
+        rows = conn.execute(
+            "update scan s set state = 'failed', reason = 'interrupted', finished_at = now(), step = 'done' "
+            "where s.state in ('queued', 'running') and not exists (select 1 from job j where j.scan_id = s.id "
+            "and j.state in ('queued', 'running')) returning s.id"
+        ).fetchall()
+    return [r["id"] for r in rows]
+
+
+def wait_idle(db: Database, scan_id: uuid.UUID, timeout_s: float = 600) -> str:
+    """Poll until a scan has ended (for the CLI and tests)."""
+    end = time.monotonic() + timeout_s
+    while time.monotonic() < end:
+        with db.tx(DEMO_WORKSPACE) as tx:
+            row = tx.one("select state from scan where workspace_id = %(ws)s and id = %(id)s", {"id": scan_id})
+        if row and row["state"] not in ("queued", "running"):
+            return str(row["state"])
+        time.sleep(0.5)
+    raise TimeoutError(f"scan {scan_id} still running after {timeout_s}s")

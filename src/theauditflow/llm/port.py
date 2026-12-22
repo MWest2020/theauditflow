@@ -27,7 +27,11 @@ class LlmRequest:
     # Untrusted document text goes here, never in `system`.
     user_content: str
     json_schema: dict[str, Any]
-    max_output_tokens: int = 2000
+    max_output_tokens: int = 4000
+    prompt_version: str = ""
+    # What the request is about, in structured form (document, topic, requirement, passage and claim ids).
+    # Never sent to a real provider; used by the fake provider and for the call record.
+    meta: dict[str, Any] = field(default_factory=dict, compare=False)
 
 
 @dataclass(frozen=True)

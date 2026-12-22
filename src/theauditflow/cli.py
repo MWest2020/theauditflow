@@ -26,7 +26,9 @@ def main(argv: list[str] | None = None) -> int:
     api = sub.add_parser("api", help="run the HTTP API")
     api.add_argument("--host", default="0.0.0.0")  # noqa: S104 - container listens on all interfaces
     api.add_argument("--port", type=int, default=8000)
-    sub.add_parser("migrate", help="apply database migrations")
+    sub.add_parser("migrate", help="apply database migrations and seed the demo workspace")
+    sc = sub.add_parser("scan", help="start a scan of the configured sources (operator)")
+    sc.add_argument("--run", action="store_true", help="also run it in this process until it ends")
     oa = sub.add_parser("openapi", help="write or check openapi/openapi.json")
     oa.add_argument("--check", action="store_true")
     w = sub.add_parser("worker", help="run the scan worker (operator machine for claude_cli)")
@@ -51,8 +53,9 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 0
         if args.cmd == "migrate":
-            print("migrate: no migrations yet (sample mode has no database)")
-            return 0
+            return _migrate()
+        if args.cmd == "scan":
+            return _scan(run=args.run)
         if args.cmd == "openapi":
             text = _openapi_text()
             if args.check:
@@ -77,6 +80,55 @@ def main(argv: list[str] | None = None) -> int:
         print(f"configuration error: {exc}", file=sys.stderr)
         return 2
     return 1
+
+
+def _migrate() -> int:
+    from theauditflow.config import get_settings
+    from theauditflow.connectors import configured_sources
+    from theauditflow.db import Database, migrate
+    from theauditflow.store import seed
+
+    settings = get_settings()
+    if settings.database_url is None:
+        print("migrate: DATABASE_URL is not set; nothing to do (sample mode keeps decisions in memory)")
+        return 0
+    db = Database(settings.database_url.get_secret_value())
+    applied = migrate(db)
+    seed(db, settings, configured_sources(settings))
+    print(f"migrate: applied {len(applied)} migration(s){': ' + ', '.join(applied) if applied else ''}; seeded")
+    return 0
+
+
+def _scan(run: bool) -> int:
+    from theauditflow.config import LlmProviderKind, get_settings
+    from theauditflow.connectors import configured_sources
+    from theauditflow.db import Database
+    from theauditflow.llm.select import provider_from_settings
+    from theauditflow.packs.loader import load_packs
+    from theauditflow.store import ActiveScan, seed, start_scan
+    from theauditflow.worker.main import drain
+    from theauditflow.worker.queue import wait_idle
+
+    settings = get_settings()
+    if settings.database_url is None:
+        print("scan: DATABASE_URL is not set", file=sys.stderr)
+        return 2
+    db = Database(settings.database_url.get_secret_value())
+    sources = configured_sources(settings)
+    audit = seed(db, settings, sources)
+    label = "fake" if settings.llm_provider is LlmProviderKind.FAKE else str(settings.llm_provider)
+    try:
+        scan_id = start_scan(db, settings, audit, sources, "operator-cli", label)
+    except ActiveScan as exc:
+        print(f"scan: scan {exc.scan_id} is still running", file=sys.stderr)
+        return 1
+    print(f"scan: {scan_id} queued ({len(sources)} sources, provider {label})", flush=True)
+    if not run:
+        return 0
+    drain(db, settings, provider_from_settings(settings), load_packs(settings.normpack_dir), sources, "cli")
+    state = wait_idle(db, scan_id, timeout_s=5)
+    print(f"scan: {scan_id} {state}")
+    return 0 if state in ("succeeded", "partial") else 1
 
 
 if __name__ == "__main__":

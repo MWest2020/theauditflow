@@ -123,6 +123,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/scans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Scan */
+        post: operations["post_scan_v1_scans_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/scans/latest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Latest Scan */
+        get: operations["get_latest_scan_v1_scans_latest_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/scans/{scan_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Scan */
+        get: operations["get_scan_v1_scans__scan_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/session": {
         parameters: {
             query?: never;
@@ -238,6 +289,11 @@ export interface components {
             decisions_kept: "memory" | "database";
             /** Record Decisions */
             record_decisions: boolean;
+            /**
+             * Scan Provider
+             * @default
+             */
+            scan_provider: string;
             /** Start Scan */
             start_scan: boolean;
         };
@@ -675,15 +731,130 @@ export interface components {
             };
             /** Output Tokens */
             output_tokens: number;
+            /** Prompt Versions */
+            prompt_versions?: {
+                [key: string]: string;
+            };
             /** Provider */
             provider: string;
+            /** Reason */
+            reason?: string | null;
             /** Started At */
             started_at: string;
             /**
              * State
              * @enum {string}
              */
-            state: "succeeded" | "partial" | "failed" | "running";
+            state: "queued" | "running" | "succeeded" | "partial" | "failed" | "none";
+        };
+        /** ScanDocumentStatus */
+        ScanDocumentStatus: {
+            /** Detail */
+            detail: string | null;
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Path */
+            path: string;
+            /** Primary */
+            primary: boolean;
+            /** Skip Reason */
+            skip_reason: string | null;
+            /** Source Id */
+            source_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "reading" | "read" | "unreadable" | "skipped" | "failed";
+        };
+        /** ScanSourceStatus */
+        ScanSourceStatus: {
+            /** Check Ok */
+            check_ok: boolean | null;
+            /** Id */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** Label */
+            label: string;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "queued" | "running" | "done" | "failed";
+            /** Stop Code */
+            stop_code: string | null;
+        };
+        /** ScanStarted */
+        ScanStarted: {
+            /** Id */
+            id: string;
+            /**
+             * State
+             * @constant
+             */
+            state: "queued";
+        };
+        /**
+         * ScanStatus
+         * @description A scan while it runs and after: step, counters per step, per source and per document.
+         */
+        ScanStatus: {
+            /** Cached Calls */
+            cached_calls: number;
+            /** Documents */
+            documents: components["schemas"]["ScanDocumentStatus"][];
+            /** Failed Calls */
+            failed_calls: number;
+            /** Finished At */
+            finished_at: string | null;
+            /** Id */
+            id: string;
+            /** Input Tokens */
+            input_tokens: number;
+            /** Llm Calls */
+            llm_calls: number;
+            /** Model Ids */
+            model_ids: {
+                [key: string]: string;
+            };
+            /** Output Tokens */
+            output_tokens: number;
+            /** Provider */
+            provider: string;
+            /** Reason */
+            reason: string | null;
+            /** Sources */
+            sources: components["schemas"]["ScanSourceStatus"][];
+            /** Started At */
+            started_at: string;
+            /** Started By */
+            started_by: string;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "queued" | "running" | "succeeded" | "partial" | "failed";
+            /** Step */
+            step: string;
+            /** Steps */
+            steps: components["schemas"]["ScanStep"][];
+            /** Token Budget */
+            token_budget: number;
+        };
+        /** ScanStep */
+        ScanStep: {
+            /** Done */
+            done: number;
+            /**
+             * Step
+             * @enum {string}
+             */
+            step: "extract" | "dedup" | "claims" | "landscape" | "contradictions" | "triage" | "prepare";
+            /** Total */
+            total: number;
         };
         /** SessionInfo */
         SessionInfo: {
@@ -1200,6 +1371,137 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Problem"];
                     "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    post_scan_v1_scans_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScanStarted"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_latest_scan_v1_scans_latest_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScanStatus"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_scan_v1_scans__scan_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScanStatus"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

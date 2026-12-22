@@ -12,9 +12,13 @@ from theauditflow.llm.port import LlmProvider
 def provider_from_settings(settings: Settings, fake_script: Mapping[str, Any] | None = None) -> LlmProvider:
     kind = settings.llm_provider
     if kind is LlmProviderKind.FAKE:
-        from theauditflow.llm.fake import FakeProvider
+        if fake_script is not None:
+            from theauditflow.llm.fake import FakeProvider
 
-        return FakeProvider(fake_script or {})
+            return FakeProvider(fake_script)
+        from theauditflow.llm.gold import GoldProvider
+
+        return GoldProvider(settings.sample_dir)
     if kind is LlmProviderKind.CLAUDE_CLI:
         from theauditflow.llm.claude_cli import ClaudeCliProvider
 

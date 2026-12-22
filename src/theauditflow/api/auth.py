@@ -14,9 +14,10 @@ from fastapi import Depends, Request
 
 from theauditflow.api.errors import ApiError
 from theauditflow.config import AuthMode, Settings, get_settings
+from theauditflow.store import DEMO_WORKSPACE
 
 SESSION_COOKIE = "session"
-DEMO_WORKSPACE_ID = "00000000-0000-0000-0000-000000000001"
+DEMO_WORKSPACE_ID = str(DEMO_WORKSPACE)
 
 
 @dataclass(frozen=True)

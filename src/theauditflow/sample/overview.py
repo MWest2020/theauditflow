@@ -1,9 +1,11 @@
-"""Sample overview: fixed example answers on the synthetic set, until the scan pipeline exists.
+"""The overview: one payload with landscape, triage and preparation, built from a result in one shape.
 
-The answers are hand-written in `eval/demo/sample.yaml`. Everything the real pipeline will compute by
-code is computed here by the same code: quote verification, priority, action types, counts, ordering,
-readiness and the dashboard. Auditor decisions and action changes come from the append-only log and
-are applied on top. A sample quote that does not verify is a bug and stops the process.
+Two producers fill that shape: `eval/demo/sample.yaml` (hand-written answers on the synthetic set, the
+gold set; `DATA_MODE=sample`) and the scan pipeline's tables (`theauditflow.scan_overview`,
+`DATA_MODE=scan`). Everything after that is computed here by code, for both: quote verification,
+priority, action types, counts, ordering, readiness and the dashboard. Auditor decisions and action
+changes come from the append-only log and are applied on top. A quote that does not verify is a bug
+and stops the build.
 """
 
 from __future__ import annotations
@@ -12,7 +14,7 @@ import hashlib
 from collections import Counter
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import yaml
 
@@ -65,8 +67,22 @@ def build_overview(
     log: DecisionLog | None = None,
     capabilities: s.Capabilities | None = None,
 ) -> s.Overview:
-    log = log or DecisionLog()
     raw, texts = _load(sample_dir)
+    return build_overview_from(raw, texts, packs, display_name, export_url, log, capabilities)
+
+
+def build_overview_from(
+    raw: dict[str, Any],
+    texts: dict[str, str],
+    packs: dict[str, Pack],
+    display_name: str,
+    export_url: str,
+    log: DecisionLog | None = None,
+    capabilities: s.Capabilities | None = None,
+    origin: Literal["sample", "scan"] = "sample",
+    notice: str = SAMPLE_NOTICE,
+) -> s.Overview:
+    log = log or DecisionLog()
     docs_raw: list[dict[str, Any]] = raw["documents"]
     doc_names = {d["id"]: d["name"] for d in docs_raw}
 
@@ -102,14 +118,15 @@ def build_overview(
         s.Document(
             id=d["id"],
             source_id=d["source"],
-            path=f"/{roots[d['source']]}/{d['name']}" if roots[d["source"]] else f"/{d['name']}",
+            path=d.get("path") or (f"/{roots[d['source']]}/{d['name']}" if roots[d["source"]] else f"/{d['name']}"),
             name=d["name"],
             media_type=d["media_type"],
-            modified=d["modified"],
-            author=d["author"],
+            modified=d["modified"] or "",
+            author=d["author"] or "",
             status=d.get("status", "read"),
             skip_reason=d.get("skip_reason"),
             review_due=d.get("status", "read") == "read"
+            and bool(d["modified"])
             and (scan_day - date.fromisoformat(d["modified"])).days > REVIEW_DAYS,
             text_sha256=hashlib.sha256(texts[d["id"]].encode("utf-8")).hexdigest() if d["id"] in texts else None,
             duplicate_group=group_of.get(d["id"]),
@@ -235,11 +252,11 @@ def build_overview(
                     effective_state=effective,
                     decided=decided,
                     basis=Basis(p["basis"]),
-                    reason_code=None,
+                    reason_code=p.get("reason_code"),
                     rationale=p["rationale"],
                     quotes=[quote(q) for q in p["quotes"]],
-                    searched_documents=read_count,
-                    unreadable_documents=len(unreadable),
+                    searched_documents=p.get("searched", read_count),
+                    unreadable_documents=p.get("unreadable", len(unreadable)),
                     contradiction_ids=linked,
                     priority=prio,
                     priority_reason=reason,
@@ -402,8 +419,8 @@ def build_overview(
 
     scan = raw["scan"]
     return s.Overview(
-        data_origin="sample",
-        data_notice=SAMPLE_NOTICE,
+        data_origin=origin,
+        data_notice=notice,
         display_name=display_name,
         workspace_name=raw["workspace"],
         audit_id=raw["audit_id"],
@@ -417,11 +434,13 @@ def build_overview(
             started_at=scan["started_at"],
             finished_at=scan["finished_at"],
             provider=scan["provider"],
-            model_ids={},
-            llm_calls=0,
-            input_tokens=0,
-            output_tokens=0,
-            failed_calls=0,
+            model_ids=scan.get("model_ids", {}),
+            llm_calls=scan.get("llm_calls", 0),
+            input_tokens=scan.get("input_tokens", 0),
+            output_tokens=scan.get("output_tokens", 0),
+            failed_calls=scan.get("failed_calls", 0),
+            reason=scan.get("reason"),
+            prompt_versions=scan.get("prompt_versions", {}),
         ),
         sources=sources,
         documents=documents,

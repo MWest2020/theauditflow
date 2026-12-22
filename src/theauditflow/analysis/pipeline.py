@@ -1,0 +1,442 @@
+"""Analysis steps of a scan (design: scan pipeline, steps 4 to 8): claims, landscape, contradictions,
+triage, prepare. Pure with respect to storage: the worker loads documents, calls these, stores results.
+
+Every model answer is checked by code before it counts:
+- a quote counts only when it is found literally in the passage it cites, that passage was in the
+  request, and the passage does not address an AI (`addresses_model`);
+- ids in an answer must be ids that were sent;
+- triage states follow the rules of `specs/triage/spec.md` (absence alone, no verified quote);
+- priority, action types and ordering are set elsewhere by code, never by the model.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+from collections.abc import Callable, Sequence
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from typing import Any, Protocol
+
+from theauditflow.analysis.quotes import verify_quote
+from theauditflow.analysis.states import Basis, State
+from theauditflow.analysis.topics import ROLES, TOPICS
+from theauditflow.llm.port import LlmError, Role
+from theauditflow.packs.loader import PackRequirement
+from theauditflow.prompts import Prompt, prompt
+
+
+class BudgetExhausted(Exception):
+    pass
+
+
+class Caller(Protocol):
+    """Makes one model call: cache, budget, retry, record. Returns the parsed, schema-valid answer."""
+
+    def __call__(self, p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]: ...
+
+
+@dataclass(frozen=True)
+class PassageRef:
+    document_id: str
+    version_id: str
+    ordinal: int
+    label: str
+    text: str
+    addresses_model: bool = False
+
+
+@dataclass(frozen=True)
+class DocInput:
+    id: str
+    name: str
+    media_type: str
+    passages: tuple[PassageRef, ...]
+
+
+@dataclass(frozen=True)
+class QuoteRef:
+    document_id: str
+    version_id: str
+    ordinal: int
+    start: int
+    end: int
+    text: str  # the passage's own characters
+
+
+@dataclass(frozen=True)
+class Claim:
+    id: str
+    document_id: str
+    topic: str
+    statement: str
+    quote: QuoteRef
+
+
+@dataclass(frozen=True)
+class TopicStatement:
+    topic: str
+    text: str
+    claim_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class FoundContradiction:
+    id: str
+    topic: str
+    claim_a: str
+    claim_b: str
+    explanation: str
+    requirement_keys: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Proposal:
+    key: str
+    state: State
+    reason_code: str | None
+    basis: Basis
+    rationale: str
+    quotes: tuple[QuoteRef, ...]
+    candidates: int
+    sent: int
+    dropped_quotes: int = 0
+    model_answer: dict[str, Any] | None = None
+
+
+@dataclass(frozen=True)
+class ActionProposal:
+    key: str
+    text: str
+    questions: tuple[tuple[str, str], ...]  # (role, text)
+
+
+@dataclass(frozen=True)
+class ScopeItem:
+    key: str  # "<pack id>:<clause>"
+    pack_id: str
+    standard_short: str
+    req: PackRequirement
+
+
+@dataclass
+class Counters:
+    dropped_quotes: int = 0
+    dropped_ids: int = 0
+    failed_calls: int = 0
+    notes: list[str] = field(default_factory=list)
+
+
+NO_QUOTE_TEXT = "The AI gave no checkable quote; decide yourself."
+FAILED_TEXT = "The AI call for this requirement failed; decide yourself or scan again."
+BUDGET_TEXT = "The scan's token budget ran out before this requirement; scan again with a larger budget."
+
+
+def _ids(prefix: str, n: int) -> str:
+    return f"{prefix}{n}"
+
+
+def passage_block(pid: str, p: PassageRef) -> str:
+    return f'<passage id="{pid}" anchor="{_attr(p.label)}">\n{p.text}\n</passage>'
+
+
+def _attr(s: str) -> str:
+    return s.replace('"', "'").replace("<", "(").replace(">", ")")
+
+
+def _check_quote(passages: dict[str, PassageRef], pid: str, quote_text: str, counters: Counters) -> QuoteRef | None:
+    p = passages.get(pid)
+    if p is None:
+        counters.dropped_ids += 1
+        return None
+    if p.addresses_model:
+        counters.dropped_quotes += 1
+        return None
+    v = verify_quote(p.text, quote_text)
+    if v is None:
+        counters.dropped_quotes += 1
+        return None
+    return QuoteRef(p.document_id, p.version_id, p.ordinal, v.start, v.end, v.text)
+
+
+def run_parallel[T, R](items: Sequence[T], fn: Callable[[T], R], workers: int) -> list[R]:
+    if workers <= 1 or len(items) <= 1:
+        return [fn(i) for i in items]
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        return list(pool.map(fn, items))
+
+
+# --- claims ---------------------------------------------------------------------------------------
+
+TOPIC_LIST = "\n".join(f"- {k}: {v}" for k, v in TOPICS.items())
+
+
+def claims_for_document(call: Caller, doc: DocInput, counters: Counters) -> list[tuple[str, str, QuoteRef]]:
+    """One call per document. Returns (topic, statement, verified quote); unverifiable claims are dropped."""
+    pr = prompt(Role.CLAIMS)
+    ids = {f"p{i + 1}": p for i, p in enumerate(doc.passages)}
+    content = (
+        f"Topics:\n{TOPIC_LIST}\n\n"
+        f'<document name="{_attr(doc.name)}">\n'
+        + "\n".join(passage_block(k, p) for k, p in ids.items())
+        + "\n</document>"
+    )
+    meta = {"document": doc.name, "passages": {k: p.text for k, p in ids.items()}}
+    try:
+        out = call(pr, content, meta)
+    except LlmError:
+        counters.failed_calls += 1
+        counters.notes.append(f"claims failed for {doc.name}")
+        return []
+    found = []
+    for c in out.get("claims", []):
+        q = _check_quote(ids, c["passage_id"], c["quote_text"], counters)
+        if q is not None:
+            found.append((c["topic"], c["statement"].strip(), q))
+    return found
+
+
+def extract_claims(call: Caller, docs: Sequence[DocInput], counters: Counters, workers: int) -> list[Claim]:
+    results = run_parallel(docs, lambda d: claims_for_document(call, d, counters), workers)
+    claims: list[Claim] = []
+    seen: set[tuple[str, int, int, int]] = set()
+    for doc, found in zip(docs, results, strict=True):
+        for topic, statement, q in found:
+            key = (doc.id, q.ordinal, q.start, q.end)
+            if key in seen:
+                continue
+            seen.add(key)
+            claims.append(Claim(_ids("K", len(claims) + 1), doc.id, topic, statement, q))
+    return claims
+
+
+# --- landscape ------------------------------------------------------------------------------------
+
+
+def _claim_lines(claims: Sequence[Claim], names: dict[str, str]) -> str:
+    return "\n".join(
+        f'<claim id="{c.id}" document="{_attr(names[c.document_id])}">\n'
+        f"statement: {c.statement}\nquote: {c.quote.text}\n</claim>"
+        for c in claims
+    )
+
+
+def summarise_topic(
+    call: Caller, topic: str, claims: Sequence[Claim], names: dict[str, str], counters: Counters
+) -> list[TopicStatement]:
+    pr = prompt(Role.SUMMARIZE)
+    content = f"Topic: {TOPICS[topic]}\n\n{_claim_lines(claims, names)}"
+    meta = {
+        "topic": topic,
+        "claims": {c.id: {"document": names[c.document_id], "quote": c.quote.text} for c in claims},
+    }
+    try:
+        out = call(pr, content, meta)
+    except LlmError:
+        counters.failed_calls += 1
+        counters.notes.append(f"landscape failed for {topic}")
+        return []
+    sent = {c.id for c in claims}
+    statements = []
+    for st in out.get("statements", []):
+        ids = tuple(dict.fromkeys(i for i in st["claim_ids"] if i in sent))
+        counters.dropped_ids += len(st["claim_ids"]) - len(ids)
+        if ids and st["text"].strip():
+            statements.append(TopicStatement(topic, st["text"].strip(), ids))
+    return statements
+
+
+def build_landscape(
+    call: Caller, claims: Sequence[Claim], names: dict[str, str], counters: Counters, workers: int
+) -> list[TopicStatement]:
+    by_topic: dict[str, list[Claim]] = {}
+    for c in claims:
+        if c.topic in TOPICS:
+            by_topic.setdefault(c.topic, []).append(c)
+    topics = [t for t in TOPICS if t in by_topic]
+    results = run_parallel(topics, lambda t: summarise_topic(call, t, by_topic[t], names, counters), workers)
+    return [s for group in results for s in group]
+
+
+# --- contradictions -------------------------------------------------------------------------------
+
+
+def contradiction_id(topic: str, a: QuoteRef, b: QuoteRef) -> str:
+    """Stable across scans for the same two passages, so auditor decisions stay attached."""
+    ends = sorted([f"{a.document_id}:{a.ordinal}", f"{b.document_id}:{b.ordinal}"])
+    return "C-" + hashlib.sha256(f"{topic}|{ends[0]}|{ends[1]}".encode()).hexdigest()[:6]
+
+
+def compare_topic(
+    call: Caller,
+    topic: str,
+    claims: Sequence[Claim],
+    names: dict[str, str],
+    group_of: dict[str, str],
+    scope: Sequence[ScopeItem],
+    counters: Counters,
+) -> list[FoundContradiction]:
+    pr = prompt(Role.COMPARE)
+    reqs = "\n".join(f"- {s.key}: {s.standard_short} {s.req.clause} {s.req.label}" for s in scope)
+    content = f"Topic: {TOPICS[topic]}\n\nRequirements in scope:\n{reqs}\n\n{_claim_lines(claims, names)}"
+    meta = {
+        "topic": topic,
+        "claims": {c.id: {"document": names[c.document_id], "quote": c.quote.text} for c in claims},
+    }
+    try:
+        out = call(pr, content, meta)
+    except LlmError:
+        counters.failed_calls += 1
+        counters.notes.append(f"comparison failed for {topic}")
+        return []
+    by_id = {c.id: c for c in claims}
+    keys = {s.key for s in scope}
+    found: dict[str, FoundContradiction] = {}
+    for pair in out.get("pairs", []):
+        a, b = by_id.get(pair["claim_a"]), by_id.get(pair["claim_b"])
+        if a is None or b is None:
+            counters.dropped_ids += 1
+            continue
+        if a.document_id == b.document_id:
+            continue
+        ga, gb = group_of.get(a.document_id), group_of.get(b.document_id)
+        if ga is not None and ga == gb:  # versions of one document: shown as differences in the group
+            continue
+        cid = contradiction_id(topic, a.quote, b.quote)
+        if cid in found:
+            continue
+        linked = tuple(k for k in dict.fromkeys(pair["requirement_keys"]) if k in keys)
+        found[cid] = FoundContradiction(cid, topic, a.id, b.id, pair["explanation"].strip(), linked)
+    return list(found.values())
+
+
+def find_contradictions(
+    call: Caller,
+    claims: Sequence[Claim],
+    names: dict[str, str],
+    group_of: dict[str, str],
+    scope: Sequence[ScopeItem],
+    counters: Counters,
+    workers: int,
+) -> list[FoundContradiction]:
+    by_topic: dict[str, list[Claim]] = {}
+    for c in claims:
+        if c.topic in TOPICS:
+            by_topic.setdefault(c.topic, []).append(c)
+    topics = [t for t in TOPICS if len({c.document_id for c in by_topic.get(t, [])}) >= 2]
+    results = run_parallel(
+        topics, lambda t: compare_topic(call, t, by_topic[t], names, group_of, scope, counters), workers
+    )
+    return [c for group in results for c in group]
+
+
+# --- triage ---------------------------------------------------------------------------------------
+
+_WORD = re.compile(r"[a-zà-ÿ0-9]{4,}", re.IGNORECASE)
+
+
+def candidates(item: ScopeItem, docs: Sequence[DocInput], limit: int) -> tuple[list[PassageRef], int]:
+    """All passages when they fit; otherwise the best matches on our search terms and label (recorded)."""
+    every = [p for d in docs for p in d.passages]
+    if len(every) <= limit:
+        return every, len(every)
+    terms = {w.lower() for t in [*item.req.search_terms, item.req.label] for w in _WORD.findall(t)}
+    scored = sorted(
+        range(len(every)), key=lambda i: -sum(1 for w in _WORD.findall(every[i].text.lower()) if w in terms)
+    )
+    keep = sorted(scored[:limit])
+    return [every[i] for i in keep], len(every)
+
+
+def triage_requirement(
+    call: Caller,
+    item: ScopeItem,
+    docs: Sequence[DocInput],
+    names: dict[str, str],
+    searched: int,
+    unreadable: int,
+    limit: int,
+    counters: Counters,
+) -> Proposal:
+    pr = prompt(Role.TRIAGE)
+    picked, total = candidates(item, docs, limit)
+    ids = {f"p{i + 1}": p for i, p in enumerate(picked)}
+    by_doc: dict[str, list[str]] = {}
+    for pid, p in ids.items():
+        by_doc.setdefault(p.document_id, []).append(pid)
+    r = item.req
+    header = (
+        f"Requirement: {item.standard_short} {r.clause}, {r.label}\n"
+        f"Question: {r.question}\n"
+        f"Documented information required by the standard: {'yes' if r.documented_information_required else 'no'}\n"
+        f"Documents searched: {searched}; documents that could not be read: {unreadable}\n"
+    )
+    body = "\n".join(
+        f'<document name="{_attr(names[d])}">\n'
+        + "\n".join(passage_block(pid, ids[pid]) for pid in pids)
+        + "\n</document>"
+        for d, pids in by_doc.items()
+    )
+    meta = {
+        "requirement": item.key,
+        "passages": {pid: {"document": names[p.document_id], "text": p.text} for pid, p in ids.items()},
+    }
+    try:
+        out = call(pr, header + "\n" + body, meta)
+    except BudgetExhausted:
+        raise
+    except LlmError:
+        counters.failed_calls += 1
+        return Proposal(item.key, State.NOT_ASSESSED, "failed", Basis.ABSENCE, FAILED_TEXT, (), total, len(picked))
+    before = counters.dropped_quotes + counters.dropped_ids
+    quotes: list[QuoteRef] = []
+    for q in out["quotes"]:
+        v = _check_quote(ids, q["passage_id"], q["quote_text"], counters)
+        if v is not None and v not in quotes:
+            quotes.append(v)
+    dropped = counters.dropped_quotes + counters.dropped_ids - before
+    return apply_triage_rules(item, out, tuple(quotes), dropped, total, len(picked))
+
+
+def apply_triage_rules(
+    item: ScopeItem, out: dict[str, Any], quotes: tuple[QuoteRef, ...], dropped: int, candidates_n: int, sent: int
+) -> Proposal:
+    state, basis = State(out["state"]), Basis(out["basis"])
+    rationale = out["rationale"].strip()
+    # Absence alone is not a nonconformity unless the standard requires documented information.
+    if state in (State.MINOR, State.MAJOR) and basis is Basis.ABSENCE and not item.req.documented_information_required:
+        state = State.UNCLEAR_INTERVIEW
+    # No supported finding without a verified quote.
+    needs_quote = state is State.CONFORM or (state in (State.MINOR, State.MAJOR) and basis is Basis.QUOTE)
+    if needs_quote and not quotes:
+        return Proposal(
+            item.key, State.NOT_ASSESSED, "quote_unverified", basis, NO_QUOTE_TEXT, (), candidates_n, sent, dropped, out
+        )
+    return Proposal(item.key, state, None, basis, rationale, quotes, candidates_n, sent, dropped)
+
+
+# --- preparation ----------------------------------------------------------------------------------
+
+ROLE_LIST = "\n".join(f"- {k}: {v}" for k, v in ROLES.items())
+
+
+def prepare_requirement(
+    call: Caller, item: ScopeItem, proposal: Proposal, names: dict[str, str], counters: Counters
+) -> ActionProposal | None:
+    pr = prompt(Role.PREPARE)
+    r = item.req
+    quotes = "\n".join(f'<quote document="{_attr(names[q.document_id])}">{q.text}</quote>' for q in proposal.quotes)
+    content = (
+        f"Requirement: {item.standard_short} {r.clause}, {r.label}\nQuestion: {r.question}\n"
+        f"Proposed state: {proposal.state}\nBasis: {proposal.basis}\nRationale: {proposal.rationale}\n\n"
+        f"Roles:\n{ROLE_LIST}\n\nQuotes:\n{quotes or '(none)'}"
+    )
+    try:
+        out = call(pr, content, {"requirement": item.key, "state": str(proposal.state)})
+    except BudgetExhausted:
+        raise
+    except LlmError:
+        counters.failed_calls += 1
+        return None
+    questions = tuple((q["role"], q["text"].strip()) for q in out["questions"] if q["text"].strip())
+    return ActionProposal(item.key, out["action"].strip(), questions)
