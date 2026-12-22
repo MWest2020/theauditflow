@@ -30,6 +30,8 @@ PROBLEM = {
     "model": s.Problem,
     "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}},
 }
+# An explicit description: the default reason phrase for 422 differs between Python versions.
+INVALID = {**PROBLEM, "description": "The request is not valid"}
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 SECURITY_HEADERS = {
@@ -149,7 +151,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         "/v1/audits/{audit_id}/requirements/{key}/decisions",
         tags=["decisions"],
         response_model=s.Requirement,
-        responses={401: PROBLEM, 404: PROBLEM, 422: PROBLEM},
+        responses={401: PROBLEM, 404: PROBLEM, 422: INVALID},
     )
     def decide_requirement(
         audit_id: str, key: str, body: s.RequirementDecisionRequest, who: CurrentPrincipal
@@ -169,7 +171,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         "/v1/contradictions/{contradiction_id}/decisions",
         tags=["decisions"],
         response_model=s.Contradiction,
-        responses={401: PROBLEM, 404: PROBLEM, 422: PROBLEM},
+        responses={401: PROBLEM, 404: PROBLEM, 422: INVALID},
     )
     def decide_contradiction(
         contradiction_id: str, body: s.ContradictionDecisionRequest, who: CurrentPrincipal
@@ -188,7 +190,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         "/v1/audits/{audit_id}/actions/{action_id}/changes",
         tags=["actions"],
         response_model=s.Action,
-        responses={401: PROBLEM, 404: PROBLEM, 422: PROBLEM},
+        responses={401: PROBLEM, 404: PROBLEM, 422: INVALID},
     )
     def change_action(audit_id: str, action_id: str, body: s.ActionChangeRequest, who: CurrentPrincipal) -> s.Action:
         check_audit(audit_id)
