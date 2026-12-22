@@ -62,6 +62,8 @@ EU_REGIONS = frozenset(
 # Connectors receive these typed objects; they never read the environment themselves.
 
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
+# A Service in the same Kubernetes cluster: traffic stays on the pod network, behind NetworkPolicies.
+CLUSTER_SUFFIXES = (".svc.cluster.local", ".svc")
 DRIVE_ID = re.compile(r"^[A-Za-z0-9_-]{10,200}$")
 
 
@@ -100,6 +102,9 @@ class SourceSettings(BaseSettings):
     nextcloud_username: str | None = None
     nextcloud_app_password: SecretStr | None = None
     nextcloud_root: str | None = None
+    # Plain http to a Service inside the same Kubernetes cluster (*.svc.cluster.local, *.svc): traffic stays
+    # on the pod network behind NetworkPolicies. Off by default; everything else needs https.
+    nextcloud_allow_cluster_http: bool = False
 
     drive_service_account_file: Path | None = None
     drive_folder_id: str | None = None
@@ -169,7 +174,7 @@ def source_problems(s: SourceSettings) -> list[str]:
         if missing:
             out.append(f"Nextcloud source is half-configured: {', '.join(missing)} missing")
     if s.nextcloud_url is not None:
-        out += _nextcloud_url_problems(s.nextcloud_url)
+        out += _nextcloud_url_problems(s.nextcloud_url, s.nextcloud_allow_cluster_http)
     if (s.drive_folder_id is None) != (s.drive_service_account_file is None):
         missing_drive = "DRIVE_FOLDER_ID" if s.drive_folder_id is None else "DRIVE_SERVICE_ACCOUNT_FILE"
         out.append(f"Drive source is half-configured: {missing_drive} missing")
@@ -188,7 +193,7 @@ def source_problems(s: SourceSettings) -> list[str]:
     return out
 
 
-def _nextcloud_url_problems(url: str) -> list[str]:
+def _nextcloud_url_problems(url: str, allow_cluster_http: bool = False) -> list[str]:
     try:
         parts = urlsplit(url)
         host = (parts.hostname or "").lower()
@@ -200,7 +205,11 @@ def _nextcloud_url_problems(url: str) -> list[str]:
         return ["NEXTCLOUD_URL must not carry credentials, a query or a fragment"]
     if parts.scheme == "https" or (parts.scheme == "http" and host in LOCAL_HOSTS):
         return []
-    return ["NEXTCLOUD_URL must use https (http only for localhost)"]
+    if parts.scheme == "http" and host.endswith(CLUSTER_SUFFIXES):
+        if allow_cluster_http:
+            return []
+        return ["NEXTCLOUD_URL uses http to a cluster Service: set NEXTCLOUD_ALLOW_CLUSTER_HTTP=true to allow it"]
+    return ["NEXTCLOUD_URL must use https (http only for localhost, or a cluster Service when allowed)"]
 
 
 class Settings(SourceSettings):
@@ -243,6 +252,8 @@ class Settings(SourceSettings):
     llm_concurrency: int = Field(2, ge=1, le=8)
     # Candidate passages sent per triage call (design: candidate passages); the cut is recorded.
     triage_max_passages: int = Field(200, ge=5)
+    # Part of the cache key for model answers: the evaluation sets it per run, so runs are independent.
+    llm_cache_salt: str = ""
     # Near duplicates: Jaccard over five-word shingles at or above this joins a version group.
     near_duplicate_threshold: float = Field(0.80, gt=0, le=1)
 

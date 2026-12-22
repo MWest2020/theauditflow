@@ -40,6 +40,18 @@ LISTING_CAP = 8 * 1024 * 1024
 # Nextcloud permission letters that allow a change: write, create file, create folder, delete,
 # rename, move. Reading (G), sharing (R, S) and mounted (M) do not.
 WRITE_FLAGS = frozenset("WCKDNV")
+# On the top folder of a share received from someone else (flag S), D and N only remove or rename the
+# share in the recipient's own view; the owner's files are untouched. They do not count as writing.
+RECEIVED_SHARE_TOP_ONLY = frozenset("DN")
+
+
+def root_can_write(permissions: str) -> bool:
+    flags = WRITE_FLAGS & set(permissions)
+    if "S" in permissions:
+        flags -= RECEIVED_SHARE_TOP_ONLY
+    return bool(flags)
+
+
 FOLDER_TYPE = "inode/directory"
 
 PROPFIND_BODY = (
@@ -223,7 +235,7 @@ class NextcloudConnector:
         me = next((i for i in items if self._item_rel(i) == ""), None)
         if me is None or not me.is_folder:
             return CheckResult(reachable=True, root_visible=False, can_write=False, error=StopCode.ROOT_NOT_VISIBLE)
-        can_write = bool(WRITE_FLAGS & set(me.permissions))
+        can_write = root_can_write(me.permissions)
         return CheckResult(
             reachable=True,
             root_visible=True,

@@ -46,6 +46,18 @@ def test_read_only_share() -> None:
     assert [(r.method, r.headers["depth"]) for r in fake.requests] == [("PROPFIND", "1")]
 
 
+def test_received_share_top_folder_delete_and_rename_are_not_writing() -> None:
+    # What the demo share reports: S (received share), G (read), D and N (unshare or rename in my view).
+    check = connector(FakeNextcloud(FILES, root_permissions="SGDN")).check()
+    assert check.ok and check.can_write is False and check.warnings == ()
+
+
+@pytest.mark.parametrize("perms", ["SGDNW", "SGDNCK", "SGV", "RGDN"])
+def test_real_write_permissions_still_warn(perms: str) -> None:
+    check = connector(FakeNextcloud(FILES, root_permissions=perms)).check()
+    assert check.can_write and check.warnings == (COULD_WRITE_WARNING,)
+
+
 @pytest.mark.parametrize("flag", list("WCKDNV"))
 def test_account_could_write_warns_and_scan_continues(flag: str) -> None:
     fake = FakeNextcloud(FILES, root_permissions=f"RG{flag}")

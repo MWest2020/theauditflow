@@ -43,6 +43,7 @@ def test_half_configured_nextcloud_refuses_start() -> None:
         ("https://cloud.example.test/nextcloud", True),
         ("http://localhost:8080", True),
         ("http://127.0.0.1", True),
+        ("http://nextcloud.svc.cluster.local.example.test", False),
         ("http://cloud.example.test", False),
         ("https://user:pw@cloud.example.test", False),
         ("https://cloud.example.test/?x=1", False),
@@ -174,3 +175,12 @@ def test_no_request_schema_carries_a_source_host_url_or_credential() -> None:
                 continue  # the shared demo login, not a source credential
             assert not SOURCE_WORDS.search(prop), f"{name}.{prop} looks like a source host, URL or credential"
         assert schema.get("additionalProperties") in (None, False), name
+
+
+@pytest.mark.parametrize("allow", [True, False])
+def test_http_to_a_cluster_service_only_when_allowed(allow: bool) -> None:
+    from theauditflow.config import _nextcloud_url_problems
+
+    problems = _nextcloud_url_problems("http://nextcloud.nextcloud.svc.cluster.local:8080", allow)
+    assert (problems == []) is allow
+    assert _nextcloud_url_problems("http://cloud.example.test", True) != []
