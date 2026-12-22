@@ -151,3 +151,16 @@ def test_expected_file_matches_the_spec() -> None:
         rows = _spec_rows(heading)
         mine = {c: (r["documented"], r["accepted"]) for c, r in EXPECTED["requirements"][pack].items()}
         assert mine == rows, pack
+
+
+def test_committed_evaluation_matches_the_prompt_versions() -> None:
+    """demo-evaluation spec: once a report is committed, a prompt change makes it stale until it is run again."""
+    from theauditflow.prompts import versions
+
+    reports = sorted((REPO_ROOT / "docs/reference").glob("eval-*.md"))
+    if not reports:
+        return
+    text = reports[-1].read_text(encoding="utf-8")
+    line = next(x for x in text.splitlines() if "Prompt versions:" in x)
+    for role, version in versions().items():
+        assert f"{role} {version}" in line, f"{reports[-1].name} is stale for {role}: run `theauditflow eval` again"

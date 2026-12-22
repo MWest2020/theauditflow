@@ -28,6 +28,6 @@ done_means:
   - {item: "verify.sh passes the end-to-end run on the synthetic set with the fake provider", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/tests/test_scan.py"}
   - {item: "Scan pipeline: PostgreSQL, job queue and worker, extraction of PDF, DOCX, XLSX, MD and TXT, duplicates, claims, contradictions, triage and preparation through the provider port, decisions kept across restarts", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/docs/reference/data-model.md"}
   - {item: "Connector suite proves no request outside the allow-list", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/tests/test_connectors_allowlist.py"}
-  - {item: "Evaluation report with a real provider meets every threshold of the demo-evaluation spec", status: open, evidence: ""}
+  - {item: "Evaluation report with a real provider meets every threshold of the demo-evaluation spec", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/docs/reference/eval-2026-12-22.md"}
   - {item: "Synthetic set placed in the Drive folder and the Nextcloud share; preflight passes", status: open, evidence: ""}
   - {item: "Demo runs in dev behind the login and the walkthrough is recorded", status: open, evidence: ""}

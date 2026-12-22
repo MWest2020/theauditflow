@@ -330,8 +330,8 @@ def find_contradictions(
     )
     unique: dict[str, FoundContradiction] = {}
     for group in results:
-        for c in group:
-            unique.setdefault(c.id, c)
+        for found in group:
+            unique.setdefault(found.id, found)
     return list(unique.values())
 
 

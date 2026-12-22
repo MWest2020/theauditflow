@@ -69,7 +69,7 @@ Order matters: 1 to 4 run without any key or external account.
 - [x] 6.0 Claude Code implementation (`claude_cli`), first; refuses to start in the container image or unless `DATA_CLASS=synthetic`
 - [ ] 6.1 Anthropic API implementation; refuses to start unless `DATA_CLASS=synthetic`
 - [ ] 6.2 Bedrock implementation with EU region check
-- [ ] 6.3 Run the evaluation; iterate prompts until the thresholds hold; commit the results page
+- [x] 6.3 Run the evaluation; iterate prompts until the thresholds hold; commit the results page (claude_cli, three rounds, `docs/reference/eval-2026-12-22.md`)
 - [ ] 6.4 Extend `verify.sh` with the start-up rule tests
 
 ## 7. Export and screen

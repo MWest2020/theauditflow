@@ -16,7 +16,7 @@ auditor decides.
 read-only sources, extraction with anchors, duplicates, claims, contradictions, triage and audit
 preparation, stored in PostgreSQL, with every quote verified by code. In CI and on the dev cluster
 the model's part replays hand-written answers; a real model runs on the operator's machine and is
-measured in [the evaluation report](docs/reference/). What gets built is decided in [`openspec/changes/`](openspec/changes/).
+measured in [the evaluation report](docs/reference/eval-2026-12-22.md). What gets built is decided in [`openspec/changes/`](openspec/changes/).
 [Run it locally](docs/how-to/run-locally.md).
 
 - [Requirements](docs/reference/requirements.md) and [where each one lands](docs/reference/coverage.md)

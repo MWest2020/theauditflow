@@ -17,6 +17,7 @@ xlsx export read from it.
 - [Source connectors](reference/connectors.md): read-only Drive, Nextcloud and folder, allow-list, preflight
 - [API](reference/api.md): endpoints, scans, append-only decisions, writes from a browser
 - [Data model](reference/data-model.md): tables, migrations, job queue
+- [Evaluation 2026-12-22](reference/eval-2026-12-22.md): the pipeline with a real model against the gold set, every threshold met
 - [Dependencies](reference/dependencies.md): libraries and their licences
 - [Norm packs](reference/norm-packs.md): the two standards in our own words, and why there is no standard text
 - [Dashboard design](explanation/dashboard-design.md): information architecture, roles, visual system
