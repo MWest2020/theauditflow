@@ -889,6 +889,23 @@ What the screens in `web/` do differently from the first draft above, after an i
 - Documents that were not changed in the year before the scan carry a quiet "Review due" tag.
 - At narrow widths a record shows state and evidence first and the decision form after it.
 - The report's state table has one column per standard and one row per state, so it fits 390 px.
+- The dashboard opens with a one-line strip: requirements ready, the verdict, major gaps open and
+  confirmed by the auditor. Open-work tiles sit in two labelled rows: gaps (major, minor, unclear,
+  contradictions) and to do (interviews, awaiting a decision, actions, documents); two per row at
+  390. A coverage card says how many of its covered requirements another document contradicts.
+- A requirement with a linked contradiction shows the two contradicting quotes inside its
+  evidence, on the record and in the report.
+- Triage filters are one toolbar of segmented groups from 640 px and a "Filters" disclosure below
+  it. The Standard column is left out when one standard is selected. Priority "none" shows as a
+  dash. Below 640 px a requirement row is a stacked card with state, priority in words and
+  decision status; explicit table roles keep the semantics.
+- The awaiting navigation shows the position ("8 of 32": the place in the API's list and the API's
+  total). The document record has details and "Cited by" in one column and the quotes in the other.
+- Each role has a printable interview sheet at `#/sheet/<role>`, with room to write per question.
+- The report has a contents list with in-page links, one export button (the top bar's), and a
+  one-line running header. Below 640 px the sample-data banner uses a shorter sentence.
+- Still open: marking landscape topics that are tied to a gap needs a field from the API (the
+  requirement keys per topic); today a topic card shows only its open contradictions.
 - Not built, because the API does not offer it yet: the start-scan button, the state before the
   first scan, polling during a scan, and the unreachable-source reason.
 

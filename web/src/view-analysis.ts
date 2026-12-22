@@ -1,5 +1,5 @@
 // Level 2: landscape, triage, interviews and gaps. Lists with exact-value filters from the URL.
-import { chips, conCard, empty, fmtDate, history, listSwitch, prio, reqInline, reqTable, section, stateBadge, status, stdTag, textFilter, type Action, type Ctx, type Option } from "./components";
+import { chips, conCard, empty, filterBox, fmtDate, history, listSwitch, prio, reqInline, reqTable, section, stateBadge, status, stdTag, textFilter, type Action, type Ctx, type Option } from "./components";
 import { h, icon, type Child } from "./dom";
 import { href, withParam } from "./router";
 import { t } from "./strings";
@@ -153,11 +153,11 @@ function requirementsList(ctx: Ctx): Child[] {
   const counted = priority || decided ? undefined : std ? ctx.ix.std.get(std)?.by_state : ctx.o.triage.by_state;
   const count = new Map((counted ?? []).map((x) => [x.state as string, x.count]));
   const selected = std ? ctx.ix.std.get(std) : undefined;
-  const table = reqs.length ? reqTable(ctx, reqs, selected ? `${selected.standard}: ${selected.scope_note}` : t.tri.captionAll) : null;
+  const table = reqs.length ? reqTable(ctx, reqs, selected ? `${selected.standard}: ${selected.scope_note}` : t.tri.captionAll, !selected) : null;
+  const active = [selected?.short_name, state ? (t.state[state] ?? state) : undefined, priority ? (t.priority[priority] ?? priority) : undefined, decided === "false" ? t.tri.awaiting : decided === "true" ? t.decided : undefined].filter((x): x is string => !!x);
   return [
-    h(
-      "div",
-      { class: "filters" },
+    filterBox(
+      active,
       chips(t.standard, "standard", standardOptions(ctx), std),
       chips(
         t.tri.stateFilter,
@@ -175,7 +175,7 @@ function requirementsList(ctx: Ctx): Child[] {
 
 function contradictionsList(ctx: Ctx): Child[] {
   const cons = ctx.o.contradictions;
-  return [h("p", { class: "muted" }, t.tri.conIntro), cons.length ? h("div", { class: "stack" }, ...cons.map((c) => conCard(ctx, c))) : empty(t.tri.noContradictions)];
+  return [cons.length ? h("div", { class: "stack" }, ...cons.map((c) => conCard(ctx, c))) : empty(t.tri.noContradictions)];
 }
 
 export function triageView(ctx: Ctx): HTMLElement {
@@ -183,7 +183,7 @@ export function triageView(ctx: Ctx): HTMLElement {
   return h(
     "div",
     { class: "view" },
-    head(t.tri.title, t.tri.intro),
+    head(t.tri.title, list === "contradictions" ? t.tri.introCon : t.tri.intro),
     listSwitch(ctx.r.path, t.tri.lists, list, { contradictions: ctx.o.dashboard.contradictions.open }),
     ...(list === "contradictions" ? contradictionsList(ctx) : requirementsList(ctx)),
   );
@@ -258,13 +258,13 @@ function actionsList(ctx: Ctx): Child[] {
                 h(
                   "tr",
                   { "data-key": a.id, "data-status": a.status },
-                  h("td", {}, prio(a.priority, { compactNarrow: true })),
+                  h("td", {}, prio(a.priority)),
                   h(
                     "th",
                     { scope: "row" },
                     h("span", { class: "a-type" }, t.actionType[a.type] ?? a.type, " · ", aboutLink(ctx, a), " ", stdTag(ctx, a.pack_id)),
                     ctx.editing === a.id ? actionEditor(ctx, a) : h("span", { class: "a-text" }, a.text),
-                    h("span", { class: "sub" }, h("span", {}, a.priority_reason), a.proposed_by_ai ? h("span", {}, t.sampleAnswer) : null),
+                    h("span", { class: "sub" }, h("span", {}, a.priority_reason), a.proposed_by_ai ? h("span", {}, t.proposedSample) : null),
                     history(a.changes, (v) => (v === null ? "" : (t.actionStatus[v] ?? v))),
                   ),
                   h("td", { class: "a-status" }, h("span", { class: "muted" }, t.actionStatus[a.status] ?? a.status), ctx.editing === a.id ? null : actionControls(ctx, a)),
@@ -291,11 +291,11 @@ function questionsList(ctx: Ctx): Child[] {
             h(
               "section",
               { class: "card" },
-              h("h2", { class: "h3" }, g.label),
+              h("div", { class: "card-head" }, h("h2", { class: "h3" }, g.label), h("a", { class: "button small", href: href(["sheet", g.role]) }, t.prep.sheet)),
               h(
                 "ol",
                 { class: "questions" },
-                ...g.questions.map((q) => h("li", {}, h("span", {}, q.text), h("span", { class: "sub" }, h("a", { href: href(["requirement", q.requirement_key]) }, `${q.standard_short} ${q.clause}`), q.proposed_by_ai ? h("span", {}, t.sampleAnswer) : null))),
+                ...g.questions.map((q) => h("li", {}, h("span", {}, q.text), h("span", { class: "sub" }, h("span", {}, h("a", { href: href(["requirement", q.requirement_key]) }, `${q.standard_short} ${q.clause}`)), q.proposed_by_ai ? h("span", {}, t.proposedSample) : null))),
               ),
             ),
           ),

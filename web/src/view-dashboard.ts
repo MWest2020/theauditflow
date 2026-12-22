@@ -92,6 +92,7 @@ function coverageTile(ctx: Ctx, std: Standard, tile: Tile | undefined): HTMLElem
       { class: "tile tile-big", href: targetHref(target), "data-key": `coverage:${std.pack_id}` },
       h("span", { class: "tile-label tile-std" }, h("span", {}, std.standard)),
       h("span", { class: "tile-value" }, String(std.covered), h("span", { class: "tile-of" }, ` ${t.of} ${std.in_scope} ${t.dash.coveredTail}`)),
+      h("span", { class: "tile-note" }, t.dash.ofWhich(std.contradicted)),
       strip(std),
       legend(std),
       h("span", { class: "tile-sub" }, std.scope_note),
@@ -121,7 +122,7 @@ function blockers(ctx: Ctx): HTMLElement {
             h("span", { class: "blocker-title" }, b.title),
             h("span", { class: "blocker-detail" }, b.detail),
           ),
-          h("span", { class: "blocker-meta" }, state ? stateBadge(state) : b.kind === "contradiction" ? h("span", { class: "badge", "data-state": "contradiction" }, icon("contradiction"), h("span", {}, t.rec.contradiction)) : null, director ? null : prio(b.priority, { compactNarrow: true })),
+          h("span", { class: "blocker-meta" }, state ? stateBadge(state) : b.kind === "contradiction" ? h("span", { class: "badge", "data-state": "contradiction" }, icon("contradiction"), h("span", {}, t.rec.contradiction)) : null, director ? null : prio(b.priority)),
           openSuffix(b.target.view),
           h("span", { class: "tile-go" }, icon("chevron")),
         ),
@@ -157,12 +158,30 @@ function sources(ctx: Ctx): HTMLElement {
   );
 }
 
+const GAP_TILES = ["gaps_major", "gaps_minor", "gaps_unclear", "contradictions"];
+
+/** The answer in one line, above everything else: ready, verdict, major gaps, confirmed. */
+function standing(ctx: Ctx, tile: Tile | undefined): HTMLElement {
+  const r = ctx.o.dashboard.readiness;
+  const major = tile?.tone === "major";
+  return h(
+    "section",
+    { class: "standing", "data-tone": tile?.tone, "aria-label": t.dash.standingLabel },
+    h("p", { class: "standing-main" }, h("span", { class: "standing-n" }, String(tile?.value ?? r.ready)), ` ${t.of} ${tile?.of ?? r.in_scope} ${t.dash.ready}`),
+    h("p", { class: "standing-verdict" }, major ? icon("major") : null, r.verdict),
+    ...(tile?.parts ?? []).map((p) => h("p", { class: "standing-part" }, h("span", { class: "part-n" }, String(p.value)), ` ${p.label}`)),
+    h("a", { class: "standing-link", href: tile ? targetHref(tile.target) : href(["report"]) }, t.nav.report),
+  );
+}
+
 export function dashboardView(ctx: Ctx): HTMLElement {
   const o = ctx.o;
   const view = ctx.r.view;
   const byId = new Map(o.dashboard.tiles.map((x) => [x.id, x]));
-  // Work tiles in the order the API sends them; readiness and coverage have their own block.
+  // Tiles in the order the API sends them, in two fixed groups; readiness and coverage have their own block.
   const work = o.dashboard.tiles.filter((x) => x.id !== "readiness" && !x.id.startsWith("coverage:"));
+  const gaps = work.filter((x) => GAP_TILES.includes(x.id));
+  const todo = work.filter((x) => !GAP_TILES.includes(x.id));
 
   const head = h(
     "header",
@@ -175,15 +194,18 @@ export function dashboardView(ctx: Ctx): HTMLElement {
     "section",
     { class: "dash-work" },
     h("div", { class: "section-head" }, h("h2", {}, t.dash.openWork[view]), h("a", { href: href(["analysis", "interviews"], { list: "actions" }) }, t.dash.allActions)),
-    h("ul", { class: "tiles tiles-work" }, ...work.map((x) => countTile(x))),
+    h("h3", { class: "group-label" }, t.dash.gapsGroup),
+    h("ul", { class: "tiles tiles-work" }, ...gaps.map((x) => countTile(x))),
+    h("h3", { class: "group-label" }, t.dash.todoGroup),
+    h("ul", { class: "tiles tiles-work" }, ...todo.map((x) => countTile(x))),
   );
   const block = section(t.dash.blockers[view], "dash-blockers", blockers(ctx));
-  const standing = section(
+  const cover = section(
     t.dash.standing[view],
     "dash-standing",
     h("ul", { class: "tiles tiles-standing" }, readinessTile(ctx, byId.get("readiness")), ...o.standards.map((std) => coverageTile(ctx, std, byId.get(`coverage:${std.pack_id}`)))),
   );
   const src = sources(ctx);
-  const order: Child[] = view === "director" ? [standing, block, src, openWork] : [openWork, block, src, standing];
-  return h("div", { class: "view view-dashboard" }, head, ...order);
+  const order: Child[] = view === "director" ? [cover, block, src, openWork] : [openWork, block, src, cover];
+  return h("div", { class: "view view-dashboard" }, head, standing(ctx, byId.get("readiness")), ...order);
 }

@@ -1,5 +1,5 @@
 // Level 3: one requirement, document, contradiction or topic, with the evidence.
-import { awaitingNav, conCard, conLinkItem, crumbs, fmtDate, history, prio, quote, reqLinkItem, section, stateBadge, status, stdTag, tag, type Action, type Ctx } from "./components";
+import { awaitingNav, conCard, conLinkItem, conPair, crumbs, fmtDate, history, prio, quote, reqLinkItem, section, stateBadge, status, stdTag, tag, type Action, type Ctx } from "./components";
 import { h, icon, vh, type Child } from "./dom";
 import { href } from "./router";
 import { t } from "./strings";
@@ -12,6 +12,7 @@ export function notFound(): HTMLElement {
 }
 
 function noteField(id: string): HTMLInputElement {
+  // The hint next to the field says when this target needs a note.
   return h("input", { type: "text", id, name: "note", autocomplete: "off", "aria-describedby": `${id}-hint` }) as HTMLInputElement;
 }
 
@@ -81,6 +82,8 @@ export function requirementView(ctx: Ctx, key: string): HTMLElement {
   const std = ctx.ix.std.get(r.pack_id);
   const questions = ctx.ix.questions.get(r.key) ?? [];
   const action = r.action_id ? ctx.ix.action.get(r.action_id) : undefined;
+  // A requirement already listed as the same subject is not repeated under shared documents.
+  const shares = r.shares_documents_with.filter((k) => !r.related_keys.includes(k));
 
   const main = h(
     "div",
@@ -97,6 +100,10 @@ export function requirementView(ctx: Ctx, key: string): HTMLElement {
       `${t.rec.evidence} · ${(t.basis[r.basis] ?? r.basis).toLowerCase()}`,
       "rec-sec",
       ...(r.quotes.length ? r.quotes.map((q) => quote(ctx, q)) : [h("p", {}, t.rec.noQuote)]),
+      ...r.contradiction_ids.flatMap((id) => {
+        const c = ctx.ix.con.get(id);
+        return c ? [conPair(ctx, c)] : [];
+      }),
       r.basis === "absence"
         ? h("p", { class: "muted" }, t.rec.searched(r.searched_documents, r.unreadable_documents), " ", r.unreadable_documents ? h("a", { href: href(["analysis", "landscape"], { list: "documents", status: "unreadable" }) }, t.rec.seeUnreadable) : null)
         : null,
@@ -121,8 +128,8 @@ export function requirementView(ctx: Ctx, key: string): HTMLElement {
       questions.length ? h("ul", { class: "questions" }, ...questions.map((q) => h("li", {}, h("span", {}, q.text), h("span", { class: "sub" }, q.roleLabel)))) : null,
       r.related_keys.length ? h("h3", {}, t.rec.related) : null,
       r.related_keys.length ? h("ul", { class: "links" }, ...r.related_keys.map((k) => reqLinkItem(ctx, k))) : null,
-      r.shares_documents_with.length ? h("h3", {}, t.rec.shares) : null,
-      r.shares_documents_with.length ? h("ul", { class: "links" }, ...r.shares_documents_with.map((k) => reqLinkItem(ctx, k))) : null,
+      shares.length ? h("h3", {}, t.rec.shares) : null,
+      shares.length ? h("ul", { class: "links" }, ...shares.map((k) => reqLinkItem(ctx, k))) : null,
     ),
   );
 
@@ -189,7 +196,7 @@ export function documentView(ctx: Ctx, id: string): HTMLElement {
       h(
         "div",
         { class: "doc-quote" },
-        quote(ctx, { document_id: d.id, anchor: q.anchor, text: q.text }, false),
+        quote(ctx, { document_id: d.id, anchor: q.anchor, text: q.text }, "anchor"),
         q.used_by.length ? h("p", { class: "sub" }, `${t.rec.usedBy}: `, ...q.used_by.map((u) => h("span", {}, useLink(ctx, u)))) : null,
       ),
     ),
@@ -220,7 +227,7 @@ export function documentView(ctx: Ctx, id: string): HTMLElement {
       h("h1", { tabindex: "-1" }, d.name),
       h("p", { class: "sub" }, h("span", {}, t.docStatus[d.status] ?? d.status), h("span", {}, kind), h("span", {}, d.media_type)),
     ),
-    h("div", { class: "rec-grid rec-grid-doc" }, h("div", { class: "rec-side" }, details), h("div", { class: "rec-main" }, quotes, cited)),
+    h("div", { class: "rec-grid rec-grid-doc" }, h("div", { class: "rec-side" }, details, cited), h("div", { class: "rec-main" }, quotes)),
   );
 }
 
@@ -243,7 +250,7 @@ export function contradictionView(ctx: Ctx, id: string): HTMLElement {
       group.box,
       h("label", { for: "note" }, t.rec.note),
       note,
-      h("p", { class: "sub", id: "note-hint" }, t.rec.noteHint),
+      h("p", { class: "sub", id: "note-hint" }, t.rec.noteHintCon),
       error,
       h("div", { class: "row-actions" }, h("button", { type: "submit", class: "button primary", "data-focus": "decide:save" }, t.rec.saveDecision)),
       status(ctx.flash),

@@ -80,14 +80,10 @@ export function stateBadge(state: string): HTMLElement {
   return h("span", { class: "badge", "data-state": state }, icon(state), h("span", {}, t.state[state] ?? state));
 }
 
-export function prio(priority: string, opts: { word?: boolean; compactNarrow?: boolean } = {}): HTMLElement {
+export function prio(priority: string, opts: { word?: boolean } = {}): HTMLElement {
   const label = t.priority[priority] ?? priority;
-  return h(
-    "span",
-    { class: `prio${opts.compactNarrow ? " prio-compact" : ""}`, "data-priority": priority },
-    prioGlyph(priority),
-    h("span", { class: "prio-word" }, opts.word ? `${label} ${t.priorityWord}` : label),
-  );
+  if (priority === "none") return h("span", { class: "prio prio-none", "data-priority": priority }, h("span", { "aria-hidden": "true" }, "—"), vh(opts.word ? `${label} ${t.priorityWord}` : label));
+  return h("span", { class: "prio", "data-priority": priority }, prioGlyph(priority), h("span", { class: "prio-word" }, opts.word ? `${label} ${t.priorityWord}` : label));
 }
 
 export const tag = (text: string): HTMLElement => h("span", { class: "tag" }, text);
@@ -105,11 +101,12 @@ export function section(title: string, cls: string, ...children: Child[]): HTMLE
   return h("section", { class: cls }, h("h2", {}, title), ...children);
 }
 
-/** A quote with where to find it: document (link), source, path, anchor. */
-export function quote(ctx: Ctx, q: { document_id: string; document_name?: string; anchor: string; text: string }, linkDoc = true): HTMLElement {
+/** A quote with where to find it: document (link), source, path, anchor. "anchor" mode is for the document's own record. */
+export function quote(ctx: Ctx, q: { document_id: string; document_name?: string; anchor: string; text: string }, linkDoc: boolean | "anchor" = true): HTMLElement {
   const doc = ctx.ix.doc.get(q.document_id);
   const src = doc ? ctx.ix.src.get(doc.source_id) : undefined;
   const name = doc?.name ?? q.document_name ?? q.document_id;
+  const full = linkDoc !== "anchor";
   return h(
     "figure",
     { class: "quote" },
@@ -117,9 +114,9 @@ export function quote(ctx: Ctx, q: { document_id: string; document_name?: string
     h(
       "figcaption",
       {},
-      linkDoc ? h("a", { href: href(["document", q.document_id]) }, name) : null,
-      linkDoc && src ? h("span", {}, t.sourceKind[src.kind] ?? src.kind) : null,
-      linkDoc && doc ? h("span", { class: "path" }, doc.path) : null,
+      full ? (linkDoc === true ? h("a", { href: href(["document", q.document_id]) }, name) : h("span", { class: "q-doc" }, name)) : null,
+      full && src ? h("span", {}, t.sourceKind[src.kind] ?? src.kind) : null,
+      full && doc ? h("span", { class: "path" }, doc.path) : null,
       h("span", { class: "q-anchor" }, q.anchor),
     ),
   );
@@ -162,6 +159,22 @@ export function chips(label: string, param: string, options: Option[], current: 
       ),
     ),
   );
+}
+
+let filtersOpen = false;
+/** Filters in one toolbar; below 640 px they sit behind a "Filters" disclosure that remembers being opened. */
+export function filterBox(active: string[], ...groups: HTMLElement[]): HTMLElement {
+  const wide = window.matchMedia("(min-width: 640px)").matches;
+  const box = h(
+    "details",
+    { class: "filters-box", open: wide || filtersOpen ? "" : undefined },
+    h("summary", { "data-focus": "filters" }, t.filters, active.length ? h("span", { class: "muted" }, ` · ${active.join(" · ")}`) : null),
+    h("div", { class: "filters" }, ...groups),
+  ) as HTMLDetailsElement;
+  box.addEventListener("toggle", () => {
+    if (!window.matchMedia("(min-width: 640px)").matches) filtersOpen = box.open;
+  });
+  return box;
 }
 
 /** Switch between the lists of one analysis view. */
@@ -217,38 +230,39 @@ export function textFilter(ctx: Ctx, wrap: HTMLElement): HTMLElement {
 
 // ---------- requirement rows ----------
 
-export function reqTable(ctx: Ctx, reqs: Requirement[], caption: string): HTMLElement {
+export function reqTable(ctx: Ctx, reqs: Requirement[], caption: string, showStandard = true): HTMLElement {
   const director = ctx.r.view === "director";
+  // Explicit roles: below 640 px the rows are laid out as stacked cards, and the roles keep the table semantics.
   return h(
     "div",
     { class: "table-wrap" },
     h(
       "table",
-      { class: "table rows" },
+      { class: "table rows stack-s", role: "table" },
       h("caption", {}, caption),
       h(
         "thead",
-        {},
+        { role: "rowgroup" },
         h(
           "tr",
-          {},
-          h("th", { scope: "col" }, t.tri.requirement),
-          h("th", { scope: "col", class: "col-l" }, t.standard),
-          h("th", { scope: "col" }, t.tri.stateFilter),
-          h("th", { scope: "col" }, t.tri.priorityFilter),
-          h("th", { scope: "col", class: "col-m" }, t.tri.decision),
+          { role: "row" },
+          h("th", { scope: "col", role: "columnheader" }, t.tri.requirement),
+          showStandard ? h("th", { scope: "col", role: "columnheader", class: "col-l" }, t.standard) : null,
+          h("th", { scope: "col", role: "columnheader" }, t.tri.stateFilter),
+          h("th", { scope: "col", role: "columnheader" }, t.tri.priorityFilter),
+          h("th", { scope: "col", role: "columnheader" }, t.tri.decision),
         ),
       ),
       h(
         "tbody",
-        {},
+        { role: "rowgroup" },
         ...reqs.map((r) =>
           h(
             "tr",
-            { "data-key": r.key, "data-text": `${r.clause} ${r.label} ${r.standard_short}`.toLowerCase() },
+            { role: "row", "data-key": r.key, "data-text": `${r.clause} ${r.label} ${r.standard_short}`.toLowerCase() },
             h(
               "th",
-              { scope: "row" },
+              { scope: "row", role: "rowheader" },
               h(
                 "a",
                 { class: "rowlink", href: href(["requirement", r.key]) },
@@ -262,13 +276,13 @@ export function reqTable(ctx: Ctx, reqs: Requirement[], caption: string): HTMLEl
                 director ? h("span", {}, r.clause) : null,
                 h("span", {}, t.basis[r.basis] ?? r.basis),
                 r.contradiction_ids.length ? h("span", { class: "sub-warn" }, icon("contradiction"), t.tri.contradicted) : null,
-                h("span", { class: "below-l" }, r.standard_short),
+                showStandard ? h("span", { class: "below-l" }, r.standard_short) : null,
               ),
             ),
-            h("td", { class: "col-l" }, stdTag(ctx, r.pack_id)),
-            h("td", {}, stateBadge(r.effective_state)),
-            h("td", {}, prio(r.priority, { compactNarrow: true })),
-            h("td", { class: "col-m muted" }, r.decided ? t.decided : t.proposed),
+            showStandard ? h("td", { role: "cell", class: "col-l" }, stdTag(ctx, r.pack_id)) : null,
+            h("td", { role: "cell" }, stateBadge(r.effective_state)),
+            h("td", { role: "cell" }, vh(`${t.tri.priorityFilter}: `), prio(r.priority)),
+            h("td", { role: "cell", class: "muted" }, r.decided ? t.decided : t.proposed),
           ),
         ),
       ),
@@ -297,7 +311,10 @@ export function conLinkItem(ctx: Ctx, id: string): HTMLElement {
   );
 }
 
-/** Previous and next item awaiting a decision, in the order the API lists them (a lookup, not a ranking). */
+/**
+ * Previous and next item awaiting a decision, in the order the API lists them (a lookup, not a ranking).
+ * The position is the place in that list; the total is the API's own count.
+ */
 export function awaitingNav(ctx: Ctx, key: string): HTMLElement | null {
   const keys = ctx.o.preparation.awaiting_decision;
   if (!keys.length) return null;
@@ -311,7 +328,17 @@ export function awaitingNav(ctx: Ctx, key: string): HTMLElement | null {
   const prev = at > 0 ? link(keys[at - 1], `‹ ${t.rec.prevAwaiting}`, "nav:prev") : null;
   const next = at === -1 ? link(keys[0], `${t.rec.firstAwaiting} ›`, "nav:next") : link(keys[at + 1], `${t.rec.nextAwaiting} ›`, "nav:next");
   if (!prev && !next) return null;
-  return h("nav", { class: "awaiting-nav", "aria-label": t.rec.awaitingNav }, prev, next);
+  return h("nav", { class: "awaiting-nav", "aria-label": t.rec.awaitingNav }, prev, at === -1 ? null : h("span", { class: "muted" }, t.rec.position(at + 1, ctx.o.dashboard.awaiting_decision)), next);
+}
+
+/** The two quotes of a contradiction, with what differs. Used inside evidence and in the report. */
+export function conPair(ctx: Ctx, c: Contradiction, link = true): HTMLElement {
+  return h(
+    "div",
+    { class: "con-inline", "data-key": c.id },
+    h("p", {}, icon("contradiction"), " ", h("span", { class: "strong" }, `${t.rec.contradiction} `), link ? h("a", { href: href(["contradiction", c.id]) }, c.id) : c.id, `: ${c.explanation}`),
+    h("div", { class: "pair" }, quote(ctx, c.a, link), h("span", { class: "versus", "aria-hidden": "true" }, "≠"), quote(ctx, c.b, link)),
+  );
 }
 
 /** A contradiction with both quotes side by side. */

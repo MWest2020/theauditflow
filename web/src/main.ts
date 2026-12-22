@@ -7,7 +7,7 @@ import { t } from "./strings";
 import { interviewsView, landscapeView, triageView } from "./view-analysis";
 import { dashboardView } from "./view-dashboard";
 import { contradictionView, documentView, notFound, requirementView, topicView } from "./view-records";
-import { reportView } from "./view-report";
+import { reportView, sheetView } from "./view-report";
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
 const main = () => el("main");
@@ -48,7 +48,7 @@ function frame(o: Overview | null): void {
   const record = ["requirement", "document", "contradiction", "topic"].includes(top);
   nav.replaceChildren(
     navLink(t.nav.dashboard, ["dashboard"], top === "dashboard"),
-    navLink(t.nav.analysis, ["analysis"], top === "analysis" || record),
+    navLink(t.nav.analysis, ["analysis"], top === "analysis" || top === "sheet" || record),
     navLink(t.nav.report, ["report"], top === "report"),
   );
   const params: Record<string, string> = {};
@@ -95,6 +95,7 @@ function viewFor(ctx: Ctx): HTMLElement | null {
   if (a === "contradiction" && b) return contradictionView(ctx, b);
   if (a === "topic" && b) return topicView(ctx, b);
   if (a === "report") return reportView(ctx);
+  if (a === "sheet" && b) return sheetView(ctx, b);
   return null;
 }
 
@@ -174,6 +175,15 @@ document.addEventListener(
       return;
     }
     if (!target.startsWith("#/")) return;
+    const scrollTo = a.getAttribute("data-scroll");
+    if (scrollTo) {
+      // In-page link (report contents): the hash is the route, so scroll by hand.
+      e.preventDefault();
+      const section = document.getElementById(scrollTo);
+      section?.scrollIntoView();
+      section?.focus({ preventScroll: true });
+      return;
+    }
     const pref = a.getAttribute("data-view-pref");
     if (pref === "auditor" || pref === "director") rememberView(pref);
     if (a.hasAttribute("data-replace")) {
@@ -314,7 +324,10 @@ async function start(): Promise<void> {
   }
   overview = data;
   index = buildIndex(data);
-  el("banner").replaceChildren(h("strong", {}, data.data_origin === "sample" ? t.sampleLead : t.syntheticLead), data.data_notice);
+  el("banner").replaceChildren(
+    h("span", { class: "banner-long" }, h("strong", {}, data.data_origin === "sample" ? t.sampleLead : t.syntheticLead), data.data_notice),
+    h("span", { class: "banner-short" }, data.data_origin === "sample" ? t.bannerShort : `${t.syntheticLead}${data.data_notice}`),
+  );
   topActions(data, true);
   refresh();
   render();
