@@ -48,23 +48,26 @@ class Normalised:
         return self.starts[start], self.ends[end - 1]
 
 
-def _chunks(text: str) -> list[tuple[int, int]]:
-    """Split into base character plus following combining marks, so NFKC can compose them."""
-    out: list[tuple[int, int]] = []
-    i = 0
-    while i < len(text):
-        j = i + 1
-        while j < len(text) and unicodedata.combining(text[j]):
-            j += 1
-        out.append((i, j))
-        i = j
+def _chunks(text: str) -> list[tuple[str, int, int]]:
+    """Split into base character plus following combining marks, so NFKC can compose them. Removed
+    characters (soft hyphen, zero-width) are dropped first, so they cannot separate a letter from its
+    accent (found by the property tests: "A", soft hyphen, combining acute)."""
+    kept = [(ch, i) for i, ch in enumerate(text) if ch not in _REMOVE]
+    out: list[tuple[str, int, int]] = []
+    k = 0
+    while k < len(kept):
+        m = k + 1
+        while m < len(kept) and unicodedata.combining(kept[m][0]):
+            m += 1
+        out.append(("".join(ch for ch, _ in kept[k:m]), kept[k][1], kept[m - 1][1] + 1))
+        k = m
     return out
 
 
 def normalise(text: str) -> Normalised:
     chars: list[tuple[str, int, int]] = []
-    for a, b in _chunks(text):
-        piece = unicodedata.normalize("NFKC", text[a:b])
+    for piece_in, a, b in _chunks(text):
+        piece = unicodedata.normalize("NFKC", piece_in)
         for ch in piece:
             if ch in _REMOVE:
                 continue

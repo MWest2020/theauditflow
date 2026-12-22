@@ -12,7 +12,7 @@ import pytest
 
 from tests.connector_fakes import NC_PASSWORD, NC_ROOT, NC_URL, NC_USER, FakeNextcloud, SleepLog
 from theauditflow import cli
-from theauditflow.config import REPO_ROOT, ConfigError, Settings, SourceSettings
+from theauditflow.config import REPO_ROOT, ConfigError, FolderSource, Settings, SourceSettings
 from theauditflow.connectors import build_connectors
 from theauditflow.connectors.nextcloud import NextcloudConnector
 from theauditflow.connectors.preflight import preflight
@@ -184,3 +184,34 @@ def test_http_to_a_cluster_service_only_when_allowed(allow: bool) -> None:
     problems = _nextcloud_url_problems("http://nextcloud.nextcloud.svc.cluster.local:8080", allow)
     assert (problems == []) is allow
     assert _nextcloud_url_problems("http://cloud.example.test", True) != []
+
+
+def test_preflight_against_the_expected_files(tmp_path: Path) -> None:
+    from theauditflow.connectors.folder import FolderConnector
+    from theauditflow.connectors.preflight import expected_files
+
+    expected = expected_files(REPO_ROOT / "eval/demo/expected.yaml")
+    assert len(expected["nextcloud"]) == 11 and len(expected["drive"]) == 7
+    files = REPO_ROOT / "eval/demo/documents/files"
+    good = [
+        FolderConnector(FolderSource(path=files / "drive")),
+        FolderConnector(FolderSource(path=files / "nextcloud")),
+    ]
+    out = io.StringIO()
+    assert preflight(good, out=out, expected=expected) == 0, out.getvalue()
+    assert "expected files (drive): all 7 present, nothing else" in out.getvalue()
+    # A drive folder with one file missing and one extra: both named, exit non-zero.
+    partial = tmp_path / "drive"
+    partial.mkdir()
+    for f in (files / "drive").iterdir():
+        if f.name != "Risicoregister.xlsx":
+            (partial / f.name).write_bytes(f.read_bytes())
+    (partial / "notes.txt").write_text("x")
+    out = io.StringIO()
+    bad = [FolderConnector(FolderSource(path=partial)), good[1]]
+    assert preflight(bad, out=out, expected=expected) == 1
+    assert "missing: Risicoregister.xlsx" in out.getvalue() and "unexpected: notes.txt" in out.getvalue()
+    # A source without a list, or a list without a source, fails too.
+    out = io.StringIO()
+    assert preflight(good[:1], out=out, expected=expected) == 1
+    assert "no source answers to the expected list 'nextcloud'" in out.getvalue()

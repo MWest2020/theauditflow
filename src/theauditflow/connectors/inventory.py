@@ -33,6 +33,7 @@ class SourceReport:
     warnings: list[str] = field(default_factory=list)
     stopped: StopCode | None = None
     first_entries: list[Entry] = field(default_factory=list)
+    names: list[str] = field(default_factory=list)  # every listed entry's path, for the expected-file check
 
     @property
     def skipped_total(self) -> int:
@@ -64,6 +65,7 @@ def run_source(
     try:
         for entry in connector.list():
             report.seen += 1
+            report.names.append(entry.path)
             if len(report.first_entries) < keep_first:
                 report.first_entries.append(entry)
             if entry.skip is not None:
