@@ -56,3 +56,20 @@ Start-up rules: `claude_cli` and `anthropic` need `DATA_CLASS=synthetic`. `DATA_
 needs `bedrock` in an EU region with a model marked as having no retention, and cannot run in
 sample mode. `claude_cli` also refuses to start inside the container image. See
 [the model provider page](llm-provider.md).
+
+## Document sources
+
+Read by `SourceSettings` in `config.py`; the API and `preflight` both use it, and `preflight` needs
+nothing else. A source with none of its keys is not configured. A source with some but not all of
+its keys stops the process at start. See [the connectors page](connectors.md).
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `NEXTCLOUD_URL` | none | Nextcloud address, `https://` (plain `http://` only for localhost); no credentials, query or fragment |
+| `NEXTCLOUD_USERNAME` | none | The dedicated account that receives the read-only share |
+| `NEXTCLOUD_APP_PASSWORD` | none | App password made while logged in as that account; secret, never logged |
+| `NEXTCLOUD_ROOT` | none | Folder inside that account's files, e.g. `Audit`; `/` for all of them |
+| `DRIVE_SERVICE_ACCOUNT_FILE` | none | Path to the service-account JSON key (a mounted file, never in git) |
+| `DRIVE_FOLDER_ID` | none | Id of the folder shared with the service account as Viewer |
+| `FOLDER_SOURCE_ENABLED` | `false` | Turns on the local folder source |
+| `FOLDER_SOURCE_PATH` | none | Directory the folder source reads; required when enabled |

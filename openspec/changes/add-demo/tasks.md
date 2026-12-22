@@ -23,14 +23,14 @@ Order matters: 1 to 4 run without any key or external account.
 
 ## 2. Connectors
 
-- [ ] 2.1 Contract, `Entry`, skip-reason enum, client factory with host and method allow-list
-- [ ] 2.2 Folder connector
-- [ ] 2.3 Nextcloud connector: `PROPFIND` depth 1, `GET`, hardened XML parsing, permission check, stop on 401
-- [ ] 2.4 Drive connector: service-account token source, list, get, export for Docs and Sheets
-- [ ] 2.5 Retry with `Retry-After`, three attempts
-- [ ] 2.6 Contract tests against in-process fake servers; test that no request outside the allow-list leaves any connector across the whole suite; test that the client refuses PUT, POST, DELETE, MKCOL, MOVE, COPY, PROPPATCH, LOCK and PATCH on a source host
+- [x] 2.1 Contract, `Entry`, skip-reason enum, client factory with host and method allow-list
+- [x] 2.2 Folder connector
+- [x] 2.3 Nextcloud connector: `PROPFIND` depth 1, `GET`, hardened XML parsing, permission check, stop on 401
+- [x] 2.4 Drive connector: service-account token source, list, get, export for Docs and Sheets
+- [x] 2.5 Retry with `Retry-After`, three attempts
+- [x] 2.6 Contract tests against in-process fake servers; test that no request outside the allow-list leaves any connector across the whole suite; test that the client refuses PUT, POST, DELETE, MKCOL, MOVE, COPY, PROPPATCH, LOCK and PATCH on a source host
 - [ ] 2.7 `theauditflow preflight`: run `check()` and list ten entries per configured source, against the real services
-- [ ] 2.8 Extend `verify.sh` with the connector tests
+- [x] 2.8 Extend `verify.sh` with the connector tests
 
 ## 3. Extraction and duplicates
 
