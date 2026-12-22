@@ -235,6 +235,7 @@ class Standard(BaseModel):
     scope_note: str
     covered: int  # conform or not applicable
     ready: int  # covered and not linked to an open contradiction
+    contradicted: int  # covered, but an open contradiction touches it (covered = ready + contradicted)
     ready_pct: int
     by_state: list[StateCount]
     open_gaps: int  # major, minor or unclear

@@ -164,6 +164,16 @@ def test_standards_in_scope(signed_in: TestClient) -> None:
     assert (std["iso27001-2022"]["in_scope"], std["iso27001-2022"]["pack_total"]) == (15, 120)
     assert (std["iso9001-2015"]["in_scope"], std["iso9001-2015"]["pack_total"]) == (12, 53)
     assert std["iso27001-2022"]["scope_note"] == "15 of 120 requirements in scope; not a full assessment"
+    assert (std["iso27001-2022"]["covered"], std["iso27001-2022"]["ready"], std["iso27001-2022"]["contradicted"]) == (
+        7,
+        5,
+        2,
+    )
+    assert (std["iso9001-2015"]["covered"], std["iso9001-2015"]["ready"], std["iso9001-2015"]["contradicted"]) == (
+        6,
+        5,
+        1,
+    )
     for x in std.values():
         assert sum(c["count"] for c in x["by_state"]) == x["in_scope"]
         assert len(x["requirement_keys"]) == x["in_scope"]

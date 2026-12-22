@@ -742,6 +742,8 @@ export interface components {
         Standard: {
             /** By State */
             by_state: components["schemas"]["StateCount"][];
+            /** Contradicted */
+            contradicted: number;
             /** Covered */
             covered: number;
             /** In Scope */

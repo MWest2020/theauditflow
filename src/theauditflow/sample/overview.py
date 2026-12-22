@@ -505,6 +505,7 @@ def _standard(pack: Pack, reqs: list[s.Requirement]) -> s.Standard:
         scope_note=f"{len(reqs)} of {len(pack.requirements)} requirements in scope; not a full assessment",
         covered=covered,
         ready=ready,
+        contradicted=covered - ready,
         ready_pct=_pct(ready, len(reqs)),
         by_state=[s.StateCount(state=st, count=counts.get(st, 0)) for st in State],
         open_gaps=sum(counts.get(st, 0) for st in GAP_STATES),
