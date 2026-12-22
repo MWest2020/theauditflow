@@ -6,6 +6,7 @@ import { h, icon, vh, type Child } from "./dom";
 import { href, targetHref } from "./router";
 import { t } from "./strings";
 import { legend, strip } from "./view-dashboard";
+import { firstRun, sourcesPanel } from "./view-sources";
 
 type S = components["schemas"];
 type Verdict = S["StandardVerdict"];
@@ -169,6 +170,15 @@ export function overviewView(ctx: Ctx): HTMLElement {
   const org = o.style?.display_name || o.workspace_name;
   const go = g.verdict === "in_control" ? [t.ov.goInControl, "button large"] : g.verdict === "unknown" ? [t.ov.goUnknown, "button large primary"] : [t.ov.goNotYet, "button large primary"];
   const when = o.scan.state === "none" ? t.ov.notScanned : t.ov.scanned(fmtDateTime(o.scan.finished_at ?? o.scan.started_at));
+  // A scanning instance before its first scan: the next step, not a page of empty verdicts.
+  if (o.scan.state === "none" && o.capabilities.scan_provider) {
+    return h(
+      "div",
+      { class: "view view-overview view-first-run" },
+      h("header", { class: "page-head" }, h("h1", { tabindex: "-1" }, t.ov.title), h("p", { class: "muted" }, [...o.standards.map((x) => x.standard), when].join(" · "))),
+      h("div", { class: "fr-grid" }, firstRun(ctx), h("div", { class: "fr-side" }, sourcesPanel(ctx), auditBlock(ctx))),
+    );
+  }
   return h(
     "div",
     { class: "view view-overview" },
@@ -193,6 +203,7 @@ export function overviewView(ctx: Ctx): HTMLElement {
       ),
     ),
     h("div", { class: "ov-grid" }, ...g.standards.map((v) => standardCard(ctx, v)), auditBlock(ctx)),
+    sourcesPanel(ctx),
     rule(ctx),
   );
 }

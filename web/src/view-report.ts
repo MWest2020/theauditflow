@@ -123,7 +123,11 @@ export function printFrame(ctx: Ctx, body: HTMLElement, cls: string): HTMLElemen
   const o = ctx.o;
   const when = fmtDateTime(o.scan.finished_at ?? o.scan.started_at);
   const names = o.standards.map((x) => x.short_name).join(" + ");
-  const head = h("div", { class: "print-head" }, `${o.workspace_name} · ${names} · ${t.rep.scanOf(when)} · ${t.rep.notCertification}`);
+  const org = o.style?.display_name || o.workspace_name;
+  const head = h("div", { class: "print-head" }, `${org} · ${names} · ${t.rep.scanOf(when)} · ${t.rep.notCertification}`);
+  // The organisation's logo and name head the first page; its colour is the accent (styles.css, print).
+  const logo = o.style?.logo_url;
+  body.prepend(h("div", { class: "rep-brand" }, logo ? h("img", { class: "rep-logo", src: logo, alt: "" }) : h("span", { class: "mark", "aria-hidden": "true" }), h("span", { class: "rep-org" }, org), h("span", { class: "rep-product" }, o.display_name)));
   const foot = h("div", { class: "print-foot" }, h("p", {}, o.data_origin === "sample" ? t.sampleLead : t.syntheticLead, o.data_notice), h("p", {}, t.rep.footNoStandard));
   const cell = (tag: string, content: HTMLElement) => h(tag, {}, h("tr", {}, h("td", {}, content)));
   return h("div", { class: `view view-print ${cls}` }, h("table", { class: "rep-frame", role: "presentation" }, cell("thead", head), cell("tbody", body), cell("tfoot", foot)));

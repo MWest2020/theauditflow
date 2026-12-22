@@ -69,6 +69,40 @@ export const t = {
     ruleIntro: "A standard is In control only when all six conditions hold. The same rule applies to every standard; the organisation is in control when every standard is.",
   },
 
+  // sources panel: what is connected, read-only, how many files, last scan
+  src: {
+    title: "Sources",
+    connected: "connected",
+    notChecked: "not checked yet",
+    unreachable: "not reached at the last scan",
+    readOnly: "read-only",
+    canWrite: "can write: check the share",
+    files: (n: number) => (n === 1 ? "file" : "files"),
+    readSkipped: (read: number, skipped: number) => `${read} read · ${skipped} not read`,
+    lastScan: (when: string) => `Last scan ${when}`,
+    never: "No scan yet",
+    none: "No source is connected.",
+    lead: "Documents stay where they are; nothing is moved or changed.",
+    all: "Sources and what was not read",
+  },
+
+  // first run of a new organisation
+  fr: {
+    title: "Three steps to your first overview",
+    lead: "Nothing has been read for this organisation yet. Connect where the documents live, scan them, and the overview fills in.",
+    connect: "Connect a source",
+    connected: (n: number, names: string) => `${n} source${n === 1 ? "" : "s"} connected, read-only: ${names}.`,
+    noSource: "No source is connected yet. Until organisations connect their own Nextcloud or Google Drive, the operator connects it.",
+    scan: "Run the first scan",
+    scanCan: "Reads every document in the sources, checks each quote against the source text and sorts the requirements. Takes a minute on the demo set.",
+    scanCannot: "An owner or consultant of this organisation can start it.",
+    scanNeedsSource: "Possible once a source is connected.",
+    progress: (done: number, of: number) => `${done} of ${of} steps done`,
+    read: "Read the overview",
+    readBody: "Where you stand per standard, what blocks the audit, and the quotes behind every finding.",
+    stateWord: { done: "done", now: "next step", later: "not yet" } as Dict,
+  },
+
   // the audit: plan, confirmations, report and export
   audit: {
     title: "Audit",
@@ -257,7 +291,7 @@ export const t = {
   subnavLabel: "Analysis",
   subnav: { landscape: "Landscape", triage: "Triage", interviews: "Interviews and gaps" },
   viewLabel: "View",
-  view: { auditor: "Auditor", director: "Director" },
+  view: { detail: "Detail", summary: "Summary" },
   breadcrumb: "Breadcrumb",
   notFoundTitle: "Not found",
   notFound: "This page or record does not exist (any more).",
@@ -312,10 +346,10 @@ export const t = {
     title: "Audit preparation",
     scanned: (when: string) => `Scanned ${when}`,
     notScanned: "Not scanned yet",
-    openWork: { auditor: "Open work", director: "Open work" },
+    openWork: { detail: "Open work", summary: "Open work" },
     allActions: "All actions",
-    blockers: { auditor: "Top blockers", director: "Top blockers" },
-    standing: { auditor: "Readiness and coverage", director: "Readiness and coverage" },
+    blockers: { detail: "Top blockers", summary: "Top blockers" },
+    standing: { detail: "Readiness and coverage", summary: "Readiness and coverage" },
     sources: "Sources",
     sourcesLead: "Documents stay where they are. Nothing is migrated, copied into a new system or changed.",
     sourcesAll: "Sources and what was skipped",
@@ -334,7 +368,7 @@ export const t = {
     gapsGroup: "Gaps",
     todoGroup: "To do",
     scoreOf: (n: number, of: number) => `${n} of ${of}`,
-    promise: "Literal quotes with their location · auditor and director view · standards side by side",
+    promise: "Literal quotes with their location · detail and summary view · standards side by side",
   },
   scan: {
     title: "Scan",

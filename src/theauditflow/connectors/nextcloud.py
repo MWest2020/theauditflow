@@ -160,7 +160,9 @@ class NextcloudConnector:
         self._root = f"{unquote(base.path).rstrip('/')}/remote.php/dav/files/{settings.username}" + (
             f"/{root}" if root else ""
         )
-        self.label = f"{self.host} /{root}"
+        # A cluster-internal host name means nothing to the people reading the screens; the folder does.
+        internal = self.host.endswith((".svc", ".svc.cluster.local"))
+        self.label = f"/{root}" if internal else f"{self.host} /{root}"
         self._client: SourceClient = client_factory(
             {(self.host, "PROPFIND"), (self.host, "GET")},
             transport=transport,

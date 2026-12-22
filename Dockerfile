@@ -25,6 +25,7 @@ COPY eval/demo/sample.yaml eval/demo/expected.yaml /app/eval/demo/
 COPY eval/demo/documents/text/ /app/eval/demo/documents/text/
 COPY eval/demo/documents/files/ /app/eval/demo/documents/files/
 COPY --from=web /web/dist/ /app/web/dist/
+COPY site/ /app/site/
 COPY LICENSE /app/LICENSE
 ENV PATH=/app/.venv/bin:$PATH \
     PYTHONDONTWRITEBYTECODE=1 \
@@ -33,6 +34,7 @@ ENV PATH=/app/.venv/bin:$PATH \
     NORMPACK_DIR=/app/normpacks \
     SAMPLE_DIR=/app/eval/demo \
     WEB_DIR=/app/web/dist \
+    SITE_DIR=/app/site \
     HOME=/tmp
 USER 10001:10001
 EXPOSE 8000

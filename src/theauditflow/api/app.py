@@ -18,7 +18,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Query, Request, Response
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from theauditflow.api import schemas as s
@@ -641,8 +641,10 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
         o = view(m)
         _log(m, "export.download", "audit", audit_id)
         prefix = "sample-" if o.data_origin == "sample" else ""
+        with database().tx(m.workspace_id) as tx:
+            got = get_logo(tx)
         return Response(
-            build_xlsx(o),
+            build_xlsx(o, (got[0], got[1]) if got else None),
             media_type=XLSX,
             headers={"Content-Disposition": f'attachment; filename="{prefix}audit-preparation.xlsx"'},
         )
@@ -861,6 +863,7 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
         )
 
     _mount_web(app, settings)
+    _mount_site(app, settings)
     return app
 
 
@@ -880,6 +883,37 @@ def _reachable(url: str) -> bool:
             return True
     except OSError:
         return False
+
+
+SITE_PAGES = {"": "index.html", "en/": "en/index.html"}
+
+
+def _mount_site(app: FastAPI, settings: Settings) -> None:
+    """The product site: two static pages and their assets under /site/. No cookies, no scripts. In the
+    cluster the login proxy sits in front of every path, so the site is not public until it moves."""
+    site: Path = settings.site_dir
+    if not (site / "index.html").exists():
+        return
+    name = html.escape(settings.display_name)
+    pages = {k: (site / v).read_text(encoding="utf-8").replace("{{DISPLAY_NAME}}", name) for k, v in SITE_PAGES.items()}
+
+    @app.get("/site", include_in_schema=False)
+    def site_root() -> RedirectResponse:
+        return RedirectResponse("/site/", status_code=308)
+
+    @app.get("/site/en", include_in_schema=False)
+    def site_en() -> RedirectResponse:
+        return RedirectResponse("/site/en/", status_code=308)
+
+    @app.get("/site/{page:path}", include_in_schema=False, response_class=HTMLResponse)
+    def site_page(page: str) -> Response:
+        if page in pages:
+            return HTMLResponse(pages[page], headers={"Cache-Control": "no-cache"})
+        target = (site / page).resolve()
+        if page.endswith((".css", ".svg")) and target.is_file() and target.is_relative_to(site.resolve()):
+            media = "text/css" if page.endswith(".css") else "image/svg+xml"
+            return Response(target.read_bytes(), media_type=media, headers={"Cache-Control": "public, max-age=300"})
+        raise ApiError(404, "not_found", "No such page.")
 
 
 def _mount_web(app: FastAPI, settings: Settings) -> None:

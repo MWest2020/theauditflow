@@ -66,10 +66,12 @@ from a browser page of another origin. Serves: FO-016, FO-027.
 - **WHEN** a write arrives with an `Origin` header other than the configured base URL
 - **THEN** the response is 403 and nothing is stored
 
-### Requirement: Auditor and director views
+### Requirement: Detail and summary views
 
-The system SHALL offer an auditor view and a director view of the same data, chosen in the route,
-that differ only in order and wording. Serves: FO-030, NFO-019.
+The system SHALL offer a detail view (the auditor's and consultant's emphasis) and a summary view
+(the director's emphasis) of the same data, chosen in the route, that differ only in order and
+wording. The switch is labelled `Detail | Summary`, not with role names, so it is not confused with
+the Auditor role. Serves: FO-030, NFO-019.
 
 #### Scenario: Same numbers
 

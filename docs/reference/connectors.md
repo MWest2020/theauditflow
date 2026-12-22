@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 ---
 
 # Source connectors
@@ -151,3 +151,10 @@ obtained with it must pass Google's verification and a yearly third-party securi
 The demo avoids this: it uses a service account and a folder the customer shares with it, with no
 consent screen. Reading customers' Drive through OAuth in a public app needs CASA first; that is a
 launch gap (phase 7 in the roadmap), not something the demo shows.
+
+## Labels
+
+Each source has a label for the screens and the export. Nextcloud: the host and the folder, or only
+the folder when the host is a cluster-internal Service (`*.svc`, `*.svc.cluster.local`), which means
+nothing to the reader. Google Drive: `shared folder` (the folder id stays in configuration). Folder:
+its path.

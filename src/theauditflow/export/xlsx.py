@@ -4,26 +4,82 @@ never as a formula, so a document that starts a cell with '=' cannot run anythin
 from __future__ import annotations
 
 import io
+import struct
 from collections.abc import Iterable, Sequence
+from functools import partial
 
 from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font
+from openpyxl.drawing.image import Image
+from openpyxl.styles import Alignment, Font, PatternFill
 
 from theauditflow.api import schemas as s
 
 Cell = str | int | bool | None
 
 RETENTION_NOTE = "Source files are not kept after processing; quotes, metadata and hashes are kept for the workspace."
+DEFAULT_ACCENT, DEFAULT_INK = "175E59", "FFFFFF"  # the product's accent when the organisation set none
+LOGO_HEIGHT = 48  # pixels on the Scan sheet
+
+
+class _Logo(Image):  # type: ignore[misc]
+    """A PNG or JPEG logo without Pillow: openpyxl only needs the bytes, the format and a size."""
+
+    def __init__(self, data: bytes, fmt: str, width: int, height: int) -> None:
+        self.ref = data
+        self.format = fmt
+        self.height = LOGO_HEIGHT
+        self.width = max(1, round(width * LOGO_HEIGHT / height))
+
+    def _data(self) -> bytes:
+        return self.ref
+
+
+def _size(media: str, data: bytes) -> tuple[int, int] | None:
+    """Pixel size of a PNG (IHDR) or a baseline/progressive JPEG (SOF marker); None when unreadable."""
+    if media == "image/png" and data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        w, h = struct.unpack(">II", data[16:24])
+        return (w, h) if w and h else None
+    if media == "image/jpeg" and data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                return None
+            marker, length = data[i + 1], struct.unpack(">H", data[i + 2 : i + 4])[0]
+            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                h, w = struct.unpack(">HH", data[i + 5 : i + 9])
+                return (w, h) if w and h else None
+            i += 2 + length
+    return None
+
+
+def _logo(logo: tuple[str, bytes] | None) -> _Logo | None:
+    """SVG logos cannot be placed in a workbook without a rasteriser; the name stands in for them."""
+    if logo is None:
+        return None
+    media, data = logo
+    size = _size(media, data)
+    return _Logo(data, "png" if media == "image/png" else "jpeg", *size) if size else None
 
 
 def _sheet(
-    wb: Workbook, title: str, header: Sequence[str], rows: Iterable[Sequence[Cell]], first: bool = False
+    wb: Workbook,
+    title: str,
+    header: Sequence[str],
+    rows: Iterable[Sequence[Cell]],
+    first: bool = False,
+    brand: tuple[str, str, str] = ("", DEFAULT_ACCENT, DEFAULT_INK),
 ) -> None:
+    org, fill, ink = brand
     ws = wb.active if first else wb.create_sheet()
     ws.title = title
     ws.append(list(header))
     for c in ws[1]:
-        c.font = Font(bold=True)
+        c.font = Font(bold=True, color=ink)
+        c.fill = PatternFill("solid", fgColor=fill)
+    # Printed sheets carry the organisation's name and page numbers.
+    ws.oddHeader.left.text = org.replace("&", "&&")
+    ws.oddHeader.right.text = title
+    ws.oddFooter.right.text = "&P / &N"
     for row in rows:
         r = ws.max_row + 1
         for col, value in enumerate(row, start=1):
@@ -54,15 +110,25 @@ def _q(quotes: list[s.Quote]) -> tuple[str, str, str]:
     )
 
 
-def build_xlsx(o: s.Overview) -> bytes:
+def build_xlsx(o: s.Overview, logo: tuple[str, bytes] | None = None) -> bytes:
+    """`logo` is the organisation's (media type, bytes); its colour and name come from `o.style`."""
     wb = Workbook()
     is_sample = o.data_origin == "sample"
+    style = o.style
+    org = (style.display_name if style else "") or o.workspace_name
+    brand = (
+        (org, style.accent[1:].upper(), (style.accent_ink or "#FFFFFF")[1:].upper())
+        if style and style.accent
+        else (org, DEFAULT_ACCENT, DEFAULT_INK)
+    )
+    sheet = partial(_sheet, wb, brand=brand)
     scan_rows: list[tuple[Cell, Cell]] = [
         ("Data", "SAMPLE DATA: fixed example answers on synthetic documents" if is_sample else "Synthetic data only"),
         ("Scan state", o.scan.state),
         ("Statement 1", "Results come from a document review of synthetic data."),
         ("Statement 2", "AI proposals are proposals, not conclusions; the auditor decides."),
         ("Statement 3", RETENTION_NOTE),
+        ("Organisation", org),
         ("Workspace", o.workspace_name),
         ("Product", o.display_name),
         *((f"Standard {st.short_name}", f"{st.standard}; pack {st.pack_id} {st.version}") for st in o.standards),
@@ -82,7 +148,10 @@ def build_xlsx(o: s.Overview) -> bytes:
         scan_rows.append(
             (f"Source {src.label}", f"seen {src.seen}, read {src.read}, skipped {src.skipped} ({reasons})")
         )
-    _sheet(wb, "Scan", ("Item", "Value"), scan_rows, first=True)
+    _sheet(wb, "Scan", ("Item", "Value"), scan_rows, first=True, brand=brand)
+    placed = _logo(logo)
+    if placed is not None:
+        wb["Scan"].add_image(placed, "D1")
 
     rows: list[Sequence[Cell]] = []
     for t in o.landscape.topics:
@@ -90,10 +159,9 @@ def build_xlsx(o: s.Overview) -> bytes:
             for q in st.quotes:
                 rows.append((t.label, st.text, q.text, q.document_name, q.anchor))
     rows += [(t.label, "No statement found in any document", "", "", "") for t in o.landscape.silent_topics]
-    _sheet(wb, "Landscape", ("Topic", "Statement", "Quote", "Document", "Anchor"), rows)
+    sheet("Landscape", ("Topic", "Statement", "Quote", "Document", "Anchor"), rows)
 
-    _sheet(
-        wb,
+    sheet(
         "Actions",
         ("Priority", "Reason", "Type", "Text", "Role", "Due date", "Status", "Source", "Reviewed"),
         (
@@ -112,8 +180,7 @@ def build_xlsx(o: s.Overview) -> bytes:
         ),
     )
 
-    _sheet(
-        wb,
+    sheet(
         "Interview",
         ("Role", "Question", "Standard", "Clause", "Source"),
         (
@@ -123,8 +190,7 @@ def build_xlsx(o: s.Overview) -> bytes:
         ),
     )
 
-    _sheet(
-        wb,
+    sheet(
         "Requirements",
         (
             "Standard",
@@ -161,8 +227,7 @@ def build_xlsx(o: s.Overview) -> bytes:
         ),
     )
 
-    _sheet(
-        wb,
+    sheet(
         "Contradictions",
         (
             "Id",
@@ -198,8 +263,7 @@ def build_xlsx(o: s.Overview) -> bytes:
     )
 
     sources = {x.id: x.label for x in o.sources}
-    _sheet(
-        wb,
+    sheet(
         "Documents",
         ("Source", "Path", "Name", "Modified", "Author", "Size", "Status", "Skip reason", "Duplicate group", "Primary"),
         (

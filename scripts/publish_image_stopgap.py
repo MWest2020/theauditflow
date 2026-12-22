@@ -42,6 +42,7 @@ ENV = {
     "NORMPACK_DIR": "/app/normpacks",
     "SAMPLE_DIR": "/app/eval/demo",
     "WEB_DIR": "/app/web/dist",
+    "SITE_DIR": "/app/site",
     "HOME": "/tmp",
 }
 
@@ -93,6 +94,7 @@ def app_layer(lib: Path) -> bytes:
         add(tf, ROOT / "eval/demo/expected.yaml", "app/eval/demo/expected.yaml")
         add(tf, ROOT / "eval/demo/documents/files", "app/eval/demo/documents/files")
         add(tf, ROOT / "web/dist", "app/web/dist")
+        add(tf, ROOT / "site", "app/site")
         add(tf, ROOT / "LICENSE", "app/LICENSE")
     return raw.getvalue()
 

@@ -43,6 +43,7 @@ const ICONS: Record<string, Shape[]> = {
   document: [{ d: "M3.75 1.75h5.5l3 3v9.5h-8.5z" }, { d: "M9.25 1.75v3h3M6 8.5h4M6 11h4" }],
   interview: [{ d: "M2.25 2.75h11.5v8H7.5l-3.25 2.75V10.75h-2z" }],
   decision: [{ d: "M8 1.75a6.25 6.25 0 1 0 0 12.5a6.25 6.25 0 0 0 0-12.5z" }, { d: "M8 4.5V8l2.4 1.6" }],
+  folder: [{ d: "M1.75 3.75h4.5l1.5 1.75h6.5v7.75H1.75z" }, { d: "M1.75 7h12.5" }],
   lock: [{ d: "M3.75 7.25h8.5v6.5h-8.5z" }, { d: "M5.5 7.25V5.4a2.5 2.5 0 0 1 5 0v1.85" }],
   warn: [{ d: "M8 2.25l6.25 11H1.75z", fill: true }, { d: "M8 6.5v3.2M8 11.4v.1", cut: true }],
   chevron: [{ d: "M6 3.5l4.5 4.5L6 12.5" }],

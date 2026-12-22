@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 ---
 
 # Dashboard design
@@ -36,7 +36,7 @@ Top to bottom, always in this order:
 1. Skip link.
 2. Sample-data banner (mandatory on every view, including sign-in, errors and the report).
 3. Top bar: brand (display name), primary navigation `Dashboard · Analysis · Report`, view switch
-   `Auditor | Director`, `Export to Excel`, `Sign out`.
+   `Detail | Summary`, `Export to Excel`, `Sign out`.
 4. On analysis views only: sub-navigation `Landscape · Triage · Interviews and gaps`.
 5. On detail views only: breadcrumb.
 6. `main` with one `h1`.
@@ -44,15 +44,15 @@ Top to bottom, always in this order:
 
 ### Route table
 
-Hash routes. The path selects the view, the query selects filters and the view (`view=auditor` or
-`view=director`, always present, left out of the examples below). Keys are
+Hash routes. The path selects the view, the query selects filters and the view (`view=detail` or
+`view=summary`, always present, left out of the examples below). Keys are
 URL-encoded (`iso27001-2022:A.5.18` becomes `iso27001-2022%3AA.5.18`).
 
 | Route | View id (tile `target.view`) | Shows |
 | --- | --- | --- |
 | `#/` | | Redirects (replace) to `#/dashboard` |
 | `#/dashboard` | `dashboard` | Readiness, coverage per standard, open-work tiles, top blockers, sources and scan status |
-| `#/analysis` | | Redirects (replace) to `#/analysis/triage` for the auditor view, `#/analysis/landscape` for the director view |
+| `#/analysis` | | Redirects (replace) to `#/analysis/triage` for the detail view, `#/analysis/landscape` for the summary view |
 | `#/analysis/landscape?list=topics` | `landscape.topics` | Topics with statement count line from the API, contradiction marker, documents; silent topics below. Default list |
 | `#/analysis/landscape?list=documents&status=unreadable&source=nextcloud` | `landscape.documents` | Document table: name, source, status with reason, modified, author. `status` and `source` are optional exact-value filters |
 | `#/analysis/landscape?list=duplicates` | `landscape.duplicates` | Duplicate and version groups with the primary marked and the differences |
@@ -121,7 +121,7 @@ Counted from the loaded dashboard.
 | # | Action | Path | Clicks |
 | --- | --- | --- | --- |
 | 1 | Start a scan | `Start scan` button in the dashboard header (before the first scan it is the primary button of the empty state) | 1 |
-| 2 | See a topic's statement with its quote | `Analysis` → `Landscape` in the sub-navigation (the director view lands there directly) → topic title → topic record, quotes open | 3 (director 2) |
+| 2 | See a topic's statement with its quote | `Analysis` → `Landscape` in the sub-navigation (the summary view lands there directly) → topic title → topic record, quotes open | 3 (summary 2) |
 | 3 | See a requirement's quote with document and anchor | Any gap or coverage tile → requirement row → record shows quotes, document name and anchor without expanding anything | 2 |
 | 4 | Record a decision | `Awaiting a decision` tile → requirement → `Save decision` (the proposed state is preselected in the radio group, so saving confirms the proposal). Choosing another state first is one more click; that is deliberate: a decision is never recorded by a single stray click | 3 |
 | 5 | See a contradiction's two quotes | `Open contradictions` tile; each card in the list shows both quotes | 1 |
@@ -132,25 +132,28 @@ Counted from the loaded dashboard.
 Decision and action controls are rendered only when the API offers the write operation (section 10).
 The tool never writes to source documents; these writes go to the tool's own record.
 
-## 2. Role emphasis: auditor and director
+## 2. Emphasis: detail and summary
 
 One payload, one set of views, two orders. The switch is a view preference, not a permission:
 both views can reach everything.
 
 ### How the switch works
 
-- A two-option control in the top bar: `Auditor | Director`. It is a pair of links with
+- A two-option control in the top bar: `Detail | Summary` (until 23 December 2026 `Auditor |
+  Director`, renamed because it clashed with the Auditor role; detail is the auditor's and
+  consultant's emphasis, summary the director's). It is a pair of links with
   `aria-current="true"` on the active one, not a form control.
-- The view is the query parameter `view=auditor` or `view=director`, and it is always in the URL:
+- The view is the query parameter `view=detail` or `view=summary` (the old values `auditor` and
+  `director` still open the same views and are rewritten), and it is always in the URL:
   the link builder writes it into every internal link, so a shared link opens in the same view.
 - The last choice made with the switch is kept in `localStorage` (`view`) and is read only on a bare
-  entry (`#/` or no hash). A URL with a path but no `view` is the auditor view; the router adds the
+  entry (`#/` or no hash). A URL with a path but no `view` is the detail view; the router adds the
   parameter with a history replace.
 - Switching keeps the current route and filters.
 
 ### What differs
 
-| Place | Auditor | Director |
+| Place | Detail | Summary |
 | --- | --- | --- |
 | Dashboard order | 1 Open work tiles. 2 Top blockers with the sources beside them. 3 Readiness and coverage | 1 Readiness and coverage. 2 Top blockers with the sources beside them. 3 Open work tiles |
 | Tile labels and sub-lines | The API's labels | The same labels: one vocabulary for both roles |
@@ -270,7 +273,7 @@ rule and its caption). Clause numbers use the same font with tabular numerals, n
 | M | 640 to 1099 px | 768 | 6 | 12 px | 24 px |
 | L | 1100 px and up | 1280 | 12 | 16 px | 24 px, content max 1232 px, centred |
 
-Dashboard spans (the director order moves the blocks, spans stay):
+Dashboard spans (the summary order moves the blocks, spans stay):
 
 | Block | L | M | S |
 | --- | --- | --- | --- |
@@ -366,7 +369,7 @@ source, anchor. Quote text is never truncated.
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ Sample data · Voorbeelddata. Made-up documents of a fictional company and fixed example answers. …   │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ▣ <name>    Dashboard   Analysis   Report              [Auditor|Director]  [Export to Excel] Sign out│
+│ ▣ <name>    Dashboard   Analysis   Report              [Detail|Summary]   [Export to Excel] Sign out│
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ Noordwal Demo B.V.                                                                                   │
 │ Audit preparation: ISO 9001:2015 and ISO/IEC 27001:2022                         h1                   │
@@ -410,11 +413,11 @@ source, anchor. Quote text is never truncated.
 └──────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Director view at 1280: `Readiness and coverage` moves to the top with the readiness tile in its
+Summary view at 1280: `Readiness and coverage` moves to the top with the readiness tile in its
 large form (value 40 px, formula, component list), then `Top blockers` at span 8 with `Documents`
 beside it, then `Open work`.
 
-### Dashboard, 390 px, director view
+### Dashboard, 390 px, summary view
 
 ```
 ┌────────────────────────────────────┐
@@ -493,7 +496,7 @@ shorthand for the wireframe width).
 ### Triage list, 1280 px
 
 ```
-│ ▣ <name>    Dashboard   Analysis   Report              [Auditor|Director]  [Export to Excel] Sign out│
+│ ▣ <name>    Dashboard   Analysis   Report              [Detail|Summary]   [Export to Excel] Sign out│
 │ Landscape    Triage    Interviews and gaps                                        sub-navigation     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ Triage                                                                                  h1           │
@@ -940,3 +943,24 @@ folder), independent critique by a second model, then built.
 - **Applying the colour.** The page sets `--org-accent`, `--org-accent-ink` and their dark twins on
   `:root` through the CSSOM (the CSP allows no inline styles) and `data-org-style`; the stylesheet maps
   them onto `--accent`, `--accent-ink` and a derived `--selected`. Status colours never change.
+
+## 13. Demo polish (2026-12-23)
+
+- **View switch** `Detail | Summary` instead of `Auditor | Director` (section 2): the role names
+  clashed with the Auditor role. Old links with `view=auditor` or `view=director` still work.
+- **Sources panel** on the overview and the dashboard (`web/src/view-sources.ts`): one row per source
+  with its kind (Nextcloud, Google Drive), `connected` or `not reached at the last scan` (or `not
+  checked yet` before the first scan), `read-only` (or a warning when the account could write), the
+  number of files seen with read and not read, and the time of the last scan. Connector labels no
+  longer show a cluster-internal Nextcloud host or a Drive folder id
+  ([connectors](../reference/connectors.md)).
+- **First run.** On a scanning instance, an organisation without a scan sees three steps on the
+  overview instead of empty verdicts: connect a source (done when the instance has sources), run the
+  first scan (the button, then live progress), read the overview. The sources panel and the audit
+  block stand beside it. After the scan the normal overview replaces it.
+- **Organisation style in what leaves the app.** The report and the interview sheets start with the
+  organisation's logo and name over a rule in its colour; headings and table heads use that colour,
+  also in print (the print block lets the organisation's light colour win). The xlsx export colours
+  each sheet's header row with it, names the organisation in the Scan sheet and in every printed
+  page header, and places a PNG or JPEG logo beside the scan facts (an SVG logo is not placed: a
+  workbook needs a raster image and the image has no rasteriser).

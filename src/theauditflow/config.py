@@ -276,6 +276,8 @@ class Settings(SourceSettings):
     normpack_dir: Path = REPO_ROOT / "normpacks"
     sample_dir: Path = REPO_ROOT / "eval" / "demo"
     web_dir: Path = REPO_ROOT / "web" / "dist"
+    # The product site (static, Dutch and English). Served at /site/ behind the same login as the app.
+    site_dir: Path = REPO_ROOT / "site"
 
     @model_validator(mode="after")
     def _check(self) -> Settings:

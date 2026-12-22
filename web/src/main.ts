@@ -12,6 +12,7 @@ import { reportView, sheetView } from "./view-report";
 import { logView, membersView, type AdminHooks } from "./view-admin";
 import { auditView, type AuditHooks } from "./view-audit";
 import { overviewView } from "./view-overview";
+import { firstRun } from "./view-sources";
 import { styleView, type StyleHooks } from "./view-style";
 import { icon } from "./dom";
 import type { components } from "./api";
@@ -76,7 +77,7 @@ function frame(o: Overview | null): void {
 }
 
 function viewLinks(path: string[], params: Record<string, string>, current: ViewPref): HTMLElement[] {
-  return (["auditor", "director"] as ViewPref[]).map((v) => h("a", { href: href(path, params, v), "data-replace": "", "data-view-pref": v, "data-focus": `view:${v}`, "aria-current": current === v ? "true" : undefined }, t.view[v]));
+  return (["detail", "summary"] as ViewPref[]).map((v) => h("a", { href: href(path, params, v), "data-replace": "", "data-view-pref": v, "data-focus": `view:${v}`, "aria-current": current === v ? "true" : undefined }, t.view[v]));
 }
 
 // ---------- the organisation: brand, colours ----------
@@ -315,7 +316,7 @@ function redirect(): void {
   const [a, b] = r.path;
   let to: string[] | null = null;
   if (!a) to = ["overview"];
-  else if (a === "analysis" && !b) to = ["analysis", r.view === "director" ? "landscape" : "triage"];
+  else if (a === "analysis" && !b) to = ["analysis", r.view === "summary" ? "landscape" : "triage"];
   else if (!b && LEGACY[a]) to = LEGACY[a] ?? null;
   if (!to && r.explicit) return;
   const params: Record<string, string> = {};
@@ -395,7 +396,7 @@ document.addEventListener(
       return;
     }
     const pref = a.getAttribute("data-view-pref");
-    if (pref === "auditor" || pref === "director") rememberView(pref);
+    if (pref === "detail" || pref === "summary") rememberView(pref);
     if (a.hasAttribute("data-replace")) {
       e.preventDefault();
       if (target === location.hash) return;
@@ -441,9 +442,12 @@ const activeFocus = (): string | undefined => (document.activeElement as HTMLEle
 // ---------- scans: start, then poll until the scan ends; only the panel re-renders while it runs ----------
 
 function redrawScan(): void {
+  if (!overview || !index) return;
+  const ctx: Ctx = { o: overview, ix: index, r: route(), flash, editing, write, scan, ws: ws ?? "" };
+  document.getElementById("first-run")?.replaceWith(firstRun(ctx));
   const old = document.getElementById("scan-panel");
-  if (!old || !overview || !index) return;
-  const fresh = scanPanel({ o: overview, ix: index, r: route(), flash, editing, write, scan, ws: ws ?? "" });
+  if (!old) return;
+  const fresh = scanPanel(ctx);
   if (fresh) {
     const wasOpen = old.querySelector("details")?.hasAttribute("open");
     if (wasOpen) fresh.querySelector("details")?.setAttribute("open", "");

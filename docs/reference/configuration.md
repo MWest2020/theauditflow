@@ -19,6 +19,7 @@ the web page source; a test fails when the default name shows up anywhere else.
 |---|---|---|
 | `DISPLAY_NAME` | the provisional name | Shown in the page title, header and export |
 | `BASE_URL` | `http://localhost:8000` | Public address of this instance |
+| `SITE_DIR` | `site/` in the repository (`/app/site` in the image) | The product site, served at `/site/` with `{{DISPLAY_NAME}}` filled in; see [product site](site.md) |
 
 ## Sign-in, users and workspaces
 

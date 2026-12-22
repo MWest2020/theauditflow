@@ -331,6 +331,8 @@ ul.questions { list-style: disc; }
   .view-dashboard > * { grid-column: 1 / -1; margin-top: 0 !important; }
   .view-dashboard > .dash-blockers { grid-column: span 8; }
   .view-dashboard > .dash-sources { grid-column: span 4; }
+  .view-dashboard > .dash-sources .src-item { grid-template-columns: auto minmax(0, 1fr); }
+  .view-dashboard > .dash-sources .src-count { grid-column: 2; text-align: left; }
 }
 .tile-cell { display: flex; }
 .tile {
@@ -392,12 +394,47 @@ ul.questions { list-style: disc; }
   .rank { grid-row: auto; }
   .blocker-meta { grid-column: 3; margin-top: 0; }
 }
-.source-row { display: grid; gap: var(--s-2); }
 .dash-sources > p + * { margin-top: var(--s-3); }
-.source { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s-3) var(--s-4); display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--s-2); }
-.source-kind { font-weight: 600; }
-.source-label { flex-basis: 100%; color: var(--ink-2); font-size: 0.8125rem; }
-.source .sub { flex-basis: 100%; margin: 0; }
+
+/* sources panel: one row per source, the file count on the right */
+.src-panel .card-head { align-items: baseline; }
+.src-when { font-size: 0.8125rem; }
+.src-list { display: grid; gap: var(--s-2); grid-template-columns: minmax(0, 1fr); }
+.src-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-1) var(--s-3); align-items: start; padding: var(--s-3); border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.src-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r); background: var(--selected); color: var(--accent); }
+.src-icon .icon { width: 18px; height: 18px; vertical-align: 0; }
+.src-name { font-weight: 600; font-size: 0.9375rem; line-height: 1.375rem; }
+.src-state { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); margin-top: 2px; }
+.src-label { margin-top: 2px; overflow-wrap: anywhere; }
+.src-count { text-align: right; white-space: nowrap; color: var(--ink-2); }
+.src-count .sub { display: block; font-size: 0.75rem; }
+.src-n { font-size: 1.375rem; line-height: 1.75rem; font-weight: 600; color: var(--ink); }
+.src-foot { font-size: 0.8125rem; }
+@media (min-width: 760px) { .view-overview > .src-panel .src-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639.98px) { .src-item { grid-template-columns: auto minmax(0, 1fr); } .src-count { grid-column: 2; text-align: left; } .src-count .sub { display: inline; margin-left: var(--s-2); } }
+
+/* first run of a new organisation: three numbered steps */
+.fr-grid { display: grid; gap: var(--s-3); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.fr-side { display: grid; gap: var(--s-3); }
+.fr-side > * + * { margin-top: 0; }
+@media (min-width: 1000px) { .fr-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s-4); } .fr-side { gap: var(--s-4); } }
+.first-run { padding: var(--s-5); border-top: 4px solid var(--accent); }
+.first-run h2 { font-size: 1.25rem; line-height: 1.75rem; }
+.fr-lead { max-width: 60ch; }
+.fr-steps { margin-top: var(--s-5) !important; display: grid; gap: 0; }
+.fr-step { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--s-3); padding-bottom: var(--s-5); }
+.fr-step:last-child { padding-bottom: 0; }
+.fr-step:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 34px; bottom: 2px; width: 2px; background: var(--line); }
+.fr-step[data-state="done"]:not(:last-child)::before { background: var(--accent); }
+.fr-n { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--line-strong); color: var(--ink-2); font-weight: 600; background: var(--surface); }
+.fr-step[data-state="done"] .fr-n { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.fr-step[data-state="now"] .fr-n { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 4px var(--selected); }
+.fr-body { padding-top: 5px; }
+.fr-body h3, .card .fr-body h3 { margin-top: 0; color: var(--ink); font-size: 0.9375rem; line-height: 1.375rem; }
+.card .fr-step[data-state="later"] .fr-body h3 { color: var(--ink-2); }
+.fr-body > * + * { margin-top: var(--s-1); }
+.fr-action { margin-top: var(--s-3) !important; }
+.fr-body .pill[data-scan-state] { color: var(--ink); background: var(--surface-2); }
 
 /* ---------- records ---------- */
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 2px var(--s-2); color: var(--ink-2); font-size: 0.8125rem; }
@@ -454,6 +491,14 @@ input[type="search"] { width: 100%; min-height: 36px; padding: 6px var(--s-2); b
 .rep-body .table th, .rep-body .table td { padding: 6px var(--s-2); overflow-wrap: anywhere; }
 .rep-body { padding: var(--s-5) var(--pad); }
 .rep-body > * + * { margin-top: var(--s-5); }
+/* the organisation's logo, name and colour head every printable page */
+.rep-brand { display: flex; align-items: center; gap: var(--s-3); padding-bottom: var(--s-3); border-bottom: 3px solid var(--accent); }
+.rep-brand .mark { width: 28px; height: 28px; border-radius: 6px; }
+.rep-logo { height: 40px; width: auto; max-width: 180px; object-fit: contain; }
+.rep-org { font-size: 1.125rem; line-height: 1.5rem; font-weight: 600; }
+.rep-product { margin-left: auto; color: var(--ink-2); font-size: 0.8125rem; }
+.view-print h2 { color: var(--accent); }
+.view-print .table thead th { border-bottom: 2px solid var(--accent); }
 .rep-body section > * + * { margin-top: var(--s-3); }
 .rep-body .table { border: 1px solid var(--line); }
 .rep-tools { display: flex; gap: var(--s-2); flex-wrap: wrap; }
@@ -757,6 +802,9 @@ a.count::after { content: ""; }
   .quote { font-size: 10pt; border-left: 2px solid #000; background: transparent; }
   .quote figcaption { font-size: 8.5pt; }
   .card, .table-wrap, .blockers, .tile { border-color: #999; }
+  /* in print the organisation's light colour wins over the fixed print accent */
+  :root[data-org-style], :root[data-org-style][data-theme="dark"], :root[data-org-style]:not([data-theme="light"]) { --accent: var(--org-accent); --accent-ink: var(--org-accent-ink); }
+  .rep-brand { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 .topic-gaps { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin: 0.5rem 0 0; font-size: 0.875rem; }

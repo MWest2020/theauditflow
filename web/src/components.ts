@@ -236,7 +236,7 @@ export function textFilter(ctx: Ctx, wrap: HTMLElement): HTMLElement {
 // ---------- requirement rows ----------
 
 export function reqTable(ctx: Ctx, reqs: Requirement[], caption: string, showStandard = true): HTMLElement {
-  const director = ctx.r.view === "director";
+  const director = ctx.r.view === "summary";
   // Explicit roles: below 640 px the rows are laid out as stacked cards, and the roles keep the table semantics.
   return h(
     "div",

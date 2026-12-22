@@ -1,16 +1,19 @@
 // Hash router. The path selects the view; the query holds filters and the view preference.
 // This is the only module that builds internal URLs.
 
-export type ViewPref = "auditor" | "director";
+export type ViewPref = "detail" | "summary";
+
+// Older links and stored preferences used the role names; they map onto the same two views.
+const LEGACY_VIEW: Record<string, ViewPref> = { detail: "detail", summary: "summary", auditor: "detail", director: "summary" };
 export type Route = { path: string[]; params: URLSearchParams; view: ViewPref; explicit: boolean };
 
 const STORE = "view";
 
 function stored(): ViewPref {
   try {
-    return localStorage.getItem(STORE) === "director" ? "director" : "auditor";
+    return LEGACY_VIEW[localStorage.getItem(STORE) ?? ""] ?? "detail";
   } catch {
-    return "auditor";
+    return "detail";
   }
 }
 
@@ -21,9 +24,10 @@ export function parse(hash: string = location.hash): Route {
   const params = new URLSearchParams(q === -1 ? "" : raw.slice(q + 1));
   const path = pathPart.split("/").filter(Boolean).map(decodeURIComponent);
   const v = params.get("view");
-  const explicit = v === "director" || v === "auditor";
+  const named = v ? LEGACY_VIEW[v] : undefined;
+  const explicit = named !== undefined && named === v;
   // The stored preference counts only on a bare entry; any other URL says which view it is.
-  const view: ViewPref = explicit ? v : path.length ? "auditor" : stored();
+  const view: ViewPref = named ?? (path.length ? "detail" : stored());
   params.delete("view");
   return { path, params, view, explicit };
 }

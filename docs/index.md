@@ -14,6 +14,7 @@ xlsx export read from it.
 - [Brief: the app as a story, a site, previews first](how-to/story-redesign-brief.md): the owner's redesign request of 2026-12-22.
 - [Run it locally](how-to/run-locally.md) and [deploy to dev](how-to/deploy-dev.md)
 - [Configuration](reference/configuration.md), including where the provisional name lives
+- [Product site](reference/site.md): the static Dutch and English site under `/site/`, behind the login until the owner says it may be public
 - [Model provider port](reference/llm-provider.md) and the `claude -p` worker
 - [Source connectors](reference/connectors.md): read-only Drive, Nextcloud and folder, allow-list, preflight
 - [API](reference/api.md): endpoints, scans, append-only decisions, writes from a browser

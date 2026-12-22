@@ -187,7 +187,8 @@ class DriveConnector:
         if not FILE_ID.match(settings.folder_id):
             raise ConfigError("DRIVE_FOLDER_ID is not a Drive folder id")
         self._settings = settings
-        self.label = f"folder {settings.folder_id}"
+        # The folder id is an opaque string; the screens say which folder by its role, not its id.
+        self.label = "shared folder"
         self._client = client_factory(
             {(API_HOST, "GET"), (TOKEN_HOST, "POST")},
             transport=transport,

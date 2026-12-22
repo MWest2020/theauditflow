@@ -5,6 +5,7 @@ import { h, icon, s, vh, type Child } from "./dom";
 import { href, targetHref } from "./router";
 import { t } from "./strings";
 import { scanPanel } from "./view-scan";
+import { sourcesPanel } from "./view-sources";
 
 type Tile = components["schemas"]["Tile"];
 
@@ -50,7 +51,7 @@ function meter(score: number): SVGElement {
 
 function readinessTile(ctx: Ctx, tile: Tile | undefined): HTMLElement {
   const r = ctx.o.dashboard.readiness;
-  const director = ctx.r.view === "director";
+  const director = ctx.r.view === "summary";
   return h(
     "li",
     { class: "tile-cell tile-readiness" },
@@ -104,7 +105,7 @@ function coverageTile(ctx: Ctx, std: Standard, tile: Tile | undefined): HTMLElem
 }
 
 function blockers(ctx: Ctx): HTMLElement {
-  const director = ctx.r.view === "director";
+  const director = ctx.r.view === "summary";
   return h(
     "ol",
     { class: "blockers" },
@@ -129,33 +130,6 @@ function blockers(ctx: Ctx): HTMLElement {
         ),
       );
     }),
-  );
-}
-
-function sources(ctx: Ctx): HTMLElement {
-  return h(
-    "section",
-    { class: "dash-sources" },
-    h("h2", {}, t.dash.sources),
-    h("p", { class: "muted" }, t.dash.sourcesLead),
-    h(
-      "ul",
-      { class: "source-row" },
-      ...ctx.o.sources.map((src) =>
-        h(
-          "li",
-          { class: "source" },
-          h("span", { class: "source-kind" }, t.sourceKind[src.kind] ?? src.kind),
-          src.can_write
-            ? h("span", { class: "pill pill-warn" }, icon("warn"), t.dash.canWrite)
-            : h("span", { class: "pill pill-ok" }, icon("lock"), t.dash.readOnly),
-          src.check_ok ? null : h("span", { class: "pill pill-warn" }, icon("warn"), t.dash.unreachable),
-          h("span", { class: "source-label" }, src.label),
-          h("span", { class: "sub" }, t.dash.seenRead(src.seen, src.read)),
-        ),
-      ),
-    ),
-    h("p", {}, h("a", { href: href(["analysis", "landscape"], { list: "sources" }) }, t.dash.sourcesAll)),
   );
 }
 
@@ -206,7 +180,8 @@ export function dashboardView(ctx: Ctx): HTMLElement {
     "dash-standing",
     h("ul", { class: "tiles tiles-standing" }, readinessTile(ctx, byId.get("readiness")), ...o.standards.map((std) => coverageTile(ctx, std, byId.get(`coverage:${std.pack_id}`)))),
   );
-  const src = sources(ctx);
-  const order: Child[] = view === "director" ? [cover, block, src, openWork] : [openWork, block, src, cover];
+  const src = sourcesPanel(ctx);
+  src.classList.add("dash-sources");
+  const order: Child[] = view === "summary" ? [cover, block, src, openWork] : [openWork, block, src, cover];
   return h("div", { class: "view view-dashboard" }, head, scanPanel(ctx), standing(ctx, byId.get("readiness")), ...order);
 }

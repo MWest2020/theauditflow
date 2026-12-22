@@ -202,3 +202,36 @@ def test_plan_the_audit(roles: dict[str, WsClient]) -> None:
     assert caps["plan_audit"] and not caps["manage_style"]
     logged = auditor.get("/v1/events", params={"action": "audit.plan"}).json()["events"]
     assert [e["outcome"] for e in logged] == ["ok", "denied", "denied"]
+
+
+def test_export_carries_the_organisation_name_colour_and_logo(roles: dict[str, WsClient]) -> None:
+    import io
+
+    from openpyxl import load_workbook
+
+    owner = roles["owner"]
+    assert owner.put("/v1/style", json={"display_name": "Noordwal", "accent": "#1A5FD0"}).status_code == 200
+    assert owner.put("/v1/style/logo", json={"content_type": "image/png", "data_base64": PNG_B64}).status_code == 200
+    o = owner.get("/v1/overview").json()
+    data = owner.get(o["links"]["export_xlsx"]).content
+    wb = load_workbook(io.BytesIO(data))
+    scan = wb["Scan"]
+    assert ("Organisation", "Noordwal") in [(r[0].value, r[1].value) for r in scan.iter_rows()]
+    for ws in wb.worksheets:  # header row in the organisation's colour, its name on every printed page
+        assert ws["A1"].fill.fgColor.rgb.endswith("1A5FD0")
+        assert ws.oddHeader.left.text == "Noordwal"
+    # The PNG logo sits beside the scan facts (openpyxl reads images back only with Pillow: look in the zip).
+    import zipfile
+
+    media = [n for n in zipfile.ZipFile(io.BytesIO(data)).namelist() if n.startswith("xl/media/")]
+    assert media == ["xl/media/image1.png"]
+
+
+def test_logo_size_is_read_without_pillow() -> None:
+    from theauditflow.export.xlsx import _size
+
+    png = base64.b64decode(PNG_B64)
+    assert _size("image/png", png) is not None
+    jpeg = b"\xff\xd8" + b"\xff\xe0\x00\x04ab" + b"\xff\xc0\x00\x11\x08\x00\x30\x00\x50" + b"\x00" * 12
+    assert _size("image/jpeg", jpeg) == (80, 48)
+    assert _size("image/svg+xml", b"<svg/>") is None and _size("image/png", b"not a png") is None
