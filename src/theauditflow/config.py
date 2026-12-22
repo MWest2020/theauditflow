@@ -7,11 +7,13 @@ so nothing else in code, routes, table names or API fields may carry it. Change 
 
 from __future__ import annotations
 
+import re
 from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urlsplit
 
-from pydantic import Field, SecretStr, model_validator
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEFAULT_DISPLAY_NAME = "Lantri"
@@ -54,7 +56,132 @@ EU_REGIONS = frozenset(
 )
 
 
-class Settings(BaseSettings):
+# --- document sources ---------------------------------------------------------------------------
+# Connectors receive these typed objects; they never read the environment themselves.
+
+LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
+DRIVE_ID = re.compile(r"^[A-Za-z0-9_-]{10,200}$")
+
+
+class _SourceLimits(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    max_depth: int = Field(20, ge=0, le=100)
+    max_entries: int = Field(10_000, ge=1)
+    max_file_bytes: int = Field(50 * 1024 * 1024, ge=1)
+
+
+class NextcloudSource(_SourceLimits):
+    base_url: str  # https://cloud.example.org (or a sub path); http only for localhost
+    username: str
+    app_password: SecretStr
+    root: str  # folder inside the account's files, e.g. "Audit"; "/" for all of them
+
+
+class DriveSource(_SourceLimits):
+    service_account_file: Path
+    folder_id: str
+
+
+class FolderSource(_SourceLimits):
+    path: Path
+
+
+class SourceSettings(BaseSettings):
+    """Source settings only, so `preflight` runs without the demo login settings."""
+
+    model_config = SettingsConfigDict(env_prefix="", case_sensitive=False, extra="ignore")
+
+    nextcloud_url: str | None = None
+    nextcloud_username: str | None = None
+    nextcloud_app_password: SecretStr | None = None
+    nextcloud_root: str | None = None
+
+    drive_service_account_file: Path | None = None
+    drive_folder_id: str | None = None
+
+    # Off by default, so the bundled set is not counted next to the same files in Drive and Nextcloud.
+    folder_source_enabled: bool = False
+    folder_source_path: Path | None = None
+
+    @model_validator(mode="after")
+    def _check_sources(self) -> SourceSettings:
+        problems = source_problems(self)
+        if problems:
+            raise ConfigError("; ".join(problems))
+        return self
+
+    def nextcloud_source(self) -> NextcloudSource | None:
+        if (
+            self.nextcloud_url is None
+            or self.nextcloud_username is None
+            or self.nextcloud_app_password is None
+            or self.nextcloud_root is None
+        ):
+            return None
+        return NextcloudSource(
+            base_url=self.nextcloud_url.rstrip("/"),
+            username=self.nextcloud_username,
+            app_password=self.nextcloud_app_password,
+            root=self.nextcloud_root,
+        )
+
+    def drive_source(self) -> DriveSource | None:
+        if self.drive_folder_id is None or self.drive_service_account_file is None:
+            return None
+        return DriveSource(service_account_file=self.drive_service_account_file, folder_id=self.drive_folder_id)
+
+    def folder_source(self) -> FolderSource | None:
+        if not self.folder_source_enabled or self.folder_source_path is None:
+            return None
+        return FolderSource(path=self.folder_source_path)
+
+
+def source_problems(s: SourceSettings) -> list[str]:
+    out: list[str] = []
+    nc = {
+        "NEXTCLOUD_URL": s.nextcloud_url,
+        "NEXTCLOUD_USERNAME": s.nextcloud_username,
+        "NEXTCLOUD_APP_PASSWORD": s.nextcloud_app_password,
+        "NEXTCLOUD_ROOT": s.nextcloud_root,
+    }
+    if any(v is not None for v in nc.values()):
+        missing = [k for k, v in nc.items() if v is None or (isinstance(v, str) and not v.strip())]
+        if missing:
+            out.append(f"Nextcloud source is half-configured: {', '.join(missing)} missing")
+    if s.nextcloud_url is not None:
+        out += _nextcloud_url_problems(s.nextcloud_url)
+    if (s.drive_folder_id is None) != (s.drive_service_account_file is None):
+        missing_drive = "DRIVE_FOLDER_ID" if s.drive_folder_id is None else "DRIVE_SERVICE_ACCOUNT_FILE"
+        out.append(f"Drive source is half-configured: {missing_drive} missing")
+    if s.drive_folder_id is not None and not DRIVE_ID.match(s.drive_folder_id):
+        out.append("DRIVE_FOLDER_ID is not a Drive folder id")
+    if s.drive_service_account_file is not None and not s.drive_service_account_file.is_file():
+        out.append("DRIVE_SERVICE_ACCOUNT_FILE does not name a readable file")
+    if s.folder_source_enabled:
+        if s.folder_source_path is None:
+            out.append("FOLDER_SOURCE_ENABLED needs FOLDER_SOURCE_PATH")
+        elif not s.folder_source_path.is_dir():
+            out.append("FOLDER_SOURCE_PATH is not a directory")
+    return out
+
+
+def _nextcloud_url_problems(url: str) -> list[str]:
+    try:
+        parts = urlsplit(url)
+        host = (parts.hostname or "").lower()
+    except ValueError:
+        return ["NEXTCLOUD_URL is not a URL"]
+    if not host:
+        return ["NEXTCLOUD_URL has no host"]
+    if parts.username is not None or parts.password is not None or parts.query or parts.fragment:
+        return ["NEXTCLOUD_URL must not carry credentials, a query or a fragment"]
+    if parts.scheme == "https" or (parts.scheme == "http" and host in LOCAL_HOSTS):
+        return []
+    return ["NEXTCLOUD_URL must use https (http only for localhost)"]
+
+
+class Settings(SourceSettings):
     model_config = SettingsConfigDict(env_prefix="", case_sensitive=False, extra="ignore")
 
     display_name: str = Field(DEFAULT_DISPLAY_NAME, min_length=1, max_length=40)

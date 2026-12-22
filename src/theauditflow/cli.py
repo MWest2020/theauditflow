@@ -1,4 +1,4 @@
-"""Entrypoints: api, worker, migrate, openapi, llm-smoke."""
+"""Entrypoints: api, worker, migrate, openapi, preflight."""
 
 from __future__ import annotations
 
@@ -31,6 +31,8 @@ def main(argv: list[str] | None = None) -> int:
     oa.add_argument("--check", action="store_true")
     w = sub.add_parser("worker", help="run the scan worker (operator machine for claude_cli)")
     w.add_argument("--smoke", action="store_true", help="one call on a synthetic passage, then exit")
+    pf = sub.add_parser("preflight", help="check and list every configured source (no content unless asked)")
+    pf.add_argument("--fetch-sample", action="store_true", help="also read one document per source")
     args = parser.parse_args(argv)
 
     try:
@@ -61,6 +63,12 @@ def main(argv: list[str] | None = None) -> int:
                 return 0
             OPENAPI_PATH.write_text(text, encoding="utf-8")
             return 0
+        if args.cmd == "preflight":
+            from theauditflow.config import SourceSettings
+            from theauditflow.connectors import build_connectors
+            from theauditflow.connectors.preflight import preflight
+
+            return preflight(build_connectors(SourceSettings()), fetch_sample=args.fetch_sample)
         if args.cmd == "worker":
             from theauditflow.worker.main import run
 
