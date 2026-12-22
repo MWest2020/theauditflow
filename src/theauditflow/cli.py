@@ -29,6 +29,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("migrate", help="apply database migrations and seed the demo workspace")
     sc = sub.add_parser("scan", help="start a scan of the configured sources (operator)")
     sc.add_argument("--run", action="store_true", help="also run it in this process until it ends")
+    ev = sub.add_parser("eval", help="run the pipeline on the synthetic set and compare with the gold set")
+    ev.add_argument("--runs", type=int, default=2)
+    ev.add_argument("--out", type=Path, default=None, help="report path (default docs/reference/eval-<date>.md)")
     oa = sub.add_parser("openapi", help="write or check openapi/openapi.json")
     oa.add_argument("--check", action="store_true")
     w = sub.add_parser("worker", help="run the scan worker (operator machine for claude_cli)")
@@ -56,6 +59,11 @@ def main(argv: list[str] | None = None) -> int:
             return _migrate()
         if args.cmd == "scan":
             return _scan(run=args.run)
+        if args.cmd == "eval":
+            from theauditflow.config import get_settings
+            from theauditflow.evaluation import main as evaluate
+
+            return evaluate(get_settings(), args.runs, args.out)
         if args.cmd == "openapi":
             text = _openapi_text()
             if args.check:

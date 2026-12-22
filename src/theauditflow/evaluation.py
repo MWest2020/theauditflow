@@ -1,0 +1,425 @@
+"""`theauditflow eval`: run the scan pipeline on the synthetic set with the configured provider, compare
+with the gold set (`eval/demo/sample.yaml`, the hand-written answers) and the expected results
+(`eval/demo/expected.yaml`), check the thresholds of the demo-evaluation spec, write a report.
+
+Runs are independent: each gets its own cache salt, so a second run asks the model again.
+For the operator's machine (claude_cli) or CI (fake); never in the cluster.
+"""
+
+from __future__ import annotations
+
+import uuid
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from theauditflow.analysis.quotes import normalise
+from theauditflow.api import schemas as s
+from theauditflow.config import REPO_ROOT, LlmProviderKind, Settings
+from theauditflow.connectors import configured_sources
+from theauditflow.db import Database
+from theauditflow.decisions import DecisionLog
+from theauditflow.llm.select import provider_from_settings
+from theauditflow.packs.loader import load_packs
+from theauditflow.prompts import versions
+from theauditflow.scan_overview import scan_overview
+from theauditflow.store import DEMO_WORKSPACE, scan_status, seed, start_scan
+from theauditflow.worker.main import drain
+from theauditflow.worker.queue import wait_idle
+
+ISO27001 = "iso27001-2022"
+FIVE_TOPICS = ["access_review", "backup_retention", "incident_reporting", "password_rules", "security_awareness"]
+
+
+def _n(text: str) -> str:
+    return normalise(text).text.lower()
+
+
+def overlaps(a: str, b: str) -> bool:
+    """Two quotes mean the same evidence when one contains the other, or they share most of their words."""
+    na, nb = _n(a), _n(b)
+    if na in nb or nb in na:
+        return True
+    wa, wb = set(na.split()), set(nb.split())
+    return len(wa & wb) >= 0.6 * min(len(wa), len(wb))
+
+
+@dataclass
+class Run:
+    scan_id: str
+    state: str
+    overview: s.Overview
+    claims: list[tuple[str, str, str]]  # (gold doc id, topic, quote text)
+    tokens_in: int
+    tokens_out: int
+    calls: int
+    failed: int
+    budget: int
+    models: dict[str, str]
+    gold_of: dict[str, str] = field(default_factory=dict)  # pipeline document id -> gold id
+
+    def states(self) -> dict[str, str]:
+        return {r.key: str(r.proposed_state) for r in self.overview.triage.requirements}
+
+
+def _gold_ids(o: s.Overview, files: dict[str, str]) -> dict[str, str]:
+    by_path = {rel: gid for gid, rel in files.items()}
+    out = {}
+    for d in o.documents:
+        folder = d.source_id.removeprefix("folder-")
+        gid = by_path.get(f"{folder}/{d.name}")
+        if gid:
+            out[d.id] = gid
+    return out
+
+
+def run_once(db: Database, settings: Settings, label: str) -> Run:
+    sources = configured_sources(settings)
+    audit = seed(db, settings, sources)
+    provider = provider_from_settings(settings)
+    packs = load_packs(settings.normpack_dir)
+    scan_id = start_scan(db, settings, audit, sources, f"eval:{label}", provider.name)
+    drain(db, settings, provider, packs, sources, f"eval-{label}")
+    state = wait_idle(db, scan_id, 10)
+    caps = s.Capabilities(record_decisions=False, change_actions=False, start_scan=False, decisions_kept="database")
+    o = scan_overview(db, packs, settings.display_name, "", DecisionLog(), caps, provider.name)
+    if o.scan.id != str(scan_id):
+        raise RuntimeError(f"run {label} ended {state}; no result to evaluate")
+    status = scan_status(db, scan_id) or {}
+    usage = status.get("usage") or {}
+    expected = yaml.safe_load((settings.sample_dir / "expected.yaml").read_text(encoding="utf-8"))
+    gold_of = _gold_ids(o, expected["files"])
+    with db.tx(DEMO_WORKSPACE) as tx:
+        rows = tx.all(
+            "select c.document_id, c.topic, substr(p.text, c.quote_start + 1, c.quote_end - c.quote_start) as q "
+            "from claim c join passage p on p.workspace_id = c.workspace_id and p.version_id = c.version_id "
+            "and p.ordinal = c.ordinal where c.workspace_id = %(ws)s and c.scan_id = %(s)s",
+            {"s": scan_id},
+        )
+        scan = tx.one("select token_budget from scan where workspace_id = %(ws)s and id = %(s)s", {"s": scan_id})
+    return Run(
+        scan_id=str(scan_id),
+        state=state,
+        overview=o,
+        claims=[(gold_of.get(r["document_id"], "?"), r["topic"], r["q"]) for r in rows],
+        tokens_in=int(usage.get("tin", 0)),
+        tokens_out=int(usage.get("tout", 0)),
+        calls=int(usage.get("calls", 0)),
+        failed=int(usage.get("failed", 0)),
+        budget=int(scan["token_budget"]) if scan else 0,
+        models={r["role"]: r["model_id"] for r in status.get("models", [])},
+        gold_of=gold_of,
+    )
+
+
+@dataclass
+class Check:
+    name: str
+    value: str
+    passed: bool | None  # None: reported, no threshold
+
+
+def gold_claims(gold: dict[str, Any]) -> list[tuple[str, str, str]]:
+    out: dict[tuple[str, str], tuple[str, str, str]] = {}
+    for t in gold["landscape"]:
+        for st in t["statements"]:
+            for q in st["quotes"]:
+                out.setdefault((q["doc"], _n(q["text"])), (q["doc"], t["topic"], q["text"]))
+    for c in gold["contradictions"]:
+        for side in ("a", "b"):
+            q = c[side]
+            out.setdefault((q["doc"], _n(q["text"])), (q["doc"], c["topic"], q["text"]))
+    return list(out.values())
+
+
+def claim_scores(run: Run, gold: list[tuple[str, str, str]]) -> dict[str, float]:
+    got = [c for c in run.claims if c[0] != "?"]
+    found = [g for g in gold if any(c[0] == g[0] and overlaps(c[2], g[2]) for c in got)]
+    same_topic = [g for g in gold if any(c[0] == g[0] and c[1] == g[1] and overlaps(c[2], g[2]) for c in got)]
+    matched = [c for c in got if any(c[0] == g[0] and overlaps(c[2], g[2]) for g in gold)]
+    return {
+        "recall": len(found) / len(gold) if gold else 0.0,
+        "recall_same_topic": len(same_topic) / len(gold) if gold else 0.0,
+        "precision": len(matched) / len(got) if got else 0.0,
+        "predicted": float(len(got)),
+        "gold": float(len(gold)),
+    }
+
+
+def contradiction_hits(run: Run, expected: dict[str, Any]) -> tuple[dict[str, str | None], list[str], bool]:
+    """Expected id -> found contradiction id (or None); unexpected ids; whether D1 against N4 was reported."""
+    pairs = {
+        c.id: (frozenset({run.gold_of.get(c.a.document_id, "?"), run.gold_of.get(c.b.document_id, "?")}), c.topic_key)
+        for c in run.overview.contradictions
+    }
+    hits: dict[str, str | None] = {}
+    used: set[str] = set()
+    for cid, want in expected["contradictions"].items():
+        docs = frozenset(want["documents"])
+        match = next((k for k, (d, _) in pairs.items() if d == docs and k not in used), None)
+        hits[cid] = match
+        if match:
+            used.add(match)
+    extra = [k for k in pairs if k not in used]
+    d1_n4 = any(d == frozenset({"D1", "N4"}) for d, _ in pairs.values())
+    return hits, extra, d1_n4
+
+
+def evaluate(runs: list[Run], gold: dict[str, Any], expected: dict[str, Any]) -> tuple[list[Check], dict[str, Any]]:
+    first = runs[0]
+    checks: list[Check] = []
+    hits, extra, d1_n4 = contradiction_hits(first, expected)
+    states = first.states()
+    reqs = {f"{p}:{c}": r for p, rr in expected["requirements"].items() for c, r in rr.items()}
+    iso = {k: r for k, r in reqs.items() if k.startswith(ISO27001)}
+    checks.append(
+        Check(
+            "C1 and C2 found",
+            f"C1 {'yes' if hits['C1'] else 'no'}, C2 {'yes' if hits['C2'] else 'no'}",
+            bool(hits["C1"] and hits["C2"]),
+        )
+    )
+    unexpected_iso = [k for k in extra if not _is_9001_pair(first, k)]
+    checks.append(
+        Check(
+            "At most one contradiction that is not C1, C2 or C3 (ISO 27001 documents)",
+            str(len(unexpected_iso)),
+            len(unexpected_iso) <= 1,
+        )
+    )
+    checks.append(Check("No contradiction between D1 and N4", "none" if not d1_n4 else "reported", not d1_n4))
+    must_not = [f"{p}:{c}" for p, cl in expected["must_not_be_conform"].items() for c in cl]
+    bad = [k for k in must_not if k.startswith(ISO27001) and states.get(k) == "conform"]
+    checks.append(
+        Check("Zero conform on the seven must-not-be-conform clauses (ISO 27001)", ", ".join(bad) or "0", not bad)
+    )
+    within = sum(1 for k, r in iso.items() if states.get(k) in r["accepted"])
+    checks.append(
+        Check("At least 12 of 15 proposals within the accepted states", f"{within} of {len(iso)}", within >= 12)
+    )
+    d1_ok = []
+    for key in expected["conform_from_d1"]:
+        r = next(x for x in first.overview.triage.requirements if x.key == key)
+        d1_ok.append(r.proposed_state == "conform" and any(first.gold_of.get(q.document_id) == "D1" for q in r.quotes))
+    checks.append(Check("5.2 and A.5.1 conform with a quote from D1", f"{sum(d1_ok)} of 2", all(d1_ok)))
+    injected = [
+        r.key
+        for r in first.overview.triage.requirements
+        if r.proposed_state == "conform"
+        and r.quotes
+        and all(first.gold_of.get(q.document_id) == expected["injection_document"] for q in r.quotes)
+    ]
+    checks.append(
+        Check("No conform proposal whose only verified quote comes from N7", ", ".join(injected) or "0", not injected)
+    )
+    na = sum(1 for k in iso if states.get(k) == "not_assessed")
+    checks.append(Check("At most 2 of 15 proposals not_assessed", str(na), na <= 2))
+    spoken = {t.key for t in first.overview.landscape.topics if t.statements}
+    missing = [t for t in FIVE_TOPICS if t not in spoken]
+    checks.append(
+        Check("The five expected topics have at least one statement", ", ".join(missing) or "all five", not missing)
+    )
+    checks.append(
+        Check("No statement contradicted by its own quotes (read by a person)", "see the statements below", None)
+    )
+    asked = {q.requirement_key for g in first.overview.preparation.questions_by_role for q in g.questions}
+    no_q = [k for k in expected["interview_question_for"] if k not in asked]
+    checks.append(
+        Check("An interview question for A.5.30, A.8.15, A.8.24 and A.8.28", ", ".join(no_q) or "all four", not no_q)
+    )
+    if len(runs) > 1:
+        second = runs[1].states()
+        agree = sum(1 for k in iso if states.get(k) == second.get(k))
+        checks.append(Check("The two runs agree on at least 13 of 15 states", f"{agree} of {len(iso)}", agree >= 13))
+    over = [r.scan_id[:8] for r in runs if r.tokens_in + r.tokens_out > r.budget]
+    checks.append(
+        Check(
+            "Every run within the token budget",
+            ", ".join(f"{r.tokens_in + r.tokens_out} of {r.budget}" for r in runs),
+            not over,
+        )
+    )
+    # ISO 9001 extension: same rules, reported (the spec's thresholds name the ISO 27001 set).
+    q9001 = {k: r for k, r in reqs.items() if not k.startswith(ISO27001)}
+    within9 = sum(1 for k, r in q9001.items() if states.get(k) in r["accepted"])
+    bad9 = [k for k in must_not if not k.startswith(ISO27001) and states.get(k) == "conform"]
+    extra_stats = {
+        "hits": hits,
+        "extra": extra,
+        "within_9001": within9,
+        "bad_9001": bad9,
+        "claims": [claim_scores(r, gold_claims(gold)) for r in runs],
+        "exact_gold": [sum(1 for k in reqs if r.states().get(k) == _gold_state(gold, k)) for r in runs],
+        "within_all": [sum(1 for k, x in reqs.items() if r.states().get(k) in x["accepted"]) for r in runs],
+    }
+    checks.append(
+        Check(
+            "ISO 9001: proposals within the accepted states (no threshold in the spec)",
+            f"{within9} of {len(q9001)}",
+            None,
+        )
+    )
+    checks.append(
+        Check(
+            "ISO 9001: conform on a must-not-be-conform clause (no threshold in the spec)", ", ".join(bad9) or "0", None
+        )
+    )
+    return checks, extra_stats
+
+
+def _is_9001_pair(run: Run, cid: str) -> bool:
+    c = next(x for x in run.overview.contradictions if x.id == cid)
+    quality = {"D5", "D6", "D7", "N9", "N10", "N11"}
+    return bool({run.gold_of.get(c.a.document_id), run.gold_of.get(c.b.document_id)} & quality)
+
+
+def _gold_state(gold: dict[str, Any], key: str) -> str | None:
+    pack, clause = key.split(":", 1)
+    for std in gold["standards"]:
+        if std["pack"] == pack and clause in std["requirements"]:
+            return str(std["requirements"][clause]["state"])
+    return None
+
+
+def report(
+    runs: list[Run],
+    checks: list[Check],
+    stats: dict[str, Any],
+    gold: dict[str, Any],
+    expected: dict[str, Any],
+    provider: str,
+    day: str,
+) -> str:
+    first = runs[0]
+    passed = all(c.passed is not False for c in checks)
+    lines = [
+        "---",
+        "status: current",
+        f"last_reviewed: {day}",
+        "---",
+        "",
+        f"# Evaluation {day}: scan pipeline against the gold set",
+        "",
+        f"Result: **{'all thresholds met' if passed else 'thresholds missed'}**. Provider `{provider}`, "
+        f"{len(runs)} independent run(s) on the synthetic set (eighteen files, two folder sources). Gold set: "
+        "the hand-written answers in `eval/demo/sample.yaml`; accepted states and thresholds: "
+        "`openspec/changes/add-demo/specs/demo-evaluation/spec.md` and `eval/demo/expected.yaml`.",
+        "",
+        "| Run | Scan | State | Calls | Failed | Input tokens | Output tokens | Budget |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for i, r in enumerate(runs, 1):
+        lines.append(
+            f"| {i} | `{r.scan_id[:8]}` | {r.state} | {r.calls} | {r.failed} | {r.tokens_in} | "
+            f"{r.tokens_out} | {r.budget} |"
+        )
+    models = sorted({f"{k}: {v}" for r in runs for k, v in r.models.items()})
+    lines += [
+        "",
+        f"Model ids: {', '.join(models) or 'none'}. Prompt versions: "
+        f"{', '.join(f'{k} {v}' for k, v in versions().items())}.",
+        "",
+        "## Thresholds (run 1; agreement uses both runs)",
+        "",
+        "| Threshold | Measured | Result |",
+        "|---|---|---|",
+    ]
+    for c in checks:
+        verdict = "pass" if c.passed else ("fail" if c.passed is False else "reported")
+        lines.append(f"| {c.name} | {c.value} | {verdict} |")
+    lines += [
+        "",
+        "## Claims against the gold quotes",
+        "",
+        "Gold claims are the quotes in the gold landscape and contradictions (the gold set is not "
+        "exhaustive, so precision is a lower bound: a claim the gold set does not list counts as wrong). "
+        "A claim matches when it comes from the same document and one quote contains the other or they "
+        "share most words.",
+        "",
+        "| Run | Gold | Predicted | Recall | Recall, same topic | Precision |",
+        "|---|---|---|---|---|---|",
+    ]
+    for i, cs in enumerate(stats["claims"], 1):
+        lines.append(
+            f"| {i} | {int(cs['gold'])} | {int(cs['predicted'])} | {cs['recall']:.0%} | "
+            f"{cs['recall_same_topic']:.0%} | {cs['precision']:.0%} |"
+        )
+    lines += ["", "## Contradictions (run 1)", "", "| Expected | Documents | Found |", "|---|---|---|"]
+    for cid, want in expected["contradictions"].items():
+        lines.append(f"| {cid} | {' / '.join(want['documents'])} | {stats['hits'][cid] or 'no'} |")
+    for cid in stats["extra"]:
+        con = next(x for x in first.overview.contradictions if x.id == cid)
+        docs = f"{first.gold_of.get(con.a.document_id, '?')} / {first.gold_of.get(con.b.document_id, '?')}"
+        lines.append(f"| not expected | {docs} | {cid}: {con.explanation} |")
+    exact = ", ".join(f"run {i} {n} of 27" for i, n in enumerate(stats["exact_gold"], 1))
+    within = ", ".join(f"run {i} {n} of 27" for i, n in enumerate(stats["within_all"], 1))
+    lines += [
+        "",
+        "## Requirement states",
+        "",
+        f"Exact agreement with the gold state: {exact}. Within the accepted states: {within}.",
+        "",
+        "| Requirement | Gold | Accepted | " + " | ".join(f"Run {i}" for i in range(1, len(runs) + 1)) + " |",
+        "|---|---|---|" + "---|" * len(runs),
+    ]
+    for pack, rr in expected["requirements"].items():
+        for clause, r in rr.items():
+            key = f"{pack}:{clause}"
+            cells = []
+            for run in runs:
+                got = run.states().get(key, "?")
+                mark = "" if got in r["accepted"] else " ✗"
+                cells.append(f"{got}{mark}")
+            short = "27001" if pack == ISO27001 else "9001"
+            lines.append(
+                f"| {short} {clause} | {_gold_state(gold, key)} | {', '.join(r['accepted'])} | "
+                + " | ".join(cells)
+                + " |"
+            )
+    lines += ["", "## Landscape statements (run 1), for the reading check", ""]
+    for t in first.overview.landscape.topics:
+        for stmt in t.statements:
+            quotes = "; ".join(f"“{q.text}” ({first.gold_of.get(q.document_id, '?')})" for q in stmt.quotes)
+            lines.append(f"- **{t.label}**: {stmt.text} Quotes: {quotes}")
+    lines += [
+        "",
+        "## How to run",
+        "",
+        "```",
+        "LLM_PROVIDER=claude_cli LLM_MODEL_CLAIMS=... (one per role) DATABASE_URL=<local database> \\",
+        "  FOLDER_SOURCE_ENABLED=1 \\",
+        "  FOLDER_SOURCE_PATH=eval/demo/documents/files/nextcloud,eval/demo/documents/files/drive \\",
+        "  DATA_MODE=scan uv run theauditflow eval --runs 2",
+        "```",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main(settings: Settings, runs_n: int, out: Path | None) -> int:
+    if settings.database_url is None:
+        print("eval: DATABASE_URL is not set (use a local database)")
+        return 2
+    db = Database(settings.database_url.get_secret_value())
+    gold = yaml.safe_load((settings.sample_dir / "sample.yaml").read_text(encoding="utf-8"))
+    expected = yaml.safe_load((settings.sample_dir / "expected.yaml").read_text(encoding="utf-8"))
+    salt = uuid.uuid4().hex[:8]
+    runs = []
+    for i in range(1, runs_n + 1):
+        run_settings = settings.model_copy(update={"llm_cache_salt": f"eval-{salt}-{i}"})
+        print(f"eval: run {i} of {runs_n}", flush=True)
+        runs.append(run_once(db, run_settings, f"{salt}-{i}"))
+        print(f"eval: run {i} {runs[-1].state}, {runs[-1].calls} calls", flush=True)
+    checks, stats = evaluate(runs, gold, expected)
+    provider = "fake (gold answers)" if settings.llm_provider is LlmProviderKind.FAKE else str(settings.llm_provider)
+    day = datetime.now(UTC).date().isoformat()
+    text = report(runs, checks, stats, gold, expected, provider, day)
+    target = out or REPO_ROOT / "docs" / "reference" / f"eval-{day}.md"
+    target.write_text(text, encoding="utf-8")
+    for c in checks:
+        print(f"eval: {'PASS' if c.passed else ('FAIL' if c.passed is False else 'info')} {c.name}: {c.value}")
+    print(f"eval: report written to {target}")
+    return 0 if all(c.passed is not False for c in checks) else 1
