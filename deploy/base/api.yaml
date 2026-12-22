@@ -17,6 +17,23 @@ spec:
         runAsUser: 10001
         runAsGroup: 10001
         seccompProfile: { type: RuntimeDefault }
+      # Migrations run before the API starts, as their own entrypoint (same image).
+      initContainers:
+        - name: migrate
+          image: ghcr.io/mwest2020/theauditflow:placeholder
+          args: ["migrate"]
+          envFrom:
+            - configMapRef: { name: api-config }
+            - secretRef: { name: api-secrets }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+          resources:
+            requests: { cpu: 20m, memory: 96Mi }
+            limits: { cpu: 500m, memory: 256Mi }
       containers:
         - name: api
           image: ghcr.io/mwest2020/theauditflow:placeholder

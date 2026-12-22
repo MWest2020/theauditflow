@@ -1,5 +1,6 @@
 # Default deny. The API accepts traffic only from the login proxy (it trusts the proxy's user
-# header in forwarded_user mode) and may only resolve names until the pipeline needs egress.
+# header in forwarded_user mode). API and worker reach DNS and PostgreSQL (the overlay narrows the
+# database to its pods); the worker also reaches the configured sources, added by the overlay.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -22,3 +23,25 @@ spec:
       ports:
         - { port: 53, protocol: UDP }
         - { port: 53, protocol: TCP }
+    - ports:
+        - { port: 5432, protocol: TCP }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: worker
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/name: audit, app.kubernetes.io/component: worker }
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress:
+    - to:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels: { k8s-app: kube-dns }
+      ports:
+        - { port: 53, protocol: UDP }
+        - { port: 53, protocol: TCP }
+    - ports:
+        - { port: 5432, protocol: TCP }

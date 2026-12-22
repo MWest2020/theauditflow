@@ -90,6 +90,8 @@ def app_layer(lib: Path) -> bytes:
         add(tf, ROOT / "normpacks", "app/normpacks")
         add(tf, ROOT / "eval/demo/documents/text", "app/eval/demo/documents/text")
         add(tf, ROOT / "eval/demo/sample.yaml", "app/eval/demo/sample.yaml")
+        add(tf, ROOT / "eval/demo/expected.yaml", "app/eval/demo/expected.yaml")
+        add(tf, ROOT / "eval/demo/documents/files", "app/eval/demo/documents/files")
         add(tf, ROOT / "web/dist", "app/web/dist")
         add(tf, ROOT / "LICENSE", "app/LICENSE")
     return raw.getvalue()
