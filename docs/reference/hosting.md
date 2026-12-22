@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-22
 ---
 
 # Hosting
@@ -19,7 +19,7 @@ preview subdomain of a domain the owner already runs ([deploy to dev](../how-to/
 | Workloads | `api` and `worker`, one replica each; migrations as init container |
 | Database | A database and role on the cluster's shared CloudNativePG PostgreSQL |
 | Backups | The shared cluster's scheduled backups |
-| Identity | The cluster's login proxy against its Keycloak (`AUTH_MODE=forwarded_user`), or the shared password; OIDC in the app from the platform foundation |
+| Identity | The cluster's login proxy against its Keycloak does the OIDC flow; the API verifies the ID token itself (`AUTH_MODE=oidc`) and enforces four roles per workspace |
 | Key service | The cluster's OpenBao, transit engine, from the platform foundation |
 | Ingress | The cluster's tunnel pattern; a third party terminates TLS at its edge |
 | Credentials | Kubernetes Secrets created out of band; none in git |

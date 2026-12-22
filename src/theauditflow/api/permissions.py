@@ -1,0 +1,132 @@
+"""The permission table: every workspace endpoint names one permission (workspace-access spec).
+
+`member` is the only way into a workspace route. It reads the route's rule from `RULES`, finds the
+caller's role in that workspace and answers 404 when there is none (the same answer as for a
+workspace that does not exist), 403 with an audit-log event when the role lacks the permission. A
+route without a rule is a programming error: the test suite fails on it, and at run time it is 500.
+"""
+
+from __future__ import annotations
+
+import threading
+import uuid
+from collections import OrderedDict
+from dataclasses import dataclass
+from typing import Annotated
+
+from fastapi import Depends, Request
+
+from theauditflow.api.auth import CurrentPrincipal, Principal
+from theauditflow.api.errors import ApiError
+from theauditflow.db import Database
+from theauditflow.identity import PERMISSIONS, Perm, Role, role_in
+from theauditflow.store import record
+
+W = "/v1/workspaces/{workspace_id}"
+
+
+@dataclass(frozen=True)
+class Rule:
+    perm: Perm
+    # The audit-log action of this endpoint: logged with outcome `denied` when the role lacks the
+    # permission (the handler logs the `ok` event itself). None for reads that are not logged.
+    action: str | None = None
+
+
+RULES: dict[tuple[str, str], Rule] = {
+    ("GET", f"{W}/overview"): Rule(Perm.READ),
+    ("GET", f"{W}/scans/latest"): Rule(Perm.READ),
+    ("GET", f"{W}/scans/{{scan_id}}"): Rule(Perm.READ),
+    ("POST", f"{W}/scans"): Rule(Perm.SCAN, "scan.start"),
+    ("GET", f"{W}/audits/{{audit_id}}/export.xlsx"): Rule(Perm.EXPORT, "export.download"),
+    ("POST", f"{W}/audits/{{audit_id}}/requirements/{{key}}/decisions"): Rule(Perm.DECIDE, "decision.state"),
+    ("POST", f"{W}/audits/{{audit_id}}/requirements/{{key}}/confirmations"): Rule(
+        Perm.CONFIRM, "confirmation.requirement"
+    ),
+    ("POST", f"{W}/contradictions/{{contradiction_id}}/decisions"): Rule(Perm.DECIDE, "decision.status"),
+    ("POST", f"{W}/contradictions/{{contradiction_id}}/confirmations"): Rule(
+        Perm.CONFIRM, "confirmation.contradiction"
+    ),
+    ("POST", f"{W}/audits/{{audit_id}}/actions/{{action_id}}/changes"): Rule(Perm.DECIDE, "decision.text"),
+    ("POST", f"{W}/documents/{{document_id}}/primary"): Rule(Perm.DECIDE, "document.primary"),
+    ("GET", f"{W}/events"): Rule(Perm.LOG),
+    ("PATCH", W): Rule(Perm.MANAGE, "workspace.rename"),
+    ("GET", f"{W}/members"): Rule(Perm.MANAGE),
+    ("POST", f"{W}/members"): Rule(Perm.MANAGE, "member.add"),
+    ("PATCH", f"{W}/members/{{user_id}}"): Rule(Perm.MANAGE, "member.role"),
+    ("DELETE", f"{W}/members/{{user_id}}"): Rule(Perm.MANAGE, "member.remove"),
+}
+
+# Routes that act on the signed-in user, not on a workspace: no rule, any signed-in user.
+USER_ROUTES = frozenset(
+    {
+        ("GET", "/v1/me"),
+        ("POST", "/v1/workspaces"),
+        ("POST", "/v1/session"),
+        ("DELETE", "/v1/session"),
+    }
+)
+
+
+@dataclass(frozen=True)
+class Membership:
+    workspace_id: uuid.UUID
+    role: Role
+    who: Principal
+    request_id: str
+
+    def can(self, perm: Perm) -> bool:
+        return perm in PERMISSIONS[self.role]
+
+
+class _Seen:
+    """(session, workspace) pairs already logged as `workspace.open`; bounded, per process."""
+
+    def __init__(self, size: int = 4096) -> None:
+        self._d: OrderedDict[tuple[str, uuid.UUID], None] = OrderedDict()
+        self._lock = threading.Lock()
+        self.size = size
+
+    def first(self, key: tuple[str, uuid.UUID]) -> bool:
+        with self._lock:
+            if key in self._d:
+                self._d.move_to_end(key)
+                return False
+            self._d[key] = None
+            if len(self._d) > self.size:
+                self._d.popitem(last=False)
+            return True
+
+
+def new_seen() -> _Seen:
+    return _Seen()
+
+
+def not_found() -> ApiError:
+    return ApiError(404, "workspace_not_found", "No such workspace.")
+
+
+def member(request: Request, workspace_id: str, who: CurrentPrincipal) -> Membership:
+    route = request.scope.get("route")
+    rule = RULES.get((request.method, getattr(route, "path", "")))
+    if rule is None:
+        raise RuntimeError(f"no permission rule for {request.method} {getattr(route, 'path', '?')}")
+    try:
+        ws = uuid.UUID(workspace_id)
+    except ValueError:
+        raise not_found() from None
+    db: Database = request.app.state.db
+    role = role_in(db, ws, who.user.id)
+    if role is None:
+        raise not_found()
+    rid: str = getattr(request.state, "request_id", "")
+    if who.session and request.app.state.seen.first((who.session, ws)):
+        record(db, ws, who.actor, "workspace.open", "workspace", str(ws), actor_id=who.user.id, request_id=rid)
+    if rule.perm not in PERMISSIONS[role]:
+        action = rule.action or f"{rule.perm}.read"
+        record(db, ws, who.actor, action, "workspace", str(ws), outcome="denied", actor_id=who.user.id, request_id=rid)
+        raise ApiError(403, "forbidden", f"The role {role} may not do this here.")
+    return Membership(ws, role, who, rid)
+
+
+CurrentMember = Annotated[Membership, Depends(member)]

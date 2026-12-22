@@ -47,6 +47,7 @@ SCHEMA = {
 }
 
 IDLE_S = 1.0
+PURGE_EVERY_S = 3600.0
 
 
 def smoke_call(settings: Settings) -> int:
@@ -86,22 +87,23 @@ def run_job(
     sources: Sequence[ConfiguredSource],
 ) -> None:
     scan_id = job["scan_id"]
+    ws = job["workspace_id"]
     try:
         with queue.lease(db, job["id"]):  # type: ignore[arg-type]
             if job["kind"] == "source":
                 src = sources_by_id(sources).get(str(job["source_id"]))
                 if src is None:
                     raise RuntimeError(f"source {job['source_id']} is no longer configured")
-                run_source(db, scan_id, src)  # type: ignore[arg-type]
+                run_source(db, ws, scan_id, src)  # type: ignore[arg-type]
             else:
-                run_analyse(db, scan_id, settings, provider, packs)  # type: ignore[arg-type]
+                run_analyse(db, ws, scan_id, settings, provider, packs)  # type: ignore[arg-type]
     except Exception as exc:
         detail = f"{type(exc).__name__}: {exc}"
         print(f"worker: job {job['id']} ({job['kind']}) failed: {detail}", file=sys.stderr)
         traceback.print_exc()
         final = queue.failed(db, job, detail)
         if final and job["kind"] == "analyse":
-            fail_scan(db, scan_id, f"failed: {detail[:200]}")  # type: ignore[arg-type]
+            fail_scan(db, ws, scan_id, f"failed: {detail[:200]}")  # type: ignore[arg-type]
         return
     queue.done(db, job)
 
@@ -139,7 +141,13 @@ def run(smoke: bool) -> int:
     for scan_id in closed:
         print(f"worker: scan {scan_id} was open without a job; closed as failed: interrupted")
     print(f"worker: {name} provider={provider.name} sources={[s.id for s in sources]}", flush=True)
+    next_purge = 0.0
     while True:
+        if time.monotonic() >= next_purge:
+            removed = queue.purge_events(db, settings.event_retention_days)
+            if removed:
+                print(f"worker: retention removed {removed} event(s) older than {settings.event_retention_days} days")
+            next_purge = time.monotonic() + PURGE_EVERY_S
         job = queue.claim(db, name)
         if job is None:
             time.sleep(IDLE_S)

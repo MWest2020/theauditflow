@@ -57,9 +57,12 @@ export type Writes = {
   decideContradiction(id: string, status: S["ContradictionDecisionRequest"]["status"], note: string, label: string): void;
   changeAction(id: string, change: { text?: string; status?: "open" | "done" | "dropped" }): void;
   editAction(id: string | null): void;
+  confirm(target: "requirement" | "contradiction", key: string, verdict: "confirmed" | "disputed", note: string): void;
+  choosePrimary(documentId: string): void;
   fail(text: string): void;
+  done(text: string): void;
 };
-export type Ctx = { o: Overview; ix: Index; r: Route; flash: Flash | null; editing: string | null; write: Writes; scan: ScanStatus | null };
+export type Ctx = { o: Overview; ix: Index; r: Route; flash: Flash | null; editing: string | null; write: Writes; scan: ScanStatus | null; ws: string };
 
 // ---------- formatting (display only) ----------
 
@@ -278,6 +281,7 @@ export function reqTable(ctx: Ctx, reqs: Requirement[], caption: string, showSta
                 director ? h("span", {}, r.clause) : null,
                 h("span", {}, t.basis[r.basis] ?? r.basis),
                 r.contradiction_ids.length ? h("span", { class: "sub-warn" }, icon("contradiction"), t.tri.contradicted) : null,
+                r.decided && r.evidence_changed ? h("span", { class: "sub-warn" }, icon("warn"), t.conf.evidenceChanged) : null,
                 showStandard ? h("span", { class: "below-l" }, r.standard_short) : null,
               ),
             ),

@@ -9,10 +9,16 @@ import { dashboardView } from "./view-dashboard";
 import { scanPanel, scanRunning, type ScanStatus } from "./view-scan";
 import { contradictionView, documentView, notFound, requirementView, topicView } from "./view-records";
 import { reportView, sheetView } from "./view-report";
+import { logView, membersView, type AdminHooks } from "./view-admin";
+import type { components } from "./api";
+
+type Me = components["schemas"]["Me"];
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
 const main = () => el("main");
 
+let me: Me | null = null;
+let ws: string | null = null;
 let overview: Overview | null = null;
 let scan: ScanStatus | null = null;
 let polling: number | null = null;
@@ -53,6 +59,8 @@ function frame(o: Overview | null): void {
     navLink(t.nav.dashboard, ["dashboard"], top === "dashboard"),
     navLink(t.nav.analysis, ["analysis"], top === "analysis" || top === "sheet" || record),
     navLink(t.nav.report, ["report"], top === "report"),
+    ...(o.capabilities.manage_members ? [navLink(t.nav.members, ["members"], top === "members")] : []),
+    ...(o.capabilities.read_log ? [navLink(t.nav.log, ["log"], top === "log")] : []),
   );
   const params: Record<string, string> = {};
   r.params.forEach((v, k) => (params[k] = v));
@@ -65,20 +73,101 @@ function frame(o: Overview | null): void {
   );
 }
 
+const WS_STORE = "workspace";
+
+function rememberWorkspace(id: string): void {
+  try {
+    localStorage.setItem(WS_STORE, id);
+  } catch {
+    /* the first workspace is chosen next time */
+  }
+}
+
+function rememberedWorkspace(): string | null {
+  try {
+    return localStorage.getItem(WS_STORE);
+  } catch {
+    return null;
+  }
+}
+
+function signOutControl(): HTMLElement {
+  if (me?.sign_out) return h("a", { class: "button", href: me.sign_out }, t.signOut);
+  const out = h("button", { type: "button", class: "button" }, t.signOut);
+  out.addEventListener("click", async () => {
+    await api.DELETE("/v1/session");
+    location.reload();
+  });
+  return out;
+}
+
+/** Workspace switcher with each workspace's role, and a small form for a new one. */
+function workspaceSwitcher(): HTMLElement | null {
+  if (!me) return null;
+  const box = h("div", { class: "ws-switch" });
+  if (me.workspaces.length) {
+    const sel = h(
+      "select",
+      { id: "ws-select", "aria-label": t.ws.switchLabel, "data-focus": "ws:switch" },
+      ...me.workspaces.map((w) => h("option", { value: w.id, selected: w.id === ws ? "" : undefined }, `${w.name} · ${t.ws.role[w.role] ?? w.role}`)),
+    ) as HTMLSelectElement;
+    sel.addEventListener("change", () => void switchTo(sel.value));
+    box.append(h("label", { for: "ws-select", class: "vh" }, t.ws.label), sel);
+  }
+  if (me.can_create_workspace) {
+    const toggle = h("button", { type: "button", class: "button small", "aria-expanded": "false", "aria-controls": "ws-new" }, t.ws.create);
+    const form = createForm("ws-new-name");
+    form.id = "ws-new";
+    form.hidden = true;
+    form.classList.add("ws-new-pop");
+    toggle.addEventListener("click", () => {
+      form.hidden = !form.hidden;
+      toggle.setAttribute("aria-expanded", form.hidden ? "false" : "true");
+      if (!form.hidden) form.querySelector("input")?.focus();
+    });
+    box.append(toggle, form);
+  }
+  return box;
+}
+
+function createForm(id: string): HTMLFormElement {
+  const name = h("input", { type: "text", id, required: "", maxlength: "120", autocomplete: "off" }) as HTMLInputElement;
+  const msg = h("p", { class: "status status-error", role: "alert" });
+  const form = h(
+    "form",
+    { class: "editor ws-create" },
+    h("label", { for: id }, t.ws.createName),
+    name,
+    h("div", { class: "row-actions" }, h("button", { type: "submit", class: "button primary" }, t.ws.createSave)),
+    msg,
+  ) as HTMLFormElement;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msg.textContent = "";
+    const { data, error } = await api.POST("/v1/workspaces", { body: { name: name.value.trim() } });
+    if (!data) {
+      msg.textContent = problem(error, t.ws.createFailed);
+      return;
+    }
+    await loadMe();
+    await switchTo(data.id, t.ws.created(data.name));
+  });
+  return form;
+}
+
 function topActions(o: Overview | null, signedIn: boolean): void {
   const box = el("top-actions");
   box.replaceChildren();
-  if (o) box.append(h("a", { class: "button primary", href: o.links.export_xlsx, download: "" }, h("span", { class: "wide-only" }, t.export), h("span", { class: "narrow-only" }, t.exportShort)));
-  if (signedIn && o?.links.sign_out) {
-    box.append(h("a", { class: "button", href: o.links.sign_out }, t.signOut));
-  } else if (signedIn) {
-    const out = h("button", { type: "button", class: "button" }, t.signOut);
-    out.addEventListener("click", async () => {
-      await api.DELETE("/v1/session");
-      location.reload();
-    });
-    box.append(out);
+  if (signedIn) {
+    const sw = workspaceSwitcher();
+    if (sw) box.append(sw);
   }
+  if (o) {
+    const role = o.capabilities.role;
+    box.append(h("span", { class: "tag role-tag", title: t.ws.roleHint[role] ?? "" }, t.ws.yourRole(t.ws.role[role] ?? role)));
+    box.append(h("a", { class: "button primary", href: o.links.export_xlsx, download: "" }, h("span", { class: "wide-only" }, t.export), h("span", { class: "narrow-only" }, t.exportShort)));
+  }
+  if (signedIn) box.append(signOutControl());
 }
 
 function announce(text: string): void {
@@ -99,6 +188,8 @@ function viewFor(ctx: Ctx): HTMLElement | null {
   if (a === "topic" && b) return topicView(ctx, b);
   if (a === "report") return reportView(ctx);
   if (a === "sheet" && b) return sheetView(ctx, b);
+  if (a === "members" && ctx.o.capabilities.manage_members) return membersView(ctx, hooks);
+  if (a === "log" && ctx.o.capabilities.read_log) return logView(ctx, hooks);
   return null;
 }
 
@@ -120,7 +211,7 @@ function redirect(): void {
 function render(): void {
   if (!overview || !index) return;
   redirect();
-  const ctx: Ctx = { o: overview, ix: index, r: route(), flash, editing, write, scan };
+  const ctx: Ctx = { o: overview, ix: index, r: route(), flash, editing, write, scan, ws: ws ?? "" };
   frame(overview);
   const view = viewFor(ctx) ?? notFound();
   main().replaceChildren(view);
@@ -206,8 +297,10 @@ window.addEventListener("hashchange", onRoute);
 
 // ---------- writes (through the generated client), then a fresh overview ----------
 
+const wsPath = () => ({ workspace_id: ws ?? "" });
+
 async function reload(done: Flash, focus: string | undefined): Promise<void> {
-  const { data } = await api.GET("/v1/overview");
+  const { data } = await api.GET("/v1/workspaces/{workspace_id}/overview", { params: { path: wsPath() } });
   if (data) {
     overview = data;
     index = buildIndex(data);
@@ -234,7 +327,7 @@ const activeFocus = (): string | undefined => (document.activeElement as HTMLEle
 function redrawScan(): void {
   const old = document.getElementById("scan-panel");
   if (!old || !overview || !index) return;
-  const fresh = scanPanel({ o: overview, ix: index, r: route(), flash, editing, write, scan });
+  const fresh = scanPanel({ o: overview, ix: index, r: route(), flash, editing, write, scan, ws: ws ?? "" });
   if (fresh) {
     const wasOpen = old.querySelector("details")?.hasAttribute("open");
     if (wasOpen) fresh.querySelector("details")?.setAttribute("open", "");
@@ -246,7 +339,7 @@ function poll(id: string): void {
   if (polling !== null) window.clearTimeout(polling);
   polling = window.setTimeout(async () => {
     polling = null;
-    const { data } = await api.GET("/v1/scans/{scan_id}", { params: { path: { scan_id: id } } });
+    const { data } = await api.GET("/v1/workspaces/{workspace_id}/scans/{scan_id}", { params: { path: { ...wsPath(), scan_id: id } } });
     if (data) scan = data;
     if (scanRunning(scan)) {
       redrawScan();
@@ -258,20 +351,21 @@ function poll(id: string): void {
 }
 
 async function loadScan(): Promise<void> {
-  if (!overview?.capabilities.start_scan) return;
-  const { data } = await api.GET("/v1/scans/latest");
+  scan = null;
+  if (!overview?.capabilities.scan_provider) return;
+  const { data } = await api.GET("/v1/workspaces/{workspace_id}/scans/latest", { params: { path: wsPath() } });
   scan = data ?? null;
   if (scan && scanRunning(scan)) poll(scan.id);
 }
 
 const write: Writes = {
   async startScan() {
-    const { data, response, error } = await api.POST("/v1/scans");
+    const { data, response, error } = await api.POST("/v1/workspaces/{workspace_id}/scans", { params: { path: wsPath() } });
     if (!response.ok || !data) {
       if (response.status === 409) await loadScan();
       return fail(problem(error, t.scan.startFailed));
     }
-    const got = await api.GET("/v1/scans/{scan_id}", { params: { path: { scan_id: data.id } } });
+    const got = await api.GET("/v1/workspaces/{workspace_id}/scans/{scan_id}", { params: { path: { ...wsPath(), scan_id: data.id } } });
     scan = got.data ?? null;
     flash = { text: t.scan.startedFlash };
     redrawScan();
@@ -281,8 +375,8 @@ const write: Writes = {
   async decideRequirement(key, state, note, label) {
     if (!overview) return;
     const focus = activeFocus();
-    const { response, error } = await api.POST("/v1/audits/{audit_id}/requirements/{key}/decisions", {
-      params: { path: { audit_id: overview.audit_id, key } },
+    const { response, error } = await api.POST("/v1/workspaces/{workspace_id}/audits/{audit_id}/requirements/{key}/decisions", {
+      params: { path: { ...wsPath(), audit_id: overview.audit_id, key } },
       body: { state, note },
     });
     if (!response.ok) return fail(problem(error, t.rec.decisionFailed));
@@ -290,8 +384,8 @@ const write: Writes = {
   },
   async decideContradiction(id, status, note, label) {
     const focus = activeFocus();
-    const { response, error } = await api.POST("/v1/contradictions/{contradiction_id}/decisions", {
-      params: { path: { contradiction_id: id } },
+    const { response, error } = await api.POST("/v1/workspaces/{workspace_id}/contradictions/{contradiction_id}/decisions", {
+      params: { path: { ...wsPath(), contradiction_id: id } },
       body: { status, note },
     });
     if (!response.ok) return fail(problem(error, t.rec.decisionFailed));
@@ -300,8 +394,8 @@ const write: Writes = {
   async changeAction(id, change) {
     if (!overview) return;
     const focus = change.text === undefined ? activeFocus() : `edit:${id}`;
-    const { response, error } = await api.POST("/v1/audits/{audit_id}/actions/{action_id}/changes", {
-      params: { path: { audit_id: overview.audit_id, action_id: id } },
+    const { response, error } = await api.POST("/v1/workspaces/{workspace_id}/audits/{audit_id}/actions/{action_id}/changes", {
+      params: { path: { ...wsPath(), audit_id: overview.audit_id, action_id: id } },
       body: { note: "", ...change },
     });
     if (!response.ok) return fail(problem(error, t.prep.saveFailed));
@@ -316,7 +410,51 @@ const write: Writes = {
     window.scrollTo(0, y);
     focusFirst(id ? "[data-autofocus]" : undefined, ".status");
   },
+  async confirm(target, key, verdict, note) {
+    if (!overview) return;
+    const focus = activeFocus();
+    const label = t.conf.value[verdict] ?? verdict;
+    const { response, error } =
+      target === "requirement"
+        ? await api.POST("/v1/workspaces/{workspace_id}/audits/{audit_id}/requirements/{key}/confirmations", {
+            params: { path: { ...wsPath(), audit_id: overview.audit_id, key } },
+            body: { verdict, note },
+          })
+        : await api.POST("/v1/workspaces/{workspace_id}/contradictions/{contradiction_id}/confirmations", {
+            params: { path: { ...wsPath(), contradiction_id: key } },
+            body: { verdict, note },
+          });
+    if (!response.ok) return fail(problem(error, t.conf.failed));
+    await reload({ text: t.conf.recorded(label) }, focus);
+  },
+  async choosePrimary(documentId) {
+    const { response, error } = await api.POST("/v1/workspaces/{workspace_id}/documents/{document_id}/primary", {
+      params: { path: { ...wsPath(), document_id: documentId } },
+      body: { note: "" },
+    });
+    if (!response.ok) return fail(problem(error, t.primary.failed));
+    await reload({ text: t.primary.saved }, undefined);
+  },
   fail,
+  done(text) {
+    flash = { text };
+    announce(text);
+  },
+};
+
+const hooks: AdminHooks = {
+  async workspacesChanged() {
+    await loadMe();
+    topActions(overview, true);
+    const { data } = await api.GET("/v1/workspaces/{workspace_id}/overview", { params: { path: wsPath() } });
+    if (data) {
+      overview = data;
+      index = buildIndex(data);
+      topActions(overview, true);
+      frame(overview);
+    }
+  },
+  announce,
 };
 
 function problem(error: unknown, fallback: string): string {
@@ -351,26 +489,34 @@ function loginForm(): HTMLElement {
   return form;
 }
 
-async function start(): Promise<void> {
-  const { data, error, response } = await api.GET("/v1/overview");
-  if (response.status === 401 && error?.code === "not_allowed") {
-    frame(null);
-    topActions(null, false);
-    main().replaceChildren(
-      h("div", { class: "login card" }, h("h1", {}, t.noAccessTitle), h("p", {}, t.noAccess(error.detail ?? "")), h("a", { class: "button", href: "/oauth2/sign_out" }, t.signOut)),
-    );
-    return;
-  }
-  if (response.status === 401) {
-    frame(null);
-    topActions(null, false);
-    main().replaceChildren(loginForm());
-    return;
-  }
+function card(...children: (HTMLElement | null)[]): HTMLElement {
+  return h("div", { class: "login card" }, ...children);
+}
+
+async function loadMe(): Promise<{ status: number; code?: string; detail?: string }> {
+  const { data, error, response } = await api.GET("/v1/me");
+  me = data ?? null;
+  const err = error as { code?: string; detail?: string } | undefined;
+  return { status: response.status, code: err?.code, detail: err?.detail };
+}
+
+/** Open a workspace: its overview and scan state. */
+async function switchTo(id: string, note?: string): Promise<void> {
+  ws = id;
+  rememberWorkspace(id);
+  if (polling !== null) window.clearTimeout(polling);
+  polling = null;
+  overview = null;
+  index = null;
+  scan = null;
+  flash = null;
+  editing = null;
+  const { data } = await api.GET("/v1/workspaces/{workspace_id}/overview", { params: { path: wsPath() } });
   if (!data) {
+    topActions(null, true);
     const again = h("button", { type: "button", class: "button" }, t.tryAgain);
     again.addEventListener("click", () => void start());
-    main().replaceChildren(h("div", { class: "login card" }, h("p", { class: "status status-error", role: "alert" }, t.loadFailed), again));
+    main().replaceChildren(card(h("p", { class: "status status-error", role: "alert" }, t.loadFailed), again));
     return;
   }
   overview = data;
@@ -383,6 +529,44 @@ async function start(): Promise<void> {
   await loadScan();
   refresh();
   render();
+  const name = me?.workspaces.find((w) => w.id === id)?.name ?? data.workspace_name;
+  const text = note ?? t.ws.switched(name);
+  if (note) flash = { text };
+  if (text) announce(text);
+  if (note === undefined) document.getElementById("ws-select")?.focus();
+}
+
+async function start(): Promise<void> {
+  const got = await loadMe();
+  if (got.status === 401 && got.code === "not_allowed") {
+    frame(null);
+    topActions(null, false);
+    main().replaceChildren(card(h("h1", {}, t.noAccessTitle), h("p", {}, t.noAccess(got.detail ?? "")), h("a", { class: "button", href: "/oauth2/sign_out" }, t.signOut)));
+    return;
+  }
+  if (got.status === 401) {
+    frame(null);
+    topActions(null, false);
+    // The password form is for local development; behind the login proxy, sign in there again.
+    const again = h("p", {}, h("a", { class: "button", href: "/oauth2/start" }, t.signInOidc), " ", h("span", { class: "muted" }, t.signInOidcIntro));
+    main().replaceChildren(loginForm(), again);
+    return;
+  }
+  if (!me) {
+    const again = h("button", { type: "button", class: "button" }, t.tryAgain);
+    again.addEventListener("click", () => void start());
+    main().replaceChildren(card(h("p", { class: "status status-error", role: "alert" }, t.loadFailed), again));
+    return;
+  }
+  if (!me.workspaces.length) {
+    frame(null);
+    topActions(null, true);
+    main().replaceChildren(card(h("h1", { tabindex: "-1" }, t.ws.none), h("p", {}, me.can_create_workspace ? t.ws.noneLead : t.ws.noneAsk), me.can_create_workspace ? createForm("ws-first-name") : null));
+    return;
+  }
+  const remembered = rememberedWorkspace();
+  const pick = me.workspaces.find((w) => w.id === remembered) ?? me.workspaces[0];
+  if (pick) await switchTo(pick.id, "");
 }
 
 history.scrollRestoration = "manual";

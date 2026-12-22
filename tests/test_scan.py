@@ -10,6 +10,7 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
+from tests.conftest import PASSWORD, WsClient
 from theauditflow.analysis.quotes import verify_quote
 from theauditflow.api import auth
 from theauditflow.api.app import create_app
@@ -25,7 +26,6 @@ from theauditflow.worker.main import drain
 FILES = REPO_ROOT / "eval/demo/documents/files"
 EXPECTED = yaml.safe_load((REPO_ROOT / "eval/demo/expected.yaml").read_text(encoding="utf-8"))
 SAMPLE = yaml.safe_load((REPO_ROOT / "eval/demo/sample.yaml").read_text(encoding="utf-8"))
-PASSWORD = "correct horse battery"
 
 
 @pytest.fixture
@@ -41,16 +41,16 @@ def scan_settings(make_settings: Callable[..., Settings], db: Database) -> Setti
 def run_scan(db: Database, settings: Settings) -> str:
     sources = configured_sources(settings)
     audit = seed(db, settings, sources)
-    scan_id = start_scan(db, settings, audit, sources, "test", "fake")
+    scan_id = start_scan(db, DEMO_WORKSPACE, settings, audit, sources, "test", "fake")
     drain(db, settings, provider_from_settings(settings), load_packs(settings.normpack_dir), sources)
-    return queue.wait_idle(db, scan_id, 5)
+    return queue.wait_idle(db, DEMO_WORKSPACE, scan_id, 5)
 
 
 @pytest.fixture
 def scanned(db: Database, scan_settings: Settings) -> TestClient:
     assert run_scan(db, scan_settings) == "succeeded"
     auth.throttle.reset()
-    client = TestClient(create_app(scan_settings), base_url="https://testserver")
+    client = WsClient(create_app(scan_settings), base_url="https://testserver")
     assert client.post("/v1/session", json={"password": PASSWORD}).status_code == 200
     return client
 
@@ -157,8 +157,8 @@ def test_every_stored_quote_is_a_slice_of_its_passage(scanned: TestClient, db: D
             assert 20 <= len(text[q["start"] : q["end"]]) <= 600
 
 
-def test_no_file_bytes_are_stored(scanned: TestClient, db: Database) -> None:
-    with db.connect() as conn:
+def test_no_file_bytes_are_stored(scanned: TestClient, admin: Database) -> None:
+    with admin.connect() as conn:  # a superuser: sees every workspace's rows
         binary = conn.execute(
             "select table_name, column_name from information_schema.columns "
             "where table_schema = 'public' and data_type = 'bytea'"
@@ -215,15 +215,15 @@ def test_second_scan_reuses_versions_and_cached_answers(
 def test_one_active_scan(db: Database, scan_settings: Settings) -> None:
     sources = configured_sources(scan_settings)
     audit = seed(db, scan_settings, sources)
-    first = start_scan(db, scan_settings, audit, sources, "test", "fake")
+    first = start_scan(db, DEMO_WORKSPACE, scan_settings, audit, sources, "test", "fake")
     with pytest.raises(ActiveScan) as exc:
-        start_scan(db, scan_settings, audit, sources, "test", "fake")
+        start_scan(db, DEMO_WORKSPACE, scan_settings, audit, sources, "test", "fake")
     assert exc.value.scan_id == str(first)
 
 
 def test_api_start_scan_and_conflict(db: Database, scan_settings: Settings) -> None:
     auth.throttle.reset()
-    client = TestClient(create_app(scan_settings), base_url="https://testserver")
+    client = WsClient(create_app(scan_settings), base_url="https://testserver")
     client.post("/v1/session", json={"password": PASSWORD})
     before = client.get("/v1/overview").json()
     assert before["capabilities"]["start_scan"] is True
@@ -257,7 +257,7 @@ def test_decisions_survive_a_restart(scanned: TestClient, scan_settings: Setting
     )
     assert r.status_code == 200
     auth.throttle.reset()
-    fresh = TestClient(create_app(scan_settings), base_url="https://testserver")  # a new process, same database
+    fresh = WsClient(create_app(scan_settings), base_url="https://testserver")  # a new process, same database
     fresh.post("/v1/session", json={"password": PASSWORD})
     o = fresh.get("/v1/overview").json()
     assert o["capabilities"]["decisions_kept"] == "database"
@@ -265,13 +265,18 @@ def test_decisions_survive_a_restart(scanned: TestClient, scan_settings: Setting
     assert req["effective_state"] == "not_applicable" and req["decisions"][0]["note"] == "No software is developed."
 
 
-def test_decisions_and_events_are_append_only(scanned: TestClient, db: Database) -> None:
+def test_decisions_and_events_are_append_only(scanned: TestClient, db: Database, admin: Database) -> None:
     audit = scanned.get("/v1/overview").json()["audit_id"]
     scanned.post(f"/v1/audits/{audit}/requirements/iso27001-2022:9.2/decisions", json={"state": None, "note": "seen"})
     for table in ("decision", "event"):
-        with pytest.raises(psycopg.errors.RaiseException), db.connect() as conn:
+        # The application role inside its workspace, and a superuser past row-level security: both refused.
+        with pytest.raises(psycopg.errors.RaiseException), db.tx(DEMO_WORKSPACE) as tx:
+            tx.execute(f"update {table} set actor = 'x' where workspace_id = %(ws)s")
+        with pytest.raises(psycopg.errors.RaiseException), db.tx(DEMO_WORKSPACE) as tx:
+            tx.execute(f"delete from {table} where workspace_id = %(ws)s")
+        with pytest.raises(psycopg.errors.RaiseException), admin.connect() as conn:
             conn.execute(f"update {table} set actor = 'x'")  # type: ignore[arg-type]
-        with pytest.raises(psycopg.errors.RaiseException), db.connect() as conn:
+        with pytest.raises(psycopg.errors.RaiseException), admin.connect() as conn:
             conn.execute(f"delete from {table}")  # type: ignore[arg-type]
 
 
@@ -293,7 +298,7 @@ def test_interrupted_scan_is_closed_and_an_expired_lease_is_claimed_again(
 ) -> None:
     sources = configured_sources(scan_settings)
     audit = seed(db, scan_settings, sources)
-    scan_id = start_scan(db, scan_settings, audit, sources, "test", "fake")
+    scan_id = start_scan(db, DEMO_WORKSPACE, scan_settings, audit, sources, "test", "fake")
     job = queue.claim(db, "dead-worker")
     assert job is not None
     with db.global_tx() as conn:  # the worker died: its lease runs out
@@ -332,3 +337,39 @@ def test_gold_set_and_expected_file_agree() -> None:
         assert set(std["requirements"]) == set(reqs)
         for clause, answer in std["requirements"].items():
             assert answer["state"] in reqs[clause]["accepted"], (std["pack"], clause)
+
+
+def test_chosen_primary_takes_effect_at_the_next_scan(
+    scanned: TestClient, db: Database, scan_settings: Settings
+) -> None:
+    o = scanned.get("/v1/overview").json()
+    assert o["capabilities"]["choose_primary"] is True
+    g = next(g for g in o["duplicate_groups"] if g["kind"] == "version")
+    old, other = g["primary_document_id"], next(d for d in g["document_ids"] if d != g["primary_document_id"])
+    r = scanned.post(f"/v1/documents/{other}/primary", json={"note": "The signed version."})
+    assert r.status_code == 200, r.text
+    assert r.json()["primary_document_id"] == old and r.json()["chosen_primary_document_id"] == other
+    assert run_scan(db, scan_settings) == "succeeded"
+    o2 = scanned.get("/v1/overview").json()
+    g2 = next(x for x in o2["duplicate_groups"] if other in x["document_ids"])
+    assert g2["primary_document_id"] == other and g2["document_ids"][0] == other
+    docs = {d["id"]: d for d in o2["documents"]}
+    assert docs[other]["primary"] and not docs[old]["primary"]
+    lone = next(d["id"] for d in o2["documents"] if d["duplicate_group"] is None)
+    assert scanned.post(f"/v1/documents/{lone}/primary", json={}).status_code == 422
+    assert scanned.post("/v1/documents/nope/primary", json={}).status_code == 404
+    events = scanned.get("/v1/events", params={"action": "document.primary"}).json()["events"]
+    assert [(e["actor"], e["object_id"]) for e in events] == [("demo", other)]
+
+
+def test_scans_of_two_workspaces_stay_apart(scanned: TestClient, db: Database, admin: Database) -> None:
+    b = scanned.post("/v1/workspaces", json={"name": "Second client"}).json()["id"]
+    in_b = WsClient(scanned.app, base_url="https://testserver", cookies=scanned.cookies)
+    in_b.ws = b
+    assert in_b.get("/v1/overview").json()["scan"]["state"] == "none"  # A's scan is not B's
+    assert in_b.get("/v1/scans/latest").status_code == 404
+    a_scan = scanned.get("/v1/scans/latest").json()["id"]
+    assert in_b.get(f"/v1/scans/{a_scan}").status_code == 404
+    with admin.connect() as conn:
+        per_ws = conn.execute("select workspace_id, count(*) as n from proposal group by workspace_id").fetchall()
+    assert [str(r["workspace_id"]) for r in per_ws] == [str(DEMO_WORKSPACE)]

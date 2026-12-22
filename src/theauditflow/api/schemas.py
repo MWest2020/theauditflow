@@ -26,6 +26,14 @@ class DecisionRecord(BaseModel):
     at: str
 
 
+class Confirmation(BaseModel):
+    """An auditor's verdict on the effective decision (auditor role). `outdated`: the decision changed after
+    the newest confirmation, so it no longer confirms anything."""
+
+    state: Literal["none", "confirmed", "disputed", "outdated"]
+    records: list[DecisionRecord]  # oldest first
+
+
 class Use(BaseModel):
     kind: Literal["requirement", "contradiction", "topic"]
     key: str
@@ -84,6 +92,9 @@ class DuplicateGroup(BaseModel):
     primary_document_id: str
     document_ids: list[str]
     differences: list[str]
+    # The newest primary chosen by a consultant among the members; when it differs from the current
+    # primary, the choice takes effect at the next scan.
+    chosen_primary_document_id: str | None = None
 
 
 class Statement(BaseModel):
@@ -126,6 +137,7 @@ class Contradiction(BaseModel):
     priority_reason: str
     action_id: str
     decisions: list[DecisionRecord]  # oldest first; the newest status row is effective
+    confirmation: Confirmation
 
 
 class Requirement(BaseModel):
@@ -153,6 +165,9 @@ class Requirement(BaseModel):
     shares_documents_with: list[str]  # other requirements whose evidence quotes the same documents
     action_id: str | None
     decisions: list[DecisionRecord]  # oldest first; the newest state row is effective
+    # The decision was made on a proposal whose state or quoted passages differ from the latest scan's.
+    evidence_changed: bool
+    confirmation: Confirmation
 
 
 class Action(BaseModel):
@@ -345,11 +360,16 @@ class Dashboard(BaseModel):
 
 
 class Capabilities(BaseModel):
-    """Which write operations this instance offers; the screen hides controls for the others."""
+    """What the caller may do in this workspace (their role) on this instance; the screen hides the rest."""
 
+    role: Literal["owner", "consultant", "auditor", "viewer"]
     record_decisions: bool
     change_actions: bool
     start_scan: bool
+    confirm: bool  # auditor: confirm or dispute decisions
+    choose_primary: bool
+    read_log: bool
+    manage_members: bool
     decisions_kept: Literal["memory", "database"]
     # What a scan here calls: "fake" replays the hand-written answers; "claude_cli" is a model.
     scan_provider: str = ""
@@ -372,7 +392,7 @@ class Scan(BaseModel):
 
 class Links(BaseModel):
     export_xlsx: str
-    # Set when sign-in is handled by the cluster's login proxy; otherwise DELETE /v1/session signs out.
+    # Set when sign-in is handled by the login proxy; otherwise DELETE /v1/session signs out.
     sign_out: str | None = None
 
 
@@ -380,6 +400,7 @@ class Overview(BaseModel):
     data_origin: Literal["sample", "scan"]
     data_notice: str
     display_name: str
+    workspace_id: str
     workspace_name: str
     audit_id: str
     standards: list[Standard]
@@ -413,6 +434,15 @@ class ActionChangeRequest(BaseModel):
     note: str = Field("", max_length=2000)
 
 
+class ConfirmationRequest(BaseModel):
+    verdict: Literal["confirmed", "disputed"]
+    note: str = Field("", max_length=2000)
+
+
+class PrimaryRequest(BaseModel):
+    note: str = Field("", max_length=2000)
+
+
 class SessionRequest(BaseModel):
     password: str
 
@@ -420,6 +450,60 @@ class SessionRequest(BaseModel):
 class SessionInfo(BaseModel):
     actor: str
     display_name: str
+
+
+RoleName = Literal["owner", "consultant", "auditor", "viewer"]
+
+
+class WorkspaceInfo(BaseModel):
+    id: str
+    name: str
+    role: RoleName
+
+
+class Me(BaseModel):
+    email: str
+    name: str
+    display_name: str  # the product's display name
+    workspaces: list[WorkspaceInfo]
+    can_create_workspace: bool
+    sign_out: str | None
+
+
+class WorkspaceRequest(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+
+
+class MemberInfo(BaseModel):
+    user_id: str
+    email: str
+    name: str
+    role: RoleName
+    signed_in: bool  # has signed in at least once
+
+
+class MemberRequest(BaseModel):
+    email: str = Field(min_length=3, max_length=254, pattern=r"^[^@\s]+@[^@\s]+$")
+    role: RoleName
+
+
+class RoleRequest(BaseModel):
+    role: RoleName
+
+
+class Event(BaseModel):
+    id: int
+    at: str
+    actor: str
+    action: str
+    object_type: str
+    object_id: str
+    outcome: str
+
+
+class EventPage(BaseModel):
+    events: list[Event]  # newest first
+    next_before: int | None  # pass as `before` for the next page
 
 
 class Problem(BaseModel):
@@ -485,3 +569,17 @@ class ScanStatus(BaseModel):
     failed_calls: int
     token_budget: int
     model_ids: dict[str, str]
+
+
+def read_only_capabilities(decisions_kept: Literal["memory", "database"] = "memory") -> Capabilities:
+    return Capabilities(
+        role="viewer",
+        record_decisions=False,
+        change_actions=False,
+        start_scan=False,
+        confirm=False,
+        choose_primary=False,
+        read_log=False,
+        manage_members=False,
+        decisions_kept=decisions_kept,
+    )

@@ -11,9 +11,12 @@ Serves: FO-024, FO-026 (roles only), FO-027, NFO-002, NFO-003, NFO-005, NFO-006,
 
 ## What Changes
 
-- **BREAKING** The shared demo login and the operator bearer token are removed. Users sign in through
-  OIDC (Keycloak in dev); scripts use API tokens.
-- Accounts, workspaces, memberships with three roles: admin, auditor, viewer.
+- **BREAKING** The operator bearer token and the proxy-header sign-in are removed. Users sign in through
+  OIDC (Keycloak in dev); the API verifies the ID token itself; scripts use API tokens. The shared
+  password stays for local development only and is refused with customer data.
+- Accounts, workspaces, memberships with four roles: owner, consultant, auditor (reads and confirms,
+  never decides), viewer (owner's direction, 2026-12-22).
+- Auditor confirmations of decisions, recorded with the auditor; outdated when the decision changes.
 - API tokens bound to one workspace, scope `read` or `read` + `write`, mandatory expiry, immediate revocation.
 - Forced PostgreSQL row-level security on every tenant table; the tables already carry `workspace_id`.
 - Decisions record the signed-in user instead of `demo`.

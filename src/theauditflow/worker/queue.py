@@ -14,7 +14,6 @@ from contextlib import contextmanager
 from typing import Any
 
 from theauditflow.db import Database, Row
-from theauditflow.store import DEMO_WORKSPACE
 
 LEASE_S = 60
 RENEW_S = 15
@@ -100,21 +99,39 @@ def _maybe_analyse(conn: Any, job: Row) -> None:
 
 
 def close_interrupted(db: Database) -> list[uuid.UUID]:
-    """Scans open without any job that can still run them end as failed: interrupted."""
-    with db.global_tx() as conn:
-        rows = conn.execute(
-            "update scan s set state = 'failed', reason = 'interrupted', finished_at = now(), step = 'done' "
-            "where s.state in ('queued', 'running') and not exists (select 1 from job j where j.scan_id = s.id "
-            "and j.state in ('queued', 'running')) returning s.id"
-        ).fetchall()
-    return [r["id"] for r in rows]
+    """Scans open without any job that can still run them end as failed: interrupted (every workspace)."""
+    closed: list[uuid.UUID] = []
+    for ws in db.workspace_ids():
+        with db.tx(ws) as tx:
+            rows = tx.all(
+                "update scan s set state = 'failed', reason = 'interrupted', finished_at = now(), step = 'done' "
+                "where s.workspace_id = %(ws)s and s.state in ('queued', 'running') and not exists "
+                "(select 1 from job j where j.scan_id = s.id and j.state in ('queued', 'running')) returning s.id"
+            )
+        closed += [r["id"] for r in rows]
+    return closed
 
 
-def wait_idle(db: Database, scan_id: uuid.UUID, timeout_s: float = 600) -> str:
+def purge_events(db: Database, retention_days: int) -> int:
+    """The retention job (event-log spec): remove events older than the retention period, in every
+    workspace. The database refuses to delete anything younger than 365 days whatever is asked here."""
+    days = max(retention_days, 365)
+    removed = 0
+    for ws in db.workspace_ids():
+        with db.tx(ws) as tx:
+            tx.execute("select set_config('app.event_retention', 'on', true)")
+            removed += tx.execute(
+                "delete from event where workspace_id = %(ws)s and at < now() - make_interval(days => %(d)s)",
+                {"d": days},
+            )
+    return removed
+
+
+def wait_idle(db: Database, ws: uuid.UUID, scan_id: uuid.UUID, timeout_s: float = 600) -> str:
     """Poll until a scan has ended (for the CLI and tests)."""
     end = time.monotonic() + timeout_s
     while time.monotonic() < end:
-        with db.tx(DEMO_WORKSPACE) as tx:
+        with db.tx(ws) as tx:
             row = tx.one("select state from scan where workspace_id = %(ws)s and id = %(id)s", {"id": scan_id})
         if row and row["state"] not in ("queued", "running"):
             return str(row["state"])

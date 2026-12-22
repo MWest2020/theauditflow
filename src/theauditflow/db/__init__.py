@@ -1,9 +1,10 @@
-"""Database helper (design: data model). All tenant queries go through `Database.tx(workspace_id)`.
+"""Database helper (design: data model, row-level security). All tenant queries go through `Database.tx`.
 
-`tx` opens one transaction and sets `app.workspace_id` for it, the seam that row-level security in
-`add-platform-foundation` uses; until then every query names `workspace_id = %(ws)s` itself, and the
-helper always passes `ws`. Tables without `workspace_id` are listed in `GLOBAL_TABLES`; a test fails
-on any other table that lacks it.
+`tx(workspace_id)` opens one transaction and sets `app.workspace_id` for it; forced row-level security
+on every tenant table (migration 0002) then shows and accepts only that workspace's rows. Queries
+still name `workspace_id = %(ws)s` themselves, and the helper always passes `ws`: two locks, not one.
+Without the setting (`global_tx`) every tenant table is empty. Tables without `workspace_id`, and the
+job queue, are listed in `GLOBAL_TABLES`; a test fails on any other table without the policy.
 """
 
 from __future__ import annotations
@@ -19,7 +20,8 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
-GLOBAL_TABLES = frozenset({"workspace", "schema_migration"})
+# Global: no tenant content. `job` holds ids and counters only and is claimed across workspaces.
+GLOBAL_TABLES = frozenset({"workspace", "schema_migration", "account", "app_user", "job"})
 MIGRATION_LOCK = 7_204_118_301  # pg_advisory_lock key: one migrator at a time
 
 Row = dict[str, Any]
@@ -64,16 +66,29 @@ class Database:
         return psycopg.connect(self.url, row_factory=dict_row, connect_timeout=5)
 
     @contextmanager
-    def tx(self, workspace_id: UUID) -> Iterator[Tx]:
+    def tx(self, workspace_id: UUID, user_id: UUID | None = None) -> Iterator[Tx]:
         with self.connect() as conn, conn.transaction():
             conn.execute("select set_config('app.workspace_id', %s, true)", [str(workspace_id)])
+            if user_id is not None:
+                conn.execute("select set_config('app.user_id', %s, true)", [str(user_id)])
             yield Tx(conn, workspace_id)
 
     @contextmanager
+    def user_tx(self, user_id: UUID) -> Iterator[psycopg.Connection[Row]]:
+        """No workspace: global tables plus the user's own memberships (to list their workspaces)."""
+        with self.connect() as conn, conn.transaction():
+            conn.execute("select set_config('app.user_id', %s, true)", [str(user_id)])
+            yield conn
+
+    @contextmanager
     def global_tx(self) -> Iterator[psycopg.Connection[Row]]:
-        """For the job queue, migrations and the workspace list only."""
+        """Global tables only (job queue, workspaces, users); every tenant table reads empty here."""
         with self.connect() as conn, conn.transaction():
             yield conn
+
+    def workspace_ids(self) -> list[UUID]:
+        with self.global_tx() as conn:
+            return [r["id"] for r in conn.execute("select id from workspace order by created_at").fetchall()]
 
     def ping(self) -> bool:
         try:

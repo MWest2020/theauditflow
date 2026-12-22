@@ -39,11 +39,11 @@ class DataClass(StrEnum):
 
 
 class AuthMode(StrEnum):
-    # One shared password and a session cookie (the demo default).
+    # One shared password and a session cookie: local development only; the user is "demo".
     PASSWORD = "password"  # noqa: S105 - enum value, not a secret
-    # Behind the cluster's login proxy (OIDC); the proxy passes the signed-in user's e-mail address.
-    # Only safe when nothing but the proxy can reach the API (NetworkPolicy in deploy/).
-    FORWARDED_USER = "forwarded_user"
+    # OIDC: the login proxy in front (oauth2-proxy) does the code flow with PKCE and passes the ID token
+    # as `Authorization: Bearer`; the API verifies it against the issuer's keys and reads the user from it.
+    OIDC = "oidc"
 
 
 class LlmProviderKind(StrEnum):
@@ -219,16 +219,29 @@ class Settings(SourceSettings):
     base_url: str = DEFAULT_BASE_URL
 
     auth_mode: AuthMode = AuthMode.PASSWORD
-    forwarded_user_header: str = "X-Forwarded-Email"
-    # Comma-separated e-mail addresses allowed in forwarded_user mode; empty allows every user the proxy lets in.
+    # OIDC (AUTH_MODE=oidc): the issuer as it appears in `iss`, the client id the token must be issued to
+    # (`aud`), and where to fetch the issuer's signing keys (may be an in-cluster address).
+    oidc_issuer: str | None = None
+    oidc_client_id: str | None = None
+    oidc_jwks_url: str | None = None
+    # Where "sign out" goes (the login proxy's sign-out route).
+    oidc_sign_out_url: str = "/oauth2/sign_out"
+    # Comma-separated e-mail addresses allowed to sign in (the dev user list); empty allows every user the
+    # issuer accepts. Checked against the verified token, not a header.
     allowed_users: str = ""
+    # Comma-separated addresses that are owners of the demo workspace (linked at their first sign-in).
+    demo_workspace_owners: str = ""
+    # Signed-in users may create workspaces of their own (they become the owner).
+    allow_workspace_creation: bool = True
 
-    # Shared demo login (design: one shared password, session cookie, one operator bearer token).
+    # Shared demo login (AUTH_MODE=password, local development): one password, a session cookie.
     demo_password: SecretStr | None = None
     session_secret: SecretStr | None = None
-    api_token: SecretStr | None = None
     session_max_age_seconds: int = 12 * 3600
     cookie_secure: bool = True
+
+    # Audit log retention in days (event-log spec): at least 365; the database enforces the same floor.
+    event_retention_days: int = 400
 
     data_mode: DataMode = DataMode.SAMPLE
     data_class: DataClass = DataClass.SYNTHETIC
@@ -271,6 +284,9 @@ class Settings(SourceSettings):
     def allowed_user_set(self) -> frozenset[str]:
         return frozenset(u.strip().lower() for u in self.allowed_users.split(",") if u.strip())
 
+    def demo_owner_list(self) -> list[str]:
+        return [u.strip().lower() for u in self.demo_workspace_owners.split(",") if u.strip()]
+
     def model_for(self, role: str) -> str | None:
         value = getattr(self, f"llm_model_{role}", None)
         return value if isinstance(value, str) else None
@@ -283,8 +299,24 @@ def startup_problems(s: Settings) -> list[str]:
             out.append("DEMO_PASSWORD must be set (at least 12 characters)")
         if s.session_secret is None or len(s.session_secret.get_secret_value()) < 32:
             out.append("SESSION_SECRET must be set (at least 32 characters)")
-    if s.api_token is not None and len(s.api_token.get_secret_value()) < 32:
-        out.append("API_TOKEN, when set, must be at least 32 characters")
+    if s.auth_mode is AuthMode.OIDC:
+        missing = [
+            k
+            for k, v in (
+                ("OIDC_ISSUER", s.oidc_issuer),
+                ("OIDC_CLIENT_ID", s.oidc_client_id),
+                ("OIDC_JWKS_URL", s.oidc_jwks_url),
+            )
+            if not v
+        ]
+        if missing:
+            out.append(f"AUTH_MODE=oidc requires {', '.join(missing)}")
+        if s.data_class is DataClass.SYNTHETIC and not s.allowed_users.strip():
+            out.append("AUTH_MODE=oidc on a dev instance requires ALLOWED_USERS (the dev user list)")
+    if s.auth_mode is AuthMode.PASSWORD and s.data_class is DataClass.CUSTOMER:
+        out.append("AUTH_MODE=password is for local development; DATA_CLASS=customer requires AUTH_MODE=oidc")
+    if s.event_retention_days < 365:
+        out.append("EVENT_RETENTION_DAYS must be at least 365")
     if not s.base_url.startswith(("http://", "https://")):
         out.append("BASE_URL must start with http:// or https://")
     # Provider allowed by data class (llm-provider spec).

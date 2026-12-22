@@ -5,21 +5,33 @@
 ### Requirement: Sign-in through OIDC
 
 The system SHALL authenticate interactive users only through the OIDC authorization code flow with
-PKCE against the configured issuer, and SHALL keep no local passwords. Serves: FO-024, FO-026, NFO-020.
+PKCE against the configured issuer, SHALL take the user from an ID token whose signature, issuer,
+audience and expiry it has verified itself, and SHALL keep no local passwords outside local
+development. No request header other than a verified token names a user. Serves: FO-024, FO-026, NFO-020.
 
 #### Scenario: First sign-in creates user and account
 
-- **WHEN** a person completes the flow with a valid ID token whose issuer and subject are unknown
-- **THEN** the system creates a user and an account, starts a session and sets a cookie with `HttpOnly`, `Secure` and `SameSite=Lax`
+- **WHEN** a request carries a valid ID token whose issuer and subject are unknown
+- **THEN** the system creates a user and an account and answers as that user
 
-#### Scenario: Tampered callback is refused
+#### Scenario: Token not for this client
 
-- **WHEN** the callback carries a `state` that does not match the stored value, or the code verifier fails
-- **THEN** no session is created and the response is 400
+- **WHEN** a request carries a token issued to another client, by another issuer, expired, or signed with another key
+- **THEN** the response is 401 and nothing is created
 
-#### Scenario: State change without CSRF token
+#### Scenario: Header without a token
 
-- **WHEN** a request with a valid session cookie and without the CSRF header tries to change state
+- **WHEN** a request names a user only in a header such as `X-Forwarded-Email`
+- **THEN** the response is 401
+
+#### Scenario: Added member links on a verified address only
+
+- **WHEN** an owner added an e-mail address and a person signs in with that address marked unverified
+- **THEN** the response is 401 and the membership stays unlinked
+
+#### Scenario: State change from another origin
+
+- **WHEN** a browser request with a valid sign-in and an `Origin` other than the instance's tries to change state
 - **THEN** the response is 403 and nothing changes
 
 ### Requirement: Separate workspaces under one account
@@ -30,33 +42,56 @@ sources, documents, findings, members and tokens. Serves: FO-024.
 #### Scenario: Create a second workspace
 
 - **WHEN** a user with one workspace creates another
-- **THEN** the user is admin of both and nothing created in one is listed in the other
+- **THEN** the user is owner of the new one, keeps their role in the first, and nothing created in one is listed in the other
 
 #### Scenario: Listing shows memberships only
 
 - **WHEN** a user lists workspaces
 - **THEN** the list holds exactly the workspaces in which the user has a membership
 
-### Requirement: Three roles
+### Requirement: Four roles
 
-The system SHALL enforce exactly three roles per workspace from one permission table in code: `admin`
-(everything, including members, tokens, secrets and deletion), `auditor` (read and write audit data,
-start scans, decide) and `viewer` (read only). Serves: FO-026, FO-024, FO-016.
+The system SHALL enforce exactly four roles per workspace from one permission table in code: `owner`
+(everything in the workspace, including members, roles and the audit log), `consultant` (read, decide,
+change actions, choose primary documents, start scans, export), `auditor` (read, export, read the
+audit log, confirm or dispute decisions; never decide) and `viewer` (read and export). Every endpoint
+SHALL name one permission. Serves: FO-026, FO-024, FO-016.
 
 #### Scenario: Viewer cannot decide
 
 - **WHEN** a viewer posts a decision or starts a scan
-- **THEN** the response is 403 and nothing changes
+- **THEN** the response is 403, nothing changes, and the audit log holds the refusal
 
-#### Scenario: Last admin stays
+#### Scenario: Auditor confirms but does not decide
 
-- **WHEN** the only admin of a workspace is removed or demoted
+- **WHEN** an auditor posts a decision
+- **THEN** the response is 403; a confirmation by the same auditor is recorded with their name
+
+#### Scenario: Last owner stays
+
+- **WHEN** the only owner of a workspace is removed or given another role
 - **THEN** the response is 409 and the membership is unchanged
 
 #### Scenario: Endpoint without permission entry
 
 - **WHEN** the test suite finds an endpoint without an entry in the permission table
 - **THEN** `verify.sh` fails
+
+#### Scenario: Every endpoint against every role
+
+- **WHEN** the test suite calls every workspace endpoint as each of the four roles
+- **THEN** each call the role's permissions allow passes the permission check and every other call is 403
+
+### Requirement: Auditor confirmations
+
+The system SHALL let an auditor confirm or dispute (with a note) the effective decision on a
+requirement or contradiction, append-only, recording the auditor and the state confirmed, and SHALL
+show a confirmation as outdated once the decision changed after it. Serves: FO-016, NFO-005.
+
+#### Scenario: Decision changes after confirmation
+
+- **WHEN** an auditor confirmed a requirement in state `minor` and a consultant then decides `conform`
+- **THEN** the requirement shows the confirmation as outdated, with the auditor's name and time kept
 
 ### Requirement: Decisions name their author
 
@@ -65,7 +100,7 @@ auditor decision. Serves: FO-016, NFO-005.
 
 #### Scenario: Decision by a user
 
-- **WHEN** an auditor records a decision
+- **WHEN** a consultant records a decision
 - **THEN** the decision row and the export name that user
 
 ### Requirement: Scoped API tokens
@@ -76,7 +111,7 @@ Serves: NFO-020, FO-027.
 
 #### Scenario: Secret shown once
 
-- **WHEN** a member creates a token
+- **WHEN** an owner creates a token
 - **THEN** the response contains the secret once, and no later response and no log line contains it
 
 #### Scenario: Read token cannot write
@@ -122,13 +157,13 @@ Serves: FO-024, NFO-006.
 
 ### Requirement: Workspace deletion
 
-The system SHALL delete all rows of a workspace from the live database when an admin deletes it, and
+The system SHALL delete all rows of a workspace from the live database when an owner deletes it, and
 SHALL record a content-free tombstone outside the database so that a restore from backup removes the
 workspace again. Serves: NFO-007, NFO-013.
 
 #### Scenario: Delete a workspace
 
-- **WHEN** an admin confirms deletion
+- **WHEN** an owner confirms deletion
 - **THEN** a job removes every tenant row of that workspace, its tokens stop working at once, and a tombstone with workspace id and time is written to the database and the backup store
 
 #### Scenario: Restore replays deletions
@@ -138,5 +173,5 @@ workspace again. Serves: NFO-007, NFO-013.
 
 #### Scenario: Deletion states what remains
 
-- **WHEN** an admin opens the deletion dialog
+- **WHEN** an owner opens the deletion dialog
 - **THEN** it states that backups keep the data for at most the backup retention period and that content-free event records stay until their retention ends

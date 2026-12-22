@@ -19,11 +19,20 @@ hostname and the cluster runbook are in that repository.
    checkout and prints its digest-pinned reference.
 3. That reference goes into the homelab manifests in a pull request; Argo CD rolls it out.
 
-## Login
+## Login, roles and workspaces
 
-`AUTH_MODE=forwarded_user`: the cluster's login proxy (OIDC against the cluster's Keycloak) signs
-people in and passes their e-mail address. `ALLOWED_USERS` narrows it to named addresses. A
-NetworkPolicy lets only the proxy reach the API. See [configuration](../reference/configuration.md).
+`AUTH_MODE=oidc`: the cluster's login proxy (oauth2-proxy, Keycloak realm, code flow with PKCE)
+signs people in and passes the ID token as `Authorization: Bearer`. The API verifies the token
+against the realm's keys (`OIDC_JWKS_URL`, fetched in-cluster from Keycloak's edge proxy; the
+`iss` stays the public name) and reads the user from it. `ALLOWED_USERS` is the dev user list.
+`DEMO_WORKSPACE_OWNERS` makes named addresses owners of the demo workspace at their first sign-in;
+they add consultants, auditors and viewers by e-mail. A NetworkPolicy still lets only the proxy reach
+the API, as a second wall. Keycloak's ID tokens live five minutes, so the proxy refreshes the session
+every four (`--cookie-refresh=4m`). See [configuration](../reference/configuration.md) and the
+[API page](../reference/api.md) for the roles.
+
+The database role must not be a superuser and must not have `BYPASSRLS`; the cluster's managed role
+is neither.
 
 ## What runs there (scan mode)
 
@@ -34,7 +43,9 @@ NetworkPolicy lets only the proxy reach the API. See [configuration](../referenc
   string comes from a Secret created out of band.
 - Sources: the in-cluster Nextcloud with the synthetic Nextcloud half (read-only share,
   `NEXTCLOUD_ALLOW_CLUSTER_HTTP=true` because it is reached over the pod network), and the Drive
-  half from the image as a folder source until a Google service account exists.
+  half from the image as a folder source until a Google service account exists. On this
+  synthetic-data instance every new workspace gets the same operator sources.
+- The worker also runs the audit-log retention job once an hour.
 
 **No model is called in the cluster.** `LLM_PROVIDER=fake`: the model's part of the pipeline
 replays the hand-written answers of the synthetic set; reading, extraction, quote verification,
@@ -44,6 +55,12 @@ the operator's machine: the evaluation report (`docs/reference/eval-*.md`) shows
 does on the same set. Showing a model's results in the cluster needs an API key or Bedrock
 (add-demo tasks 6.1 and 6.2).
 
-## Still to do (task 8.4)
+## Google Drive (task 8.4)
 
-The owner's steps for the full demo: Google service account and shared folder, provider key.
+Everything for the Drive source is in place except the service account itself: the manifests mount
+an optional Secret with the key file, and a prepared change flips the source from the bundled folder
+to Drive. The steps, with literal values, are in the homelab runbook (`docusaurus/docs/runbooks/lantri.md`,
+section "Google Drive"). After the flip, `theauditflow preflight --expect` in the worker must report
+every expected file of both halves and nothing else.
+
+Still to do: a provider key for a real model in the cluster (add-demo 6.1, 6.2).

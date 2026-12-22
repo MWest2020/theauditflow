@@ -1,5 +1,5 @@
-# Default deny. The API accepts traffic only from the login proxy (it trusts the proxy's user
-# header in forwarded_user mode). API and worker reach DNS and PostgreSQL (the overlay narrows the
+# Default deny. The API accepts traffic only from the login proxy (a second wall: the API verifies the
+# ID token the proxy passes, and reaches the issuer's JWKS, added by the overlay). API and worker reach DNS and PostgreSQL (the overlay narrows the
 # database to its pods); the worker also reaches the configured sources, added by the overlay.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

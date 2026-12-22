@@ -24,7 +24,7 @@ from theauditflow.analysis.quotes import verify_quote
 from theauditflow.analysis.states import PRIORITY_ORDER, ActionType, Basis, Priority, State
 from theauditflow.analysis.topics import ROLES, TOPICS
 from theauditflow.api import schemas as s
-from theauditflow.decisions import DecisionLog, Row
+from theauditflow.decisions import DecisionLog, Row, TargetType, evidence_fingerprint
 from theauditflow.packs.loader import Pack
 
 SAMPLE_NOTICE = (
@@ -59,6 +59,16 @@ def _records(rows: list[Row]) -> list[s.DecisionRecord]:
     return [s.DecisionRecord(field=r.field, value=r.value, note=r.note, actor=r.actor, at=r.at) for r in rows]
 
 
+def _confirmation(log: DecisionLog, target_type: TargetType, key: str, effective: str) -> s.Confirmation:
+    """The newest confirmation counts while the decision it confirmed is still the effective one."""
+    rows = log.confirmations(target_type, key)
+    if not rows:
+        return s.Confirmation(state="none", records=[])
+    last = rows[-1]
+    state = "outdated" if last.basis != effective else ("disputed" if last.value == "disputed" else "confirmed")
+    return s.Confirmation(state=state, records=_records(rows))
+
+
 def build_overview(
     sample_dir: Path,
     packs: dict[str, Pack],
@@ -66,9 +76,15 @@ def build_overview(
     export_url: str,
     log: DecisionLog | None = None,
     capabilities: s.Capabilities | None = None,
+    workspace_id: str = "",
+    workspace_name: str | None = None,
 ) -> s.Overview:
     raw, texts = _load(sample_dir)
-    return build_overview_from(raw, texts, packs, display_name, export_url, log, capabilities)
+    if workspace_name is not None:
+        raw = {**raw, "workspace": workspace_name}
+    return build_overview_from(
+        raw, texts, packs, display_name, export_url, log, capabilities, workspace_id=workspace_id
+    )
 
 
 def build_overview_from(
@@ -81,6 +97,7 @@ def build_overview_from(
     capabilities: s.Capabilities | None = None,
     origin: Literal["sample", "scan"] = "sample",
     notice: str = SAMPLE_NOTICE,
+    workspace_id: str = "",
 ) -> s.Overview:
     log = log or DecisionLog()
     docs_raw: list[dict[str, Any]] = raw["documents"]
@@ -97,6 +114,7 @@ def build_overview_from(
     group_of: dict[str, str] = {}
     primary_ids: set[str] = set()
     groups = []
+    choices = log.primary_choices()
     for g in raw["duplicate_groups"]:
         for m in g["members"]:
             group_of[m] = g["id"]
@@ -108,6 +126,7 @@ def build_overview_from(
                 primary_document_id=g["primary"],
                 document_ids=g["members"],
                 differences=g["differences"],
+                chosen_primary_document_id=next((c for c in reversed(choices) if c in g["members"]), None),
             )
         )
 
@@ -183,7 +202,8 @@ def build_overview_from(
                 priority=prio if status != "dismissed" else Priority.NONE,
                 priority_reason=reason if status != "dismissed" else "Dismissed by the auditor",
                 action_id=f"con-{c['id']}",
-                decisions=_records(log.history("contradiction", c["id"])),
+                decisions=_records(log.decisions("contradiction", c["id"])),
+                confirmation=_confirmation(log, "contradiction", c["id"], status),
             )
         )
     open_contradictions = [c for c in contradictions if c.status != "dismissed"]
@@ -229,6 +249,9 @@ def build_overview_from(
             decision = log.effective("requirement", key, "state")
             decided = decision is not None and decision.value != "proposal"
             effective = State(decision.value) if decision is not None and decided and decision.value else proposed
+            quotes = [quote(q) for q in p["quotes"]]
+            fingerprint = evidence_fingerprint(str(proposed), [(q.document_id, q.text) for q in quotes])
+            changed = bool(decided and decision is not None and decision.basis and decision.basis != fingerprint)
             linked = open_for_key.get(key, [])
             prio, reason = priority(
                 Facts(
@@ -254,7 +277,7 @@ def build_overview_from(
                     basis=Basis(p["basis"]),
                     reason_code=p.get("reason_code"),
                     rationale=p["rationale"],
-                    quotes=[quote(q) for q in p["quotes"]],
+                    quotes=quotes,
                     searched_documents=p.get("searched", read_count),
                     unreadable_documents=p.get("unreadable", len(unreadable)),
                     contradiction_ids=linked,
@@ -263,7 +286,9 @@ def build_overview_from(
                     related_keys=[],
                     shares_documents_with=[],
                     action_id=None,
-                    decisions=_records(log.history("requirement", key)),
+                    decisions=_records(log.decisions("requirement", key)),
+                    evidence_changed=changed,
+                    confirmation=_confirmation(log, "requirement", key, str(effective)),
                 )
             )
     unknown_links = {k for c in raw["contradictions"] for k in c["requirements"]} - set(proposals)
@@ -422,12 +447,12 @@ def build_overview_from(
         data_origin=origin,
         data_notice=notice,
         display_name=display_name,
+        workspace_id=workspace_id,
         workspace_name=raw["workspace"],
         audit_id=raw["audit_id"],
         standards=standards,
         dashboard=dashboard,
-        capabilities=capabilities
-        or s.Capabilities(record_decisions=False, change_actions=False, start_scan=False, decisions_kept="memory"),
+        capabilities=capabilities or s.read_only_capabilities(),
         scan=s.Scan(
             id=scan["id"],
             state=scan["state"],

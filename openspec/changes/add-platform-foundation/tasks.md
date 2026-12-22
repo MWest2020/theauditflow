@@ -2,28 +2,28 @@
 
 ## 1. Isolation
 
-- [ ] 1.1 Owner role and application role (no table ownership, no `BYPASSRLS`)
-- [ ] 1.2 Tables `account`, `app_user`, `membership`, `session`; attach the demo workspace to an account
-- [ ] 1.3 Policies and forced RLS on every tenant table; helper sets `app.workspace_id`
-- [ ] 1.4 Membership lookup function; workspace-filtered job view
-- [ ] 1.5 Catalog test and cross-workspace API tests (read, write, id guess give 404)
-- [ ] 1.6 Extend `verify.sh` with the catalog test and the lint rule against direct database access
+- [ ] 1.1 Owner role and application role (no table ownership, no `BYPASSRLS`) (application role without superuser and `BYPASSRLS`, bound by `FORCE`, checked by a test, 2026-12-22; the separate owner role is open)
+- [x] 1.2 Tables `account`, `app_user`, `membership`, `session`; attach the demo workspace to an account (no `session` table: the login proxy keeps the session)
+- [x] 1.3 Policies and forced RLS on every tenant table; helper sets `app.workspace_id`
+- [x] 1.4 Membership lookup function; workspace-filtered job view (membership policy with the user's own rows instead of a definer function; the API reads no jobs)
+- [x] 1.5 Catalog test and cross-workspace API tests (read, write, id guess give 404)
+- [ ] 1.6 Extend `verify.sh` with the catalog test and the lint rule against direct database access (catalog test runs in pytest; the lint rule is open)
 
 ## 2. Sign-in, roles, tokens
 
-- [ ] 2.1 OIDC code flow with PKCE, session, CSRF header, sign-out; remove shared login and operator token
-- [ ] 2.2 Workspace create, list, rename; membership add, change, remove; last-admin guard
-- [ ] 2.3 Permission table; test every endpoint against every role
+- [x] 2.1 OIDC code flow with PKCE, session, CSRF header, sign-out; remove shared login and operator token (flow and session in the login proxy, ID token verified by the API; `Origin` check on writes; shared login kept for local development only)
+- [x] 2.2 Workspace create, list, rename; membership add, change, remove; last-admin guard (last-owner guard)
+- [x] 2.3 Permission table; test every endpoint against every role
 - [ ] 2.4 API tokens: create, list, revoke, expiry, last use, scope check
-- [ ] 2.5 Decisions record the acting user
-- [ ] 2.6 Extend `verify.sh` with the permission matrix and token tests
+- [x] 2.5 Decisions record the acting user
+- [x] 2.6 Extend `verify.sh` with the permission matrix and token tests (matrix in pytest; token tests wait for 2.4)
 
 ## 3. Event log
 
-- [ ] 3.1 `event` table, grants, trigger
-- [ ] 3.2 Emit events from sign-in, workspace, membership, token, secret, source, scan, decision and export code paths
-- [ ] 3.3 List endpoint for admins; retention job; start-up check on the retention setting
-- [ ] 3.4 Extend `verify.sh` with immutability and content scan tests
+- [x] 3.1 `event` table, grants, trigger
+- [ ] 3.2 Emit events from sign-in, workspace, membership, token, secret, source, scan, decision and export code paths (sign-in as first request per session and workspace, workspace, membership, scan, decision, confirmation, primary choice, export and refusals done; token, secret and source wait for those features)
+- [x] 3.3 List endpoint for admins; retention job; start-up check on the retention setting (owners and auditors)
+- [x] 3.4 Extend `verify.sh` with immutability and content scan tests
 
 ## 4. Secrets port
 

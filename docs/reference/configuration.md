@@ -20,20 +20,27 @@ the web page source; a test fails when the default name shows up anywhere else.
 | `DISPLAY_NAME` | the provisional name | Shown in the page title, header and export |
 | `BASE_URL` | `http://localhost:8000` | Public address of this instance |
 
-## Sign-in
+## Sign-in, users and workspaces
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `AUTH_MODE` | `password` | `password`: one shared password and a session cookie. `forwarded_user`: the cluster's login proxy (OIDC) signs people in and passes their e-mail address |
+| `AUTH_MODE` | `password` | `oidc`: the login proxy in front (oauth2-proxy) does the OIDC code flow with PKCE and passes the ID token as `Authorization: Bearer`; the API verifies it and reads the user from it. `password`: local development only, one shared password, the user is `demo` |
+| `OIDC_ISSUER` | none | Issuer as it appears in `iss`, e.g. `https://iam.example.org/realms/x` (oidc mode) |
+| `OIDC_CLIENT_ID` | none | The client the ID token must be issued to (`aud`) (oidc mode) |
+| `OIDC_JWKS_URL` | none | Where the issuer's signing keys are fetched; may be an in-cluster address. Only `http` and `https` (oidc mode) |
+| `OIDC_SIGN_OUT_URL` | `/oauth2/sign_out` | Where "sign out" goes |
+| `ALLOWED_USERS` | empty | Comma-separated e-mail addresses allowed in, checked against the verified token: the dev user list. Required in oidc mode on a synthetic-data instance |
+| `DEMO_WORKSPACE_OWNERS` | empty | Comma-separated addresses that are owners of the demo workspace; linked to a person at their first sign-in with that verified address |
+| `ALLOW_WORKSPACE_CREATION` | `true` | Signed-in users may create workspaces; the creator is their owner |
+| `EVENT_RETENTION_DAYS` | `400` | Audit-log retention; below 365 the process does not start, and the database refuses to delete a younger event anyway |
 | `DEMO_PASSWORD` | none | Shared password, at least 12 characters (password mode) |
 | `SESSION_SECRET` | none | Signs the session cookie, at least 32 characters (password mode) |
-| `API_TOKEN` | none | Optional operator bearer token for scripts, at least 32 characters |
 | `COOKIE_SECURE` | `true` | Set `false` only for plain-HTTP local runs |
-| `FORWARDED_USER_HEADER` | `X-Forwarded-Email` | Header the proxy sets (forwarded_user mode) |
-| `ALLOWED_USERS` | empty | Comma-separated e-mail addresses; empty lets in everyone the proxy lets in |
 
-`forwarded_user` is only safe when nothing but the login proxy can reach the API. The deployment
-enforces that with a NetworkPolicy.
+The API needs `DATABASE_URL`: users, memberships, decisions and the audit log live in PostgreSQL.
+`DATA_CLASS=customer` refuses `AUTH_MODE=password`. The operator bearer token (`API_TOKEN`) and
+`AUTH_MODE=forwarded_user` are gone: no header other than a verified token names a user. Scoped API
+tokens for scripts are part of `add-platform-foundation` and not built yet.
 
 ## Data
 
@@ -41,7 +48,7 @@ enforces that with a NetworkPolicy.
 |---|---|---|
 | `DATA_MODE` | `sample` | `sample`: fixed example answers on the synthetic set (`eval/demo/sample.yaml`), no scan, no AI call. `scan`: the scan pipeline; the overview shows the latest finished scan. Needs `DATABASE_URL` |
 | `DATA_CLASS` | `synthetic` | `synthetic` or `customer`; decides which model providers may start |
-| `DATABASE_URL` | none | PostgreSQL. Holds scans, decisions and the audit trail (also in sample mode, for decisions); `/readyz` answers 503 while it is set and unreachable. `theauditflow migrate` creates the tables |
+| `DATABASE_URL` | none | PostgreSQL, required by the API. Holds users, workspaces, scans, decisions and the audit log (also in sample mode). The role must not be a superuser and must not have `BYPASSRLS`: row-level security is forced on every tenant table. `/readyz` answers 503 while it is unreachable. `theauditflow migrate` creates the tables |
 | `TOKEN_BUDGET` | `3000000` | Tokens per scan. Over the estimate before any call: the scan fails `over_budget`; reached during the scan: the rest is `not_assessed: budget_exhausted` and the scan ends `partial` |
 | `LLM_CONCURRENCY` | `2` | Model calls in flight at once (each `claude -p` call is one process) |
 | `TRIAGE_MAX_PASSAGES` | `200` | Candidate passages per triage call; a cut is recorded with the proposal |

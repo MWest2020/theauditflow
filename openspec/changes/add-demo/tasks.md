@@ -29,7 +29,7 @@ Order matters: 1 to 4 run without any key or external account.
 - [x] 2.4 Drive connector: service-account token source, list, get, export for Docs and Sheets
 - [x] 2.5 Retry with `Retry-After`, three attempts
 - [x] 2.6 Contract tests against in-process fake servers; test that no request outside the allow-list leaves any connector across the whole suite; test that the client refuses PUT, POST, DELETE, MKCOL, MOVE, COPY, PROPPATCH, LOCK and PATCH on a source host
-- [ ] 2.7 `theauditflow preflight`: run `check()` and list ten entries per configured source, against the real services
+- [ ] 2.7 `theauditflow preflight`: run `check()` and list ten entries per configured source, against the real services (`--expect` compares each source with the expected file list, 2026-12-22; the run against the real Drive waits for the service account)
 - [x] 2.8 Extend `verify.sh` with the connector tests
 
 ## 3. Extraction and duplicates
@@ -37,8 +37,8 @@ Order matters: 1 to 4 run without any key or external account.
 - [x] 3.1 Choose extraction libraries; record licence check in `docs/reference/dependencies.md`
 - [x] 3.2 Extractors for PDF, DOCX, XLSX, MD, TXT with anchors; size, zip and XML limits; timeouts
 - [x] 3.3 Unreadable and unsupported files get a status and reason
-- [ ] 3.4 Normalisation `N` with offset map; property tests (idempotent; offsets map back to the slice) (normalisation and offset map exist; property tests open)
-- [x] 3.5 Exact groups, near groups, primary selection, difference list by anchor
+- [x] 3.4 Normalisation `N` with offset map; property tests (idempotent; offsets map back to the slice) (property tests 2026-12-22; they found a soft hyphen splitting a letter from its accent, fixed)
+- [x] 3.5 Exact groups, near groups, primary selection, difference list by anchor (the choice of another primary, applied at the next scan: 2026-12-22)
 - [x] 3.6 Test: no file bytes in any table after a scan of the synthetic set
 - [x] 3.7 Extend `verify.sh` with extraction and dedup tests
 
@@ -51,7 +51,7 @@ Order matters: 1 to 4 run without any key or external account.
 - [x] 4.4a Landscape step: documents per topic, statements tied to claims, silent topics
 - [x] 4.5 Triage step: candidates, schema, state rules, budget, partial scans
 - [x] 4.5a Priority rule, one table-driven function with a test per row
-- [ ] 4.6 Decisions on requirements and contradictions; effective state; changed-since-decision flag (decisions and effective state done and kept in PostgreSQL, 2026-12-22; the flag is open)
+- [x] 4.6 Decisions on requirements and contradictions; effective state; changed-since-decision flag (flag `evidence_changed` 2026-12-22)
 - [x] 4.6a Preparation step: actions by rule, proposed texts, questions per role; append-only changes; behaviour when the auditor overrules
 - [x] 4.7 Tests for every scripted misbehaviour of the fake provider
 - [ ] 4.8 Extend `verify.sh`: pack lint, model-id literal check, analysis tests

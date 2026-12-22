@@ -7,42 +7,87 @@ last_reviewed: 2026-12-22
 
 API-first: the screen calls only these endpoints, through a client generated from
 `openapi/openapi.json` (committed; `verify.sh` fails when it drifts from the code). Errors are
-`application/problem+json` with a stable `code`.
+`application/problem+json` with a stable `code`. Every `/v1` response carries `X-Request-Id`; the
+audit log records it.
 
-| Method and path | What it does |
-|---|---|
-| `GET /v1/overview` | One payload: standards in scope, dashboard (readiness, tiles, blockers), sources, documents, duplicate groups, landscape, contradictions, triage, preparation, capabilities, links |
-| `POST /v1/audits/{audit_id}/requirements/{key}/decisions` | Record a decision on a requirement: `state` (`conform`, `minor`, `major`, `unclear_interview`, `not_applicable`, or `proposal` to return to the AI proposal, or null for a note alone) and `note`. `not_applicable` needs a note. Returns the requirement |
-| `POST /v1/contradictions/{contradiction_id}/decisions` | `status` `open`, `confirmed` or `dismissed` (needs a note), or null for a note alone. Returns the contradiction |
-| `POST /v1/audits/{audit_id}/actions/{action_id}/changes` | Change an action's `text` and/or `status` (`open`, `done`, `dropped`), with an optional note. Returns the action |
-| `POST /v1/scans` | Start a scan of the configured sources (scan mode only). 202 with the scan id; 409 `scan_active` while one runs, 409 `scans_off` in sample mode |
-| `GET /v1/scans/{scan_id}`, `GET /v1/scans/latest` | State, current step, done and total per step, per source, per document (status, skip reason, error), model calls, tokens and budget, model ids |
-| `GET /v1/audits/{audit_id}/export.xlsx` | Seven-sheet workbook; every cell is text or a number, never a formula |
-| `POST /v1/session`, `GET /v1/session`, `DELETE /v1/session` | Shared demo login (password mode only) |
-| `GET /healthz`, `GET /readyz` | Liveness and readiness |
+## Authentication
 
-Requirement keys are `<pack id>:<clause>`, for example `iso27001-2022:A.5.18`; a clause number alone
-is ambiguous because clauses 4 to 10 share their numbering across standards.
+`AUTH_MODE=oidc`: the login proxy (oauth2-proxy) signs the person in at the identity provider
+(authorization code flow with PKCE) and passes the ID token as `Authorization: Bearer <jwt>`. The
+API verifies signature (keys from `OIDC_JWKS_URL`), issuer, audience (`OIDC_CLIENT_ID`) and expiry
+on every request, and takes the user from `iss` and `sub`. The e-mail address must be in
+`ALLOWED_USERS` (the dev user list) and is display only. A user added by e-mail before their first
+sign-in is linked to that sign-in only when the token says the address is verified. 401 codes:
+`unauthenticated`, `not_allowed`, `identity_conflict`. `AUTH_MODE=password` is for local
+development: `POST /v1/session` with the shared password signs in as `demo`.
 
-## Decisions are append-only
+## Workspaces and roles
 
-Every decision and action change is a new row with actor and time; nothing is changed or removed.
-The newest row that sets a value is effective, and the full history comes back on the requirement,
-contradiction or action (`decisions`, `changes`). With `DATABASE_URL` set they are rows in the
-`decision` table, which a trigger keeps insert-only, and they survive restarts and new scans
-(`capabilities.decisions_kept` is `database`). Without a database they live in process memory and
-the screen says so. Every decision and every scan start also writes a row to the `event` table
-(actor, action, object, outcome; insert-only).
+A user can be a member of several workspaces, with one role in each. One permission table in code
+(`src/theauditflow/identity.py`) says what a role may do; every workspace endpoint names one
+permission (`src/theauditflow/api/permissions.py`); a test fails on an endpoint without an entry and
+calls every endpoint as every role.
 
-## Scans
+| Permission | owner | consultant | auditor | viewer |
+|---|---|---|---|---|
+| `read`: overview, scan status | yes | yes | yes | yes |
+| `export`: xlsx | yes | yes | yes | yes |
+| `decide`: decisions, action changes, primary documents | yes | yes | no | no |
+| `scan`: start a scan | yes | yes | no | no |
+| `confirm`: confirm or dispute a decision | no | no | yes | no |
+| `log`: read the audit log | yes | no | yes | no |
+| `manage`: rename, members and roles | yes | no | no | no |
 
-In `DATA_MODE=scan` the overview is the latest finished scan (`data_origin: scan`); before the first
-scan every requirement is `not_assessed` with reason `not_scanned`. A scan is one job per source
-plus one analysis job, run by the worker; see the [data model](data-model.md) and the
-[model provider page](llm-provider.md).
+No membership in a workspace, or a workspace that does not exist: 404 `workspace_not_found`, the same
+answer either way. A role without the permission: 403 `forbidden`, and an audit-log event with
+outcome `denied`. A workspace keeps at least one owner (409 `last_owner`).
+
+## Endpoints
+
+`{ws}` is `/v1/workspaces/{workspace_id}`.
+
+| Method and path | Permission | What it does |
+|---|---|---|
+| `GET /v1/me` | signed in | The user and their workspaces with role; whether they may create one; the sign-out link |
+| `POST /v1/workspaces` | signed in | Create a workspace (`name`); the caller becomes owner. On a synthetic-data instance it gets the operator's demo sources |
+| `PATCH {ws}` | manage | Rename |
+| `GET {ws}/members`, `POST {ws}/members`, `PATCH {ws}/members/{user_id}`, `DELETE {ws}/members/{user_id}` | manage | List; add by e-mail with a role (the person is linked at first sign-in); change role; remove |
+| `GET {ws}/events` | log | Audit log, newest first: filters `action`, `actor`, `since`, `until`; pages with `limit` and `before` (the `next_before` of the previous page) |
+| `GET {ws}/overview` | read | One payload: standards, dashboard, sources, documents, duplicate groups, landscape, contradictions, triage, preparation, the caller's `capabilities` (role and what it may do), links |
+| `POST {ws}/audits/{audit_id}/requirements/{key}/decisions` | decide | `state` (`conform`, `minor`, `major`, `unclear_interview`, `not_applicable`, `proposal` to return to the AI proposal, or null for a note alone) and `note`. `not_applicable` needs a note |
+| `POST {ws}/audits/{audit_id}/requirements/{key}/confirmations` | confirm | `verdict` `confirmed` or `disputed` (needs a note) on the requirement's effective state |
+| `POST {ws}/contradictions/{contradiction_id}/decisions` | decide | `status` `open`, `confirmed` or `dismissed` (needs a note), or null for a note alone |
+| `POST {ws}/contradictions/{contradiction_id}/confirmations` | confirm | As for requirements, on the contradiction's status |
+| `POST {ws}/audits/{audit_id}/actions/{action_id}/changes` | decide | Change an action's `text` and/or `status` (`open`, `done`, `dropped`) |
+| `POST {ws}/documents/{document_id}/primary` | decide | Use this member of a duplicate group as primary from the next scan (scan mode). 422 `not_in_group` for a document without copies or versions |
+| `POST {ws}/scans` | scan | Start a scan (scan mode only). 202 with the id; 409 `scan_active`, 409 `scans_off` in sample mode |
+| `GET {ws}/scans/{scan_id}`, `GET {ws}/scans/latest` | read | State, step, progress, per source and per document, model calls and tokens |
+| `GET {ws}/audits/{audit_id}/export.xlsx` | export | Seven-sheet workbook; every cell is text or a number, never a formula |
+| `POST /v1/session`, `DELETE /v1/session` | none | Local development sign-in (password mode) and sign-out |
+| `GET /healthz`, `GET /readyz` | none | Liveness and readiness |
+
+Requirement keys are `<pack id>:<clause>`, for example `iso27001-2022:A.5.18`.
+
+## Decisions, confirmations and the audit log
+
+Every decision, action change, confirmation and primary choice is a new row in `decision` with the
+user's address and id and the time; a trigger refuses UPDATE and DELETE. The newest row that sets a
+value is effective; the history comes back on the requirement, contradiction or action. Two flags come
+from what a row was made on:
+
+- `evidence_changed` on a requirement: the decision was made on a proposal whose state or quoted
+  passages differ from the latest scan's (add-demo auditor-decisions spec).
+- `confirmation.state`: `confirmed` or `disputed` by an auditor, `outdated` once the decision changed
+  after the newest confirmation, `none` before any.
+
+The audit log (`event`) gets a row for each workspace creation and rename, member change, first
+request of a session in a workspace (`workspace.open`), scan start, decision, confirmation, primary
+choice and export, and for every refused (403) attempt. It holds codes, ids, the actor and the
+request id, never document text, quotes, notes or file names. It is append-only; the worker's
+retention job removes events older than `EVENT_RETENTION_DAYS`, and the database refuses to delete
+any event younger than 365 days.
 
 ## Writes from a browser
 
 A write that carries an `Origin` header must come from the configured `BASE_URL`; anything else gets
-403 `cross_origin` before it reaches the endpoint. The session cookie is `SameSite=Lax`. Scripts
-with the bearer token send no `Origin` and are not affected.
+403 `cross_origin` before it reaches the endpoint. The proxy's session cookie is `SameSite=Lax`.

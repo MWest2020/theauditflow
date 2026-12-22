@@ -18,7 +18,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from theauditflow.analysis import pipeline as pl
-from theauditflow.analysis.dedup import DocText, find_groups, text_sha256
+from theauditflow.analysis.dedup import DocText, apply_primary_choices, find_groups, text_sha256
 from theauditflow.analysis.states import Basis, State
 from theauditflow.config import Settings
 from theauditflow.connectors import ConfiguredSource
@@ -28,9 +28,7 @@ from theauditflow.extract import EXTRACTOR_VERSION, addresses_model, extract_iso
 from theauditflow.llm.port import LlmError, LlmFailure, LlmProvider, LlmRequest
 from theauditflow.packs.loader import Pack
 from theauditflow.prompts import Prompt, versions
-from theauditflow.store import DEMO_WORKSPACE, get_audit, progress, set_scan
-
-WS = DEMO_WORKSPACE
+from theauditflow.store import get_audit, progress, set_scan
 
 
 def document_id(source_id: str, native_id: str) -> str:
@@ -40,8 +38,8 @@ def document_id(source_id: str, native_id: str) -> str:
 # --- source job -----------------------------------------------------------------------------------
 
 
-def run_source(db: Database, scan_id: uuid.UUID, src: ConfiguredSource) -> None:
-    with db.tx(WS) as tx:
+def run_source(db: Database, ws: uuid.UUID, scan_id: uuid.UUID, src: ConfiguredSource) -> None:
+    with db.tx(ws) as tx:
         set_scan(tx, scan_id, state="running", step="sync")
         tx.execute(
             "update scan_source set state = 'running' where workspace_id = %(ws)s and scan_id = %(s)s "
@@ -56,7 +54,7 @@ def run_source(db: Database, scan_id: uuid.UUID, src: ConfiguredSource) -> None:
             entries = list(src.connector.list())
         except SourceStopped as exc:
             stop = str(exc.code)
-    with db.tx(WS) as tx:
+    with db.tx(ws) as tx:
         tx.execute(
             "update scan_source set check_ok = %(ok)s, can_write = %(cw)s, stop_code = %(stop)s, "
             "warnings = %(w)s where workspace_id = %(ws)s and scan_id = %(s)s and source_id = %(src)s",
@@ -109,10 +107,10 @@ def run_source(db: Database, scan_id: uuid.UUID, src: ConfiguredSource) -> None:
         if e.skip is not None or kind_of(e.name, e.media_type) is None:
             continue
         did = document_id(src.id, e.native_id)
-        _read_document(db, scan_id, src, e, did)
-        with db.tx(WS) as tx:
+        _read_document(db, ws, scan_id, src, e, did)
+        with db.tx(ws) as tx:
             _bump_extract(tx, scan_id)
-    with db.tx(WS) as tx:
+    with db.tx(ws) as tx:
         tx.execute(
             "update scan_source set state = %(st)s where workspace_id = %(ws)s and scan_id = %(s)s "
             "and source_id = %(src)s",
@@ -130,8 +128,8 @@ def _bump_extract(tx: Tx, scan_id: uuid.UUID) -> None:
         progress(tx, scan_id, "extract", int(row["done"]), int(row["total"]))
 
 
-def _read_document(db: Database, scan_id: uuid.UUID, src: ConfiguredSource, e: Any, did: str) -> None:
-    with db.tx(WS) as tx:
+def _read_document(db: Database, ws: uuid.UUID, scan_id: uuid.UUID, src: ConfiguredSource, e: Any, did: str) -> None:
+    with db.tx(ws) as tx:
         tx.execute(
             "update scan_document set status = 'reading' where workspace_id = %(ws)s and scan_id = %(s)s "
             "and document_id = %(d)s",
@@ -140,13 +138,13 @@ def _read_document(db: Database, scan_id: uuid.UUID, src: ConfiguredSource, e: A
     try:
         data = src.connector.fetch(e)
     except FetchFailed as exc:
-        _doc_status(db, scan_id, did, None, "skipped", str(exc.reason), exc.detail[:300])
+        _doc_status(db, ws, scan_id, did, None, "skipped", str(exc.reason), exc.detail[:300])
         return
     except SourceStopped as exc:
-        _doc_status(db, scan_id, did, None, "failed", str(SkipReason.FETCH_ERROR), str(exc)[:300])
+        _doc_status(db, ws, scan_id, did, None, "failed", str(SkipReason.FETCH_ERROR), str(exc)[:300])
         return
     digest = hashlib.sha256(data).hexdigest()
-    with db.tx(WS) as tx:
+    with db.tx(ws) as tx:
         known = tx.one(
             "select id, status, skip_reason, detail, properties from document_version where workspace_id = %(ws)s "
             "and document_id = %(d)s and bytes_sha256 = %(h)s and extractor_version = %(v)s",
@@ -156,13 +154,13 @@ def _read_document(db: Database, scan_id: uuid.UUID, src: ConfiguredSource, e: A
             _apply_properties(tx, did, known["properties"])
     if known is not None:
         del data
-        _doc_status(db, scan_id, did, known["id"], known["status"], known["skip_reason"], known["detail"] or "")
+        _doc_status(db, ws, scan_id, did, known["id"], known["status"], known["skip_reason"], known["detail"] or "")
         return
     result = extract_isolated(e.name, e.media_type, data)
     del data  # the bytes go no further than this function (ADR 0004)
     version_id = uuid.uuid4()
     text = "\n\n".join(p.text for p in result.passages)
-    with db.tx(WS) as tx:
+    with db.tx(ws) as tx:
         tx.execute(
             "insert into document_version (workspace_id, id, document_id, bytes_sha256, text_sha256, "
             "extractor_version, status, skip_reason, detail, properties) values (%(ws)s, %(id)s, %(d)s, %(h)s, "
@@ -195,7 +193,7 @@ def _read_document(db: Database, scan_id: uuid.UUID, src: ConfiguredSource, e: A
             ],
         )
         _apply_properties(tx, did, result.properties)
-    _doc_status(db, scan_id, did, version_id, result.status, result.skip_reason, result.detail)
+    _doc_status(db, ws, scan_id, did, version_id, result.status, result.skip_reason, result.detail)
 
 
 def _apply_properties(tx: Tx, did: str, props: dict[str, str]) -> None:
@@ -210,9 +208,16 @@ def _apply_properties(tx: Tx, did: str, props: dict[str, str]) -> None:
 
 
 def _doc_status(
-    db: Database, scan_id: uuid.UUID, did: str, version: uuid.UUID | None, status: str, reason: str | None, detail: str
+    db: Database,
+    ws: uuid.UUID,
+    scan_id: uuid.UUID,
+    did: str,
+    version: uuid.UUID | None,
+    status: str,
+    reason: str | None,
+    detail: str,
 ) -> None:
-    with db.tx(WS) as tx:
+    with db.tx(ws) as tx:
         tx.execute(
             "update scan_document set status = %(st)s, skip_reason = %(r)s, detail = %(det)s, version_id = %(v)s "
             "where workspace_id = %(ws)s and scan_id = %(s)s and document_id = %(d)s",
@@ -225,12 +230,18 @@ def _doc_status(
 
 class DbCaller:
     def __init__(
-        self, db: Database, scan_id: uuid.UUID, provider: LlmProvider, settings: Settings, budget: int
+        self,
+        db: Database,
+        ws: uuid.UUID,
+        scan_id: uuid.UUID,
+        provider: LlmProvider,
+        settings: Settings,
+        budget: int,
     ) -> None:
-        self.db, self.scan_id, self.provider, self.settings = db, scan_id, provider, settings
+        self.db, self.ws, self.scan_id, self.provider, self.settings = db, ws, scan_id, provider, settings
         self.budget = budget
         self.lock = threading.Lock()
-        with db.tx(WS) as tx:
+        with db.tx(ws) as tx:
             row = tx.one(
                 "select coalesce(sum(input_tokens + output_tokens), 0) as used from llm_call "
                 "where workspace_id = %(ws)s and scan_id = %(s)s and not cached",
@@ -246,7 +257,7 @@ class DbCaller:
 
     def __call__(self, p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]:
         key = self._key(p, content)
-        with self.db.tx(WS) as tx:
+        with self.db.tx(self.ws) as tx:
             hit = tx.one(
                 "select parsed, model_id from llm_result where workspace_id = %(ws)s and request_sha256 = %(k)s",
                 {"k": key},
@@ -274,14 +285,14 @@ class DbCaller:
                 last = exc
                 with self.lock:
                     self.used += exc.input_tokens + exc.output_tokens
-                with self.db.tx(WS) as tx:
+                with self.db.tx(self.ws) as tx:
                     self._record(tx, p, "", exc.input_tokens, exc.output_tokens, str(exc.failure), str(exc.failure))
                 if exc.failure not in (LlmFailure.TRUNCATED, LlmFailure.SCHEMA, LlmFailure.TIMEOUT):
                     raise
                 continue
             with self.lock:
                 self.used += res.input_tokens + res.output_tokens
-            with self.db.tx(WS) as tx:
+            with self.db.tx(self.ws) as tx:
                 self._record(tx, p, res.model_id, res.input_tokens, res.output_tokens, res.stop_reason, "ok")
                 tx.execute(
                     "insert into llm_result (workspace_id, request_sha256, role, prompt_version, provider, model_id, "
@@ -341,10 +352,10 @@ def scope_items(packs: dict[str, Pack], scope: dict[str, list[str]]) -> list[pl.
 
 
 def run_analyse(
-    db: Database, scan_id: uuid.UUID, settings: Settings, provider: LlmProvider, packs: dict[str, Pack]
+    db: Database, ws: uuid.UUID, scan_id: uuid.UUID, settings: Settings, provider: LlmProvider, packs: dict[str, Pack]
 ) -> str:
     """Returns the final state: succeeded, partial or failed."""
-    with db.tx(WS) as tx:
+    with db.tx(ws) as tx:
         audit = get_audit(tx)
         scan = tx.one("select * from scan where workspace_id = %(ws)s and id = %(s)s", {"s": scan_id})
         for table in DERIVED:  # a retried job starts the analysis again; cached answers make that cheap
@@ -365,6 +376,13 @@ def run_analyse(
             "and version_id = any(%(v)s) order by version_id, ordinal",
             {"v": read_ids},
         )
+        choices = [
+            r["target_key"]
+            for r in tx.all(
+                "select target_key from decision where workspace_id = %(ws)s and target_type = 'document' "
+                "and field = 'primary' order by id"
+            )
+        ]
         sources_failed = tx.one(
             "select count(*) as n from scan_source where workspace_id = %(ws)s and scan_id = %(s)s "
             "and state = 'failed'",
@@ -389,10 +407,11 @@ def run_analyse(
         if r["status"] == "read"
     ]
     groups = find_groups(texts, settings.near_duplicate_threshold, names)
+    apply_primary_choices(groups, choices, texts, names)
     group_of = {m: g.id for g in groups for m in g.members}
     not_primary = {m for g in groups for m in g.members if m != g.primary}
     exact_copies = {m for g in groups if g.kind == "exact" for m in g.members if m != g.primary}
-    with db.tx(WS) as tx:
+    with db.tx(ws) as tx:
         tx.many(
             "insert into duplicate_group (workspace_id, scan_id, id, kind, primary_document_id, document_ids, "
             "differences) values (%(ws)s, %(s)s, %(id)s, %(k)s, %(p)s, %(m)s, %(d)s)",
@@ -444,7 +463,7 @@ def run_analyse(
     unreadable = sum(1 for r in docs_rows if r["status"] == "unreadable")
     scope = scope_items(packs, audit.scope)
     counters = pl.Counters()
-    call = DbCaller(db, scan_id, provider, settings, int(scan["token_budget"]))
+    call = DbCaller(db, ws, scan_id, provider, settings, int(scan["token_budget"]))
     workers = settings.llm_concurrency
 
     # Budget estimate before any call: claims read every document once, triage sends the corpus per requirement.
@@ -453,11 +472,11 @@ def run_analyse(
         corpus + 3000 * len(primaries) + len(scope) * (min(corpus, 6000 * settings.triage_max_passages) + 3000)
     ) // 4
     if estimate > call.budget:
-        _finish(db, scan_id, "failed", f"over_budget: estimate {estimate} tokens, budget {call.budget}")
+        _finish(db, ws, scan_id, "failed", f"over_budget: estimate {estimate} tokens, budget {call.budget}")
         return "failed"
 
     def step(name: str, done: int, total: int) -> None:
-        with db.tx(WS) as tx:
+        with db.tx(ws) as tx:
             progress(tx, scan_id, name, done, total)
 
     try:
@@ -472,9 +491,9 @@ def run_analyse(
         found = pl.find_contradictions(call, claims, names, group_of, scope, counters, workers)
         step("contradictions", 1, 1)
     except pl.BudgetExhausted as exc:
-        _finish(db, scan_id, "partial", f"budget_exhausted: {exc}")
+        _finish(db, ws, scan_id, "partial", f"budget_exhausted: {exc}")
         return "partial"
-    with db.tx(WS) as tx:
+    with db.tx(ws) as tx:
         tx.many(
             "insert into claim (workspace_id, scan_id, id, document_id, version_id, ordinal, topic, statement, "
             "quote_start, quote_end) values (%(ws)s, %(s)s, %(id)s, %(d)s, %(v)s, %(o)s, %(t)s, %(st)s, %(a)s, %(b)s)",
@@ -549,7 +568,7 @@ def run_analyse(
     step("triage", 0, len(scope))
     proposals = pl.run_parallel(scope, triage, workers)
     step("triage", len(scope), len(scope))
-    with db.tx(WS) as tx:
+    with db.tx(ws) as tx:
         tx.many(
             "insert into proposal (workspace_id, scan_id, requirement_key, state, reason_code, basis, rationale, "
             "model_answer, quotes, candidates, sent, dropped_quotes) values (%(ws)s, %(s)s, %(k)s, %(st)s, %(rc)s, "
@@ -599,7 +618,7 @@ def run_analyse(
     step("prepare", 0, len(open_props))
     actions = [a for a in pl.run_parallel(open_props, prepare, workers) if a is not None]
     step("prepare", len(open_props), len(open_props))
-    with db.tx(WS) as tx:
+    with db.tx(ws) as tx:
         tx.many(
             "insert into action_proposal (workspace_id, scan_id, requirement_key, text, questions) "
             "values (%(ws)s, %(s)s, %(k)s, %(t)s, %(q)s)",
@@ -622,12 +641,12 @@ def run_analyse(
         note = (note + "; " if note else "") + (
             f"{counters.dropped_quotes} quotes and {counters.dropped_ids} ids from the model were dropped by the checks"
         )
-    _finish(db, scan_id, state, note)
+    _finish(db, ws, scan_id, state, note)
     return state
 
 
-def _finish(db: Database, scan_id: uuid.UUID, state: str, reason: str | None) -> None:
-    with db.tx(WS) as tx:
+def _finish(db: Database, ws: uuid.UUID, scan_id: uuid.UUID, state: str, reason: str | None) -> None:
+    with db.tx(ws) as tx:
         tx.execute(
             "update scan set state = %(st)s, reason = %(r)s, step = 'done', finished_at = now() "
             "where workspace_id = %(ws)s and id = %(s)s",
@@ -635,8 +654,8 @@ def _finish(db: Database, scan_id: uuid.UUID, state: str, reason: str | None) ->
         )
 
 
-def fail_scan(db: Database, scan_id: uuid.UUID, reason: str) -> None:
-    _finish(db, scan_id, "failed", reason)
+def fail_scan(db: Database, ws: uuid.UUID, scan_id: uuid.UUID, reason: str) -> None:
+    _finish(db, ws, scan_id, "failed", reason)
 
 
 def sources_by_id(sources: Sequence[ConfiguredSource]) -> dict[str, ConfiguredSource]:

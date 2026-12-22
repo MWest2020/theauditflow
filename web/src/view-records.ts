@@ -1,5 +1,5 @@
 // Level 3: one requirement, document, contradiction or topic, with the evidence.
-import { awaitingNav, conCard, conLinkItem, conPair, crumbs, fmtDate, history, prio, quote, reqLinkItem, section, stateBadge, status, stdTag, tag, type Action, type Ctx } from "./components";
+import { awaitingNav, conCard, conLinkItem, conPair, crumbs, fmtDate, fmtDateTime, history, prio, quote, reqLinkItem, section, stateBadge, status, stdTag, tag, type Action, type Ctx, type Overview } from "./components";
 import { h, icon, vh, type Child } from "./dom";
 import { href } from "./router";
 import { t } from "./strings";
@@ -26,6 +26,67 @@ function actionItem(ctx: Ctx, a: Action | undefined): HTMLElement | null {
     h("p", { class: "sub" }, h("a", { href: href(["analysis", "interviews"], { list: "actions" }) }, t.dash.allActions)),
     ctx.editing === a.id ? null : actionControls(ctx, a),
   );
+}
+
+// ---------- Auditor confirmation ----------
+
+type Confirmation = Overview["triage"]["requirements"][number]["confirmation"];
+const CONF_TONE: Record<string, string> = { none: "muted", confirmed: "ok", disputed: "warn", outdated: "warn" };
+
+/** The auditor's verdict on the current decision; with the confirm right, a form to confirm or dispute. */
+function confirmationCard(ctx: Ctx, target: "requirement" | "contradiction", key: string, c: Confirmation): HTMLElement {
+  const st = c.state;
+  const line = h("p", {}, h("span", { class: `pill pill-${CONF_TONE[st] ?? "muted"}`, "data-confirmation": st }, st === "confirmed" ? icon("check") : st === "none" ? null : icon("warn"), t.conf.state[st] ?? st));
+  let form: HTMLElement | null = null;
+  if (ctx.o.capabilities.confirm) {
+    const id = `conf-note-${target}`;
+    const note = h("input", { type: "text", id, name: "note", autocomplete: "off", "aria-describedby": `${id}-hint` }) as HTMLInputElement;
+    const error = h("p", { class: "status status-error", role: "alert" });
+    const confirm = h("button", { type: "submit", class: "button primary", "data-focus": "conf:confirmed" }, t.conf.confirm);
+    const dispute = h("button", { type: "button", class: "button", "data-focus": "conf:disputed" }, t.conf.dispute);
+    dispute.addEventListener("click", () => {
+      if (!note.value.trim()) {
+        error.textContent = t.conf.noteMissing;
+        note.focus();
+        return;
+      }
+      ctx.write.confirm(target, key, "disputed", note.value.trim());
+    });
+    form = h(
+      "form",
+      { class: "decide" },
+      h("p", { class: "muted" }, t.conf.lead),
+      h("label", { for: id }, t.conf.note),
+      note,
+      h("p", { class: "sub", id: `${id}-hint` }, t.conf.noteHint),
+      error,
+      h("div", { class: "row-actions" }, confirm, dispute),
+      ctx.o.capabilities.record_decisions ? null : status(ctx.flash),
+    );
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      ctx.write.confirm(target, key, "confirmed", note.value.trim());
+    });
+  }
+  const log = c.records.length
+    ? h(
+        "details",
+        { class: "log" },
+        h("summary", {}, t.conf.history),
+        h(
+          "ul",
+          { class: "history" },
+          ...c.records.map((d) => h("li", {}, h("span", { class: "strong" }, t.conf.value[d.value ?? ""] ?? d.value ?? ""), d.note ? ` · ${d.note}` : null, h("span", { class: "sub" }, t.rec.historyRow(d.actor, fmtDateTime(d.at))))),
+        ),
+      )
+    : null;
+  return h("section", { class: "card" }, h("h2", {}, t.conf.title), line, form, log);
+}
+
+/** The decision card: the form when the role may decide; the history for everyone. */
+function decisionCard(form: HTMLElement | null, past: HTMLElement | null): HTMLElement | null {
+  if (!form && !past) return null;
+  return h("section", { class: "card" }, h("h2", {}, t.rec.decision), form, past);
 }
 
 // ---------- Requirement ----------
@@ -92,6 +153,8 @@ export function requirementView(ctx: Ctx, key: string): HTMLElement {
       t.rec.state,
       "rec-sec",
       h("p", { class: "state-line" }, stateBadge(r.effective_state), h("span", { class: "muted" }, r.decided ? t.rec.decidedBy : t.rec.notDecided)),
+      r.decided && r.evidence_changed ? h("p", { class: "pill pill-warn", "data-evidence-changed": "true" }, icon("warn"), t.conf.evidenceChanged) : null,
+      r.decided && r.evidence_changed ? h("p", { class: "sub" }, t.conf.evidenceChangedHint) : null,
       h("p", {}, prio(r.priority, { word: true }), h("span", { class: "muted" }, `: ${r.priority_reason}`)),
     ),
     section(t.rec.question, "rec-sec", h("p", {}, r.question)),
@@ -115,7 +178,8 @@ export function requirementView(ctx: Ctx, key: string): HTMLElement {
   const side = h(
     "div",
     { class: "rec-side" },
-    form ? h("section", { class: "card" }, h("h2", {}, t.rec.decision), form, history(r.decisions, (v) => (v === null ? t.rec.cleared : (t.state[v] ?? v)))) : null,
+    decisionCard(form, history(r.decisions, (v) => (v === null ? t.rec.cleared : (t.state[v] ?? v)))),
+    confirmationCard(ctx, "requirement", r.key, r.confirmation),
     h(
       "section",
       { class: "card" },
@@ -159,6 +223,17 @@ function useLink(ctx: Ctx, use: { kind: string; key: string }): Child {
   return h("a", { href: href(["topic", use.key]) }, `${t.rec.topic}: ${ctx.ix.topic.get(use.key)?.label ?? use.key}`);
 }
 
+/** A consultant may make another member of a duplicate group its primary; it applies at the next scan. */
+function primaryChoice(ctx: Ctx, id: string, groupId: string | null): HTMLElement | null {
+  const g = groupId ? ctx.ix.group.get(groupId) : undefined;
+  if (!g || g.primary_document_id === id) return null;
+  if (g.chosen_primary_document_id === id) return h("p", { class: "pill pill-ok", "data-primary-chosen": "true" }, icon("check"), t.primary.chosen);
+  if (!ctx.o.capabilities.choose_primary) return null;
+  const b = h("button", { type: "button", class: "button small", "data-focus": `primary:${id}` }, t.primary.use);
+  b.addEventListener("click", () => ctx.write.choosePrimary(id));
+  return h("div", { class: "row-actions" }, b, status(ctx.flash));
+}
+
 export function documentView(ctx: Ctx, id: string): HTMLElement {
   const d = ctx.ix.doc.get(id);
   if (!d) return notFound();
@@ -184,6 +259,7 @@ export function documentView(ctx: Ctx, id: string): HTMLElement {
     h("p", { class: "aid" }, t.rec.docEvidence(d.path)),
     d.duplicate_group ? h("h3", {}, t.rec.versions) : null,
     d.duplicate_group ? duplicateGroup(ctx, d.duplicate_group) : null,
+    primaryChoice(ctx, d.id, d.duplicate_group),
   );
 
   const quotes = h(
@@ -280,7 +356,8 @@ export function contradictionView(ctx: Ctx, id: string): HTMLElement {
       h(
         "div",
         { class: "rec-side" },
-        form ? h("section", { class: "card" }, h("h2", {}, t.rec.decision), form, history(c.decisions, (v) => (v === null ? t.rec.cleared : (t.conStatus[v] ?? v)))) : null,
+        decisionCard(form, history(c.decisions, (v) => (v === null ? t.rec.cleared : (t.conStatus[v] ?? v)))),
+        confirmationCard(ctx, "contradiction", c.id, c.confirmation),
         h(
           "section",
           { class: "card" },

@@ -31,7 +31,7 @@ time, key version, who entered it) on every read. Serves: NFO-003.
 
 #### Scenario: Read after write
 
-- **WHEN** an admin stores a secret and reads the resource
+- **WHEN** an owner stores a secret and reads the resource
 - **THEN** the response holds the last four characters, creation time and the entering user, and not the value
 
 #### Scenario: Contract check
@@ -52,7 +52,7 @@ Serves: NFO-003, FO-001, FO-003.
 
 #### Scenario: Credential removed
 
-- **WHEN** an admin deletes a source's credential
+- **WHEN** an owner deletes a source's credential
 - **THEN** the source shows `credential_missing` and its next scan step is skipped with that reason
 
 #### Scenario: Operator-configured source
@@ -102,5 +102,5 @@ secret's row when the secret or its workspace is deleted. Serves: NFO-003, NFO-0
 
 #### Scenario: Deletion
 
-- **WHEN** an admin deletes a secret
+- **WHEN** an owner deletes a secret
 - **THEN** its row is gone

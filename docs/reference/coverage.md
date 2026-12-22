@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-22
 ---
 
 # Coverage of the requirements
@@ -32,7 +32,7 @@ the rest is ordered behind them.
 | FO-013 | phase-12 | As asked (sheet: V2). Open point: an imported checklist containing licensed text would reach the model |
 | FO-014 | add-demo | Changed because four states are not enough: `not_applicable` (auditor only) and `not_assessed` are added, and absence of documents alone gives `unclear_interview` (ADR 0006) |
 | FO-015 | add-demo | Changed because the quote is verified by code and shown from the source text (ADR 0005); the anchor is a page for PDF, a heading path for DOCX, sheet and rows for XLSX |
-| FO-016 | add-demo; add-platform-foundation (named author) | As asked. Decisions are append-only; the demo records actor `demo` |
+| FO-016 | add-demo; add-platform-foundation (named author) | As asked. Decisions are append-only and name the signed-in user; auditors confirm or dispute them (built 2026-12-22) |
 | FO-017 | add-demo | As asked. Priority is set by rule, not by the model, and shows its reason |
 | FO-018 | add-demo | As asked. Available to everyone until plans exist (phase-11) |
 | FO-019 | phase-12 | As asked (sheet: V2, Could). Candidate to drop |
@@ -40,9 +40,9 @@ the rest is ordered behind them.
 | FO-021 | phase-8 | Changed because it is not needed to prove the idea |
 | FO-022 | phase-9 | Changed because the sheet has it as MVP. A key for a non-EU endpoint needs explicit admin acceptance (ADR 0003). The provider port exists from add-demo |
 | FO-023 | add-demo (token budget and usage per scan); phase-9 (dashboard); phase-11 (monthly limit per plan) | Changed because it is split. Usage is shown in tokens; amounts need a price table in configuration |
-| FO-024 | add-platform-foundation | Changed because isolation is built for everyone; limiting it to plans is phase-11. The demo has one workspace |
+| FO-024 | add-platform-foundation | Changed because isolation is built for everyone; limiting it to plans is phase-11. Several workspaces per user with forced row-level security are built (2026-12-22) |
 | FO-025 | add-source-onboarding | Changed because there is no separate wizard: the empty state of the main screen leads through connect, folders, first scan |
-| FO-026 | add-platform-foundation (three roles, OIDC); phase-12 (SAML, Entra ID) | Changed because roles and OIDC are needed from the first customer; only SAML waits |
+| FO-026 | add-platform-foundation (four roles: owner, consultant, auditor, viewer; OIDC); phase-12 (SAML, Entra ID) | Changed because roles and OIDC are needed from the first customer; only SAML waits. Roles and OIDC token verification are built (2026-12-22) |
 | FO-027 | add-demo onwards | As asked. Every change adds its endpoints to the same OpenAPI 3.1 document |
 | FO-028 | phase-9 | Changed because the sheet has it as MVP. Read-only first, on the same API |
 | FO-029 | phase-10 | Changed because it is later, and the sheet says .com while the reserved domain is theauditflow.nl. The security page must state retention as ADR 0004 words it |
@@ -58,7 +58,7 @@ the rest is ordered behind them.
 | NFO-002 | add-platform-foundation; phase-5 | Changed because it is made precise: TLS 1.3 at external endpoints and TLS to database and key service in production; AES-256-GCM envelope encryption for secrets; storage encryption is a hosting criterion. Dev differs (see hosting) |
 | NFO-003 | add-platform-foundation; phase-9 (model keys) | Changed because the store is a KMS port with OpenBao transit in dev, not a platform-specific secret store (ADR 0010, ADR 0001) |
 | NFO-004 | add-demo (no file bytes stored); add-source-onboarding (spool, re-fetch on retry); phase-5 (zero-retention mode) | Changed because it is made honest: source files are never stored in any mode; the option additionally deletes extracted text; quotes, metadata and hashes are always kept (ADR 0004) |
-| NFO-005 | add-platform-foundation | Changed because it applies to all plans: the log is needed for our own accountability, and it is cheap |
+| NFO-005 | add-platform-foundation | Changed because it applies to all plans: the log is needed for our own accountability, and it is cheap. Built: append-only, readable by owners and auditors, retention with a 365-day floor in the database (2026-12-22) |
 | NFO-006 | add-demo (data class restricts provider and region); phase-5 (production host) | Changed because the Cloudflare region is replaced by a managed EU host (ADR 0001, 0011) and the model endpoint must be in the EU (ADR 0003). BYOK can leave the EU by explicit acceptance |
 | NFO-007 | phase-5 (processing agreement before the first customer document); phase-10 (security page) | Changed because the agreement is needed earlier than the website. The legal text is the owner's |
 | NFO-008 | add-demo (one image, no platform services); phase-12 (supported offering) | Changed because the technical part is pulled forward: one runtime everywhere (ADR 0001) |
@@ -73,7 +73,7 @@ the rest is ordered behind them.
 | NFO-017 | phase-12 | As asked (Could). Our own real documents may be processed only on production, never on dev |
 | NFO-018 | add-demo | Changed because no CLI is planned; the generated client and HTTP serve scripts (ADR 0002) |
 | NFO-019 | add-demo | Changed because "three clicks" is measured on a named list of core actions |
-| NFO-020 | add-platform-foundation | As asked. The demo has a shared password and one operator token instead |
+| NFO-020 | add-platform-foundation | As asked. OIDC sign-in with verified tokens is built; the operator token is removed; scoped API tokens are open |
 | NFO-021 | phase-10 | As asked. Cloudflare Pages is acceptable for the static site (ADR 0001) |
 
 ## Requirements the sheet does not have

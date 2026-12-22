@@ -16,10 +16,10 @@ from typing import Any
 import psycopg
 import yaml
 
-from theauditflow.config import Settings
+from theauditflow.config import AuthMode, Settings
 from theauditflow.connectors import ConfiguredSource
 from theauditflow.db import Database, Tx, jsonb
-from theauditflow.decisions import DecisionLog, Row, TargetType
+from theauditflow.decisions import CONFIRMATION, PRIMARY, DecisionLog, Row, TargetType
 
 # The demo's one workspace and audit (design: one seeded workspace).
 DEMO_WORKSPACE = uuid.UUID("6f1c2b1e-0d3a-4c55-9a51-000000000000")
@@ -46,18 +46,40 @@ def sample_scope(sample_dir: Path) -> tuple[uuid.UUID, dict[str, list[str]]]:
 
 
 def seed(db: Database, settings: Settings, sources: Sequence[ConfiguredSource]) -> Audit:
-    """Create the demo workspace and audit when missing, and register the configured sources."""
-    audit_id, scope = sample_scope(settings.sample_dir)
+    """Create the demo workspace and audit when missing, register the configured sources, and make the
+    addresses in DEMO_WORKSPACE_OWNERS its owners (each linked to a person at their first sign-in)."""
+    audit_id, _ = sample_scope(settings.sample_dir)
     with db.global_tx() as conn:
         conn.execute(
             "insert into workspace (id, name) values (%s, %s) on conflict (id) do nothing",
             [DEMO_WORKSPACE, DEMO_WORKSPACE_NAME],
         )
-    with db.tx(DEMO_WORKSPACE) as tx:
+    audit = prepare_workspace(db, DEMO_WORKSPACE, settings, sources, audit_id)
+    from theauditflow.identity import ensure_owners
+
+    owners = settings.demo_owner_list()
+    if settings.auth_mode is AuthMode.PASSWORD:  # local development: the one shared login owns the demo
+        owners.append("demo")
+    ensure_owners(db, DEMO_WORKSPACE, owners)
+    return audit
+
+
+def prepare_workspace(
+    db: Database,
+    ws: uuid.UUID,
+    settings: Settings,
+    sources: Sequence[ConfiguredSource],
+    audit_id: uuid.UUID | None = None,
+) -> Audit:
+    """The workspace's audit (the demo scope) and its sources. Idempotent."""
+    _, scope = sample_scope(settings.sample_dir)
+    with db.tx(ws) as tx:
+        existing = tx.one("select id from audit where workspace_id = %(ws)s order by created_at limit 1")
+        aid = existing["id"] if existing else (audit_id or uuid.uuid4())
         tx.execute(
             "insert into audit (workspace_id, id, name, scope) values (%(ws)s, %(id)s, %(name)s, %(scope)s) "
             "on conflict (workspace_id, id) do update set scope = excluded.scope",
-            {"id": audit_id, "name": "Demo audit", "scope": jsonb(scope)},
+            {"id": aid, "name": "Demo audit", "scope": jsonb(scope)},
         )
         for pos, src in enumerate(sources):
             tx.execute(
@@ -66,7 +88,7 @@ def seed(db: Database, settings: Settings, sources: Sequence[ConfiguredSource]) 
                 "on conflict (workspace_id, id) do update set label = excluded.label, position = excluded.position",
                 {"id": src.id, "kind": src.kind, "label": src.label, "pos": pos},
             )
-    return Audit(audit_id, "Demo audit", scope)
+    return Audit(aid, "Demo audit", scope)
 
 
 def get_audit(tx: Tx) -> Audit:
@@ -76,12 +98,36 @@ def get_audit(tx: Tx) -> Audit:
     return Audit(row["id"], row["name"], row["scope"])
 
 
-def event(tx: Tx, actor: str, action: str, object_type: str, object_id: str, outcome: str = "ok") -> None:
+def event(
+    tx: Tx,
+    actor: str,
+    action: str,
+    object_type: str,
+    object_id: str,
+    outcome: str = "ok",
+    *,
+    actor_id: uuid.UUID | None = None,
+    request_id: str | None = None,
+) -> None:
+    """One audit-log row: fixed codes and ids only, never content (event-log spec)."""
     tx.execute(
-        "insert into event (workspace_id, actor, action, object_type, object_id, outcome) "
-        "values (%(ws)s, %(actor)s, %(action)s, %(ot)s, %(oid)s, %(outcome)s)",
-        {"actor": actor, "action": action, "ot": object_type, "oid": object_id, "outcome": outcome},
+        "insert into event (workspace_id, actor, actor_id, action, object_type, object_id, outcome, request_id) "
+        "values (%(ws)s, %(actor)s, %(aid)s, %(action)s, %(ot)s, %(oid)s, %(outcome)s, %(rid)s)",
+        {
+            "actor": actor,
+            "aid": actor_id,
+            "action": action,
+            "ot": object_type,
+            "oid": object_id,
+            "outcome": outcome,
+            "rid": request_id,
+        },
     )
+
+
+def record(db: Database, ws: uuid.UUID, actor: str, action: str, object_type: str, object_id: str, **kw: Any) -> None:
+    with db.tx(ws) as tx:
+        event(tx, actor, action, object_type, object_id, **kw)
 
 
 # --- decisions ------------------------------------------------------------------------------------
@@ -97,27 +143,57 @@ class DbDecisionLog(DecisionLog):
     def load(self) -> DbDecisionLog:
         with self.db.tx(self.workspace_id) as tx:
             rows = tx.all(
-                "select target_type, target_key, field, value, note, actor, at from decision "
+                "select target_type, target_key, field, value, note, actor, at, basis from decision "
                 "where workspace_id = %(ws)s order by id"
             )
         fresh = DbDecisionLog(self.db, self.workspace_id)
         fresh.rows = [
-            Row(r["target_type"], r["target_key"], r["field"], r["value"], r["note"], r["actor"], _ts(r["at"]))
+            Row(
+                r["target_type"],
+                r["target_key"],
+                r["field"],
+                r["value"],
+                r["note"],
+                r["actor"],
+                _ts(r["at"]),
+                r["basis"] or "",
+            )
             for r in rows
         ]
         return fresh
 
     def add(
-        self, target_type: TargetType, target_key: str, field_name: str, value: str | None, note: str, actor: str
+        self,
+        target_type: TargetType,
+        target_key: str,
+        field_name: str,
+        value: str | None,
+        note: str,
+        actor: str,
+        *,
+        basis: str = "",
+        actor_id: uuid.UUID | None = None,
     ) -> Row:
+        action = {CONFIRMATION: f"confirmation.{target_type}", PRIMARY: "document.primary"}.get(
+            field_name, f"decision.{field_name}"
+        )
         with self.db.tx(self.workspace_id) as tx:
             got = tx.one(
-                "insert into decision (workspace_id, target_type, target_key, field, value, note, actor) "
-                "values (%(ws)s, %(tt)s, %(tk)s, %(f)s, %(v)s, %(n)s, %(a)s) returning at",
-                {"tt": target_type, "tk": target_key, "f": field_name, "v": value, "n": note, "a": actor},
+                "insert into decision (workspace_id, target_type, target_key, field, value, note, actor, actor_id, "
+                "basis) values (%(ws)s, %(tt)s, %(tk)s, %(f)s, %(v)s, %(n)s, %(a)s, %(aid)s, %(b)s) returning at",
+                {
+                    "tt": target_type,
+                    "tk": target_key,
+                    "f": field_name,
+                    "v": value,
+                    "n": note,
+                    "a": actor,
+                    "aid": actor_id,
+                    "b": basis or None,
+                },
             )
-            event(tx, actor, f"decision.{field_name}", target_type, target_key)
-        row = Row(target_type, target_key, field_name, value, note, actor, _ts(got["at"] if got else None))
+            event(tx, actor, action, target_type, target_key, actor_id=actor_id)
+        row = Row(target_type, target_key, field_name, value, note, actor, _ts(got["at"] if got else None), basis)
         self.rows.append(row)
         return row
 
@@ -135,12 +211,19 @@ def _ts(at: datetime | None) -> str:
 
 
 def start_scan(
-    db: Database, settings: Settings, audit: Audit, sources: Sequence[ConfiguredSource], actor: str, provider: str
+    db: Database,
+    ws: uuid.UUID,
+    settings: Settings,
+    audit: Audit,
+    sources: Sequence[ConfiguredSource],
+    actor: str,
+    provider: str,
+    actor_id: uuid.UUID | None = None,
 ) -> uuid.UUID:
     """Insert a scan and one job per source. Raises ActiveScan when one is queued or running."""
     scan_id = uuid.uuid4()
     try:
-        with db.tx(DEMO_WORKSPACE) as tx:
+        with db.tx(ws) as tx:
             tx.execute(
                 "insert into scan (workspace_id, id, audit_id, state, step, provider, data_class, started_by, "
                 "token_budget) values (%(ws)s, %(id)s, %(audit)s, 'queued', 'queued', %(provider)s, %(dc)s, "
@@ -171,21 +254,21 @@ def start_scan(
                     "values (%(id)s, %(ws)s, %(scan)s, 'analyse', 'queued')",
                     {"id": uuid.uuid4(), "scan": scan_id},
                 )
-            event(tx, actor, "scan.start", "scan", str(scan_id))
+            event(tx, actor, "scan.start", "scan", str(scan_id), actor_id=actor_id)
     except psycopg.errors.UniqueViolation:
-        active = active_scan(db)
+        active = active_scan(db, ws)
         raise ActiveScan(str(active or "")) from None
     return scan_id
 
 
-def active_scan(db: Database) -> uuid.UUID | None:
-    with db.tx(DEMO_WORKSPACE) as tx:
+def active_scan(db: Database, ws: uuid.UUID) -> uuid.UUID | None:
+    with db.tx(ws) as tx:
         row = tx.one("select id from scan where workspace_id = %(ws)s and state in ('queued', 'running')")
     return row["id"] if row else None
 
 
-def scan_status(db: Database, scan_id: uuid.UUID) -> dict[str, Any] | None:
-    with db.tx(DEMO_WORKSPACE) as tx:
+def scan_status(db: Database, ws: uuid.UUID, scan_id: uuid.UUID) -> dict[str, Any] | None:
+    with db.tx(ws) as tx:
         scan = tx.one("select * from scan where workspace_id = %(ws)s and id = %(id)s", {"id": scan_id})
         if scan is None:
             return None
@@ -217,9 +300,9 @@ def scan_status(db: Database, scan_id: uuid.UUID) -> dict[str, Any] | None:
     return {"scan": scan, "sources": sources, "documents": docs, "usage": usage, "models": models}
 
 
-def latest_scan(db: Database, finished_only: bool = True) -> dict[str, Any] | None:
+def latest_scan(db: Database, ws: uuid.UUID, finished_only: bool = True) -> dict[str, Any] | None:
     states = ("succeeded", "partial") if finished_only else ("queued", "running", "succeeded", "partial", "failed")
-    with db.tx(DEMO_WORKSPACE) as tx:
+    with db.tx(ws) as tx:
         return tx.one(
             "select * from scan where workspace_id = %(ws)s and state = any(%(states)s) "
             "order by started_at desc limit 1",

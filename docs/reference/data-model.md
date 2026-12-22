@@ -7,14 +7,32 @@ last_reviewed: 2026-12-22
 
 PostgreSQL only ([ADR 0002](../explanation/adr/0002-python-fastapi-postgresql.md)). Migrations are SQL
 files in `src/theauditflow/db/migrations/`, applied in order by `theauditflow migrate` (the init
-container in a cluster), one transaction each, under an advisory lock. Every table carries
-`workspace_id NOT NULL` except the global ones (`workspace`, `schema_migration`); a test fails on a
-table that lacks it. All tenant queries go through `Database.tx(workspace_id)`, which also sets
-`app.workspace_id` for the row-level security of `add-platform-foundation`.
+container in a cluster), one transaction each, under an advisory lock.
+
+## Row-level security
+
+Every tenant table carries `workspace_id NOT NULL`, has row-level security enabled and forced, and
+one policy `workspace_isolation`: `workspace_id = current_workspace()`, for reading and for writing
+(migration `0002_platform.sql`). `Database.tx(workspace_id)` opens a transaction and sets
+`app.workspace_id`; without it the setting is NULL, every tenant table reads empty and no insert
+passes. Queries still name `workspace_id = %(ws)s` themselves: two locks, not one. `FORCE` applies
+the policy to the table owner too; the application's database role must not be a superuser and must
+not have `BYPASSRLS` (tests run as such a role and check it). `membership` also shows a user their
+own rows (`app.user_id`), so their workspaces can be listed.
+
+Global tables hold no tenant content: `workspace` (id, name, account, creator), `account`,
+`app_user` (issuer, subject, e-mail, display name), `job` (ids and counters; the worker claims
+across workspaces) and `schema_migration`. A catalog test fails on any table that is neither in
+that list (`theauditflow.db.GLOBAL_TABLES`) nor carries `workspace_id`, forced RLS and the policy.
+
+Not done yet: a separate owner role for migrations (the application role owns the tables and could
+in principle switch RLS off); see the gaps in the platform-foundation change.
 
 | Table | Holds |
 |---|---|
-| `workspace`, `audit` | The demo workspace and its audit, with the clauses in scope per standard |
+| `account`, `app_user` | One account per user (made at first sign-in; billing attaches here later); the user by OIDC issuer and subject, or by e-mail until their first sign-in |
+| `workspace`, `membership` | Workspaces, and per workspace each member's role: `owner`, `consultant`, `auditor` or `viewer` |
+| `audit` | Per workspace its audit, with the clauses in scope per standard |
 | `source` | Configured sources in configuration order (id, kind, label) |
 | `scan`, `scan_source`, `scan_document` | One row per scan (state, step, progress per step, reason, token budget, prompt versions); per source the check result; per document what this scan saw: status, skip reason, error, duplicate group, primary |
 | `document` | Source, native id, path, name, media type, size, modified, author, revision |
@@ -23,8 +41,8 @@ table that lacks it. All tenant queries go through `Database.tx(workspace_id)`, 
 | `duplicate_group` | Exact and version groups per scan, primary, differences by anchor |
 | `claim`, `topic_statement`, `contradiction` | What each primary document says per topic (quote as offsets into a passage), the landscape statements with their claim ids, contradictions with both claims and linked requirements |
 | `proposal`, `action_proposal` | Requirement assessment per scan (state, reason code, basis, rationale, verified quotes as offsets, candidate and sent passage counts, dropped quotes, the model's answer when refused); proposed action text and interview questions |
-| `decision` | Auditor decisions, notes and action changes. Insert-only: a trigger refuses UPDATE and DELETE |
-| `event` | Audit trail: actor, action, object, outcome (scan starts, decisions). Insert-only by trigger |
+| `decision` | Decisions, notes and action changes, auditor confirmations (`field = confirmation`) and primary-document choices (`target_type = document`), each with the user and `basis` (what it was made on). Insert-only: a trigger refuses UPDATE and DELETE |
+| `event` | Audit log: actor and actor id, action, object, outcome (`ok` or `denied`), request id; never content. Insert-only by trigger; only the retention job deletes, and never an event younger than 365 days |
 | `job` | Queue: one `source` job per source and one `analyse` job per scan; ids and counters only |
 | `llm_call`, `llm_result` | Every model call (role, provider, model id, prompt version, tokens, outcome, cached); accepted answers by request hash |
 
@@ -37,6 +55,6 @@ decisions stay.
 `job` rows are claimed with `FOR UPDATE SKIP LOCKED`, with a 60-second lease renewed every 15
 seconds and three attempts with exponential delay. When the last source job of a scan ends, the
 analysis job is enqueued (once: a unique key per scan and kind). At start the worker closes scans
-that are open without a job that can run them (`failed: interrupted`); a job whose lease ran out is
+(in every workspace) that are open without a job that can run them (`failed: interrupted`); a job whose lease ran out is
 claimed again and resumes from stored versions and cached answers. One active scan per workspace is
 enforced by a partial unique index.

@@ -10,7 +10,7 @@ Serves: NFO-005.
 
 #### Scenario: Scan start is recorded
 
-- **WHEN** an auditor starts a scan
+- **WHEN** a consultant starts a scan
 - **THEN** an event exists with that user as actor, action `scan.start` and the scan id as object
 
 #### Scenario: Refused action is recorded
@@ -21,7 +21,8 @@ Serves: NFO-005.
 ### Requirement: Events cannot be changed
 
 The system SHALL refuse update and delete on events for the application role; only the retention job
-removes events, and only those past retention. Serves: NFO-005.
+removes events, only those past retention, and the database itself SHALL refuse to delete an event
+younger than 365 days. Serves: NFO-005.
 
 #### Scenario: Update attempt
 
@@ -54,17 +55,17 @@ Serves: NFO-005.
 - **WHEN** the retention job runs
 - **THEN** it removes only events older than the configured period
 
-### Requirement: Admins can read the log
+### Requirement: Owners and auditors can read the log
 
-The system SHALL let workspace admins list events of their workspace, filtered by time, actor and
-action, in pages. Serves: NFO-005, FO-027.
+The system SHALL let a workspace's owners and auditors list events of that workspace, filtered by
+time, actor and action, in pages. Serves: NFO-005, FO-027.
 
 #### Scenario: Filtered list
 
-- **WHEN** an admin lists events for action `export.download` in a date range
+- **WHEN** an owner or auditor lists events for action `export.download` in a date range
 - **THEN** the response holds only matching events of that workspace, newest first, with a cursor for the next page
 
-#### Scenario: Auditor asks for the log
+#### Scenario: Consultant asks for the log
 
-- **WHEN** an auditor or viewer calls the endpoint
+- **WHEN** a consultant or viewer calls the endpoint
 - **THEN** the response is 403

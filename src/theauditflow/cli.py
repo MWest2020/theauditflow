@@ -17,7 +17,7 @@ def _openapi_text() -> str:
     from theauditflow.config import Settings
 
     settings = Settings(demo_password="x" * 12, session_secret="x" * 32, web_dir=Path("/nonexistent"))
-    return json.dumps(create_app(settings).openapi(), indent=2, sort_keys=True) + "\n"
+    return json.dumps(create_app(settings, schema_only=True).openapi(), indent=2, sort_keys=True) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -38,6 +38,14 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--smoke", action="store_true", help="one call on a synthetic passage, then exit")
     pf = sub.add_parser("preflight", help="check and list every configured source (no content unless asked)")
     pf.add_argument("--fetch-sample", action="store_true", help="also read one document per source")
+    pf.add_argument(
+        "--expect",
+        type=Path,
+        nargs="?",
+        const=REPO_ROOT / "eval" / "demo" / "expected.yaml",
+        default=None,
+        help="also check that each source lists exactly its files in this expected.yaml (default: the demo set)",
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -77,9 +85,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "preflight":
             from theauditflow.config import SourceSettings
             from theauditflow.connectors import build_connectors
-            from theauditflow.connectors.preflight import preflight
+            from theauditflow.connectors.preflight import expected_files, preflight
 
-            return preflight(build_connectors(SourceSettings()), fetch_sample=args.fetch_sample)
+            expected = expected_files(args.expect) if args.expect is not None else None
+            return preflight(build_connectors(SourceSettings()), fetch_sample=args.fetch_sample, expected=expected)
         if args.cmd == "worker":
             from theauditflow.worker.main import run
 
@@ -113,7 +122,7 @@ def _scan(run: bool) -> int:
     from theauditflow.db import Database
     from theauditflow.llm.select import provider_from_settings
     from theauditflow.packs.loader import load_packs
-    from theauditflow.store import ActiveScan, seed, start_scan
+    from theauditflow.store import DEMO_WORKSPACE, ActiveScan, seed, start_scan
     from theauditflow.worker.main import drain
     from theauditflow.worker.queue import wait_idle
 
@@ -126,7 +135,7 @@ def _scan(run: bool) -> int:
     audit = seed(db, settings, sources)
     label = "fake" if settings.llm_provider is LlmProviderKind.FAKE else str(settings.llm_provider)
     try:
-        scan_id = start_scan(db, settings, audit, sources, "operator-cli", label)
+        scan_id = start_scan(db, DEMO_WORKSPACE, settings, audit, sources, "operator-cli", label)
     except ActiveScan as exc:
         print(f"scan: scan {exc.scan_id} is still running", file=sys.stderr)
         return 1
@@ -134,7 +143,7 @@ def _scan(run: bool) -> int:
     if not run:
         return 0
     drain(db, settings, provider_from_settings(settings), load_packs(settings.normpack_dir), sources, "cli")
-    state = wait_idle(db, scan_id, timeout_s=5)
+    state = wait_idle(db, DEMO_WORKSPACE, scan_id, timeout_s=5)
     print(f"scan: {scan_id} {state}")
     return 0 if state in ("succeeded", "partial") else 1
 

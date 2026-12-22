@@ -81,14 +81,14 @@ def run_once(db: Database, settings: Settings, label: str) -> Run:
     audit = seed(db, settings, sources)
     provider = provider_from_settings(settings)
     packs = load_packs(settings.normpack_dir)
-    scan_id = start_scan(db, settings, audit, sources, f"eval:{label}", provider.name)
+    scan_id = start_scan(db, DEMO_WORKSPACE, settings, audit, sources, f"eval:{label}", provider.name)
     drain(db, settings, provider, packs, sources, f"eval-{label}")
-    state = wait_idle(db, scan_id, 10)
-    caps = s.Capabilities(record_decisions=False, change_actions=False, start_scan=False, decisions_kept="database")
-    o = scan_overview(db, packs, settings.display_name, "", DecisionLog(), caps, provider.name)
+    state = wait_idle(db, DEMO_WORKSPACE, scan_id, 10)
+    caps = s.read_only_capabilities("database")
+    o = scan_overview(db, DEMO_WORKSPACE, packs, settings.display_name, "", DecisionLog(), caps, provider.name)
     if o.scan.id != str(scan_id):
         raise RuntimeError(f"run {label} ended {state}; no result to evaluate")
-    status = scan_status(db, scan_id) or {}
+    status = scan_status(db, DEMO_WORKSPACE, scan_id) or {}
     usage = status.get("usage") or {}
     expected = yaml.safe_load((settings.sample_dir / "expected.yaml").read_text(encoding="utf-8"))
     gold_of = _gold_ids(o, expected["files"])

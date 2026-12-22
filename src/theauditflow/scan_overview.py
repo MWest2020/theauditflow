@@ -7,15 +7,17 @@ requirement in scope is `not_assessed` with reason `not_scanned`.
 
 from __future__ import annotations
 
+import uuid
 from typing import Any
 
 from theauditflow.analysis.topics import TOPICS
 from theauditflow.api import schemas as s
 from theauditflow.db import Database
 from theauditflow.decisions import DecisionLog
+from theauditflow.identity import workspace_name
 from theauditflow.packs.loader import Pack
 from theauditflow.sample.overview import build_overview_from
-from theauditflow.store import DEMO_WORKSPACE, DEMO_WORKSPACE_NAME, get_audit
+from theauditflow.store import get_audit
 
 SCAN_NOTICE = (
     "Made-up documents of a fictional company, read by the scan pipeline. "
@@ -33,8 +35,7 @@ def _ts(value: Any) -> str | None:
     return value.strftime("%Y-%m-%dT%H:%M:%SZ") if value else None
 
 
-def load_result(db: Database, provider_label: str) -> tuple[dict[str, Any], dict[str, str]]:
-    ws = DEMO_WORKSPACE
+def load_result(db: Database, ws: uuid.UUID, provider_label: str) -> tuple[dict[str, Any], dict[str, str]]:
     with db.tx(ws) as tx:
         audit = get_audit(tx)
         scan = tx.one(
@@ -43,7 +44,7 @@ def load_result(db: Database, provider_label: str) -> tuple[dict[str, Any], dict
         )
         sources = tx.all("select * from source where workspace_id = %(ws)s order by position")
         raw: dict[str, Any] = {
-            "workspace": DEMO_WORKSPACE_NAME,
+            "workspace": workspace_name(tx),
             "audit_id": str(audit.id),
             "sources": [],
             "documents": [],
@@ -256,6 +257,7 @@ def load_result(db: Database, provider_label: str) -> tuple[dict[str, Any], dict
 
 def scan_overview(
     db: Database,
+    ws: uuid.UUID,
     packs: dict[str, Pack],
     display_name: str,
     export_url: str,
@@ -263,9 +265,18 @@ def scan_overview(
     capabilities: s.Capabilities,
     provider_label: str,
 ) -> s.Overview:
-    raw, texts = load_result(db, provider_label)
+    raw, texts = load_result(db, ws, provider_label)
     provider = raw["scan"]["provider"] if raw["scan"]["id"] else provider_label
     notice = SCAN_NOTICE + (FAKE_NOTICE if provider == "fake" else "")
     return build_overview_from(
-        raw, texts, packs, display_name, export_url, log, capabilities, origin="scan", notice=notice
+        raw,
+        texts,
+        packs,
+        display_name,
+        export_url,
+        log,
+        capabilities,
+        origin="scan",
+        notice=notice,
+        workspace_id=str(ws),
     )

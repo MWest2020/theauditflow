@@ -1,37 +1,72 @@
-"""FastAPI application. All business logic is here; the web page only renders `/v1` responses."""
+"""FastAPI application. All business logic is here; the web page only renders `/v1` responses.
+
+Every workspace route goes through `permissions.member` (role in that workspace, one permission per
+route) and reads and writes only through `Database.tx(workspace_id)` (forced row-level security).
+"""
 
 from __future__ import annotations
 
 import html
 import socket
+import threading
 import uuid
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, Query, Request, Response
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from theauditflow.api import schemas as s
 from theauditflow.api.auth import (
-    DEMO_WORKSPACE_ID,
+    DEMO_USER,
     SESSION_COOKIE,
     CurrentPrincipal,
+    OidcVerifier,
     check_password,
     make_session,
     throttle,
 )
 from theauditflow.api.errors import ApiError, handle_api_error
-from theauditflow.config import AuthMode, DataMode, LlmProviderKind, Settings, get_settings
+from theauditflow.api.permissions import CurrentMember, Membership, new_seen
+from theauditflow.config import AuthMode, ConfigError, DataClass, DataMode, LlmProviderKind, Settings, get_settings
 from theauditflow.connectors import configured_sources
 from theauditflow.db import Database
-from theauditflow.decisions import DecisionLog
+from theauditflow.decisions import CONFIRMATION, PRIMARY, evidence_fingerprint
 from theauditflow.export.xlsx import build_xlsx
+from theauditflow.identity import (
+    PERMISSIONS,
+    LastOwner,
+    NotMember,
+    Perm,
+    Role,
+    create_workspace,
+    members,
+    remove_member,
+    rename_workspace,
+    set_member,
+    user_by_email,
+    workspace_name,
+    workspaces_of,
+)
 from theauditflow.packs.loader import load_packs
 from theauditflow.sample.overview import build_overview
 from theauditflow.scan_overview import scan_overview
-from theauditflow.store import ActiveScan, DbDecisionLog, latest_scan, scan_status, seed, start_scan
+from theauditflow.store import (
+    DEMO_WORKSPACE,
+    ActiveScan,
+    DbDecisionLog,
+    event,
+    get_audit,
+    latest_scan,
+    prepare_workspace,
+    record,
+    scan_status,
+    seed,
+    start_scan,
+)
 
 PROBLEM = {
     "model": s.Problem,
@@ -39,7 +74,10 @@ PROBLEM = {
 }
 # An explicit description: the default reason phrase for 422 differs between Python versions.
 INVALID = {**PROBLEM, "description": "The request is not valid"}
+# Every workspace route can answer these: not signed in, role lacks the permission, no such workspace.
+WS_ERRORS: dict[int | str, dict[str, Any]] = {401: PROBLEM, 403: PROBLEM, 404: PROBLEM}
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+W = "/v1/workspaces/{workspace_id}"
 
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; "
@@ -50,72 +88,117 @@ SECURITY_HEADERS = {
 }
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, *, schema_only: bool = False) -> FastAPI:
+    """`schema_only`: build the routes for the OpenAPI document without a database."""
     settings = settings or get_settings()
+    if settings.database_url is None and not schema_only:
+        raise ConfigError("the API needs DATABASE_URL (users, workspaces and decisions live in PostgreSQL)")
     packs = load_packs(settings.normpack_dir)
-    app = FastAPI(title="Audit preparation API", version="0.1.0", docs_url=None, redoc_url=None)
+    app = FastAPI(title="Audit preparation API", version="0.2.0", docs_url=None, redoc_url=None)
     app.add_exception_handler(ApiError, handle_api_error)
     app.dependency_overrides[get_settings] = lambda: settings
 
-    def export_url(audit_id: str) -> str:
-        return f"/v1/audits/{audit_id}/export.xlsx"
-
-    # Sample mode: fixed answers. Scan mode: the latest finished scan in PostgreSQL. Either way decisions and
-    # action changes go to an append-only log: PostgreSQL when DATABASE_URL is set, else process memory.
-    # The overview is rebuilt (and its quotes verified again) when a scan finishes or a decision is added.
     db = Database(settings.database_url.get_secret_value()) if settings.database_url is not None else None
-    scanning = settings.data_mode is DataMode.SCAN and db is not None
-    log: DecisionLog = DbDecisionLog(db, uuid.UUID(DEMO_WORKSPACE_ID)) if db is not None else DecisionLog()
-    provider_label = "fake" if settings.llm_provider is LlmProviderKind.FAKE else str(settings.llm_provider)
-    caps = s.Capabilities(
-        record_decisions=True,
-        change_actions=True,
-        start_scan=scanning,
-        decisions_kept="database" if db is not None else "memory",
-        scan_provider=provider_label if scanning else "",
+    app.state.settings, app.state.db = settings, db
+    app.state.seen = new_seen()
+    app.state.verifier = (
+        OidcVerifier(settings.oidc_issuer, settings.oidc_client_id, settings.oidc_jwks_url)
+        if settings.auth_mode is AuthMode.OIDC
+        and settings.oidc_issuer
+        and settings.oidc_client_id
+        and settings.oidc_jwks_url
+        else None
     )
-    sign_out = "/oauth2/sign_out" if settings.auth_mode is AuthMode.FORWARDED_USER else None
+    scanning = settings.data_mode is DataMode.SCAN
+    provider_label = "fake" if settings.llm_provider is LlmProviderKind.FAKE else str(settings.llm_provider)
+    sign_out = settings.oidc_sign_out_url if settings.auth_mode is AuthMode.OIDC else None
     sources = configured_sources(settings) if scanning else []
+    # Operator-configured sources serve every workspace on a synthetic-data instance; with customer data a
+    # workspace gets only the sources it connects itself (add-source-onboarding).
+    new_workspace_sources = sources if settings.data_class is DataClass.SYNTHETIC else []
 
-    seeded: list[bool] = []
+    def database() -> Database:
+        assert db is not None
+        return db
 
-    def rebuild() -> s.Overview:
-        if db is not None and not seeded:  # the workspace and audit rows exist before anything reads them
-            seed(db, settings, sources)
-            seeded.append(True)
-        current_log = log.load() if isinstance(log, DbDecisionLog) else log
-        if scanning and db is not None:
-            o = scan_overview(db, packs, settings.display_name, "", current_log, caps, provider_label)
-        else:
-            o = build_overview(settings.sample_dir, packs, settings.display_name, "", current_log, caps)
-        return o.model_copy(update={"links": s.Links(export_xlsx=export_url(o.audit_id), sign_out=sign_out)})
+    if not scanning:  # sample mode: every fixed quote is verified at start; a missing one stops the process
+        build_overview(settings.sample_dir, packs, settings.display_name, "")
 
-    def version() -> tuple[Any, ...]:
-        if db is None:
-            return (len(log.rows),)
-        scan = latest_scan(db) if scanning else None
-        return (scan["id"] if scan else None, log.version() if isinstance(log, DbDecisionLog) else 0)
+    seeded = threading.Event()
 
-    state: dict[str, Any] = {"overview": None, "version": None}
-    if db is None:
-        state["overview"], state["version"] = rebuild(), version()
+    def ensure_seeded() -> None:
+        # Lazily, so the API starts while the database is still coming up; the migrate job seeds as well.
+        if not seeded.is_set():
+            seed(database(), settings, sources)
+            seeded.set()
 
-    def current() -> s.Overview:
-        v = version()
-        if state["overview"] is None or v != state["version"]:
-            state["overview"], state["version"] = rebuild(), v
-        overview: s.Overview = state["overview"]
-        return overview
+    # One overview per workspace, rebuilt (and its quotes verified again) when a scan finishes or a row is
+    # added to the decision log. Role-dependent parts (capabilities, links) are set per request.
+    cache: dict[uuid.UUID, tuple[Any, s.Overview]] = {}
+    cache_lock = threading.Lock()
 
-    def check_audit(audit_id: str) -> None:
-        if audit_id != current().audit_id:
+    def version(ws: uuid.UUID) -> tuple[Any, ...]:
+        scan = latest_scan(database(), ws) if scanning else None
+        return (scan["id"] if scan else None, DbDecisionLog(database(), ws).version())
+
+    def rebuild(ws: uuid.UUID) -> s.Overview:
+        log = DbDecisionLog(database(), ws).load()
+        caps = s.read_only_capabilities("database")
+        if scanning:
+            return scan_overview(database(), ws, packs, settings.display_name, "", log, caps, provider_label)
+        with database().tx(ws) as tx:
+            name = workspace_name(tx)
+        return build_overview(
+            settings.sample_dir, packs, settings.display_name, "", log, caps, workspace_id=str(ws), workspace_name=name
+        )
+
+    def current(ws: uuid.UUID) -> s.Overview:
+        v = version(ws)
+        with cache_lock:
+            hit = cache.get(ws)
+        if hit is not None and hit[0] == v:
+            return hit[1]
+        o = rebuild(ws)
+        with cache_lock:
+            cache[ws] = (v, o)
+        return o
+
+    def capabilities(role: Role) -> s.Capabilities:
+        can = PERMISSIONS[role]
+        return s.Capabilities(
+            role=role.value,
+            record_decisions=Perm.DECIDE in can,
+            change_actions=Perm.DECIDE in can,
+            start_scan=scanning and Perm.SCAN in can,
+            confirm=Perm.CONFIRM in can,
+            choose_primary=scanning and Perm.DECIDE in can,
+            read_log=Perm.LOG in can,
+            manage_members=Perm.MANAGE in can,
+            decisions_kept="database",
+            scan_provider=provider_label if scanning else "",
+        )
+
+    def view(m: Membership) -> s.Overview:
+        o = current(m.workspace_id)
+        links = s.Links(
+            export_xlsx=f"/v1/workspaces/{m.workspace_id}/audits/{o.audit_id}/export.xlsx", sign_out=sign_out
+        )
+        return o.model_copy(update={"capabilities": capabilities(m.role), "links": links})
+
+    def check_audit(m: Membership, audit_id: str) -> s.Overview:
+        o = current(m.workspace_id)
+        if audit_id != o.audit_id:
             raise ApiError(404, "audit_not_found", "No such audit.")
+        return o
+
+    def log_of(m: Membership) -> DbDecisionLog:
+        return DbDecisionLog(database(), m.workspace_id)
 
     allowed_origin = _origin(settings.base_url)
 
     @app.middleware("http")
     async def same_origin_writes(request: Request, call_next):  # type: ignore[no-untyped-def]
-        # Writes from a browser must come from our own page. Scripts with the bearer token send no Origin.
+        # Writes from a browser must come from our own page. Scripts send no Origin.
         origin = request.headers.get("origin")
         if request.method not in ("GET", "HEAD", "OPTIONS") and origin is not None and origin != allowed_origin:
             return JSONResponse(
@@ -127,11 +210,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.middleware("http")
     async def security_headers(request: Request, call_next):  # type: ignore[no-untyped-def]
+        request.state.request_id = uuid.uuid4().hex[:16]
         response = await call_next(request)
         for k, v in SECURITY_HEADERS.items():
             response.headers.setdefault(k, v)
         if request.url.path.startswith("/v1/"):
             response.headers.setdefault("Cache-Control", "no-store")
+            response.headers.setdefault("X-Request-Id", request.state.request_id)
         return response
 
     @app.get("/healthz", tags=["health"])
@@ -146,6 +231,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise ApiError(503, "database_unreachable", "The database does not answer.")
         return {"status": "ready"}
 
+    # --- session and user -------------------------------------------------------------------------
+
     @app.post(
         "/v1/session",
         tags=["session"],
@@ -154,7 +241,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     def login(body: s.SessionRequest, response: Response) -> s.SessionInfo:
         if settings.auth_mode is not AuthMode.PASSWORD:
-            raise ApiError(409, "login_elsewhere", "Sign-in is handled by the login proxy.")
+            raise ApiError(409, "login_elsewhere", "Sign-in is handled by the identity provider.")
         wait = throttle.retry_after()
         if wait:
             raise ApiError(
@@ -163,20 +250,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if not check_password(settings, body.password):
             throttle.failed()
             raise ApiError(401, "wrong_password", "That password is not right.")
+        ensure_seeded()
         response.set_cookie(
             SESSION_COOKIE,
-            make_session(settings, "demo"),
+            make_session(settings, DEMO_USER),
             httponly=True,
             secure=settings.cookie_secure,
             samesite="lax",
             max_age=settings.session_max_age_seconds,
             path="/",
         )
-        return s.SessionInfo(actor="demo", display_name=settings.display_name)
-
-    @app.get("/v1/session", tags=["session"], response_model=s.SessionInfo, responses={401: PROBLEM})
-    def whoami(who: CurrentPrincipal) -> s.SessionInfo:
-        return s.SessionInfo(actor=who.actor, display_name=settings.display_name)
+        return s.SessionInfo(actor=DEMO_USER, display_name=settings.display_name)
 
     @app.delete("/v1/session", tags=["session"], status_code=204)
     def logout(response: Response) -> Response:
@@ -184,74 +268,335 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         response.status_code = 204
         return response
 
-    @app.get("/v1/overview", tags=["overview"], response_model=s.Overview, responses={401: PROBLEM})
-    def get_overview(_: CurrentPrincipal) -> s.Overview:
-        return current()
+    @app.get("/v1/me", tags=["session"], response_model=s.Me, responses={401: PROBLEM})
+    def me(who: CurrentPrincipal) -> s.Me:
+        ensure_seeded()
+        return s.Me(
+            email=who.user.email,
+            name=who.user.name,
+            display_name=settings.display_name,
+            workspaces=[
+                s.WorkspaceInfo(id=str(w.id), name=w.name, role=w.role.value)
+                for w in workspaces_of(database(), who.user.id)
+            ],
+            can_create_workspace=settings.allow_workspace_creation,
+            sign_out=sign_out,
+        )
+
+    # --- workspaces and members -------------------------------------------------------------------
 
     @app.post(
-        "/v1/audits/{audit_id}/requirements/{key}/decisions",
+        "/v1/workspaces",
+        tags=["workspaces"],
+        status_code=201,
+        response_model=s.WorkspaceInfo,
+        responses={401: PROBLEM, 403: PROBLEM, 422: INVALID},
+    )
+    def post_workspace(body: s.WorkspaceRequest, request: Request, who: CurrentPrincipal) -> s.WorkspaceInfo:
+        if not settings.allow_workspace_creation:
+            raise ApiError(403, "forbidden", "Workspaces are created by the operator on this instance.")
+        name = body.name.strip()
+        if not name:
+            raise ApiError(422, "name_required", "Give the workspace a name.")
+        ws = create_workspace(database(), name, who.user)
+        prepare_workspace(database(), ws, settings, new_workspace_sources)
+        record(
+            database(),
+            ws,
+            who.actor,
+            "workspace.create",
+            "workspace",
+            str(ws),
+            actor_id=who.user.id,
+            request_id=request.state.request_id,
+        )
+        return s.WorkspaceInfo(id=str(ws), name=name, role="owner")
+
+    @app.patch(W, tags=["workspaces"], response_model=s.WorkspaceInfo, responses={**WS_ERRORS, 422: INVALID})
+    def patch_workspace(body: s.WorkspaceRequest, m: CurrentMember) -> s.WorkspaceInfo:
+        name = body.name.strip()
+        if not name:
+            raise ApiError(422, "name_required", "Give the workspace a name.")
+        rename_workspace(database(), m.workspace_id, name)
+        _log(m, "workspace.rename", "workspace", str(m.workspace_id))
+        with cache_lock:
+            cache.pop(m.workspace_id, None)
+        return s.WorkspaceInfo(id=str(m.workspace_id), name=name, role=m.role.value)
+
+    def _member_info(x: Any) -> s.MemberInfo:
+        return s.MemberInfo(
+            user_id=str(x.user_id), email=x.email, name=x.name, role=x.role.value, signed_in=x.signed_in
+        )
+
+    def _members(m: Membership) -> list[s.MemberInfo]:
+        with database().tx(m.workspace_id) as tx:
+            return [_member_info(x) for x in members(tx)]
+
+    @app.get(f"{W}/members", tags=["workspaces"], response_model=list[s.MemberInfo], responses=WS_ERRORS)
+    def get_members(m: CurrentMember) -> list[s.MemberInfo]:
+        return _members(m)
+
+    @app.post(
+        f"{W}/members",
+        tags=["workspaces"],
+        status_code=201,
+        response_model=s.MemberInfo,
+        responses={**WS_ERRORS, 409: PROBLEM, 422: INVALID},
+    )
+    def post_member(body: s.MemberRequest, m: CurrentMember) -> s.MemberInfo:
+        user = user_by_email(database(), body.email)
+        assert user is not None
+        try:
+            with database().tx(m.workspace_id) as tx:
+                set_member(tx, user.id, Role(body.role), m.who.user.id)
+        except LastOwner:
+            raise ApiError(409, "last_owner", "A workspace keeps at least one owner.") from None
+        _log(m, "member.add", "user", str(user.id))
+        return next(x for x in _members(m) if x.user_id == str(user.id))
+
+    def _user_id(user_id: str) -> uuid.UUID:
+        try:
+            return uuid.UUID(user_id)
+        except ValueError:
+            raise ApiError(404, "member_not_found", "No such member.") from None
+
+    @app.patch(
+        f"{W}/members/{{user_id}}",
+        tags=["workspaces"],
+        response_model=s.MemberInfo,
+        responses={**WS_ERRORS, 409: PROBLEM, 422: INVALID},
+    )
+    def patch_member(user_id: str, body: s.RoleRequest, m: CurrentMember) -> s.MemberInfo:
+        uid = _user_id(user_id)
+        if not any(x.user_id == str(uid) for x in _members(m)):
+            raise ApiError(404, "member_not_found", "No such member.")
+        try:
+            with database().tx(m.workspace_id) as tx:
+                set_member(tx, uid, Role(body.role), m.who.user.id)
+        except LastOwner:
+            raise ApiError(409, "last_owner", "A workspace keeps at least one owner.") from None
+        _log(m, "member.role", "user", str(uid))
+        return next(x for x in _members(m) if x.user_id == str(uid))
+
+    @app.delete(f"{W}/members/{{user_id}}", tags=["workspaces"], status_code=204, responses={**WS_ERRORS, 409: PROBLEM})
+    def delete_member(user_id: str, m: CurrentMember) -> Response:
+        uid = _user_id(user_id)
+        try:
+            with database().tx(m.workspace_id) as tx:
+                remove_member(tx, uid)
+        except NotMember:
+            raise ApiError(404, "member_not_found", "No such member.") from None
+        except LastOwner:
+            raise ApiError(409, "last_owner", "A workspace keeps at least one owner.") from None
+        _log(m, "member.remove", "user", str(uid))
+        return Response(status_code=204)
+
+    @app.get(f"{W}/events", tags=["workspaces"], response_model=s.EventPage, responses={**WS_ERRORS, 422: INVALID})
+    def get_events(
+        m: CurrentMember,
+        action: str | None = Query(None, max_length=60),
+        actor: str | None = Query(None, max_length=254),
+        since: datetime | None = None,
+        until: datetime | None = None,
+        before: int | None = Query(None, ge=1),
+        limit: int = Query(50, ge=1, le=200),
+    ) -> s.EventPage:
+        where = ["workspace_id = %(ws)s"]
+        params: dict[str, Any] = {"limit": limit + 1}
+        for clause, key, value in (
+            ("action = %(action)s", "action", action),
+            ("lower(actor) = lower(%(actor)s)", "actor", actor),
+            ("at >= %(since)s", "since", since),
+            ("at < %(until)s", "until", until),
+            ("id < %(before)s", "before", before),
+        ):
+            if value is not None:
+                where.append(clause)
+                params[key] = value
+        with database().tx(m.workspace_id) as tx:
+            rows = tx.all(
+                "select id, at, actor, action, object_type, object_id, outcome from event "  # noqa: S608
+                f"where {' and '.join(where)} order by id desc limit %(limit)s",
+                params,
+            )
+        page = rows[:limit]
+        return s.EventPage(
+            events=[
+                s.Event(
+                    id=int(r["id"]),
+                    at=r["at"].strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    actor=r["actor"],
+                    action=r["action"],
+                    object_type=r["object_type"],
+                    object_id=r["object_id"],
+                    outcome=r["outcome"],
+                )
+                for r in page
+            ],
+            next_before=int(page[-1]["id"]) if len(rows) > limit else None,
+        )
+
+    def _log(m: Membership, action: str, object_type: str, object_id: str) -> None:
+        with database().tx(m.workspace_id) as tx:
+            event(tx, m.who.actor, action, object_type, object_id, actor_id=m.who.user.id, request_id=m.request_id)
+
+    # --- overview, decisions, confirmations -------------------------------------------------------
+
+    @app.get(f"{W}/overview", tags=["overview"], response_model=s.Overview, responses=WS_ERRORS)
+    def get_overview(m: CurrentMember) -> s.Overview:
+        return view(m)
+
+    @app.post(
+        f"{W}/audits/{{audit_id}}/requirements/{{key}}/decisions",
         tags=["decisions"],
         response_model=s.Requirement,
-        responses={401: PROBLEM, 404: PROBLEM, 422: INVALID},
+        responses={**WS_ERRORS, 422: INVALID},
     )
     def decide_requirement(
-        audit_id: str, key: str, body: s.RequirementDecisionRequest, who: CurrentPrincipal
+        audit_id: str, key: str, body: s.RequirementDecisionRequest, m: CurrentMember
     ) -> s.Requirement:
-        check_audit(audit_id)
-        if not any(r.key == key for r in current().triage.requirements):
+        o = check_audit(m, audit_id)
+        req = next((r for r in o.triage.requirements if r.key == key), None)
+        if req is None:
             raise ApiError(404, "requirement_not_found", "No such requirement in this audit's scope.")
         if body.state == "not_applicable" and not body.note.strip():
             raise ApiError(422, "note_required", "Not applicable needs a note that says why.")
         if body.state is None and not body.note.strip():
             raise ApiError(422, "empty_decision", "Give a state, a note, or both.")
-        log.add("requirement", key, "state", body.state, body.note.strip(), who.actor)
-        return next(r for r in current().triage.requirements if r.key == key)
+        basis = evidence_fingerprint(str(req.proposed_state), [(q.document_id, q.text) for q in req.quotes])
+        log_of(m).add(
+            "requirement", key, "state", body.state, body.note.strip(), m.who.actor, basis=basis, actor_id=m.who.user.id
+        )
+        return next(r for r in current(m.workspace_id).triage.requirements if r.key == key)
 
     @app.post(
-        "/v1/contradictions/{contradiction_id}/decisions",
+        f"{W}/audits/{{audit_id}}/requirements/{{key}}/confirmations",
+        tags=["decisions"],
+        response_model=s.Requirement,
+        responses={**WS_ERRORS, 422: INVALID},
+    )
+    def confirm_requirement(audit_id: str, key: str, body: s.ConfirmationRequest, m: CurrentMember) -> s.Requirement:
+        o = check_audit(m, audit_id)
+        req = next((r for r in o.triage.requirements if r.key == key), None)
+        if req is None:
+            raise ApiError(404, "requirement_not_found", "No such requirement in this audit's scope.")
+        if body.verdict == "disputed" and not body.note.strip():
+            raise ApiError(422, "note_required", "Disputing a decision needs a note that says why.")
+        log_of(m).add(
+            "requirement",
+            key,
+            CONFIRMATION,
+            body.verdict,
+            body.note.strip(),
+            m.who.actor,
+            basis=str(req.effective_state),
+            actor_id=m.who.user.id,
+        )
+        return next(r for r in current(m.workspace_id).triage.requirements if r.key == key)
+
+    @app.post(
+        f"{W}/contradictions/{{contradiction_id}}/decisions",
         tags=["decisions"],
         response_model=s.Contradiction,
-        responses={401: PROBLEM, 404: PROBLEM, 422: INVALID},
+        responses={**WS_ERRORS, 422: INVALID},
     )
     def decide_contradiction(
-        contradiction_id: str, body: s.ContradictionDecisionRequest, who: CurrentPrincipal
+        contradiction_id: str, body: s.ContradictionDecisionRequest, m: CurrentMember
     ) -> s.Contradiction:
-        if not any(c.id == contradiction_id for c in current().contradictions):
+        if not any(c.id == contradiction_id for c in current(m.workspace_id).contradictions):
             raise ApiError(404, "contradiction_not_found", "No such contradiction.")
         if body.status == "dismissed" and not body.note.strip():
             raise ApiError(422, "note_required", "Dismissing a contradiction needs a note that says why.")
         if body.status is None and not body.note.strip():
             raise ApiError(422, "empty_decision", "Give a status, a note, or both.")
-        log.add("contradiction", contradiction_id, "status", body.status, body.note.strip(), who.actor)
-        return next(c for c in current().contradictions if c.id == contradiction_id)
+        log_of(m).add(
+            "contradiction",
+            contradiction_id,
+            "status",
+            body.status,
+            body.note.strip(),
+            m.who.actor,
+            actor_id=m.who.user.id,
+        )
+        return next(c for c in current(m.workspace_id).contradictions if c.id == contradiction_id)
 
     @app.post(
-        "/v1/audits/{audit_id}/actions/{action_id}/changes",
+        f"{W}/contradictions/{{contradiction_id}}/confirmations",
+        tags=["decisions"],
+        response_model=s.Contradiction,
+        responses={**WS_ERRORS, 422: INVALID},
+    )
+    def confirm_contradiction(contradiction_id: str, body: s.ConfirmationRequest, m: CurrentMember) -> s.Contradiction:
+        c = next((c for c in current(m.workspace_id).contradictions if c.id == contradiction_id), None)
+        if c is None:
+            raise ApiError(404, "contradiction_not_found", "No such contradiction.")
+        if body.verdict == "disputed" and not body.note.strip():
+            raise ApiError(422, "note_required", "Disputing a decision needs a note that says why.")
+        log_of(m).add(
+            "contradiction",
+            contradiction_id,
+            CONFIRMATION,
+            body.verdict,
+            body.note.strip(),
+            m.who.actor,
+            basis=c.status,
+            actor_id=m.who.user.id,
+        )
+        return next(c for c in current(m.workspace_id).contradictions if c.id == contradiction_id)
+
+    @app.post(
+        f"{W}/audits/{{audit_id}}/actions/{{action_id}}/changes",
         tags=["actions"],
         response_model=s.Action,
-        responses={401: PROBLEM, 404: PROBLEM, 422: INVALID},
+        responses={**WS_ERRORS, 422: INVALID},
     )
-    def change_action(audit_id: str, action_id: str, body: s.ActionChangeRequest, who: CurrentPrincipal) -> s.Action:
-        check_audit(audit_id)
-        if not any(a.id == action_id for a in current().preparation.actions):
+    def change_action(audit_id: str, action_id: str, body: s.ActionChangeRequest, m: CurrentMember) -> s.Action:
+        o = check_audit(m, audit_id)
+        if not any(a.id == action_id for a in o.preparation.actions):
             raise ApiError(404, "action_not_found", "No such action.")
         if body.text is None and body.status is None:
             raise ApiError(422, "empty_change", "Change the text, the status, or both.")
+        log = log_of(m)
         if body.text is not None:
-            log.add("action", action_id, "text", body.text.strip(), body.note.strip(), who.actor)
+            log.add(
+                "action", action_id, "text", body.text.strip(), body.note.strip(), m.who.actor, actor_id=m.who.user.id
+            )
         if body.status is not None:
-            log.add("action", action_id, "status", body.status, body.note.strip(), who.actor)
-        return next(a for a in current().preparation.actions if a.id == action_id)
+            log.add("action", action_id, "status", body.status, body.note.strip(), m.who.actor, actor_id=m.who.user.id)
+        return next(a for a in current(m.workspace_id).preparation.actions if a.id == action_id)
+
+    @app.post(
+        f"{W}/documents/{{document_id}}/primary",
+        tags=["decisions"],
+        response_model=s.DuplicateGroup,
+        responses={**WS_ERRORS, 409: PROBLEM, 422: INVALID},
+    )
+    def choose_primary(document_id: str, body: s.PrimaryRequest, m: CurrentMember) -> s.DuplicateGroup:
+        if not scanning:
+            raise ApiError(
+                409, "scans_off", "This instance shows fixed sample answers; a primary takes effect at a scan."
+            )
+        o = current(m.workspace_id)
+        group = next((g for g in o.duplicate_groups if document_id in g.document_ids), None)
+        if group is None:
+            if any(d.id == document_id for d in o.documents):
+                raise ApiError(422, "not_in_group", "This document has no copies or versions to choose between.")
+            raise ApiError(404, "document_not_found", "No such document.")
+        log_of(m).add(
+            "document", document_id, PRIMARY, "primary", body.note.strip(), m.who.actor, actor_id=m.who.user.id
+        )
+        return next(g for g in current(m.workspace_id).duplicate_groups if g.id == group.id)
 
     @app.get(
-        "/v1/audits/{audit_id}/export.xlsx",
+        f"{W}/audits/{{audit_id}}/export.xlsx",
         tags=["export"],
-        responses={200: {"content": {XLSX: {}}}, 401: PROBLEM, 404: PROBLEM},
+        responses={200: {"content": {XLSX: {}}}, **WS_ERRORS},
         response_class=Response,
     )
-    def export(audit_id: str, _: CurrentPrincipal) -> Response:
-        check_audit(audit_id)
-        o = current()
+    def export(audit_id: str, m: CurrentMember) -> Response:
+        check_audit(m, audit_id)
+        o = view(m)
+        _log(m, "export.download", "audit", audit_id)
         prefix = "sample-" if o.data_origin == "sample" else ""
         return Response(
             build_xlsx(o),
@@ -259,40 +604,46 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             headers={"Content-Disposition": f'attachment; filename="{prefix}audit-preparation.xlsx"'},
         )
 
+    # --- scans ------------------------------------------------------------------------------------
+
     @app.post(
-        "/v1/scans",
+        f"{W}/scans",
         tags=["scans"],
         status_code=202,
         response_model=s.ScanStarted,
-        responses={401: PROBLEM, 409: PROBLEM},
+        responses={**WS_ERRORS, 409: PROBLEM},
     )
-    def post_scan(who: CurrentPrincipal) -> s.ScanStarted:
-        if not scanning or db is None:
+    def post_scan(m: CurrentMember) -> s.ScanStarted:
+        if not scanning:
             raise ApiError(409, "scans_off", "This instance shows fixed sample answers; it does not scan.")
-        audit = seed(db, settings, sources)
+        with database().tx(m.workspace_id) as tx:
+            audit = get_audit(tx)
+        srcs = sources if m.workspace_id == DEMO_WORKSPACE else new_workspace_sources
         try:
-            scan_id = start_scan(db, settings, audit, sources, who.actor, provider_label)
+            scan_id = start_scan(
+                database(), m.workspace_id, settings, audit, srcs, m.who.actor, provider_label, m.who.user.id
+            )
         except ActiveScan as exc:
             raise ApiError(409, "scan_active", f"Scan {exc.scan_id} is still running.") from None
         return s.ScanStarted(id=str(scan_id), state="queued")
 
-    @app.get("/v1/scans/latest", tags=["scans"], response_model=s.ScanStatus, responses={401: PROBLEM, 404: PROBLEM})
-    def get_latest_scan(_: CurrentPrincipal) -> s.ScanStatus:
-        row = latest_scan(db, finished_only=False) if scanning and db is not None else None
+    @app.get(f"{W}/scans/latest", tags=["scans"], response_model=s.ScanStatus, responses=WS_ERRORS)
+    def get_latest_scan(m: CurrentMember) -> s.ScanStatus:
+        row = latest_scan(database(), m.workspace_id, finished_only=False) if scanning else None
         if row is None:
             raise ApiError(404, "scan_not_found", "No scan has run yet.")
-        return _scan_status(row["id"])
+        return _scan_status(m.workspace_id, row["id"])
 
-    @app.get("/v1/scans/{scan_id}", tags=["scans"], response_model=s.ScanStatus, responses={401: PROBLEM, 404: PROBLEM})
-    def get_scan(scan_id: str, _: CurrentPrincipal) -> s.ScanStatus:
+    @app.get(f"{W}/scans/{{scan_id}}", tags=["scans"], response_model=s.ScanStatus, responses=WS_ERRORS)
+    def get_scan(scan_id: str, m: CurrentMember) -> s.ScanStatus:
         try:
             sid = uuid.UUID(scan_id)
         except ValueError:
             raise ApiError(404, "scan_not_found", "No such scan.") from None
-        return _scan_status(sid)
+        return _scan_status(m.workspace_id, sid)
 
-    def _scan_status(sid: uuid.UUID) -> s.ScanStatus:
-        got = scan_status(db, sid) if scanning and db is not None else None
+    def _scan_status(ws: uuid.UUID, sid: uuid.UUID) -> s.ScanStatus:
+        got = scan_status(database(), ws, sid) if scanning else None
         if got is None:
             raise ApiError(404, "scan_not_found", "No such scan.")
         scan, usage = got["scan"], got["usage"]

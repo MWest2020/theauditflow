@@ -17,7 +17,10 @@ under EUPL-1.2; every dependency is under a licence that allows that.
 | defusedxml | DOCX and WebDAV XML without DTDs or entity expansion | PSF-2.0 |
 | pyyaml | Norm packs, sample and expected files | MIT |
 | httpx | Source connectors | BSD-3-Clause |
-| cryptography | Drive service-account signing | Apache-2.0 or BSD-3-Clause |
+| cryptography | Drive service-account signing; ID-token signature checks | Apache-2.0 or BSD-3-Clause |
+| PyJWT | Verifying OIDC ID tokens against the issuer's keys | MIT |
+
+Development only: pytest, ruff, mypy, and hypothesis (property tests of the quote normalisation; MPL-2.0, not shipped in the image).
 
 DOCX is parsed directly from its XML (no python-docx). There is no OCR: a PDF without a text layer
 is recorded as `unreadable: no_text_layer` and gets a "read by hand" action. A licence-clean OCR

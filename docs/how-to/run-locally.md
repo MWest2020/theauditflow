@@ -5,16 +5,34 @@ last_reviewed: 2026-12-22
 
 # Run it locally
 
-Needs Python 3.12 with [uv](https://docs.astral.sh/uv/) and Node.js 20.
+Needs Python 3.12 with [uv](https://docs.astral.sh/uv/), Node.js 20 and PostgreSQL 16 or later:
+users, workspaces, decisions and the audit log live in the database, also in sample mode. A
+private server in your home directory needs no root (adjust the binary path to your installation):
+
+```
+PG=/usr/lib/postgresql/16/bin; D=~/.local/share/lantri-pg
+$PG/initdb -D $D/data -U lantri --auth=trust && \
+  $PG/pg_ctl -D $D/data -l $D/log -o "-p 5442 -k $D -c listen_addresses=127.0.0.1" start
+psql postgresql://lantri@127.0.0.1:5442/postgres -c 'create database lantri'
+```
+
+The role `initdb` makes is a superuser, and a superuser is not bound by row-level security. That is
+fine for a local look; to see isolation work locally, create a role without superuser and
+`BYPASSRLS`, make it the database owner and use it in `DATABASE_URL` (the tests do exactly this).
 
 ```
 cd web && npm ci && npm run build && cd ..
+export DATABASE_URL=postgresql://lantri@127.0.0.1:5442/lantri
+uv run theauditflow migrate
 DEMO_PASSWORD='choose-a-local-password' SESSION_SECRET="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" \
   COOKIE_SECURE=false uv run theauditflow api --host 127.0.0.1 --port 8000
 ```
 
-Open `http://127.0.0.1:8000` and sign in with the password. The screen shows the sample: made-up
-documents of the fictional Noordwal Demo B.V. and fixed example answers, with a banner that says so.
+Open `http://127.0.0.1:8000` and sign in with the password: you are `demo`, owner of the demo
+workspace. The screen shows the sample: made-up documents of the fictional Noordwal Demo B.V. and
+fixed example answers, with a banner that says so. Create a second workspace from the header to see
+the switcher; members and roles of other people need OIDC (`AUTH_MODE=oidc`, see
+[configuration](../reference/configuration.md)).
 
 - `bash verify.sh` runs every check (CI runs the same script).
 - `uv run theauditflow openapi` rewrites `openapi/openapi.json`; then `npm run gen` in `web/`
@@ -23,17 +41,7 @@ documents of the fictional Noordwal Demo B.V. and fixed example answers, with a 
   `eval/demo/documents/text/`. Every quote in the sample must be found literally in its document,
   or the API refuses to start.
 
-## Scan mode, with PostgreSQL
-
-The scan pipeline needs PostgreSQL 16 or later. A private server in your home directory needs no
-root (adjust the binary path to your installation):
-
-```
-PG=/usr/lib/postgresql/16/bin; D=~/.local/share/lantri-pg
-$PG/initdb -D $D/data -U lantri --auth=trust && \
-  $PG/pg_ctl -D $D/data -l $D/log -o "-p 5442 -k $D -c listen_addresses=127.0.0.1" start
-psql postgresql://lantri@127.0.0.1:5442/postgres -c 'create database lantri'
-```
+## Scan mode
 
 Then, with the bundled synthetic set as two folder sources (Nextcloud first, as in the spec):
 

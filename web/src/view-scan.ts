@@ -69,7 +69,8 @@ function documents(scan: ScanStatus, open: boolean): HTMLElement {
 
 export function scanPanel(ctx: Ctx): HTMLElement | null {
   const caps = ctx.o.capabilities;
-  if (!caps.start_scan) return null;
+  // Every role sees the scan state on a scanning instance; only roles that may scan get the button.
+  if (!caps.scan_provider) return null;
   const scan = ctx.scan;
   const running = scanRunning(scan);
   const button = h("button", { type: "button", class: "button primary", disabled: running ? "" : undefined, "data-focus": "scan:start" }, running ? t.scan.running : t.scan.start);
@@ -99,7 +100,7 @@ export function scanPanel(ctx: Ctx): HTMLElement | null {
   return h(
     "section",
     { class: "dash-scan card", id: "scan-panel", "aria-live": "polite", "aria-busy": running ? "true" : "false" },
-    h("div", { class: "card-head" }, h("h2", {}, t.scan.title), button),
+    h("div", { class: "card-head" }, h("h2", {}, t.scan.title), caps.start_scan ? button : null),
     h("p", { class: "muted" }, provider),
     ...body,
   );

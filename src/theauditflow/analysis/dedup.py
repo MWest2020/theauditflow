@@ -137,3 +137,19 @@ def find_groups(docs: Sequence[DocText], threshold: float, names: dict[str, str]
     for n, g in enumerate(groups, start=1):
         g.id = f"G{n}"
     return groups
+
+
+def apply_primary_choices(
+    groups: Sequence[Group], choices: Sequence[str], docs: Sequence[DocText], names: dict[str, str]
+) -> None:
+    """The auditor's choice of primary (document-dedup spec): per group, the newest chosen document that
+    is still a member becomes primary; a version group's differences are listed against it again."""
+    by_id = {d.id: d for d in docs}
+    for g in groups:
+        chosen = next((c for c in reversed(choices) if c in g.members), None)
+        if chosen is None or chosen == g.primary:
+            continue
+        g.primary = chosen
+        g.members = [chosen] + [m for m in g.members if m != chosen]
+        if g.kind == "version":
+            g.differences = [line for m in g.members[1:] for line in differences(by_id[chosen], by_id[m], names)]

@@ -1,4 +1,11 @@
-"""Authentication: one dependency returning (workspace_id, actor). Endpoints never know how."""
+"""Authentication: who is calling. Workspace membership and roles are in `api.permissions`.
+
+- `AUTH_MODE=oidc`: the login proxy (oauth2-proxy) does the authorization code flow with PKCE and
+  passes the ID token as `Authorization: Bearer <jwt>`. The API verifies signature, issuer, audience
+  and expiry against the issuer's keys and takes the user from `iss` + `sub`; e-mail and name are
+  display only. No header other than the verified token names the user.
+- `AUTH_MODE=password`: local development; one shared password, a signed session cookie, user "demo".
+"""
 
 from __future__ import annotations
 
@@ -8,22 +15,53 @@ import hmac
 import threading
 import time
 from dataclasses import dataclass
-from typing import Annotated
+from typing import Annotated, Any
 
+import jwt
 from fastapi import Depends, Request
 
 from theauditflow.api.errors import ApiError
-from theauditflow.config import AuthMode, Settings, get_settings
-from theauditflow.store import DEMO_WORKSPACE
+from theauditflow.config import AuthMode, Settings
+from theauditflow.db import Database
+from theauditflow.identity import User, user_from_claims
 
 SESSION_COOKIE = "session"
-DEMO_WORKSPACE_ID = str(DEMO_WORKSPACE)
+LOCAL_ISSUER = "local"
+DEMO_USER = "demo"
 
 
 @dataclass(frozen=True)
 class Principal:
-    workspace_id: str
-    actor: str
+    user: User
+    # The identity provider's session id (`sid`), so the first request of a session can be logged once.
+    session: str | None = None
+
+    @property
+    def actor(self) -> str:
+        return self.user.email
+
+
+class OidcVerifier:
+    """Verifies ID tokens; keys come from the JWKS URL and are cached (refetched for an unknown `kid`)."""
+
+    def __init__(self, issuer: str, client_id: str, jwks_url: str) -> None:
+        self.issuer, self.client_id = issuer, client_id
+        self.jwks = jwt.PyJWKClient(
+            jwks_url, cache_keys=True, lifespan=600, timeout=5, headers={"User-Agent": "audit-prep-api"}
+        )
+
+    def verify(self, token: str) -> dict[str, Any]:
+        key = self.jwks.get_signing_key_from_jwt(token)
+        claims: dict[str, Any] = jwt.decode(
+            token,
+            key.key,
+            algorithms=["RS256", "ES256", "PS256"],
+            audience=self.client_id,
+            issuer=self.issuer,
+            leeway=30,
+            options={"require": ["exp", "iat", "iss", "aud", "sub"]},
+        )
+        return claims
 
 
 def _sign(secret: bytes, payload: str) -> str:
@@ -87,25 +125,44 @@ def check_password(settings: Settings, password: str) -> bool:
     return hmac.compare_digest(password.encode(), settings.demo_password.get_secret_value().encode())
 
 
-def principal(request: Request, settings: Annotated[Settings, Depends(get_settings)]) -> Principal:
-    header = request.headers.get("authorization", "")
-    if settings.api_token is not None and header.lower().startswith("bearer "):
-        if hmac.compare_digest(header[7:].strip().encode(), settings.api_token.get_secret_value().encode()):
-            return Principal(DEMO_WORKSPACE_ID, "operator-token")
-        raise ApiError(401, "unauthenticated", "Sign in first.")
-    if settings.auth_mode is AuthMode.FORWARDED_USER:
-        user = request.headers.get(settings.forwarded_user_header, "").strip().lower()
+def _unauthenticated() -> ApiError:
+    return ApiError(401, "unauthenticated", "Sign in first.")
+
+
+def principal(request: Request) -> Principal:
+    settings: Settings = request.app.state.settings
+    db: Database = request.app.state.db
+    if settings.auth_mode is AuthMode.OIDC:
+        header = request.headers.get("authorization", "")
+        if not header.lower().startswith("bearer "):
+            raise _unauthenticated()
+        verifier: OidcVerifier = request.app.state.verifier
+        try:
+            claims = verifier.verify(header[7:].strip())
+        except (jwt.PyJWTError, OSError):
+            raise _unauthenticated() from None
+        email = str(claims.get("email") or "").strip().lower()
         allowed = settings.allowed_user_set()
-        if user and (not allowed or user in allowed):
-            return Principal(DEMO_WORKSPACE_ID, user)
-        if user:
-            raise ApiError(401, "not_allowed", "This account has no access to this instance.", detail=user)
-        raise ApiError(401, "unauthenticated", "Sign in first.")
+        if not email or (allowed and email not in allowed):
+            raise ApiError(401, "not_allowed", "This account has no access to this instance.", detail=email or None)
+        name = str(claims.get("name") or claims.get("preferred_username") or email)
+        user = user_from_claims(
+            db, str(claims["iss"]), str(claims["sub"]), email, name, bool(claims.get("email_verified"))
+        )
+        if user is None:
+            raise ApiError(
+                401, "identity_conflict", "This e-mail address belongs to another sign-in.", detail=email or None
+            )
+        sid = claims.get("sid")
+        return Principal(user, str(sid) if sid else None)
     cookie = request.cookies.get(SESSION_COOKIE)
     actor = read_session(settings, cookie) if cookie else None
     if actor is None:
-        raise ApiError(401, "unauthenticated", "Sign in first.")
-    return Principal(DEMO_WORKSPACE_ID, actor)
+        raise _unauthenticated()
+    user = user_from_claims(db, LOCAL_ISSUER, actor, actor, actor, True)
+    if user is None:
+        raise _unauthenticated()
+    return Principal(user, cookie[-16:] if cookie else None)
 
 
 CurrentPrincipal = Annotated[Principal, Depends(principal)]
