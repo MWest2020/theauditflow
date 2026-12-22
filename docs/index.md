@@ -15,6 +15,7 @@ pipeline comes next.
 - [Model provider port](reference/llm-provider.md) and the `claude -p` worker
 - [Norm packs](reference/norm-packs.md): the two standards in our own words, and why there is no standard text
 - [Dashboard design](explanation/dashboard-design.md): information architecture, roles, visual system
+- [What we miss for a full SaaS](reference/saas-gap-2026-12.md): ranked gaps with effort, December 2026
 - [Requirements](reference/requirements.md): the owner's functional and non-functional requirements.
 - [Coverage](reference/coverage.md): where each requirement lands, and what was changed.
 - [Architecture](explanation/architecture.md)
