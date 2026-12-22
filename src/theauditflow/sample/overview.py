@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 from collections import Counter
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +30,7 @@ SAMPLE_NOTICE = (
     "No real documents, no AI call. Do not enter customer documents."
 )
 
+REVIEW_DAYS = 365
 READY_STATES = frozenset({State.CONFORM, State.NOT_APPLICABLE})
 GAP_STATES = (State.MAJOR, State.MINOR, State.UNCLEAR_INTERVIEW)
 
@@ -93,6 +95,7 @@ def build_overview(
         )
 
     source_labels = {src["id"]: src["label"] for src in raw["sources"]}
+    scan_day = date.fromisoformat(raw["scan"]["started_at"][:10])
     roots = {src["id"]: src.get("root", "") for src in raw["sources"]}
     documents = [
         s.Document(
@@ -105,6 +108,8 @@ def build_overview(
             author=d["author"],
             status=d.get("status", "read"),
             skip_reason=d.get("skip_reason"),
+            review_due=d.get("status", "read") == "read"
+            and (scan_day - date.fromisoformat(d["modified"])).days > REVIEW_DAYS,
             text_sha256=hashlib.sha256(texts[d["id"]].encode("utf-8")).hexdigest() if d["id"] in texts else None,
             duplicate_group=group_of.get(d["id"]),
             primary=d["id"] in primary_ids or d["id"] not in group_of,
@@ -554,6 +559,7 @@ def _dashboard(
     open_contra = [c for c in contradictions if c.status != "dismissed"]
     affected = {k for c in open_contra for k in c.requirement_keys}
     in_groups = [d for d in documents if d.duplicate_group is not None and not d.primary]
+    due = [d for d in documents if d.review_due and d.primary]
     unreadable = sum(1 for d in documents if d.status == "unreadable")
     skipped = sum(1 for d in documents if d.status == "skipped")
     n_questions = sum(g.count for g in questions_by_role)
@@ -567,11 +573,14 @@ def _dashboard(
     tiles: list[s.Tile] = [
         s.Tile(
             id="readiness",
-            label="Readiness",
-            value=score,
-            of=100,
-            parts=[s.TilePart(key=p.key, label=p.label, value=p.count) for p in parts if p.count],
-            tone="neutral",
+            label="Requirements ready",
+            value=ready,
+            of=total,
+            parts=[
+                s.TilePart(key="major", label="major gaps open", value=major),
+                s.TilePart(key="confirmed", label="confirmed by the auditor", value=confirmed),
+            ],
+            tone="major" if major else "neutral",
             target=_target("report"),
         ),
         *(
@@ -628,11 +637,11 @@ def _dashboard(
         ),
         s.Tile(
             id="interviews",
-            label="Interview questions",
-            value=n_questions,
+            label="Interviews to hold",
+            value=len(questions_by_role),
             of=None,
             parts=[
-                s.TilePart(key="roles", label="roles", value=len(questions_by_role)),
+                s.TilePart(key="questions", label="questions", value=n_questions),
                 s.TilePart(
                     key="requirements",
                     label="requirements",
@@ -644,7 +653,7 @@ def _dashboard(
         ),
         s.Tile(
             id="awaiting",
-            label="Awaiting your decision",
+            label="Awaiting a decision",
             value=len(awaiting),
             of=None,
             parts=[
@@ -656,7 +665,16 @@ def _dashboard(
                 ),
             ],
             tone="neutral",
-            target=_target("interviews.decisions"),
+            target=_target("triage.requirements", decided="false"),
+        ),
+        s.Tile(
+            id="actions",
+            label="Open actions",
+            value=sum(x.count for x in open_actions),
+            of=None,
+            parts=[s.TilePart(key=x.priority, label=f"{x.priority} priority", value=x.count) for x in open_actions],
+            tone="neutral",
+            target=_target("interviews.actions"),
         ),
         s.Tile(
             id="documents",
@@ -667,6 +685,7 @@ def _dashboard(
                 s.TilePart(key="unreadable", label="unreadable", value=unreadable),
                 s.TilePart(key="skipped", label="skipped", value=skipped),
                 s.TilePart(key="duplicates", label="copies or older versions", value=len(in_groups)),
+                s.TilePart(key="review_due", label="not changed in over a year", value=len(due)),
             ],
             tone="minor" if unreadable else "neutral",
             target=_target("landscape.documents"),
@@ -725,6 +744,7 @@ def _dashboard(
             unreadable=unreadable,
             skipped=skipped,
             duplicates=len(in_groups),
+            review_due=len(due),
         ),
         awaiting_decision=len(awaiting),
         open_actions=open_actions,

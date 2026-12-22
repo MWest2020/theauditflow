@@ -346,6 +346,8 @@ export interface components {
             primary: boolean;
             /** Quotes */
             quotes: components["schemas"]["DocumentQuote"][];
+            /** Review Due */
+            review_due: boolean;
             /** Skip Reason */
             skip_reason: string | null;
             /** Source Id */
@@ -368,6 +370,8 @@ export interface components {
             duplicates: number;
             /** Read */
             read: number;
+            /** Review Due */
+            review_due: number;
             /** Seen */
             seen: number;
             /** Skipped */

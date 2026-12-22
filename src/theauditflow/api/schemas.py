@@ -64,6 +64,8 @@ class Document(BaseModel):
     author: str
     status: Literal["read", "skipped", "unreadable"]
     skip_reason: str | None
+    # Not changed in the year before the scan: the periodic review it claims may not have happened.
+    review_due: bool
     # SHA-256 of the extracted text: lets anyone check that a quote came from this exact version.
     text_sha256: str | None
     duplicate_group: str | None
@@ -283,6 +285,7 @@ class DocumentCounts(BaseModel):
     unreadable: int
     skipped: int
     duplicates: int  # copies and older versions that are not the primary of their group
+    review_due: int  # read primary documents not changed in the year before the scan
 
 
 Tone = Literal["major", "minor", "ask", "covered", "neutral"]

@@ -541,6 +541,10 @@
             "title": "Quotes",
             "type": "array"
           },
+          "review_due": {
+            "title": "Review Due",
+            "type": "boolean"
+          },
           "skip_reason": {
             "anyOf": [
               {
@@ -598,6 +602,7 @@
           "author",
           "status",
           "skip_reason",
+          "review_due",
           "text_sha256",
           "duplicate_group",
           "primary",
@@ -618,6 +623,10 @@
           },
           "read": {
             "title": "Read",
+            "type": "integer"
+          },
+          "review_due": {
+            "title": "Review Due",
             "type": "integer"
           },
           "seen": {
@@ -643,7 +652,8 @@
           "read",
           "unreadable",
           "skipped",
-          "duplicates"
+          "duplicates",
+          "review_due"
         ],
         "title": "DocumentCounts",
         "type": "object"

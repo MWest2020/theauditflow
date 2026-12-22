@@ -194,3 +194,10 @@ def test_documents_know_where_they_are_used(signed_in: TestClient) -> None:
     assert set(docs["D5"]["contradiction_ids"]) == {"C4", "C5"}
     assert docs["N2"]["path"] == "/Noordwal demo/Back-upprocedure.pdf"
     assert "complaint_handling" in docs["N10"]["topic_keys"]
+
+
+def test_documents_due_for_review(signed_in: TestClient) -> None:
+    o = overview(signed_in)
+    due = {d["id"] for d in o["documents"] if d["review_due"]}
+    assert due == {"N1", "N3", "N4", "N10", "N11"}  # N4 is an older version, not counted
+    assert o["dashboard"]["documents"]["review_due"] == 4
