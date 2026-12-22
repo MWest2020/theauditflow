@@ -218,3 +218,10 @@ def test_blockers_put_major_gaps_first(signed_in: TestClient) -> None:
     keys = [b["key"] for b in blockers]
     assert keys[:2] == ["iso27001-2022:9.2", "iso9001-2015:9.2"]
     assert keys[2:4] == ["iso27001-2022:A.5.18", "iso9001-2015:8.4.1"]
+
+
+def test_topics_know_their_requirements(signed_in: TestClient) -> None:
+    topics = {t["key"]: t for t in overview(signed_in)["landscape"]["topics"]}
+    assert set(topics["internal_audit"]["open_gap_keys"]) == {"iso27001-2022:9.2", "iso9001-2015:9.2"}
+    assert "iso27001-2022:A.5.18" in topics["access_review"]["open_gap_keys"]
+    assert topics["security_awareness"]["open_gap_keys"] == []

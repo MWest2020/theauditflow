@@ -1963,6 +1963,20 @@
             "title": "Open Contradictions",
             "type": "integer"
           },
+          "open_gap_keys": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Open Gap Keys",
+            "type": "array"
+          },
+          "requirement_keys": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Requirement Keys",
+            "type": "array"
+          },
           "statements": {
             "items": {
               "$ref": "#/components/schemas/Statement"
@@ -1976,7 +1990,9 @@
           "label",
           "document_ids",
           "statements",
-          "open_contradictions"
+          "open_contradictions",
+          "requirement_keys",
+          "open_gap_keys"
         ],
         "title": "Topic",
         "type": "object"

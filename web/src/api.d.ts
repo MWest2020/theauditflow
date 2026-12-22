@@ -851,6 +851,10 @@ export interface components {
             label: string;
             /** Open Contradictions */
             open_contradictions: number;
+            /** Open Gap Keys */
+            open_gap_keys: string[];
+            /** Requirement Keys */
+            requirement_keys: string[];
             /** Statements */
             statements: components["schemas"]["Statement"][];
         };

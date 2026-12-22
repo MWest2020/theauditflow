@@ -182,6 +182,8 @@ def build_overview(
                 document_ids=doc_ids,
                 statements=statements,
                 open_contradictions=sum(1 for c in open_contradictions if c.topic_key == t["topic"]),
+                requirement_keys=[],
+                open_gap_keys=[],
             )
         )
     spoken = {t.key for t in topics}
@@ -388,6 +390,7 @@ def build_overview(
     awaiting = [r.key for r in requirements if not r.decided] + undecided_contradictions
 
     documents = _document_uses(documents, requirements, contradictions, topics)
+    topics = _topic_links(topics, requirements, open_contradictions)
     standards = [
         _standard(packs[std["pack"]], [r for r in requirements if r.pack_id == std["pack"]]) for std in standards_raw
     ]
@@ -483,6 +486,21 @@ def _document_uses(
         )
         for d in documents
     ]
+
+
+def _topic_links(
+    topics: list[s.Topic], requirements: list[s.Requirement], open_contradictions: list[s.Contradiction]
+) -> list[s.Topic]:
+    passages_of = {r.key: {(q.document_id, q.anchor) for q in r.quotes} for r in requirements}
+    out = []
+    for tp in topics:
+        passages = {(q.document_id, q.anchor) for st in tp.statements for q in st.quotes}
+        keys = {k for k, p in passages_of.items() if p & passages}
+        keys |= {k for c in open_contradictions if c.topic_key == tp.key for k in c.requirement_keys}
+        ordered = [r.key for r in requirements if r.key in keys]
+        gaps = [r.key for r in requirements if r.key in keys and r.effective_state in GAP_STATES]
+        out.append(tp.model_copy(update={"requirement_keys": ordered, "open_gap_keys": gaps}))
+    return out
 
 
 def _pct(part: int, whole: int) -> int:

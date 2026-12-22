@@ -97,6 +97,9 @@ class Topic(BaseModel):
     document_ids: list[str]
     statements: list[Statement]
     open_contradictions: int
+    # Requirements whose evidence quotes the same passages, or that a contradiction on this topic touches.
+    requirement_keys: list[str]
+    open_gap_keys: list[str]  # those of them in a gap state (major, minor, unclear)
 
 
 class SilentTopic(BaseModel):
