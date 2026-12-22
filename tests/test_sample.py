@@ -201,3 +201,10 @@ def test_documents_due_for_review(signed_in: TestClient) -> None:
     due = {d["id"] for d in o["documents"] if d["review_due"]}
     assert due == {"N1", "N3", "N4", "N10", "N11"}  # N4 is an older version, not counted
     assert o["dashboard"]["documents"]["review_due"] == 4
+
+
+def test_blockers_put_major_gaps_first(signed_in: TestClient) -> None:
+    blockers = overview(signed_in)["dashboard"]["blockers"]
+    keys = [b["key"] for b in blockers]
+    assert keys[:2] == ["iso27001-2022:9.2", "iso9001-2015:9.2"]
+    assert keys[2:4] == ["iso27001-2022:A.5.18", "iso9001-2015:8.4.1"]

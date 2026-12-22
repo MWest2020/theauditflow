@@ -355,7 +355,16 @@ def build_overview(
                 None,
             )
         )
-    actions.sort(key=lambda a: (a.status != "open", PRIORITY_ORDER[a.priority], a.source_type != "contradiction", a.id))
+    # Open first, then priority; within a priority the more severe finding first: a major gap before a
+    # minor one, a gap before a contradiction, a contradiction before an interview or a document.
+    state_of = {r.key: r.effective_state for r in requirements}
+
+    def severity(a: s.Action) -> int:
+        if a.source_type == "requirement":
+            return {State.MAJOR: 0, State.MINOR: 1}.get(state_of[a.source_key], 3)
+        return 2 if a.source_type == "contradiction" else 4
+
+    actions.sort(key=lambda a: (a.status != "open", PRIORITY_ORDER[a.priority], severity(a), a.id))
 
     open_counts = Counter(a.priority for a in actions if a.status == "open")
     open_actions = [
