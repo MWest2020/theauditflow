@@ -240,7 +240,8 @@ class DbCaller:
 
     def _key(self, p: Prompt, content: str) -> str:
         model = self.settings.model_for(str(p.role)) or ""
-        body = json.dumps([self.provider.name, model, p.version, p.system, p.schema, content], ensure_ascii=False)
+        salt = self.settings.llm_cache_salt
+        body = json.dumps([self.provider.name, model, salt, p.version, p.system, p.schema, content], ensure_ascii=False)
         return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
     def __call__(self, p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]:
@@ -524,6 +525,7 @@ def run_analyse(
     # 7. triage
     exhausted = threading.Event()
     done_n = [0]
+    count_lock = threading.Lock()
 
     def triage(item: pl.ScopeItem) -> pl.Proposal:
         if exhausted.is_set():
@@ -539,12 +541,14 @@ def run_analyse(
             return pl.Proposal(
                 item.key, State.NOT_ASSESSED, "budget_exhausted", Basis.ABSENCE, pl.BUDGET_TEXT, (), 0, 0
             )
-        done_n[0] += 1
-        step("triage", done_n[0], len(scope))
+        with count_lock:
+            done_n[0] += 1
+            step("triage", done_n[0], len(scope))
         return prop
 
     step("triage", 0, len(scope))
     proposals = pl.run_parallel(scope, triage, workers)
+    step("triage", len(scope), len(scope))
     with db.tx(WS) as tx:
         tx.many(
             "insert into proposal (workspace_id, scan_id, requirement_key, state, reason_code, basis, rationale, "

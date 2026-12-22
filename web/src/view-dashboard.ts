@@ -4,6 +4,7 @@ import { fmtDateTime, prio, section, stateBadge, type Ctx, type Standard } from 
 import { h, icon, s, vh, type Child } from "./dom";
 import { href, targetHref } from "./router";
 import { t } from "./strings";
+import { scanPanel } from "./view-scan";
 
 type Tile = components["schemas"]["Tile"];
 
@@ -188,7 +189,7 @@ export function dashboardView(ctx: Ctx): HTMLElement {
     { class: "page-head" },
     h("p", { class: "eyebrow" }, o.workspace_name),
     h("h1", { tabindex: "-1" }, `${t.dash.title}: ${o.standards.map((x) => x.standard).join(" · ")}`),
-    h("p", { class: "muted" }, t.dash.scanned(fmtDateTime(o.scan.finished_at ?? o.scan.started_at)), " · ", t.dash.promise),
+    h("p", { class: "muted" }, o.scan.state === "none" ? t.dash.notScanned : t.dash.scanned(fmtDateTime(o.scan.finished_at ?? o.scan.started_at)), " · ", t.dash.promise),
   );
   const openWork = h(
     "section",
@@ -207,5 +208,5 @@ export function dashboardView(ctx: Ctx): HTMLElement {
   );
   const src = sources(ctx);
   const order: Child[] = view === "director" ? [cover, block, src, openWork] : [openWork, block, src, cover];
-  return h("div", { class: "view view-dashboard" }, head, standing(ctx, byId.get("readiness")), ...order);
+  return h("div", { class: "view view-dashboard" }, head, scanPanel(ctx), standing(ctx, byId.get("readiness")), ...order);
 }

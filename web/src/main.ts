@@ -6,6 +6,7 @@ import { href, refresh, rememberView, route, type ViewPref } from "./router";
 import { t } from "./strings";
 import { interviewsView, landscapeView, triageView } from "./view-analysis";
 import { dashboardView } from "./view-dashboard";
+import { scanPanel, scanRunning, type ScanStatus } from "./view-scan";
 import { contradictionView, documentView, notFound, requirementView, topicView } from "./view-records";
 import { reportView, sheetView } from "./view-report";
 
@@ -13,6 +14,8 @@ const el = (id: string) => document.getElementById(id) as HTMLElement;
 const main = () => el("main");
 
 let overview: Overview | null = null;
+let scan: ScanStatus | null = null;
+let polling: number | null = null;
 let index: Index | null = null;
 let flash: Flash | null = null;
 let editing: string | null = null;
@@ -117,7 +120,7 @@ function redirect(): void {
 function render(): void {
   if (!overview || !index) return;
   redirect();
-  const ctx: Ctx = { o: overview, ix: index, r: route(), flash, editing, write };
+  const ctx: Ctx = { o: overview, ix: index, r: route(), flash, editing, write, scan };
   frame(overview);
   const view = viewFor(ctx) ?? notFound();
   main().replaceChildren(view);
@@ -226,7 +229,55 @@ function fail(text: string): void {
 
 const activeFocus = (): string | undefined => (document.activeElement as HTMLElement | null)?.dataset?.focus;
 
+// ---------- scans: start, then poll until the scan ends; only the panel re-renders while it runs ----------
+
+function redrawScan(): void {
+  const old = document.getElementById("scan-panel");
+  if (!old || !overview || !index) return;
+  const fresh = scanPanel({ o: overview, ix: index, r: route(), flash, editing, write, scan });
+  if (fresh) {
+    const wasOpen = old.querySelector("details")?.hasAttribute("open");
+    if (wasOpen) fresh.querySelector("details")?.setAttribute("open", "");
+    old.replaceWith(fresh);
+  }
+}
+
+function poll(id: string): void {
+  if (polling !== null) window.clearTimeout(polling);
+  polling = window.setTimeout(async () => {
+    polling = null;
+    const { data } = await api.GET("/v1/scans/{scan_id}", { params: { path: { scan_id: id } } });
+    if (data) scan = data;
+    if (scanRunning(scan)) {
+      redrawScan();
+      poll(id);
+    } else {
+      await reload({ text: t.scan.finishedFlash((t.scan.state[scan?.state ?? ""] ?? "").toLowerCase()) }, "scan:start");
+    }
+  }, 2000);
+}
+
+async function loadScan(): Promise<void> {
+  if (!overview?.capabilities.start_scan) return;
+  const { data } = await api.GET("/v1/scans/latest");
+  scan = data ?? null;
+  if (scan && scanRunning(scan)) poll(scan.id);
+}
+
 const write: Writes = {
+  async startScan() {
+    const { data, response, error } = await api.POST("/v1/scans");
+    if (!response.ok || !data) {
+      if (response.status === 409) await loadScan();
+      return fail(problem(error, t.scan.startFailed));
+    }
+    const got = await api.GET("/v1/scans/{scan_id}", { params: { path: { scan_id: data.id } } });
+    scan = got.data ?? null;
+    flash = { text: t.scan.startedFlash };
+    redrawScan();
+    announce(t.scan.startedFlash);
+    poll(data.id);
+  },
   async decideRequirement(key, state, note, label) {
     if (!overview) return;
     const focus = activeFocus();
@@ -329,6 +380,7 @@ async function start(): Promise<void> {
     h("span", { class: "banner-short" }, data.data_origin === "sample" ? t.bannerShort : `${t.syntheticLead}${data.data_notice}`),
   );
   topActions(data, true);
+  await loadScan();
   refresh();
   render();
 }

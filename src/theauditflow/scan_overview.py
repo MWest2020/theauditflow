@@ -21,6 +21,7 @@ SCAN_NOTICE = (
     "Made-up documents of a fictional company, read by the scan pipeline. "
     "Source files are not stored; extracted text, quotes and metadata are. Do not enter customer documents."
 )
+FAKE_NOTICE = " No AI model here: the model's part replays the hand-written answers."
 NOT_SCANNED = "No scan has run yet. Start a scan to assess this requirement."
 
 
@@ -263,6 +264,8 @@ def scan_overview(
     provider_label: str,
 ) -> s.Overview:
     raw, texts = load_result(db, provider_label)
+    provider = raw["scan"]["provider"] if raw["scan"]["id"] else provider_label
+    notice = SCAN_NOTICE + (FAKE_NOTICE if provider == "fake" else "")
     return build_overview_from(
-        raw, texts, packs, display_name, export_url, log, capabilities, origin="scan", notice=SCAN_NOTICE
+        raw, texts, packs, display_name, export_url, log, capabilities, origin="scan", notice=notice
     )

@@ -1,4 +1,5 @@
 // Shared building blocks. No business logic: lookups by id, exact-value filters, and rendering.
+import type { ScanStatus } from "./view-scan";
 import type { components } from "./api";
 import { h, icon, prioGlyph, vh, type Child } from "./dom";
 import { href, refresh, withParam, type Route } from "./router";
@@ -51,13 +52,14 @@ export function buildIndex(o: Overview): Index {
 
 export type Flash = { text: string; error?: boolean };
 export type Writes = {
+  startScan(): void;
   decideRequirement(key: string, state: S["RequirementDecisionRequest"]["state"], note: string, label: string): void;
   decideContradiction(id: string, status: S["ContradictionDecisionRequest"]["status"], note: string, label: string): void;
   changeAction(id: string, change: { text?: string; status?: "open" | "done" | "dropped" }): void;
   editAction(id: string | null): void;
   fail(text: string): void;
 };
-export type Ctx = { o: Overview; ix: Index; r: Route; flash: Flash | null; editing: string | null; write: Writes };
+export type Ctx = { o: Overview; ix: Index; r: Route; flash: Flash | null; editing: string | null; write: Writes; scan: ScanStatus | null };
 
 // ---------- formatting (display only) ----------
 
