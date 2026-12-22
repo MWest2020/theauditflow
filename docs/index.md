@@ -11,6 +11,7 @@ ISO/IEC 27001:2022 and ISO 9001:2015, on synthetic documents; dashboard, analysi
 xlsx export read from it.
 
 - [Start here](how-to/start-here.md): handover for the agent that builds and runs this.
+- [Brief: the app as a story, a site, previews first](how-to/story-redesign-brief.md): the owner's redesign request of 2026-12-22.
 - [Run it locally](how-to/run-locally.md) and [deploy to dev](how-to/deploy-dev.md)
 - [Configuration](reference/configuration.md), including where the provisional name lives
 - [Model provider port](reference/llm-provider.md) and the `claude -p` worker
