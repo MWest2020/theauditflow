@@ -92,6 +92,6 @@ Order matters: 1 to 4 run without any key or external account.
 
 ## 9. Docs
 
-- [ ] 9.1 `docs/reference/api.md`, `docs/reference/connectors.md`, `docs/reference/norm-packs.md`
+- [ ] 9.1 `docs/reference/api.md`, `docs/reference/connectors.md`, `docs/reference/norm-packs.md` (api and norm-packs written 2026-12-22)
 - [ ] 9.2 Update `docs/reference/roadmap.yml` `done_means` with evidence
 - [ ] 9.3 Extend `verify.sh`: every docs page has front matter
