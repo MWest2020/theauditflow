@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-22
 ---
 
 # Configuration
@@ -39,9 +39,14 @@ enforces that with a NetworkPolicy.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `DATA_MODE` | `sample` | `sample`: fixed example answers on the synthetic set (`eval/demo/sample.yaml`), no scan, no AI call |
+| `DATA_MODE` | `sample` | `sample`: fixed example answers on the synthetic set (`eval/demo/sample.yaml`), no scan, no AI call. `scan`: the scan pipeline; the overview shows the latest finished scan. Needs `DATABASE_URL` |
 | `DATA_CLASS` | `synthetic` | `synthetic` or `customer`; decides which model providers may start |
-| `DATABASE_URL` | none | PostgreSQL; `/readyz` answers 503 while it is set and unreachable |
+| `DATABASE_URL` | none | PostgreSQL. Holds scans, decisions and the audit trail (also in sample mode, for decisions); `/readyz` answers 503 while it is set and unreachable. `theauditflow migrate` creates the tables |
+| `TOKEN_BUDGET` | `3000000` | Tokens per scan. Over the estimate before any call: the scan fails `over_budget`; reached during the scan: the rest is `not_assessed: budget_exhausted` and the scan ends `partial` |
+| `LLM_CONCURRENCY` | `2` | Model calls in flight at once (each `claude -p` call is one process) |
+| `TRIAGE_MAX_PASSAGES` | `200` | Candidate passages per triage call; a cut is recorded with the proposal |
+| `NEAR_DUPLICATE_THRESHOLD` | `0.80` | Jaccard over five-word shingles at or above which two documents form a version group |
+| `LLM_CACHE_SALT` | empty | Part of the cache key of model answers; the evaluation sets it per run |
 
 ## Model provider
 
@@ -65,11 +70,12 @@ its keys stops the process at start. See [the connectors page](connectors.md).
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `NEXTCLOUD_URL` | none | Nextcloud address, `https://` (plain `http://` only for localhost); no credentials, query or fragment |
+| `NEXTCLOUD_URL` | none | Nextcloud address, `https://` (plain `http://` only for localhost, or for a cluster Service when the next setting allows it); no credentials, query or fragment |
+| `NEXTCLOUD_ALLOW_CLUSTER_HTTP` | `false` | Allows plain `http://` to a Service host in the same Kubernetes cluster (`*.svc.cluster.local`, `*.svc`): traffic stays on the pod network behind NetworkPolicies. Any other http host is still refused |
 | `NEXTCLOUD_USERNAME` | none | The dedicated account that receives the read-only share |
 | `NEXTCLOUD_APP_PASSWORD` | none | App password made while logged in as that account; secret, never logged |
 | `NEXTCLOUD_ROOT` | none | Folder inside that account's files, e.g. `Audit`; `/` for all of them |
 | `DRIVE_SERVICE_ACCOUNT_FILE` | none | Path to the service-account JSON key (a mounted file, never in git) |
 | `DRIVE_FOLDER_ID` | none | Id of the folder shared with the service account as Viewer |
 | `FOLDER_SOURCE_ENABLED` | `false` | Turns on the local folder source |
-| `FOLDER_SOURCE_PATH` | none | Directory the folder source reads; required when enabled |
+| `FOLDER_SOURCE_PATH` | none | Directory the folder source reads; required when enabled. Several directories separated by commas become several sources (ids `folder-<name>`), in that order |

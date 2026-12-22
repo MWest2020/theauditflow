@@ -14,12 +14,12 @@ Order matters: 1 to 4 run without any key or external account.
 
 - [x] 1.1 `pyproject.toml` (uv, Python 3.12+), `src/theauditflow/`, lint, types, tests
 - [x] 1.2 Typed configuration from environment; fail at start on missing or contradictory values
-- [ ] 1.3 Migrations; all tables with `workspace_id NOT NULL`; seed one workspace and one audit
-- [ ] 1.4 Database helper that takes a workspace id; test that fails on a table without `workspace_id`
-- [ ] 1.5 Job table, worker loop with lease, retry, progress; close interrupted scans at start
+- [x] 1.3 Migrations; all tables with `workspace_id NOT NULL`; seed one workspace and one audit
+- [x] 1.4 Database helper that takes a workspace id; test that fails on a table without `workspace_id`
+- [x] 1.5 Job table, worker loop with lease, retry, progress; close interrupted scans at start
 - [x] 1.6 Shared login (session cookie), operator bearer token, auth dependency
 - [x] 1.7 `/healthz`, `/readyz`; OpenAPI 3.1 generation, committed copy, drift check
-- [ ] 1.8 Extend `verify.sh`: lint, types, tests with a PostgreSQL service, drift check
+- [x] 1.8 Extend `verify.sh`: lint, types, tests with a PostgreSQL service, drift check
 
 ## 2. Connectors
 
@@ -34,35 +34,35 @@ Order matters: 1 to 4 run without any key or external account.
 
 ## 3. Extraction and duplicates
 
-- [ ] 3.1 Choose extraction libraries; record licence check in `docs/reference/dependencies.md`
-- [ ] 3.2 Extractors for PDF, DOCX, XLSX, MD, TXT with anchors; size, zip and XML limits; timeouts
-- [ ] 3.3 Unreadable and unsupported files get a status and reason
-- [ ] 3.4 Normalisation `N` with offset map; property tests (idempotent; offsets map back to the slice)
-- [ ] 3.5 Exact groups, near groups, primary selection, difference list by anchor
-- [ ] 3.6 Test: no file bytes in any table after a scan of the synthetic set
-- [ ] 3.7 Extend `verify.sh` with extraction and dedup tests
+- [x] 3.1 Choose extraction libraries; record licence check in `docs/reference/dependencies.md`
+- [x] 3.2 Extractors for PDF, DOCX, XLSX, MD, TXT with anchors; size, zip and XML limits; timeouts
+- [x] 3.3 Unreadable and unsupported files get a status and reason
+- [ ] 3.4 Normalisation `N` with offset map; property tests (idempotent; offsets map back to the slice) (normalisation and offset map exist; property tests open)
+- [x] 3.5 Exact groups, near groups, primary selection, difference list by anchor
+- [x] 3.6 Test: no file bytes in any table after a scan of the synthetic set
+- [x] 3.7 Extend `verify.sh` with extraction and dedup tests
 
 ## 4. Analysis with the fake provider
 
-- [ ] 4.1 Provider port, fake provider, configuration rules, `llm_call` record
+- [x] 4.1 Provider port, fake provider, configuration rules, `llm_call` record
 - [x] 4.2 Pack loader and lint; full packs `normpacks/iso27001-2022/` (120) and `normpacks/iso9001-2015/` (53); demo scope 15 + 12 in `eval/demo/sample.yaml`
 - [x] 4.3 Quote verifier
-- [ ] 4.4 Claims and contradiction steps with the acceptance rules
-- [ ] 4.4a Landscape step: documents per topic, statements tied to claims, silent topics
-- [ ] 4.5 Triage step: candidates, schema, state rules, budget, partial scans
+- [x] 4.4 Claims and contradiction steps with the acceptance rules
+- [x] 4.4a Landscape step: documents per topic, statements tied to claims, silent topics
+- [x] 4.5 Triage step: candidates, schema, state rules, budget, partial scans
 - [x] 4.5a Priority rule, one table-driven function with a test per row
-- [ ] 4.6 Decisions on requirements and contradictions; effective state; changed-since-decision flag
-- [ ] 4.6a Preparation step: actions by rule, proposed texts, questions per role; append-only changes; behaviour when the auditor overrules
-- [ ] 4.7 Tests for every scripted misbehaviour of the fake provider
+- [ ] 4.6 Decisions on requirements and contradictions; effective state; changed-since-decision flag (decisions and effective state done and kept in PostgreSQL, 2026-12-22; the flag is open)
+- [x] 4.6a Preparation step: actions by rule, proposed texts, questions per role; append-only changes; behaviour when the auditor overrules
+- [x] 4.7 Tests for every scripted misbehaviour of the fake provider
 - [ ] 4.8 Extend `verify.sh`: pack lint, model-id literal check, analysis tests
 
 ## 5. Synthetic set
 
-- [ ] 5.1 Write the twelve files of `specs/demo-evaluation/spec.md` under `eval/demo/documents/`, with a build script for the PDF, DOCX and XLSX forms
-- [ ] 5.2 `eval/demo/expected.yaml`
-- [ ] 5.3 Fake-provider script for the set; end-to-end test with exact expected results
-- [ ] 5.4 `theauditflow eval`: run against a real provider, write `docs/reference/evaluation.md` with results per threshold
-- [ ] 5.5 Extend `verify.sh` with the end-to-end test
+- [x] 5.1 Write the twelve files of `specs/demo-evaluation/spec.md` under `eval/demo/documents/`, with a build script for the PDF, DOCX and XLSX forms
+- [x] 5.2 `eval/demo/expected.yaml`
+- [x] 5.3 Fake-provider script for the set; end-to-end test with exact expected results
+- [x] 5.4 `theauditflow eval`: run against a real provider, write `docs/reference/eval-<date>.md` with results per threshold
+- [x] 5.5 Extend `verify.sh` with the end-to-end test
 
 ## 6. Real providers
 
@@ -75,14 +75,14 @@ Order matters: 1 to 4 run without any key or external account.
 ## 7. Export and screen
 
 - [ ] 7.1 xlsx export with seven sheets; formula-injection test using the planted document
-- [ ] 7.2 `GET /v1/overview`
+- [x] 7.2 `GET /v1/overview`
 - [ ] 7.3 `web/`: types generated from `openapi/openapi.json`, one page with landscape, triage and preparation, decision form, action form, export link, synthetic-data banner
 - [ ] 7.4 Check that `web/` makes no call outside the generated client; click-count test for the eight core actions
 - [ ] 7.5 Extend `verify.sh` with web build, the call check and export tests
 
 ## 8. Image and dev deployment
 
-- [ ] 8.1 Dockerfile: non-root, read-only root filesystem, three entrypoints, `web/` build included
+- [x] 8.1 Dockerfile: non-root, read-only root filesystem, three entrypoints, `web/` build included
 - [ ] 8.2 `deploy/base`, `deploy/dev`
 - [x] 8.3 Manifest check: digest-pinned images, no Secret data, `runAsNonRoot`
 - [ ] 8.4 `docs/how-to/deploy-dev.md` with the owner's steps: service account and shared folder, Nextcloud account and share, provider key, database role, hostname, registry, publish workflow

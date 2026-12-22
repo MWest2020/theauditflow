@@ -12,9 +12,11 @@ auditor decides.
 
 **Building this? Start at [the handover](docs/how-to/start-here.md).**
 
-**Status: skeleton.** The API and one screen run on sample data: made-up documents of a fictional
-company and fixed example answers, clearly labelled. The scan pipeline and the Google Drive and
-Nextcloud connectors come next. What gets built is decided in [`openspec/changes/`](openspec/changes/).
+**Status: demo.** The scan pipeline runs end to end on synthetic documents of a fictional company:
+read-only sources, extraction with anchors, duplicates, claims, contradictions, triage and audit
+preparation, stored in PostgreSQL, with every quote verified by code. In CI and on the dev cluster
+the model's part replays hand-written answers; a real model runs on the operator's machine and is
+measured in [the evaluation report](docs/reference/). What gets built is decided in [`openspec/changes/`](openspec/changes/).
 [Run it locally](docs/how-to/run-locally.md).
 
 - [Requirements](docs/reference/requirements.md) and [where each one lands](docs/reference/coverage.md)

@@ -5,16 +5,19 @@ last_reviewed: 2026-12-22
 
 # theauditflow
 
-Read-only audit preparation and triage. Stage: application skeleton with a screen on sample data
-for ISO/IEC 27001:2022 and ISO 9001:2015 (dashboard, analysis, drill-down, xlsx export); the scan
-pipeline comes next.
+Read-only audit preparation and triage. Stage: demo with a working scan pipeline (sources,
+extraction, duplicates, claims, contradictions, triage, preparation, PostgreSQL, job queue) for
+ISO/IEC 27001:2022 and ISO 9001:2015, on synthetic documents; dashboard, analysis, drill-down and
+xlsx export read from it.
 
 - [Start here](how-to/start-here.md): handover for the agent that builds and runs this.
 - [Run it locally](how-to/run-locally.md) and [deploy to dev](how-to/deploy-dev.md)
 - [Configuration](reference/configuration.md), including where the provisional name lives
 - [Model provider port](reference/llm-provider.md) and the `claude -p` worker
 - [Source connectors](reference/connectors.md): read-only Drive, Nextcloud and folder, allow-list, preflight
-- [API](reference/api.md): endpoints, append-only decisions, writes from a browser
+- [API](reference/api.md): endpoints, scans, append-only decisions, writes from a browser
+- [Data model](reference/data-model.md): tables, migrations, job queue
+- [Dependencies](reference/dependencies.md): libraries and their licences
 - [Norm packs](reference/norm-packs.md): the two standards in our own words, and why there is no standard text
 - [Dashboard design](explanation/dashboard-design.md): information architecture, roles, visual system
 - [What we miss for a full SaaS](reference/saas-gap-2026-12.md): ranked gaps with effort, December 2026

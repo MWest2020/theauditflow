@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-22
 ---
 
 # Run it locally
@@ -22,3 +22,43 @@ documents of the fictional Noordwal Demo B.V. and fixed example answers, with a 
 - The sample answers are in `eval/demo/sample.yaml`; the document texts in
   `eval/demo/documents/text/`. Every quote in the sample must be found literally in its document,
   or the API refuses to start.
+
+## Scan mode, with PostgreSQL
+
+The scan pipeline needs PostgreSQL 16 or later. A private server in your home directory needs no
+root (adjust the binary path to your installation):
+
+```
+PG=/usr/lib/postgresql/16/bin; D=~/.local/share/lantri-pg
+$PG/initdb -D $D/data -U lantri --auth=trust && \
+  $PG/pg_ctl -D $D/data -l $D/log -o "-p 5442 -k $D -c listen_addresses=127.0.0.1" start
+psql postgresql://lantri@127.0.0.1:5442/postgres -c 'create database lantri'
+```
+
+Then, with the bundled synthetic set as two folder sources (Nextcloud first, as in the spec):
+
+```
+export DATABASE_URL=postgresql://lantri@127.0.0.1:5442/lantri DATA_MODE=scan \
+  FOLDER_SOURCE_ENABLED=true \
+  FOLDER_SOURCE_PATH="$PWD/eval/demo/documents/files/nextcloud,$PWD/eval/demo/documents/files/drive"
+uv run theauditflow migrate            # tables and the demo workspace
+uv run theauditflow worker &           # claims scan jobs (or: uv run theauditflow scan --run)
+uv run theauditflow api ...            # as above; the dashboard has a Start scan button
+```
+
+`LLM_PROVIDER=fake` (the default) replays the hand-written answers for the model's part; everything
+else (reading, extraction, quote checks, rules, storage) runs for real. For a model, see
+[the model provider page](../reference/llm-provider.md): `LLM_PROVIDER=claude_cli` with
+`LLM_MODEL_<ROLE>` set, on your own machine, synthetic data only.
+
+The binary forms of the synthetic set (`eval/demo/documents/files/`) are built from the text forms
+by `uv run python scripts/build_demo_set.py`; the build is byte-for-byte reproducible and a test
+checks that the committed files match it.
+
+## Evaluation
+
+`uv run theauditflow eval --runs 2` (same environment as scan mode, with `claude_cli`) runs the
+pipeline twice with independent caches, compares with the gold set and writes
+`docs/reference/eval-<date>.md` with every threshold of the demo-evaluation spec.
+
+`verify.sh` starts a throwaway PostgreSQL for the tests when `TEST_DATABASE_URL` is not set.

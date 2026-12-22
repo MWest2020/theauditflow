@@ -261,10 +261,11 @@ def build_landscape(
 # --- contradictions -------------------------------------------------------------------------------
 
 
-def contradiction_id(topic: str, a: QuoteRef, b: QuoteRef) -> str:
-    """Stable across scans for the same two passages, so auditor decisions stay attached."""
+def contradiction_id(a: QuoteRef, b: QuoteRef) -> str:
+    """Stable across scans for the same two passages, so auditor decisions stay attached. The topic is not
+    part of it: the same two passages found under two topics are one contradiction."""
     ends = sorted([f"{a.document_id}:{a.ordinal}", f"{b.document_id}:{b.ordinal}"])
-    return "C-" + hashlib.sha256(f"{topic}|{ends[0]}|{ends[1]}".encode()).hexdigest()[:6]
+    return "C-" + hashlib.sha256(f"{ends[0]}|{ends[1]}".encode()).hexdigest()[:6]
 
 
 def compare_topic(
@@ -302,7 +303,7 @@ def compare_topic(
         ga, gb = group_of.get(a.document_id), group_of.get(b.document_id)
         if ga is not None and ga == gb:  # versions of one document: shown as differences in the group
             continue
-        cid = contradiction_id(topic, a.quote, b.quote)
+        cid = contradiction_id(a.quote, b.quote)
         if cid in found:
             continue
         linked = tuple(k for k in dict.fromkeys(pair["requirement_keys"]) if k in keys)
@@ -327,7 +328,11 @@ def find_contradictions(
     results = run_parallel(
         topics, lambda t: compare_topic(call, t, by_topic[t], names, group_of, scope, counters), workers
     )
-    return [c for group in results for c in group]
+    unique: dict[str, FoundContradiction] = {}
+    for group in results:
+        for c in group:
+            unique.setdefault(c.id, c)
+    return list(unique.values())
 
 
 # --- triage ---------------------------------------------------------------------------------------

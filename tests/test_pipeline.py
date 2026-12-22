@@ -212,7 +212,7 @@ def test_contradiction_rules() -> None:
 def test_contradiction_id_is_stable() -> None:
     a = pl.QuoteRef("dA", "v1", 2, 0, 10, "x")
     b = pl.QuoteRef("dB", "v9", 4, 5, 20, "y")
-    assert pl.contradiction_id("t", a, b) == pl.contradiction_id("t", b, a)
+    assert pl.contradiction_id(a, b) == pl.contradiction_id(b, a)
 
 
 def test_statement_without_a_sent_claim_is_dropped() -> None:

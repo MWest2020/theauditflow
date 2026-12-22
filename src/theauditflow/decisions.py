@@ -1,8 +1,8 @@
 """Auditor decisions and action changes: append-only (ADR 0006).
 
-Rows are only ever added; the newest row per target is effective. In sample mode the log lives in
-process memory, so it is lost on restart; the overview says so (`capabilities.decisions_kept`). The
-database implementation keeps the same interface.
+Rows are only ever added; the newest row per target is effective. With DATABASE_URL set the log is
+the `decision` table (`store.DbDecisionLog`, insert-only by trigger) and survives restarts; without a
+database it lives in process memory and the overview says so (`capabilities.decisions_kept`).
 """
 
 from __future__ import annotations

@@ -84,7 +84,9 @@ makes it read-only on Google's side; the scope makes it read-only for the token.
 - Entries the server names outside the root, or on another host, are ignored.
 - `check()` reads the root's `oc:permissions`. When it holds any of `W`, `C`, `K`, `D`, `N`, `V`
   (write, create, delete, rename, move) the result says "account could write; this client cannot"
-  and the scan continues. Otherwise it says the account cannot write.
+  and the scan continues. Otherwise it says the account cannot write. Exception: on the top folder
+  of a share received from someone else (flag `S`), `D` and `N` only remove or rename the share in
+  the recipient's own view, so a read-only share reports `SGDN` and counts as read-only.
 - A 401 stops the source at once with `auth_failed`, after exactly one request: Nextcloud throttles
   repeated failed logins.
 
@@ -107,7 +109,7 @@ all of its keys refuses to start. Full table: [configuration](configuration.md#d
 
 | Source | Keys |
 |---|---|
-| Nextcloud | `NEXTCLOUD_URL` (https; http only for localhost), `NEXTCLOUD_USERNAME`, `NEXTCLOUD_APP_PASSWORD`, `NEXTCLOUD_ROOT` |
+| Nextcloud | `NEXTCLOUD_URL` (https; http only for localhost, or a cluster Service with `NEXTCLOUD_ALLOW_CLUSTER_HTTP=true`), `NEXTCLOUD_USERNAME`, `NEXTCLOUD_APP_PASSWORD`, `NEXTCLOUD_ROOT` |
 | Google Drive | `DRIVE_SERVICE_ACCOUNT_FILE`, `DRIVE_FOLDER_ID` |
 | Local folder | `FOLDER_SOURCE_ENABLED`, `FOLDER_SOURCE_PATH` |
 

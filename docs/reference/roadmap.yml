@@ -25,7 +25,8 @@ done_means:
   - {item: "Full norm packs in our own words: ISO/IEC 27001:2022 (120) and ISO 9001:2015 (53); demo scopes 15 and 12, with six quality documents in the synthetic set", status: done, evidence: "https://github.com/MWest2020/theauditflow/tree/main/normpacks"}
   - {item: "Dashboard, analysis and drill-down for both standards with auditor decisions, live behind the login (change add-dashboard)", status: done, evidence: "https://github.com/MWest2020/homelab/pull/144"}
   - {item: "Owner confirmed ADRs 0001 to 0011", status: open, evidence: ""}
-  - {item: "verify.sh passes the end-to-end run on the synthetic set with the fake provider", status: open, evidence: ""}
+  - {item: "verify.sh passes the end-to-end run on the synthetic set with the fake provider", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/tests/test_scan.py"}
+  - {item: "Scan pipeline: PostgreSQL, job queue and worker, extraction of PDF, DOCX, XLSX, MD and TXT, duplicates, claims, contradictions, triage and preparation through the provider port, decisions kept across restarts", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/docs/reference/data-model.md"}
   - {item: "Connector suite proves no request outside the allow-list", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/tests/test_connectors_allowlist.py"}
   - {item: "Evaluation report with a real provider meets every threshold of the demo-evaluation spec", status: open, evidence: ""}
   - {item: "Synthetic set placed in the Drive folder and the Nextcloud share; preflight passes", status: open, evidence: ""}
