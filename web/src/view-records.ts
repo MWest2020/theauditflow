@@ -178,7 +178,7 @@ export function documentView(ctx: Ctx, id: string): HTMLElement {
       row(t.land.status, t.docStatus[d.status] ?? d.status, d.skip_reason ? ` (${t.skipReason[d.skip_reason] ?? d.skip_reason})` : null),
       row(t.land.modified, fmtDate(d.modified), d.review_due ? " " : null, d.review_due ? h("span", { class: "tag tag-quiet" }, t.rec.reviewDue) : null, d.review_due ? h("span", { class: "sub" }, t.rec.reviewDueHint) : null),
       d.author ? row(t.land.author, d.author) : null,
-      row(t.rec.type, d.media_type),
+      row(t.rec.type, t.land.mediaType[d.media_type] ?? d.media_type),
       d.text_sha256 ? row(t.rec.hash, h("code", { class: "hash", title: d.text_sha256 }, d.text_sha256.slice(0, 12), "…"), vh(t.rec.hashFull(d.text_sha256))) : null,
     ),
     h("p", { class: "aid" }, t.rec.docEvidence(d.path)),
@@ -225,7 +225,7 @@ export function documentView(ctx: Ctx, id: string): HTMLElement {
       "header",
       { class: "page-head" },
       h("h1", { tabindex: "-1" }, d.name),
-      h("p", { class: "sub" }, h("span", {}, t.docStatus[d.status] ?? d.status), h("span", {}, kind), h("span", {}, d.media_type)),
+      h("p", { class: "sub" }, h("span", {}, t.docStatus[d.status] ?? d.status), h("span", {}, kind), h("span", {}, t.land.mediaType[d.media_type] ?? d.media_type)),
     ),
     h("div", { class: "rec-grid rec-grid-doc" }, h("div", { class: "rec-side" }, details, cited), h("div", { class: "rec-main" }, quotes)),
   );

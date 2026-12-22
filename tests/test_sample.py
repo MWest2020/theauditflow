@@ -225,3 +225,11 @@ def test_topics_know_their_requirements(signed_in: TestClient) -> None:
     assert set(topics["internal_audit"]["open_gap_keys"]) == {"iso27001-2022:9.2", "iso9001-2015:9.2"}
     assert "iso27001-2022:A.5.18" in topics["access_review"]["open_gap_keys"]
     assert topics["security_awareness"]["open_gap_keys"] == []
+
+
+def test_triage_puts_major_before_minor_within_a_priority(signed_in: TestClient) -> None:
+    reqs = overview(signed_in)["triage"]["requirements"]
+    high_9001 = [r["clause"] for r in reqs if r["priority"] == "high" and r["pack_id"] == "iso9001-2015"]
+    assert high_9001 == ["9.2", "8.4.1"]
+    topics = {t["key"]: t for t in overview(signed_in)["landscape"]["topics"]}
+    assert "iso27001-2022:6.1.2" in topics["risk_assessment"]["open_gap_keys"]

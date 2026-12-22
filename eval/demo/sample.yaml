@@ -87,6 +87,7 @@ landscape:
     statements:
       - text: "A register lists twelve risks with an owner, a score and a treatment; it does not say how the scores are set."
         quotes:
+          - {doc: D2, anchor: "Sheet Risico's, row 1", text: "Nr	Risico	Eigenaar	Score	Behandeling"}
           - {doc: D2, anchor: "Sheet Risico's, rows 2-13", text: "R05	Ransomware op fileserver	Hoofd IT	15	Dagelijkse back-up"}
   - topic: management_review
     statements:

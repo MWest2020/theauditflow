@@ -126,6 +126,7 @@ export const t = {
     silentHint: "No document says anything about these.",
     openContradictions: (n: number) => `${n} open contradiction${n === 1 ? "" : "s"}`,
     gapsHere: "Gaps here",
+    mediaType: { "google-doc": "Google Doc", "google-sheet": "Google Sheet", pdf: "PDF", docx: "Word (DOCX)", xlsx: "Excel (XLSX)", markdown: "Markdown", text: "Plain text", png: "PNG image" } as Record<string, string>,
     status: "Status",
     source: "Source",
     name: "Document",

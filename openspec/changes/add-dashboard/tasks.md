@@ -10,14 +10,14 @@
 
 ## 2. Screen
 
-- [ ] 2.1 Router and frame: banner, top bar, sub-navigation, breadcrumbs, footer notes
-- [ ] 2.2 Dashboard with tiles, readiness meter, coverage strips, blockers; auditor and director views
-- [ ] 2.3 Analysis lists: landscape, triage, interviews and gaps, filters in the URL
-- [ ] 2.4 Records: requirement (decision form), document, contradiction (decision form), topic
-- [ ] 2.5 Printable report
-- [ ] 2.6 Extend `verify.sh`: `npm run check` covers the call check, types and build
+- [x] 2.1 Router and frame: banner, top bar, sub-navigation, breadcrumbs, footer notes
+- [x] 2.2 Dashboard with tiles, readiness meter, coverage strips, blockers; auditor and director views
+- [x] 2.3 Analysis lists: landscape, triage, interviews and gaps, filters in the URL
+- [x] 2.4 Records: requirement (decision form), document, contradiction (decision form), topic
+- [x] 2.5 Printable report
+- [x] 2.6 Extend `verify.sh`: `npm run check` covers the call check, types and build
 
 ## 3. Evidence
 
-- [ ] 3.1 Screenshots at 390 and 1280, light and dark, of the deployed preview
-- [ ] 3.2 Independent critique of design and screens; iterate to at least 8 of 10
+- [x] 3.1 Screenshots at 390 and 1280, light and dark, of the deployed commit run locally (the preview itself is behind Google sign-in)
+- [x] 3.2 Independent critique of design and screens; iterate to at least 8 of 10 (design 6.5, first build 7.5, second pass 8.2: "yes" for an MVP demo)

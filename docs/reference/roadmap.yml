@@ -23,7 +23,7 @@ done_means:
   - {item: "Specs, ADRs, coverage, threat model and hosting page written and validated", status: done, evidence: "https://github.com/MWest2020/theauditflow/tree/main/openspec/changes"}
   - {item: "App skeleton with green checks; screen with landscape, triage and preparation on sample data, xlsx export, live behind the login", status: done, evidence: "https://github.com/MWest2020/homelab/pull/138"}
   - {item: "Full norm packs in our own words: ISO/IEC 27001:2022 (120) and ISO 9001:2015 (53); demo scopes 15 and 12, with six quality documents in the synthetic set", status: done, evidence: "https://github.com/MWest2020/theauditflow/tree/main/normpacks"}
-  - {item: "Dashboard, analysis and drill-down for both standards with auditor decisions, live behind the login (change add-dashboard)", status: open, evidence: ""}
+  - {item: "Dashboard, analysis and drill-down for both standards with auditor decisions, live behind the login (change add-dashboard)", status: done, evidence: "https://github.com/MWest2020/homelab/pull/144"}
   - {item: "Owner confirmed ADRs 0001 to 0011", status: open, evidence: ""}
   - {item: "verify.sh passes the end-to-end run on the synthetic set with the fake provider", status: open, evidence: ""}
   - {item: "Connector suite proves no request outside the allow-list", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/tests/test_connectors_allowlist.py"}

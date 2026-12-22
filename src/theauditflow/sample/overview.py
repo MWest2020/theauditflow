@@ -31,6 +31,7 @@ SAMPLE_NOTICE = (
 )
 
 REVIEW_DAYS = 365
+SEVERITY = {State.MAJOR: 0, State.MINOR: 1}  # within a priority, the more severe finding first
 READY_STATES = frozenset({State.CONFORM, State.NOT_APPLICABLE})
 GAP_STATES = (State.MAJOR, State.MINOR, State.UNCLEAR_INTERVIEW)
 
@@ -363,7 +364,7 @@ def build_overview(
 
     def severity(a: s.Action) -> int:
         if a.source_type == "requirement":
-            return {State.MAJOR: 0, State.MINOR: 1}.get(state_of[a.source_key], 3)
+            return SEVERITY.get(state_of[a.source_key], 3)
         return 2 if a.source_type == "contradiction" else 4
 
     actions.sort(key=lambda a: (a.status != "open", PRIORITY_ORDER[a.priority], severity(a), a.id))
@@ -430,7 +431,9 @@ def build_overview(
         triage=s.Triage(
             by_state=[s.StateCount(state=st, count=by_state.get(st, 0)) for st in State],
             # Highest priority first; within a priority, pack order then clause order (stable sort).
-            requirements=sorted(requirements, key=lambda r: PRIORITY_ORDER[r.priority]),
+            requirements=sorted(
+                requirements, key=lambda r: (PRIORITY_ORDER[r.priority], SEVERITY.get(r.effective_state, 3))
+            ),
             open_contradiction_ids=[c.id for c in open_contradictions],
         ),
         preparation=s.Preparation(
