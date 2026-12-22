@@ -9,7 +9,7 @@ phases:
   - {id: phase-1, name: "Demo", summary: "Change add-demo: Google Drive and Nextcloud read-only on synthetic documents, landscape per topic with contradictions, triage of 15 ISO/IEC 27001:2022 requirements with code-verified quotes and priority, audit preparation with action list and interview questions, override, xlsx, one screen, in dev behind a login"}
   - {id: phase-2, name: "Platform foundation", summary: "Change add-platform-foundation: OIDC sign-in, workspaces and roles, scoped tokens, row-level security, event log, secrets port, connector credentials per workspace"}
   - {id: phase-3, name: "Source onboarding", summary: "Change add-source-onboarding: customers connect Nextcloud and Google Drive themselves, upload, outbound guard, include and exclude, coverage report, production-grade backoff, extraction sandbox"}
-  - {id: phase-4, name: "Full norm packs", summary: "Complete ISO/IEC 27001:2022 and ISO 9001:2015 packs in own words, reviewed against licensed copies; larger evaluation set; candidate selection that scales"}
+  - {id: phase-4, name: "Full norm packs", summary: "ISO/IEC 27001:2022 and ISO 9001:2015 packs in own words reviewed against licensed copies; ISO 9001:2026 pack and a 2015-to-2026 transition view (transition ends 30 September 2029); larger evaluation set; candidate selection that scales"}
   - {id: phase-5, name: "Production and pilot", summary: "Managed EU host chosen and running, backups and restore tested, zero-retention mode, processing agreement, Dutch and English, first real documents with a pilot user"}
   - {id: phase-6, name: "Delta", summary: "Comparison between scans: what changed, what got better or worse"}
   - {id: phase-7, name: "Microsoft 365 and public Google Drive", summary: "SharePoint and OneDrive through Graph read scopes; Google verification and security assessment completed"}
@@ -22,6 +22,8 @@ done_means:
   - {item: "Repository created with checks and docs", status: done, evidence: "https://github.com/MWest2020/theauditflow"}
   - {item: "Specs, ADRs, coverage, threat model and hosting page written and validated", status: done, evidence: "https://github.com/MWest2020/theauditflow/tree/main/openspec/changes"}
   - {item: "App skeleton with green checks; screen with landscape, triage and preparation on sample data, xlsx export, live behind the login", status: done, evidence: "https://github.com/MWest2020/homelab/pull/138"}
+  - {item: "Full norm packs in our own words: ISO/IEC 27001:2022 (120) and ISO 9001:2015 (53); demo scopes 15 and 12, with six quality documents in the synthetic set", status: done, evidence: "https://github.com/MWest2020/theauditflow/tree/main/normpacks"}
+  - {item: "Dashboard, analysis and drill-down for both standards with auditor decisions, live behind the login (change add-dashboard)", status: open, evidence: ""}
   - {item: "Owner confirmed ADRs 0001 to 0011", status: open, evidence: ""}
   - {item: "verify.sh passes the end-to-end run on the synthetic set with the fake provider", status: open, evidence: ""}
   - {item: "Connector suite proves no request outside the allow-list", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/tests/test_connectors_allowlist.py"}
