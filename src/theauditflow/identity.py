@@ -3,8 +3,8 @@
 One permission table in code (`PERMISSIONS`) says what each role may do; the API maps every endpoint
 to one permission (`api.permissions.RULES`) and a test checks both tables against each other. Roles:
 
-- `owner`: everything in the workspace, including members and the audit log.
-- `consultant`: reads, decides, changes actions, chooses primaries, starts scans, exports.
+- `owner`: everything in the workspace, including members, the organisation's style and the audit log.
+- `consultant`: reads, decides, changes actions, chooses primaries, starts scans, plans the audit, exports.
 - `auditor`: reads, confirms or disputes decisions, exports, reads the audit log. Does not decide.
 - `viewer`: reads and exports.
 """
@@ -33,12 +33,13 @@ class Perm(StrEnum):
     SCAN = "scan"  # start a scan
     CONFIRM = "confirm"  # an auditor's confirmation of a decision
     LOG = "log"  # read the audit log
-    MANAGE = "manage"  # rename the workspace, members and roles
+    MANAGE = "manage"  # rename the workspace, members and roles, the organisation's style
+    PLAN = "plan"  # the planned audit: date, auditor, scope
 
 
 PERMISSIONS: dict[Role, frozenset[Perm]] = {
-    Role.OWNER: frozenset({Perm.READ, Perm.EXPORT, Perm.DECIDE, Perm.SCAN, Perm.LOG, Perm.MANAGE}),
-    Role.CONSULTANT: frozenset({Perm.READ, Perm.EXPORT, Perm.DECIDE, Perm.SCAN}),
+    Role.OWNER: frozenset({Perm.READ, Perm.EXPORT, Perm.DECIDE, Perm.SCAN, Perm.LOG, Perm.MANAGE, Perm.PLAN}),
+    Role.CONSULTANT: frozenset({Perm.READ, Perm.EXPORT, Perm.DECIDE, Perm.SCAN, Perm.PLAN}),
     Role.AUDITOR: frozenset({Perm.READ, Perm.EXPORT, Perm.CONFIRM, Perm.LOG}),
     Role.VIEWER: frozenset({Perm.READ, Perm.EXPORT}),
 }

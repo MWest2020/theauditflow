@@ -32,7 +32,8 @@ in principle switch RLS off); see the gaps in the platform-foundation change.
 |---|---|
 | `account`, `app_user` | One account per user (made at first sign-in; billing attaches here later); the user by OIDC issuer and subject, or by e-mail until their first sign-in |
 | `workspace`, `membership` | Workspaces, and per workspace each member's role: `owner`, `consultant`, `auditor` or `viewer` |
-| `audit` | Per workspace its audit, with the clauses in scope per standard |
+| `audit` | Per workspace its audit, with the clauses in scope per standard, and the planned audit: date, auditor, firm, scope note, who changed it and when |
+| `workspace_style` | Per workspace the organisation's display name, primary colour (light; dark given or derived, both checked for contrast), logo (PNG, JPEG or sanitised SVG, at most 200 KB, the only binary column), who changed it and when |
 | `source` | Configured sources in configuration order (id, kind, label) |
 | `scan`, `scan_source`, `scan_document` | One row per scan (state, step, progress per step, reason, token budget, prompt versions); per source the check result; per document what this scan saw: status, skip reason, error, duplicate group, primary |
 | `document` | Source, native id, path, name, media type, size, modified, author, revision |
@@ -42,7 +43,7 @@ in principle switch RLS off); see the gaps in the platform-foundation change.
 | `claim`, `topic_statement`, `contradiction` | What each primary document says per topic (quote as offsets into a passage), the landscape statements with their claim ids, contradictions with both claims and linked requirements |
 | `proposal`, `action_proposal` | Requirement assessment per scan (state, reason code, basis, rationale, verified quotes as offsets, candidate and sent passage counts, dropped quotes, the model's answer when refused); proposed action text and interview questions |
 | `decision` | Decisions, notes and action changes, auditor confirmations (`field = confirmation`) and primary-document choices (`target_type = document`), each with the user and `basis` (what it was made on). Insert-only: a trigger refuses UPDATE and DELETE |
-| `event` | Audit log: actor and actor id, action, object, outcome (`ok` or `denied`), request id; never content. Insert-only by trigger; only the retention job deletes, and never an event younger than 365 days |
+| `event` | Audit log: actor and actor id, action, object, outcome (`ok`, `denied`, or `refused` for a style or logo the API would not accept), request id; never content. Insert-only by trigger; only the retention job deletes, and never an event younger than 365 days |
 | `job` | Queue: one `source` job per source and one `analyse` job per scan; ids and counters only |
 | `llm_call`, `llm_result` | Every model call (role, provider, model id, prompt version, tokens, outcome, cached); accepted answers by request hash |
 

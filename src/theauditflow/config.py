@@ -258,6 +258,9 @@ class Settings(SourceSettings):
     llm_model_no_retention: bool = False
 
     database_url: SecretStr | None = None
+    # Only for `migrate`: a role that owns the schema. The role in DATABASE_URL then gets row access only,
+    # so the running application cannot switch off row-level security (docs/reference/configuration.md).
+    migration_database_url: SecretStr | None = None
 
     # Scan limits (design: token budget). The estimate before any call, and the running total, stay under this.
     token_budget: int = Field(3_000_000, ge=1)

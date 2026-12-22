@@ -26,7 +26,8 @@ def test_override_with_note_and_back_to_proposal(signed_in: TestClient) -> None:
     assert (body["proposed_state"], body["effective_state"], body["decided"]) == ("minor", "conform", True)
     assert body["decisions"][-1]["note"] == "Procedure updated last week."
     o2 = overview(signed_in)
-    assert o2["dashboard"]["readiness"]["confirmed_by_auditor"] == 1
+    assert o2["dashboard"]["readiness"]["decided_by_person"] == 1
+    assert o2["dashboard"]["readiness"]["confirmed_by_auditor"] == 0  # a decision is not a confirmation
     assert f"req-{KEY}" not in {a["id"] for a in o2["preparation"]["actions"]}  # conform needs no action
     # Second thoughts: both rows stay, the newest is effective.
     body = signed_in.post(url, json={"state": "proposal", "note": "Wait for the new version."}).json()

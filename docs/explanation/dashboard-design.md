@@ -909,3 +909,34 @@ What the screens in `web/` do differently from the first draft above, after an i
 - Not built, because the API does not offer it yet: the start-scan button, the state before the
   first scan, polling during a scan, and the unreachable-source reason.
 
+
+## 12. Overview, audit and organisation style (2026-12-22)
+
+After the owner's first sign-in: a first screen before the dashboard, a place for the audit, a look
+per organisation, and the SaaS header. Design pass with the Fable model (mockups in the experiment
+folder), independent critique by a second model, then built.
+
+- **Overview** (`#/overview`, the landing page). One hero with the organisation's verdict (icon and
+  word, never colour alone) and the readiness statement, a tag "Readiness check · scope is a subset ·
+  not a certification", a button to the dashboard and, when planned, the audit date. One card per
+  standard: verdict, the strip with its legend, covered / decided by a person / confirmed by the
+  auditor, and the conditions: failing ones first, each a link to exactly its list; then the ones
+  that hold; minor gaps as "allowed". A condition that holds only because the auditor has not looked
+  yet says so instead of a tick. "How this is decided" shows the rule per standard and the rule text
+  from the API. The rule itself: [readiness rule](../reference/glance-rule.md).
+- **Audit** (`#/audit`, in the main navigation). The plan (date with days to go, auditor and firm,
+  scope, who changed it last), editable by owner and consultant; report, export and audit log (owner
+  and auditor); per standard the auditor's confirmed, disputed, outdated and not yet reviewed
+  counts, each a link to its list.
+- **Header.** The organisation's logo and display name top left with the product name small beneath;
+  nav Overview · Dashboard · Analysis · Report · Audit; the auditor/director switch; a profile button
+  (initials and a caret) that opens a disclosure panel: name, e-mail, role with what it may do,
+  organisations (only with more than one), new organisation, members, organisation style, audit log,
+  sign-out. Escape and an outside click or focus leaving close it. Below 640 px the panel is a sheet
+  under the header with a scrim, and the view switch moves into it.
+- **Organisation style** (`#/style`, owner). Display name, logo (both backgrounds shown), primary
+  colour with a live contrast table per theme from the API's own check, a derived or own dark
+  colour, a light and dark preview. Save stays focusable but refuses while a pair fails.
+- **Applying the colour.** The page sets `--org-accent`, `--org-accent-ink` and their dark twins on
+  `:root` through the CSSOM (the CSP allows no inline styles) and `data-org-style`; the stylesheet maps
+  them onto `--accent`, `--accent-ink` and a derived `--selected`. Status colours never change.

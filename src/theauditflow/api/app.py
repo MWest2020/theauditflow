@@ -6,11 +6,13 @@ route) and reads and writes only through `Database.tx(workspace_id)` (forced row
 
 from __future__ import annotations
 
+import base64
+import binascii
 import html
 import socket
 import threading
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -67,6 +69,8 @@ from theauditflow.store import (
     seed,
     start_scan,
 )
+from theauditflow.style import Checked, StyleError, check, check_logo, ink_for
+from theauditflow.workspace_profile import get_logo, get_plan, get_style, set_logo, set_plan, set_style
 
 PROBLEM = {
     "model": s.Problem,
@@ -174,8 +178,40 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
             choose_primary=scanning and Perm.DECIDE in can,
             read_log=Perm.LOG in can,
             manage_members=Perm.MANAGE in can,
+            plan_audit=Perm.PLAN in can,
+            manage_style=Perm.MANAGE in can,
             decisions_kept="database",
             scan_provider=provider_label if scanning else "",
+        )
+
+    def plan_of(m: Membership, audit_id: str) -> s.AuditPlan:
+        with database().tx(m.workspace_id) as tx:
+            p = get_plan(tx, uuid.UUID(audit_id))
+        return s.AuditPlan(
+            planned_on=p.planned_on.isoformat() if p.planned_on else None,
+            days_to_go=(p.planned_on - date.today()).days if p.planned_on else None,
+            auditor_name=p.auditor_name,
+            auditor_org=p.auditor_org,
+            scope_note=p.scope_note,
+            updated_at=_iso(p.updated_at),
+            updated_by=p.updated_by,
+        )
+
+    def style_of(m: Membership, workspace: str) -> s.OrgStyle:
+        with database().tx(m.workspace_id) as tx:
+            st = get_style(tx)
+        accent, dark = st.accent, st.accent_dark
+        return s.OrgStyle(
+            display_name=st.display_name or workspace,
+            accent=accent,
+            accent_ink=ink_for(accent, "light") if accent else None,
+            accent_dark=dark,
+            accent_ink_dark=ink_for(dark, "dark") if dark else None,
+            accent_dark_derived=st.accent_dark_derived,
+            logo_url=f"/v1/workspaces/{m.workspace_id}/style/logo?v={st.logo_sha256[:12]}" if st.logo_sha256 else None,
+            logo_type=st.logo_type,
+            updated_at=_iso(st.updated_at),
+            updated_by=st.updated_by,
         )
 
     def view(m: Membership) -> s.Overview:
@@ -183,7 +219,14 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
         links = s.Links(
             export_xlsx=f"/v1/workspaces/{m.workspace_id}/audits/{o.audit_id}/export.xlsx", sign_out=sign_out
         )
-        return o.model_copy(update={"capabilities": capabilities(m.role), "links": links})
+        return o.model_copy(
+            update={
+                "capabilities": capabilities(m.role),
+                "links": links,
+                "audit_plan": plan_of(m, o.audit_id),
+                "style": style_of(m, o.workspace_name),
+            }
+        )
 
     def check_audit(m: Membership, audit_id: str) -> s.Overview:
         o = current(m.workspace_id)
@@ -604,6 +647,131 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
             headers={"Content-Disposition": f'attachment; filename="{prefix}audit-preparation.xlsx"'},
         )
 
+    # --- the planned audit and the organisation's style -------------------------------------------
+
+    @app.put(
+        f"{W}/audits/{{audit_id}}/plan",
+        tags=["audit"],
+        response_model=s.AuditPlan,
+        responses={**WS_ERRORS, 422: INVALID},
+    )
+    def put_plan(audit_id: str, body: s.AuditPlanRequest, m: CurrentMember) -> s.AuditPlan:
+        check_audit(m, audit_id)
+        with database().tx(m.workspace_id) as tx:
+            set_plan(
+                tx,
+                uuid.UUID(audit_id),
+                body.planned_on,
+                body.auditor_name.strip(),
+                body.auditor_org.strip(),
+                body.scope_note.strip(),
+                m.who.actor,
+            )
+        _log(m, "audit.plan", "audit", audit_id)
+        return plan_of(m, audit_id)
+
+    def _contrast(checked: Checked) -> s.ContrastReport:
+        return s.ContrastReport(
+            ok=checked.ok,
+            accent=checked.accent,
+            accent_dark=checked.accent_dark,
+            pairs=[
+                s.ContrastPair(
+                    theme=p.theme,
+                    pair=p.pair,
+                    foreground=p.foreground,
+                    background=p.background,
+                    ratio=round(p.ratio, 2),
+                    ok=p.ok,
+                )
+                for p in checked.pairs
+            ],
+        )
+
+    def _checked(accent: str | None, accent_dark: str | None) -> Checked:
+        try:
+            return check(accent, accent_dark if accent else None)
+        except StyleError as exc:
+            raise ApiError(422, exc.code, "The colour cannot be used.", exc.detail) from None
+
+    @app.post(
+        f"{W}/style/check", tags=["style"], response_model=s.ContrastReport, responses={**WS_ERRORS, 422: INVALID}
+    )
+    def check_style(body: s.OrgStyleRequest, m: CurrentMember) -> s.ContrastReport:
+        """The contrast of a primary colour in both themes, without saving it."""
+        return _contrast(_checked(body.accent, body.accent_dark))
+
+    @app.put(f"{W}/style", tags=["style"], response_model=s.OrgStyle, responses={**WS_ERRORS, 422: INVALID})
+    def put_style(body: s.OrgStyleRequest, m: CurrentMember) -> s.OrgStyle:
+        checked = _checked(body.accent, body.accent_dark)
+        if not checked.ok:
+            record(
+                database(), m.workspace_id, m.who.actor, "style.change", "workspace", str(m.workspace_id),
+                outcome="refused", actor_id=m.who.user.id, request_id=m.request_id,
+            )  # fmt: skip
+            raise ApiError(422, "contrast_too_low", "The colour cannot be used.", checked.failure())
+        with database().tx(m.workspace_id) as tx:
+            set_style(
+                tx, body.display_name.strip(), checked.accent, checked.accent_dark, checked.dark_derived, m.who.actor
+            )
+            name = workspace_name(tx)
+        _log(m, "style.change", "workspace", str(m.workspace_id))
+        return style_of(m, name)
+
+    @app.put(f"{W}/style/logo", tags=["style"], response_model=s.OrgStyle, responses={**WS_ERRORS, 422: INVALID})
+    def put_logo(body: s.LogoRequest, m: CurrentMember) -> s.OrgStyle:
+        try:
+            raw = base64.b64decode(body.data_base64, validate=True)
+        except (binascii.Error, ValueError):
+            raise ApiError(
+                422, "logo_unreadable", "The logo cannot be used.", "The upload is not valid base64."
+            ) from None
+        try:
+            data = check_logo(body.content_type, raw)
+        except StyleError as exc:
+            record(
+                database(), m.workspace_id, m.who.actor, "style.logo", "workspace", str(m.workspace_id),
+                outcome="refused", actor_id=m.who.user.id, request_id=m.request_id,
+            )  # fmt: skip
+            raise ApiError(422, exc.code, "The logo cannot be used.", exc.detail) from None
+        with database().tx(m.workspace_id) as tx:
+            set_logo(tx, body.content_type, data, m.who.actor)
+            name = workspace_name(tx)
+        _log(m, "style.logo", "workspace", str(m.workspace_id))
+        return style_of(m, name)
+
+    @app.delete(f"{W}/style/logo", tags=["style"], response_model=s.OrgStyle, responses=WS_ERRORS)
+    def delete_logo(m: CurrentMember) -> s.OrgStyle:
+        with database().tx(m.workspace_id) as tx:
+            set_logo(tx, None, None, m.who.actor)
+            name = workspace_name(tx)
+        _log(m, "style.logo_remove", "workspace", str(m.workspace_id))
+        return style_of(m, name)
+
+    @app.get(
+        f"{W}/style/logo",
+        tags=["style"],
+        response_class=Response,
+        responses={200: {"content": {"image/png": {}, "image/jpeg": {}, "image/svg+xml": {}}}, **WS_ERRORS},
+    )
+    def get_logo_file(m: CurrentMember) -> Response:
+        with database().tx(m.workspace_id) as tx:
+            got = get_logo(tx)
+        if got is None:
+            raise ApiError(404, "logo_not_found", "This organisation has no logo.")
+        media, data, digest = got
+        return Response(
+            data,
+            media_type=media,
+            headers={
+                # An image only: nothing in it may run, load or be framed, even when opened directly.
+                "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+                "Cache-Control": "private, max-age=86400",
+                "ETag": f'"{digest[:32]}"',
+                "Content-Disposition": "inline",
+            },
+        )
+
     # --- scans ------------------------------------------------------------------------------------
 
     @app.post(
@@ -694,6 +862,10 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
 
     _mount_web(app, settings)
     return app
+
+
+def _iso(at: datetime | None) -> str | None:
+    return at.strftime("%Y-%m-%dT%H:%M:%SZ") if at else None
 
 
 def _origin(url: str) -> str:

@@ -57,7 +57,9 @@ export function withParam(changes: Record<string, string | undefined>): string {
 
 // View ids used by the API in tile and blocker targets.
 const TARGETS: Record<string, { path: string[]; list?: string }> = {
+  overview: { path: ["overview"] },
   dashboard: { path: ["dashboard"] },
+  audit: { path: ["audit"] },
   report: { path: ["report"] },
   "landscape.topics": { path: ["analysis", "landscape"], list: "topics" },
   "landscape.documents": { path: ["analysis", "landscape"], list: "documents" },

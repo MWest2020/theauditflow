@@ -17,6 +17,7 @@ from typing import Any
 from uuid import UUID
 
 import psycopg
+from psycopg import sql
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
@@ -112,8 +113,14 @@ def migration_files() -> list[tuple[int, str, str]]:
     return sorted(out)
 
 
-def migrate(db: Database) -> list[str]:
-    """Apply pending migrations, each in its own transaction. Returns the names applied."""
+def migrate(db: Database, app_role: str | None = None) -> list[str]:
+    """Apply pending migrations, each in its own transaction. Returns the names applied.
+
+    `app_role`: run as a separate migration role that owns the schema, and leave the application role
+    with row access only (select, insert, update, delete). A role that does not own a table cannot
+    disable or un-force its row-level security, drop its policy or change its triggers. Objects the
+    application role still owns (a deployment from before the split) are reassigned to the migration
+    role first; that needs the migration role to be a member of the application role."""
     applied: list[str] = []
     with db.connect() as conn:
         conn.execute("select pg_advisory_lock(%s)", [MIGRATION_LOCK])
@@ -124,17 +131,55 @@ def migrate(db: Database) -> list[str]:
             )
             conn.commit()
             done = {r["version"] for r in conn.execute("select version from schema_migration").fetchall()}
-            for version, name, sql in migration_files():
+            for version, name, script in migration_files():
                 if version in done:
                     continue
                 with conn.transaction():
-                    conn.execute(sql.encode())
+                    conn.execute(script.encode())
                     conn.execute("insert into schema_migration (version, name) values (%s, %s)", [version, name])
                 applied.append(name)
+            if app_role is not None:
+                with conn.transaction():
+                    _hand_over(conn, app_role)
         finally:
             conn.execute("select pg_advisory_unlock(%s)", [MIGRATION_LOCK])
             conn.commit()
     return applied
+
+
+def _hand_over(conn: psycopg.Connection[Row], app_role: str) -> None:
+    me = conn.execute("select current_user as u").fetchone()
+    if me is None or me["u"] == app_role:
+        raise ValueError("the migration role must differ from the application role")
+    role = sql.Identifier(app_role)
+    owned = conn.execute(
+        "select (select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace "
+        "        where n.nspname = 'public' and c.relowner = r.oid) "
+        "     + (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace "
+        "        where n.nspname = 'public' and p.proowner = r.oid) as n "
+        "from pg_roles r where r.rolname = %s",
+        [app_role],
+    ).fetchone()
+    if owned is None:
+        raise ValueError(f"no database role {app_role!r}")
+    if owned["n"]:
+        conn.execute(sql.SQL("reassign owned by {} to current_user").format(role))
+    for stmt in (
+        "grant usage on schema public to {}",
+        "grant select, insert, update, delete on all tables in schema public to {}",
+        "grant usage, select, update on all sequences in schema public to {}",
+        "alter default privileges in schema public grant select, insert, update, delete on tables to {}",
+        "alter default privileges in schema public grant usage, select, update on sequences to {}",
+    ):
+        conn.execute(sql.SQL(stmt).format(role))
+
+
+def app_role_of(url: str) -> str | None:
+    """The user name in a PostgreSQL URL (the application's role when migrations run as another)."""
+    from urllib.parse import unquote, urlsplit
+
+    user = urlsplit(url).username
+    return unquote(user) if user else None
 
 
 def dumps(value: Any) -> str:

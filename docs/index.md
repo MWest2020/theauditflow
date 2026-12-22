@@ -16,6 +16,7 @@ xlsx export read from it.
 - [Model provider port](reference/llm-provider.md) and the `claude -p` worker
 - [Source connectors](reference/connectors.md): read-only Drive, Nextcloud and folder, allow-list, preflight
 - [API](reference/api.md): endpoints, scans, append-only decisions, writes from a browser
+- [Readiness rule](reference/glance-rule.md): how the overview decides in control, not yet or unknown per standard
 - [Data model](reference/data-model.md): tables, migrations, job queue
 - [Evaluation 2026-12-22](reference/eval-2026-12-22.md): the pipeline with a real model against the gold set, every threshold met
 - [Dependencies](reference/dependencies.md): libraries and their licences

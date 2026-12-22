@@ -25,6 +25,8 @@ spec:
           envFrom:
             - configMapRef: { name: api-config }
             - secretRef: { name: api-secrets }
+            # MIGRATION_DATABASE_URL: the role that owns the schema; this container only.
+            - secretRef: { name: api-migrate-db }
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

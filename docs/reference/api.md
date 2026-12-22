@@ -36,7 +36,8 @@ calls every endpoint as every role.
 | `scan`: start a scan | yes | yes | no | no |
 | `confirm`: confirm or dispute a decision | no | no | yes | no |
 | `log`: read the audit log | yes | no | yes | no |
-| `manage`: rename, members and roles | yes | no | no | no |
+| `manage`: rename, members and roles, organisation style | yes | no | no | no |
+| `plan`: the planned audit (date, auditor, scope) | yes | yes | no | no |
 
 No membership in a workspace, or a workspace that does not exist: 404 `workspace_not_found`, the same
 answer either way. A role without the permission: 403 `forbidden`, and an audit-log event with
@@ -53,7 +54,12 @@ outcome `denied`. A workspace keeps at least one owner (409 `last_owner`).
 | `PATCH {ws}` | manage | Rename |
 | `GET {ws}/members`, `POST {ws}/members`, `PATCH {ws}/members/{user_id}`, `DELETE {ws}/members/{user_id}` | manage | List; add by e-mail with a role (the person is linked at first sign-in); change role; remove |
 | `GET {ws}/events` | log | Audit log, newest first: filters `action`, `actor`, `since`, `until`; pages with `limit` and `before` (the `next_before` of the previous page) |
-| `GET {ws}/overview` | read | One payload: standards, dashboard, sources, documents, duplicate groups, landscape, contradictions, triage, preparation, the caller's `capabilities` (role and what it may do), links |
+| `GET {ws}/overview` | read | One payload: standards, dashboard, sources, documents, duplicate groups, landscape, contradictions, triage, preparation, `glance` (the verdict per standard, [readiness rule](glance-rule.md)), `audit_plan`, `style`, the caller's `capabilities` (role and what it may do), links |
+| `PUT {ws}/audits/{audit_id}/plan` | plan | The planned audit: `planned_on` (date or null), `auditor_name`, `auditor_org`, `scope_note`. Logged as `audit.plan` |
+| `PUT {ws}/style` | manage | `display_name`, `accent` (`#rrggbb` or null for the product colours), `accent_dark` (null: derived). 422 `contrast_too_low` when any pair is below 4.5:1 in either theme; the refusal is logged with outcome `refused` |
+| `POST {ws}/style/check` | manage | The contrast pairs of a colour in both themes, without saving |
+| `PUT {ws}/style/logo`, `DELETE {ws}/style/logo` | manage | Upload (`content_type` PNG, JPEG or SVG; `data_base64`, at most 200 KB) or remove the logo. SVG is rebuilt from an allowlist; 422 `logo_type`, `logo_unsafe`, `logo_too_large`, `logo_unreadable` |
+| `GET {ws}/style/logo` | read | The logo, with its own `Content-Security-Policy: ... sandbox` and `nosniff`; 404 `logo_not_found` |
 | `POST {ws}/audits/{audit_id}/requirements/{key}/decisions` | decide | `state` (`conform`, `minor`, `major`, `unclear_interview`, `not_applicable`, `proposal` to return to the AI proposal, or null for a note alone) and `note`. `not_applicable` needs a note |
 | `POST {ws}/audits/{audit_id}/requirements/{key}/confirmations` | confirm | `verdict` `confirmed` or `disputed` (needs a note) on the requirement's effective state |
 | `POST {ws}/contradictions/{contradiction_id}/decisions` | decide | `status` `open`, `confirmed` or `dismissed` (needs a note), or null for a note alone |

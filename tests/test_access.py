@@ -19,6 +19,8 @@ from theauditflow.worker import queue
 
 KEY = "iso27001-2022:A.5.18"
 NOTE = "Checked against the signed policy, page four."  # must never appear in the audit log
+# A 1x1 PNG.
+PNG_B64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
 
 
 def audit_id(c: WsClient) -> str:
@@ -88,6 +90,17 @@ def _calls(c: WsClient, target: str) -> list[tuple[str, str, str, dict[str, Any]
         ("POST", "{W}/members", f"{ws}/members", {"email": "outsider@example.org", "role": "viewer"}),
         ("PATCH", "{W}/members/{user_id}", f"{ws}/members/{target}", {"role": "viewer"}),
         ("DELETE", "{W}/members/{user_id}", f"{ws}/members/{target}", None),
+        (
+            "PUT",
+            "{W}/audits/{audit_id}/plan",
+            f"{ws}/audits/{a}/plan",
+            {"planned_on": "2027-03-03", "auditor_name": "J. Jansen", "auditor_org": "Cert B.V.", "scope_note": ""},
+        ),
+        ("PUT", "{W}/style", f"{ws}/style", {"display_name": "Noordwal", "accent": "#175e59"}),
+        ("POST", "{W}/style/check", f"{ws}/style/check", {"accent": "#175e59"}),
+        ("PUT", "{W}/style/logo", f"{ws}/style/logo", {"content_type": "image/png", "data_base64": PNG_B64}),
+        ("GET", "{W}/style/logo", f"{ws}/style/logo", None),
+        ("DELETE", "{W}/style/logo", f"{ws}/style/logo", None),
     ]
 
 

@@ -102,17 +102,25 @@ def main(argv: list[str] | None = None) -> int:
 def _migrate() -> int:
     from theauditflow.config import get_settings
     from theauditflow.connectors import configured_sources
-    from theauditflow.db import Database, migrate
+    from theauditflow.db import Database, app_role_of, migrate
     from theauditflow.store import seed
 
     settings = get_settings()
     if settings.database_url is None:
         print("migrate: DATABASE_URL is not set; nothing to do (sample mode keeps decisions in memory)")
         return 0
-    db = Database(settings.database_url.get_secret_value())
-    applied = migrate(db)
+    app_url = settings.database_url.get_secret_value()
+    # With MIGRATION_DATABASE_URL the schema belongs to that role and the app's role (the user in
+    # DATABASE_URL) gets row access only; without it the app's role owns everything (local use).
+    if settings.migration_database_url is not None:
+        db = Database(settings.migration_database_url.get_secret_value())
+        app_role = app_role_of(app_url)
+    else:
+        db, app_role = Database(app_url), None
+    applied = migrate(db, app_role)
     seed(db, settings, configured_sources(settings))
-    print(f"migrate: applied {len(applied)} migration(s){': ' + ', '.join(applied) if applied else ''}; seeded")
+    owner = f"; row access granted to {app_role}" if app_role else ""
+    print(f"migrate: applied {len(applied)} migration(s){': ' + ', '.join(applied) if applied else ''}; seeded{owner}")
     return 0
 
 

@@ -36,7 +36,9 @@ is neither.
 
 ## What runs there (scan mode)
 
-- `migrate` (init container of the API): migrations and the demo workspace and audit.
+- `migrate` (init container of the API): migrations and the demo workspace and audit, as the
+  migration role (`MIGRATION_DATABASE_URL`, mounted in this container only); the application role in
+  `DATABASE_URL` keeps row access only.
 - `api`: the screen and `/v1`, `DATA_MODE=scan`. It reads the latest finished scan from PostgreSQL.
 - `worker`: one replica; claims scan jobs, reads the sources, extracts, runs the analysis.
 - PostgreSQL: a database and role `lantri` on the cluster's CloudNativePG cluster; the connection

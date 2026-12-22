@@ -2,7 +2,7 @@
 
 ## 1. Isolation
 
-- [ ] 1.1 Owner role and application role (no table ownership, no `BYPASSRLS`) (application role without superuser and `BYPASSRLS`, bound by `FORCE`, checked by a test, 2026-12-22; the separate owner role is open)
+- [x] 1.1 Owner role and application role (no table ownership, no `BYPASSRLS`) (migration role owns the schema, `MIGRATION_DATABASE_URL`; the application role has row access only and cannot disable or un-force RLS, tests in `tests/test_db_roles.py`, 2026-12-22)
 - [x] 1.2 Tables `account`, `app_user`, `membership`, `session`; attach the demo workspace to an account (no `session` table: the login proxy keeps the session)
 - [x] 1.3 Policies and forced RLS on every tenant table; helper sets `app.workspace_id`
 - [x] 1.4 Membership lookup function; workspace-filtered job view (membership policy with the user's own rows instead of a definer function; the API reads no jobs)

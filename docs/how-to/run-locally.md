@@ -29,9 +29,9 @@ DEMO_PASSWORD='choose-a-local-password' SESSION_SECRET="$(python3 -c 'import sec
 ```
 
 Open `http://127.0.0.1:8000` and sign in with the password: you are `demo`, owner of the demo
-workspace. The screen shows the sample: made-up documents of the fictional Noordwal Demo B.V. and
-fixed example answers, with a banner that says so. Create a second workspace from the header to see
-the switcher; members and roles of other people need OIDC (`AUTH_MODE=oidc`, see
+workspace. The screen opens on the overview of the sample: made-up documents of the fictional Noordwal Demo B.V. and
+fixed example answers, with a banner that says so. Create a second workspace from the profile button (top right) to see
+organisation switching there; members and roles of other people need OIDC (`AUTH_MODE=oidc`, see
 [configuration](../reference/configuration.md)).
 
 - `bash verify.sh` runs every check (CI runs the same script).

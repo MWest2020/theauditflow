@@ -18,6 +18,7 @@ from typing import Any, Literal
 
 import yaml
 
+from theauditflow.analysis.glance import glance
 from theauditflow.analysis.preparation import action_type
 from theauditflow.analysis.priority import Facts, Item, priority
 from theauditflow.analysis.quotes import verify_quote
@@ -484,6 +485,7 @@ def build_overview_from(
             readiness=readiness, actions=actions, questions_by_role=questions_by_role, awaiting_decision=awaiting
         ),
         links=s.Links(export_xlsx=export_url),
+        glance=glance(standards, requirements, contradictions, assessed=scan["state"] in ("succeeded", "partial")),
     )
 
 
@@ -618,7 +620,8 @@ def _dashboard(
         s.ReadinessPart(key="unclear", label="Unclear: ask in interview", count=unclear),
         s.ReadinessPart(key="not_assessed", label="Not assessed", count=st.get(State.NOT_ASSESSED, 0)),
     ]
-    confirmed = sum(1 for r in requirements if r.decided)
+    decided = sum(1 for r in requirements if r.decided)
+    confirmed = sum(1 for r in requirements if r.confirmation.state == "confirmed")
     readiness = s.ReadinessScore(
         score=score,
         ready=ready,
@@ -626,10 +629,12 @@ def _dashboard(
         verdict=_verdict(score, major),
         explanation=(
             f"{ready} of {total} requirements in scope are covered by a verified quote (or not applicable) "
-            f"and no open contradiction touches them. {confirmed} of {total} confirmed by the auditor."
+            f"and no open contradiction touches them. {decided} of {total} decided by a person, "
+            f"{confirmed} confirmed by the auditor."
         ),
         parts=parts,
         confirmed_by_auditor=confirmed,
+        decided_by_person=decided,
     )
     open_contra = [c for c in contradictions if c.status != "dismissed"]
     affected = {k for c in open_contra for k in c.requirement_keys}
@@ -653,6 +658,7 @@ def _dashboard(
             of=total,
             parts=[
                 s.TilePart(key="major", label="major gaps open", value=major),
+                s.TilePart(key="decided", label="decided by a person", value=decided),
                 s.TilePart(key="confirmed", label="confirmed by the auditor", value=confirmed),
             ],
             tone="major" if major else "neutral",
@@ -732,7 +738,7 @@ def _dashboard(
             value=len(awaiting),
             of=None,
             parts=[
-                s.TilePart(key="requirements", label="requirements", value=total - confirmed),
+                s.TilePart(key="requirements", label="requirements", value=total - decided),
                 s.TilePart(
                     key="contradictions",
                     label="contradictions",

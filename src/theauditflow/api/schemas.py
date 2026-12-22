@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -274,7 +275,8 @@ class ReadinessScore(BaseModel):
     verdict: str
     explanation: str
     parts: list[ReadinessPart]  # add up to in_scope
-    confirmed_by_auditor: int
+    confirmed_by_auditor: int  # the auditor's confirmation is current (not disputed, not outdated)
+    decided_by_person: int  # a person's decision, not only a proposal
 
 
 class GapCounts(BaseModel):
@@ -359,6 +361,111 @@ class Dashboard(BaseModel):
     tiles: list[Tile]  # in display order
 
 
+class GlanceCheck(BaseModel):
+    """One condition of the readiness rule (analysis.glance): holds or not, and where the failures are."""
+
+    key: Literal["major", "must_have", "contradictions", "unclear", "undecided", "disputed"]
+    label: str  # the condition, in words
+    ok: bool
+    count: int  # how many items fail it
+    detail: str  # the failure in words, or the condition when it holds
+    target: Target | None  # the list of what fails it
+
+
+class GlanceNumber(BaseModel):
+    key: str
+    label: str
+    value: int
+    of: int | None
+
+
+class StandardVerdict(BaseModel):
+    pack_id: str
+    standard: str
+    short_name: str
+    verdict: Literal["in_control", "not_yet", "unknown"]
+    label: str
+    summary: str
+    checks: list[GlanceCheck]  # in rule order; empty when there is nothing to judge
+    numbers: list[GlanceNumber]
+    in_scope: int
+    target: Target  # what is not in order: the dashboard
+    list_target: Target  # every requirement of this standard
+
+
+class Glance(BaseModel):
+    """In one look: is the organisation in control, per standard. Readiness, not certification."""
+
+    verdict: Literal["in_control", "not_yet", "unknown"]  # the worst of the standards
+    label: str
+    summary: str
+    notice: str
+    rule_version: str
+    rule: list[str]  # the rule in words, as the code applies it
+    standards: list[StandardVerdict]
+
+
+class AuditPlan(BaseModel):
+    """The planned external audit of this workspace: when, by whom, what. Empty until someone plans it."""
+
+    planned_on: str | None  # ISO date
+    days_to_go: int | None  # negative once the date has passed
+    auditor_name: str
+    auditor_org: str
+    scope_note: str
+    updated_at: str | None
+    updated_by: str | None
+
+
+class AuditPlanRequest(BaseModel):
+    planned_on: date | None = None
+    auditor_name: str = Field("", max_length=120)
+    auditor_org: str = Field("", max_length=120)
+    scope_note: str = Field("", max_length=600)
+
+
+class OrgStyle(BaseModel):
+    """The organisation's look: display name, logo and primary colour per theme (checked for contrast)."""
+
+    display_name: str  # falls back to the workspace name
+    accent: str | None  # "#rrggbb", light theme; None: the product default
+    accent_ink: str | None  # text on the accent, light theme
+    accent_dark: str | None  # dark theme: given, or derived from `accent`
+    accent_ink_dark: str | None
+    accent_dark_derived: bool
+    logo_url: str | None  # changes when the logo changes
+    logo_type: str | None
+    updated_at: str | None
+    updated_by: str | None
+
+
+class OrgStyleRequest(BaseModel):
+    display_name: str = Field("", max_length=80)
+    accent: str | None = Field(None, pattern=r"^#[0-9a-fA-F]{6}$")
+    accent_dark: str | None = Field(None, pattern=r"^#[0-9a-fA-F]{6}$")
+
+
+class LogoRequest(BaseModel):
+    content_type: Literal["image/png", "image/jpeg", "image/svg+xml"]
+    data_base64: str = Field(min_length=4, max_length=280_000)
+
+
+class ContrastPair(BaseModel):
+    theme: Literal["light", "dark"]
+    pair: str  # e.g. "link on page background"
+    foreground: str
+    background: str
+    ratio: float
+    ok: bool
+
+
+class ContrastReport(BaseModel):
+    ok: bool
+    accent: str | None
+    accent_dark: str | None
+    pairs: list[ContrastPair]
+
+
 class Capabilities(BaseModel):
     """What the caller may do in this workspace (their role) on this instance; the screen hides the rest."""
 
@@ -370,6 +477,8 @@ class Capabilities(BaseModel):
     choose_primary: bool
     read_log: bool
     manage_members: bool
+    plan_audit: bool = False  # set the planned audit date, auditor and scope
+    manage_style: bool = False  # the organisation's name, logo and colour
     decisions_kept: Literal["memory", "database"]
     # What a scan here calls: "fake" replays the hand-written answers; "claude_cli" is a model.
     scan_provider: str = ""
@@ -415,6 +524,9 @@ class Overview(BaseModel):
     triage: Triage
     preparation: Preparation
     links: Links
+    glance: Glance
+    audit_plan: AuditPlan | None = None  # set per request
+    style: OrgStyle | None = None  # set per request
 
 
 class RequirementDecisionRequest(BaseModel):

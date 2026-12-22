@@ -26,9 +26,11 @@ from theauditflow.store import DEMO_WORKSPACE
 PASSWORD = "correct horse battery"
 ISSUER = "https://issuer.test/realms/test"
 CLIENT_ID = "audit-test"
-# The application's database role in tests: owns the tables, is not a superuser and cannot bypass
-# row-level security, like the role in the cluster. A superuser would see every row.
+# The application's database role in tests: row access only, not a superuser, cannot bypass row-level
+# security, like the role in the cluster. A superuser would see every row. The schema belongs to the
+# migration role, as in the cluster, so the application role cannot switch row-level security off.
 APP_ROLE = "taf_app"
+MIGRATE_ROLE = "taf_migrate"
 UNSCOPED = ("/v1/session", "/v1/me", "/v1/workspaces")  # exact paths; and everything under /v1/workspaces/
 
 
@@ -70,12 +72,13 @@ def admin_url() -> Iterator[str]:
         pytest.skip("TEST_DATABASE_URL is not set")
     name = f"t_{uuid.uuid4().hex[:12]}"
     with psycopg.connect(base, autocommit=True) as conn:
-        exists = conn.execute("select 1 from pg_roles where rolname = %s", [APP_ROLE]).fetchone()
-        if not exists:
-            conn.execute(
-                f"create role {APP_ROLE} login nosuperuser nobypassrls nocreaterole password '{APP_ROLE}'"  # type: ignore[arg-type]
-            )
-        conn.execute(f"create database {name} owner {APP_ROLE}")  # type: ignore[arg-type]
+        for role in (APP_ROLE, MIGRATE_ROLE):
+            exists = conn.execute("select 1 from pg_roles where rolname = %s", [role]).fetchone()
+            if not exists:
+                conn.execute(
+                    f"create role {role} login nosuperuser nobypassrls nocreaterole password '{role}'"  # type: ignore[arg-type]
+                )
+        conn.execute(f"create database {name} owner {MIGRATE_ROLE}")  # type: ignore[arg-type]
     url = _with(base, path=f"/{name}")
     yield url
     with psycopg.connect(base, autocommit=True) as conn:
@@ -83,19 +86,24 @@ def admin_url() -> Iterator[str]:
 
 
 @pytest.fixture(scope="session")
-def db_url(admin_url: str) -> str:
+def migrate_url(admin_url: str) -> str:
+    return _with(admin_url, user=MIGRATE_ROLE, password=MIGRATE_ROLE)
+
+
+@pytest.fixture(scope="session")
+def db_url(admin_url: str, migrate_url: str) -> str:
     url = _with(admin_url, user=APP_ROLE, password=APP_ROLE)
     with psycopg.connect(url) as conn:
         row = conn.execute("select rolsuper, rolbypassrls from pg_roles where rolname = current_user").fetchone()
         assert row == (False, False), "tests must run as a role that row-level security applies to"
-    migrate(Database(url))
+    migrate(Database(migrate_url), APP_ROLE)
     return url
 
 
 @pytest.fixture
-def db(db_url: str) -> Database:
+def db(db_url: str, migrate_url: str) -> Database:
     database = Database(db_url)
-    with database.connect() as conn:
+    with Database(migrate_url).connect() as conn:  # the schema's owner may truncate; the app role may not
         tables = [
             r["tablename"]
             for r in conn.execute(

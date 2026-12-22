@@ -55,6 +55,12 @@ RULES: dict[tuple[str, str], Rule] = {
     ("POST", f"{W}/members"): Rule(Perm.MANAGE, "member.add"),
     ("PATCH", f"{W}/members/{{user_id}}"): Rule(Perm.MANAGE, "member.role"),
     ("DELETE", f"{W}/members/{{user_id}}"): Rule(Perm.MANAGE, "member.remove"),
+    ("PUT", f"{W}/audits/{{audit_id}}/plan"): Rule(Perm.PLAN, "audit.plan"),
+    ("PUT", f"{W}/style"): Rule(Perm.MANAGE, "style.change"),
+    ("POST", f"{W}/style/check"): Rule(Perm.MANAGE, "style.check"),
+    ("GET", f"{W}/style/logo"): Rule(Perm.READ),
+    ("PUT", f"{W}/style/logo"): Rule(Perm.MANAGE, "style.logo"),
+    ("DELETE", f"{W}/style/logo"): Rule(Perm.MANAGE, "style.logo_remove"),
 }
 
 # Routes that act on the signed-in user, not on a workspace: no rule, any signed-in user.

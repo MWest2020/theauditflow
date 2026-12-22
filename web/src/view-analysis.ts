@@ -159,13 +159,16 @@ function requirementsList(ctx: Ctx): Child[] {
   const state = p.get("state") ?? undefined;
   const priority = p.get("priority") ?? undefined;
   const decided = p.get("decided") ?? undefined;
-  const reqs = ctx.o.triage.requirements.filter((r) => (!std || r.pack_id === std) && (!state || r.effective_state === state) && (!priority || r.priority === priority) && (!decided || String(r.decided) === decided));
+  // From the overview: an explicit list of requirement keys (a failing condition), or an auditor verdict.
+  const keys = p.get("keys") ? new Set((p.get("keys") ?? "").split(",")) : undefined;
+  const conf = p.get("conf") ?? undefined;
+  const reqs = ctx.o.triage.requirements.filter((r) => (!std || r.pack_id === std) && (!state || r.effective_state === state) && (!priority || r.priority === priority) && (!decided || String(r.decided) === decided) && (!keys || keys.has(r.key)) && (!conf || r.confirmation.state === conf));
   // Counts come from the API: per standard when one is chosen, totals otherwise; none under other filters.
-  const counted = priority || decided ? undefined : std ? ctx.ix.std.get(std)?.by_state : ctx.o.triage.by_state;
+  const counted = priority || decided || keys || conf ? undefined : std ? ctx.ix.std.get(std)?.by_state : ctx.o.triage.by_state;
   const count = new Map((counted ?? []).map((x) => [x.state as string, x.count]));
   const selected = std ? ctx.ix.std.get(std) : undefined;
   const table = reqs.length ? reqTable(ctx, reqs, selected ? `${selected.standard}: ${selected.scope_note}` : t.tri.captionAll, !selected) : null;
-  const active = [selected?.short_name, state ? (t.state[state] ?? state) : undefined, priority ? (t.priority[priority] ?? priority) : undefined, decided === "false" ? t.tri.awaiting : decided === "true" ? t.decided : undefined].filter((x): x is string => !!x);
+  const active = [selected?.short_name, state ? (t.state[state] ?? state) : undefined, priority ? (t.priority[priority] ?? priority) : undefined, decided === "false" ? t.tri.awaiting : decided === "true" ? t.decided : undefined, keys ? t.tri.selected(keys.size) : undefined, conf ? (t.audit.counts[conf] ?? conf) : undefined].filter((x): x is string => !!x);
   return [
     filterBox(
       active,
@@ -180,12 +183,14 @@ function requirementsList(ctx: Ctx): Child[] {
       chips(t.tri.decision, "decided", [{ value: undefined, label: t.all }, { value: "false", label: t.tri.awaiting }, { value: "true", label: t.decided }], decided),
     ),
     table ? textFilter(ctx, table) : null,
-    table ?? empty(t.tri.nothing, withParam({ standard: undefined, state: undefined, priority: undefined, decided: undefined })),
+    keys || conf ? h("p", { class: "aid" }, h("a", { href: withParam({ keys: undefined, conf: undefined }), "data-replace": "" }, t.tri.showAll)) : null,
+    table ?? empty(t.tri.nothing, withParam({ standard: undefined, state: undefined, priority: undefined, decided: undefined, keys: undefined, conf: undefined })),
   ];
 }
 
 function contradictionsList(ctx: Ctx): Child[] {
-  const cons = ctx.o.contradictions;
+  const std = ctx.r.params.get("standard");
+  const cons = std ? ctx.o.contradictions.filter((c) => c.status !== "dismissed" && c.requirement_keys.some((k) => ctx.ix.req.get(k)?.pack_id === std)) : ctx.o.contradictions;
   return [cons.length ? h("div", { class: "stack" }, ...cons.map((c) => conCard(ctx, c))) : empty(t.tri.noContradictions)];
 }
 

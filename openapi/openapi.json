@@ -146,6 +146,114 @@
         "title": "ActionType",
         "type": "string"
       },
+      "AuditPlan": {
+        "description": "The planned external audit of this workspace: when, by whom, what. Empty until someone plans it.",
+        "properties": {
+          "auditor_name": {
+            "title": "Auditor Name",
+            "type": "string"
+          },
+          "auditor_org": {
+            "title": "Auditor Org",
+            "type": "string"
+          },
+          "days_to_go": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days To Go"
+          },
+          "planned_on": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned On"
+          },
+          "scope_note": {
+            "title": "Scope Note",
+            "type": "string"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "updated_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated By"
+          }
+        },
+        "required": [
+          "planned_on",
+          "days_to_go",
+          "auditor_name",
+          "auditor_org",
+          "scope_note",
+          "updated_at",
+          "updated_by"
+        ],
+        "title": "AuditPlan",
+        "type": "object"
+      },
+      "AuditPlanRequest": {
+        "properties": {
+          "auditor_name": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Auditor Name",
+            "type": "string"
+          },
+          "auditor_org": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Auditor Org",
+            "type": "string"
+          },
+          "planned_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned On"
+          },
+          "scope_note": {
+            "default": "",
+            "maxLength": 600,
+            "title": "Scope Note",
+            "type": "string"
+          }
+        },
+        "title": "AuditPlanRequest",
+        "type": "object"
+      },
       "Basis": {
         "enum": [
           "quote",
@@ -242,6 +350,16 @@
           },
           "manage_members": {
             "title": "Manage Members",
+            "type": "boolean"
+          },
+          "manage_style": {
+            "default": false,
+            "title": "Manage Style",
+            "type": "boolean"
+          },
+          "plan_audit": {
+            "default": false,
+            "title": "Plan Audit",
             "type": "boolean"
           },
           "read_log": {
@@ -469,6 +587,93 @@
           "status"
         ],
         "title": "ContradictionDecisionRequest",
+        "type": "object"
+      },
+      "ContrastPair": {
+        "properties": {
+          "background": {
+            "title": "Background",
+            "type": "string"
+          },
+          "foreground": {
+            "title": "Foreground",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "pair": {
+            "title": "Pair",
+            "type": "string"
+          },
+          "ratio": {
+            "title": "Ratio",
+            "type": "number"
+          },
+          "theme": {
+            "enum": [
+              "light",
+              "dark"
+            ],
+            "title": "Theme",
+            "type": "string"
+          }
+        },
+        "required": [
+          "theme",
+          "pair",
+          "foreground",
+          "background",
+          "ratio",
+          "ok"
+        ],
+        "title": "ContrastPair",
+        "type": "object"
+      },
+      "ContrastReport": {
+        "properties": {
+          "accent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accent"
+          },
+          "accent_dark": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accent Dark"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "pairs": {
+            "items": {
+              "$ref": "#/components/schemas/ContrastPair"
+            },
+            "title": "Pairs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ok",
+          "accent",
+          "accent_dark",
+          "pairs"
+        ],
+        "title": "ContrastReport",
         "type": "object"
       },
       "Dashboard": {
@@ -933,6 +1138,149 @@
         "title": "GapCounts",
         "type": "object"
       },
+      "Glance": {
+        "description": "In one look: is the organisation in control, per standard. Readiness, not certification.",
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "notice": {
+            "title": "Notice",
+            "type": "string"
+          },
+          "rule": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Rule",
+            "type": "array"
+          },
+          "rule_version": {
+            "title": "Rule Version",
+            "type": "string"
+          },
+          "standards": {
+            "items": {
+              "$ref": "#/components/schemas/StandardVerdict"
+            },
+            "title": "Standards",
+            "type": "array"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "in_control",
+              "not_yet",
+              "unknown"
+            ],
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "verdict",
+          "label",
+          "summary",
+          "notice",
+          "rule_version",
+          "rule",
+          "standards"
+        ],
+        "title": "Glance",
+        "type": "object"
+      },
+      "GlanceCheck": {
+        "description": "One condition of the readiness rule (analysis.glance): holds or not, and where the failures are.",
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "key": {
+            "enum": [
+              "major",
+              "must_have",
+              "contradictions",
+              "unclear",
+              "undecided",
+              "disputed"
+            ],
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Target"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "ok",
+          "count",
+          "detail",
+          "target"
+        ],
+        "title": "GlanceCheck",
+        "type": "object"
+      },
+      "GlanceNumber": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "of": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Of"
+          },
+          "value": {
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "value",
+          "of"
+        ],
+        "title": "GlanceNumber",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -1023,6 +1371,31 @@
           "export_xlsx"
         ],
         "title": "Links",
+        "type": "object"
+      },
+      "LogoRequest": {
+        "properties": {
+          "content_type": {
+            "enum": [
+              "image/png",
+              "image/jpeg",
+              "image/svg+xml"
+            ],
+            "title": "Content Type",
+            "type": "string"
+          },
+          "data_base64": {
+            "maxLength": 280000,
+            "minLength": 4,
+            "title": "Data Base64",
+            "type": "string"
+          }
+        },
+        "required": [
+          "content_type",
+          "data_base64"
+        ],
+        "title": "LogoRequest",
         "type": "object"
       },
       "Me": {
@@ -1156,11 +1529,172 @@
         "title": "OpenByPriority",
         "type": "object"
       },
+      "OrgStyle": {
+        "description": "The organisation's look: display name, logo and primary colour per theme (checked for contrast).",
+        "properties": {
+          "accent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accent"
+          },
+          "accent_dark": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accent Dark"
+          },
+          "accent_dark_derived": {
+            "title": "Accent Dark Derived",
+            "type": "boolean"
+          },
+          "accent_ink": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accent Ink"
+          },
+          "accent_ink_dark": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accent Ink Dark"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "logo_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Type"
+          },
+          "logo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Url"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "updated_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated By"
+          }
+        },
+        "required": [
+          "display_name",
+          "accent",
+          "accent_ink",
+          "accent_dark",
+          "accent_ink_dark",
+          "accent_dark_derived",
+          "logo_url",
+          "logo_type",
+          "updated_at",
+          "updated_by"
+        ],
+        "title": "OrgStyle",
+        "type": "object"
+      },
+      "OrgStyleRequest": {
+        "properties": {
+          "accent": {
+            "anyOf": [
+              {
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accent"
+          },
+          "accent_dark": {
+            "anyOf": [
+              {
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accent Dark"
+          },
+          "display_name": {
+            "default": "",
+            "maxLength": 80,
+            "title": "Display Name",
+            "type": "string"
+          }
+        },
+        "title": "OrgStyleRequest",
+        "type": "object"
+      },
       "Overview": {
         "properties": {
           "audit_id": {
             "title": "Audit Id",
             "type": "string"
+          },
+          "audit_plan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuditPlan"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "capabilities": {
             "$ref": "#/components/schemas/Capabilities"
@@ -1205,6 +1739,9 @@
             "title": "Duplicate Groups",
             "type": "array"
           },
+          "glance": {
+            "$ref": "#/components/schemas/Glance"
+          },
           "landscape": {
             "$ref": "#/components/schemas/Landscape"
           },
@@ -1230,6 +1767,16 @@
             },
             "title": "Standards",
             "type": "array"
+          },
+          "style": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrgStyle"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "triage": {
             "$ref": "#/components/schemas/Triage"
@@ -1261,7 +1808,8 @@
           "contradictions",
           "triage",
           "preparation",
-          "links"
+          "links",
+          "glance"
         ],
         "title": "Overview",
         "type": "object"
@@ -1507,6 +2055,10 @@
             "title": "Confirmed By Auditor",
             "type": "integer"
           },
+          "decided_by_person": {
+            "title": "Decided By Person",
+            "type": "integer"
+          },
           "explanation": {
             "title": "Explanation",
             "type": "string"
@@ -1542,7 +2094,8 @@
           "verdict",
           "explanation",
           "parts",
-          "confirmed_by_auditor"
+          "confirmed_by_auditor",
+          "decided_by_person"
         ],
         "title": "ReadinessScore",
         "type": "object"
@@ -2427,6 +2980,78 @@
           "strip"
         ],
         "title": "Standard",
+        "type": "object"
+      },
+      "StandardVerdict": {
+        "properties": {
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/GlanceCheck"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "in_scope": {
+            "title": "In Scope",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "list_target": {
+            "$ref": "#/components/schemas/Target"
+          },
+          "numbers": {
+            "items": {
+              "$ref": "#/components/schemas/GlanceNumber"
+            },
+            "title": "Numbers",
+            "type": "array"
+          },
+          "pack_id": {
+            "title": "Pack Id",
+            "type": "string"
+          },
+          "short_name": {
+            "title": "Short Name",
+            "type": "string"
+          },
+          "standard": {
+            "title": "Standard",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "target": {
+            "$ref": "#/components/schemas/Target"
+          },
+          "verdict": {
+            "enum": [
+              "in_control",
+              "not_yet",
+              "unknown"
+            ],
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pack_id",
+          "standard",
+          "short_name",
+          "verdict",
+          "label",
+          "summary",
+          "checks",
+          "numbers",
+          "in_scope",
+          "target",
+          "list_target"
+        ],
+        "title": "StandardVerdict",
         "type": "object"
       },
       "State": {
@@ -3393,6 +4018,117 @@
         "summary": "Export",
         "tags": [
           "export"
+        ]
+      }
+    },
+    "/v1/workspaces/{workspace_id}/audits/{audit_id}/plan": {
+      "put": {
+        "operationId": "put_plan_v1_workspaces__workspace_id__audits__audit_id__plan_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "audit_id",
+            "required": true,
+            "schema": {
+              "title": "Audit Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditPlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditPlan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The request is not valid"
+          }
+        },
+        "summary": "Put Plan",
+        "tags": [
+          "audit"
         ]
       }
     },
@@ -4976,6 +5712,481 @@
         "summary": "Get Scan",
         "tags": [
           "scans"
+        ]
+      }
+    },
+    "/v1/workspaces/{workspace_id}/style": {
+      "put": {
+        "operationId": "put_style_v1_workspaces__workspace_id__style_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrgStyleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgStyle"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The request is not valid"
+          }
+        },
+        "summary": "Put Style",
+        "tags": [
+          "style"
+        ]
+      }
+    },
+    "/v1/workspaces/{workspace_id}/style/check": {
+      "post": {
+        "description": "The contrast of a primary colour in both themes, without saving it.",
+        "operationId": "check_style_v1_workspaces__workspace_id__style_check_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrgStyleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContrastReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The request is not valid"
+          }
+        },
+        "summary": "Check Style",
+        "tags": [
+          "style"
+        ]
+      }
+    },
+    "/v1/workspaces/{workspace_id}/style/logo": {
+      "delete": {
+        "operationId": "delete_logo_v1_workspaces__workspace_id__style_logo_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgStyle"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Logo",
+        "tags": [
+          "style"
+        ]
+      },
+      "get": {
+        "operationId": "get_logo_file_v1_workspaces__workspace_id__style_logo_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {},
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Logo File",
+        "tags": [
+          "style"
+        ]
+      },
+      "put": {
+        "operationId": "put_logo_v1_workspaces__workspace_id__style_logo_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgStyle"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The request is not valid"
+          }
+        },
+        "summary": "Put Logo",
+        "tags": [
+          "style"
         ]
       }
     }

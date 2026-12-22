@@ -141,6 +141,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/workspaces/{workspace_id}/audits/{audit_id}/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Plan */
+        put: operations["put_plan_v1_workspaces__workspace_id__audits__audit_id__plan_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/workspaces/{workspace_id}/audits/{audit_id}/requirements/{key}/confirmations": {
         parameters: {
             query?: never;
@@ -347,6 +364,62 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/workspaces/{workspace_id}/style": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Style */
+        put: operations["put_style_v1_workspaces__workspace_id__style_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/style/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check Style
+         * @description The contrast of a primary colour in both themes, without saving it.
+         */
+        post: operations["check_style_v1_workspaces__workspace_id__style_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/style/logo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Logo File */
+        get: operations["get_logo_file_v1_workspaces__workspace_id__style_logo_get"];
+        /** Put Logo */
+        put: operations["put_logo_v1_workspaces__workspace_id__style_logo_put"];
+        post?: never;
+        /** Delete Logo */
+        delete: operations["delete_logo_v1_workspaces__workspace_id__style_logo_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -400,6 +473,46 @@ export interface components {
          */
         ActionType: "change_document" | "find_evidence" | "interview" | "resolve_contradiction" | "read_by_hand";
         /**
+         * AuditPlan
+         * @description The planned external audit of this workspace: when, by whom, what. Empty until someone plans it.
+         */
+        AuditPlan: {
+            /** Auditor Name */
+            auditor_name: string;
+            /** Auditor Org */
+            auditor_org: string;
+            /** Days To Go */
+            days_to_go: number | null;
+            /** Planned On */
+            planned_on: string | null;
+            /** Scope Note */
+            scope_note: string;
+            /** Updated At */
+            updated_at: string | null;
+            /** Updated By */
+            updated_by: string | null;
+        };
+        /** AuditPlanRequest */
+        AuditPlanRequest: {
+            /**
+             * Auditor Name
+             * @default
+             */
+            auditor_name: string;
+            /**
+             * Auditor Org
+             * @default
+             */
+            auditor_org: string;
+            /** Planned On */
+            planned_on?: string | null;
+            /**
+             * Scope Note
+             * @default
+             */
+            scope_note: string;
+        };
+        /**
          * Basis
          * @enum {string}
          */
@@ -447,6 +560,16 @@ export interface components {
             decisions_kept: "memory" | "database";
             /** Manage Members */
             manage_members: boolean;
+            /**
+             * Manage Style
+             * @default false
+             */
+            manage_style: boolean;
+            /**
+             * Plan Audit
+             * @default false
+             */
+            plan_audit: boolean;
             /** Read Log */
             read_log: boolean;
             /** Record Decisions */
@@ -537,6 +660,35 @@ export interface components {
             note: string;
             /** Status */
             status: ("open" | "confirmed" | "dismissed") | null;
+        };
+        /** ContrastPair */
+        ContrastPair: {
+            /** Background */
+            background: string;
+            /** Foreground */
+            foreground: string;
+            /** Ok */
+            ok: boolean;
+            /** Pair */
+            pair: string;
+            /** Ratio */
+            ratio: number;
+            /**
+             * Theme
+             * @enum {string}
+             */
+            theme: "light" | "dark";
+        };
+        /** ContrastReport */
+        ContrastReport: {
+            /** Accent */
+            accent: string | null;
+            /** Accent Dark */
+            accent_dark: string | null;
+            /** Ok */
+            ok: boolean;
+            /** Pairs */
+            pairs: components["schemas"]["ContrastPair"][];
         };
         /**
          * Dashboard
@@ -696,6 +848,60 @@ export interface components {
             /** Unclear */
             unclear: number;
         };
+        /**
+         * Glance
+         * @description In one look: is the organisation in control, per standard. Readiness, not certification.
+         */
+        Glance: {
+            /** Label */
+            label: string;
+            /** Notice */
+            notice: string;
+            /** Rule */
+            rule: string[];
+            /** Rule Version */
+            rule_version: string;
+            /** Standards */
+            standards: components["schemas"]["StandardVerdict"][];
+            /** Summary */
+            summary: string;
+            /**
+             * Verdict
+             * @enum {string}
+             */
+            verdict: "in_control" | "not_yet" | "unknown";
+        };
+        /**
+         * GlanceCheck
+         * @description One condition of the readiness rule (analysis.glance): holds or not, and where the failures are.
+         */
+        GlanceCheck: {
+            /** Count */
+            count: number;
+            /** Detail */
+            detail: string;
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "major" | "must_have" | "contradictions" | "unclear" | "undecided" | "disputed";
+            /** Label */
+            label: string;
+            /** Ok */
+            ok: boolean;
+            target: components["schemas"]["Target"] | null;
+        };
+        /** GlanceNumber */
+        GlanceNumber: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Of */
+            of: number | null;
+            /** Value */
+            value: number;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -725,6 +931,16 @@ export interface components {
             export_xlsx: string;
             /** Sign Out */
             sign_out?: string | null;
+        };
+        /** LogoRequest */
+        LogoRequest: {
+            /**
+             * Content Type
+             * @enum {string}
+             */
+            content_type: "image/png" | "image/jpeg" | "image/svg+xml";
+            /** Data Base64 */
+            data_base64: string;
         };
         /** Me */
         Me: {
@@ -773,10 +989,49 @@ export interface components {
             count: number;
             priority: components["schemas"]["Priority"];
         };
+        /**
+         * OrgStyle
+         * @description The organisation's look: display name, logo and primary colour per theme (checked for contrast).
+         */
+        OrgStyle: {
+            /** Accent */
+            accent: string | null;
+            /** Accent Dark */
+            accent_dark: string | null;
+            /** Accent Dark Derived */
+            accent_dark_derived: boolean;
+            /** Accent Ink */
+            accent_ink: string | null;
+            /** Accent Ink Dark */
+            accent_ink_dark: string | null;
+            /** Display Name */
+            display_name: string;
+            /** Logo Type */
+            logo_type: string | null;
+            /** Logo Url */
+            logo_url: string | null;
+            /** Updated At */
+            updated_at: string | null;
+            /** Updated By */
+            updated_by: string | null;
+        };
+        /** OrgStyleRequest */
+        OrgStyleRequest: {
+            /** Accent */
+            accent?: string | null;
+            /** Accent Dark */
+            accent_dark?: string | null;
+            /**
+             * Display Name
+             * @default
+             */
+            display_name: string;
+        };
         /** Overview */
         Overview: {
             /** Audit Id */
             audit_id: string;
+            audit_plan?: components["schemas"]["AuditPlan"] | null;
             capabilities: components["schemas"]["Capabilities"];
             /** Contradictions */
             contradictions: components["schemas"]["Contradiction"][];
@@ -794,6 +1049,7 @@ export interface components {
             documents: components["schemas"]["Document"][];
             /** Duplicate Groups */
             duplicate_groups: components["schemas"]["DuplicateGroup"][];
+            glance: components["schemas"]["Glance"];
             landscape: components["schemas"]["Landscape"];
             links: components["schemas"]["Links"];
             preparation: components["schemas"]["Preparation"];
@@ -802,6 +1058,7 @@ export interface components {
             sources: components["schemas"]["Source"][];
             /** Standards */
             standards: components["schemas"]["Standard"][];
+            style?: components["schemas"]["OrgStyle"] | null;
             triage: components["schemas"]["Triage"];
             /** Workspace Id */
             workspace_id: string;
@@ -904,6 +1161,8 @@ export interface components {
         ReadinessScore: {
             /** Confirmed By Auditor */
             confirmed_by_auditor: number;
+            /** Decided By Person */
+            decided_by_person: number;
             /** Explanation */
             explanation: string;
             /** In Scope */
@@ -1228,6 +1487,32 @@ export interface components {
             tag: string;
             /** Version */
             version: string;
+        };
+        /** StandardVerdict */
+        StandardVerdict: {
+            /** Checks */
+            checks: components["schemas"]["GlanceCheck"][];
+            /** In Scope */
+            in_scope: number;
+            /** Label */
+            label: string;
+            list_target: components["schemas"]["Target"];
+            /** Numbers */
+            numbers: components["schemas"]["GlanceNumber"][];
+            /** Pack Id */
+            pack_id: string;
+            /** Short Name */
+            short_name: string;
+            /** Standard */
+            standard: string;
+            /** Summary */
+            summary: string;
+            target: components["schemas"]["Target"];
+            /**
+             * Verdict
+             * @enum {string}
+             */
+            verdict: "in_control" | "not_yet" | "unknown";
         };
         /**
          * State
@@ -1781,6 +2066,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_plan_v1_workspaces__workspace_id__audits__audit_id__plan_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                audit_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuditPlanRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditPlan"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The request is not valid */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
                 };
             };
         };
@@ -2697,6 +3049,328 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScanStatus"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_style_v1_workspaces__workspace_id__style_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrgStyleRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgStyle"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The request is not valid */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    check_style_v1_workspaces__workspace_id__style_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrgStyleRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContrastReport"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The request is not valid */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_logo_file_v1_workspaces__workspace_id__style_logo_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": unknown;
+                    "image/png": unknown;
+                    "image/svg+xml": unknown;
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_logo_v1_workspaces__workspace_id__style_logo_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LogoRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgStyle"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The request is not valid */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    delete_logo_v1_workspaces__workspace_id__style_logo_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgStyle"];
                 };
             };
             /** @description Unauthorized */

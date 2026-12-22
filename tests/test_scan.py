@@ -163,7 +163,8 @@ def test_no_file_bytes_are_stored(scanned: TestClient, admin: Database) -> None:
             "select table_name, column_name from information_schema.columns "
             "where table_schema = 'public' and data_type = 'bytea'"
         ).fetchall()
-        assert binary == []
+        # The one binary column is the organisation's logo, uploaded by its owner; never a source document.
+        assert binary == [{"table_name": "workspace_style", "column_name": "logo"}]
         tables = [r["tablename"] for r in conn.execute("select tablename from pg_tables where schemaname = 'public'")]
         for table in tables:
             for row in conn.execute(f"select * from {table}").fetchall():  # type: ignore[arg-type]
