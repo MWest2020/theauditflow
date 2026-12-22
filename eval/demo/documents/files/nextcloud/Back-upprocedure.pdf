@@ -1,0 +1,74 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Title (Back-upprocedure Noordwal Demo B.V.) /Author (Hoofd IT) /CreationDate (D:20250611120000Z) /ModDate (D:20250611120000Z) >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 308 >>
+stream
+BT /F1 11 Tf 56 780 Td 15 TL
+(Back-upprocedure Noordwal Demo B.V.) Tj T*
+T*
+(Doel: zorgen dat bedrijfsgegevens na verlies of beschadiging hersteld kunnen worden.) Tj T*
+(Iedere nacht wordt een volledige back-up gemaakt van de fileserver, de mailomgeving en) Tj T*
+(het transportplanningssysteem.) Tj T*
+T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 176 >>
+stream
+BT /F1 11 Tf 56 780 Td 15 TL
+(Back-ups worden 14 dagen bewaard op een aparte locatie. Ieder kwartaal voert IT een) Tj T*
+(hersteltest uit en legt de uitkomst vast.) Tj T*
+T*
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 150 >>
+stream
+BT /F1 11 Tf 56 780 Td 15 TL
+(Bij een mislukte back-up ontvangt de beheerder een melding en herstart hij de back-up) Tj T*
+(dezelfde dag.) Tj T*
+T*
+ET
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000133 00000 n 
+0000000230 00000 n 
+0000000378 00000 n 
+0000000504 00000 n 
+0000000863 00000 n 
+0000000989 00000 n 
+0000001216 00000 n 
+0000001343 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R /Info 4 0 R >>
+startxref
+1545
+%%EOF

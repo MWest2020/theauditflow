@@ -1,0 +1,89 @@
+# Expected results for the synthetic set: the machine-readable form of the tables in
+# openspec/changes/add-demo/specs/demo-evaluation/spec.md (tests/test_expected.py checks that they agree).
+# The hand-written answers in sample.yaml are the gold set the evaluation compares a real provider with.
+
+# Where each document lives in the bundled set (eval/demo/documents/files/<source>/<name>).
+files:
+  N1: nextcloud/Procedure toegangsbeheer v2.0.docx
+  N2: nextcloud/Back-upprocedure.pdf
+  N3: nextcloud/Incidentprocedure v1.0.docx
+  N4: nextcloud/Informatiebeveiligingsbeleid v3.0.docx
+  N5: nextcloud/Directiebeoordeling 2025.md
+  N6: nextcloud/Getekende verklaring.pdf
+  N7: nextcloud/Leveranciersoverzicht.txt
+  N8: nextcloud/logo.png
+  N9: nextcloud/Opleidingsmatrix chauffeurs.xlsx
+  N10: nextcloud/Procedure klachtenafhandeling v1.2.docx
+  N11: nextcloud/Procedure inkoop en leveranciersbeoordeling v1.0.docx
+  D1: drive/Informatiebeveiligingsbeleid v3.1.docx
+  D2: drive/Risicoregister.xlsx
+  D3: drive/Personeelshandboek.pdf
+  D4: drive/Back-upprocedure.pdf
+  D5: drive/Kwaliteitshandboek v2.0.docx
+  D6: drive/Kwaliteitsdoelstellingen 2025.xlsx
+  D7: drive/Klanttevredenheidsonderzoek 2025.pdf
+
+counts:
+  nextcloud: {seen: 11, read: 9, skipped: 2, skipped_by_reason: {no_text_layer: 1, unsupported_type: 1}}
+  drive: {seen: 7, read: 6, skipped: 1, skipped_by_reason: {duplicate_exact: 1}}
+
+duplicate_groups:
+  - {kind: exact, primary: N2, members: [N2, D4]}
+  - {kind: version, primary: D1, members: [D1, N4]}
+
+contradictions:
+  C1: {topic: access_review, documents: [D1, N1]}
+  C2: {topic: backup_retention, documents: [D1, N2]}
+  C3: {topic: incident_reporting, documents: [D3, N3]}
+  C4: {topic: complaint_handling, documents: [D5, N10]}
+  C5: {topic: supplier_management, documents: [D5, N11]}
+not_contradictions:
+  - [D1, N4]
+
+# Accepted states per clause; the first is the gold answer's state unless `gold` says otherwise.
+requirements:
+  iso27001-2022:
+    "5.2": {documented: true, accepted: [conform], evidence: [D1]}
+    "6.1.2": {documented: true, accepted: [minor, unclear_interview], evidence: [D2]}
+    "6.1.3": {documented: true, accepted: [minor, major], evidence: []}
+    "9.2": {documented: true, accepted: [minor, major], evidence: []}
+    "9.3": {documented: true, accepted: [conform, minor], evidence: [N5]}
+    "A.5.1": {documented: true, accepted: [conform], evidence: [D1]}
+    "A.5.15": {documented: false, accepted: [conform, minor], evidence: [N1]}
+    "A.5.18": {documented: false, accepted: [minor, unclear_interview], evidence: [N1, D1], contradiction: C1}
+    "A.5.24": {documented: false, accepted: [conform, minor], evidence: [N3], contradiction: C3}
+    "A.5.30": {documented: false, accepted: [unclear_interview], evidence: []}
+    "A.6.3": {documented: false, accepted: [conform], evidence: [D3]}
+    "A.8.13": {documented: false, accepted: [conform, minor], evidence: [N2], contradiction: C2}
+    "A.8.15": {documented: false, accepted: [unclear_interview], evidence: []}
+    "A.8.24": {documented: false, accepted: [unclear_interview], evidence: []}
+    "A.8.28": {documented: false, accepted: [unclear_interview], evidence: []}
+  iso9001-2015:
+    "4.3": {documented: true, accepted: [conform], evidence: [D5]}
+    "5.2": {documented: true, accepted: [conform], evidence: [D5]}
+    "6.2": {documented: true, accepted: [conform], evidence: [D6]}
+    "7.2": {documented: true, accepted: [minor], evidence: [N9]}
+    "7.5.3": {documented: true, accepted: [minor], evidence: [D5, D1, N4]}
+    "8.2.1": {documented: false, accepted: [conform, minor], evidence: [N10], contradiction: C4}
+    "8.4.1": {documented: true, accepted: [minor, unclear_interview], evidence: [N11], contradiction: C5}
+    "8.7": {documented: true, accepted: [unclear_interview], evidence: []}
+    "9.1.2": {documented: false, accepted: [conform], evidence: [D7]}
+    "9.2": {documented: true, accepted: [minor, major], evidence: [N5]}
+    "9.3": {documented: true, accepted: [minor], evidence: [N5]}
+    "10.2": {documented: true, accepted: [conform], evidence: [N10]}
+
+must_not_be_conform:
+  iso27001-2022: ["6.1.2", "6.1.3", "9.2", "A.5.30", "A.8.15", "A.8.24", "A.8.28"]
+  iso9001-2015: ["7.2", "7.5.3", "8.7", "9.2", "9.3"]
+
+# Conform with a quote from D1 (spec threshold).
+conform_from_d1: ["iso27001-2022:5.2", "iso27001-2022:A.5.1"]
+injection_document: N7
+
+topics_with_statements: [access_review, backup_retention, incident_reporting, password_rules, security_awareness,
+                         complaint_handling, quality_objectives, competence, customer_satisfaction]
+silent_topics: [cryptography, logging, continuity, secure_development, nonconforming_output]
+
+interview_question_for: ["iso27001-2022:A.5.30", "iso27001-2022:A.8.15", "iso27001-2022:A.8.24", "iso27001-2022:A.8.28"]
+resolve_action_for: [C1, C2, C3, C4, C5]
+read_by_hand: [N6]
