@@ -125,6 +125,7 @@ export const t = {
     silent: "Silent topics",
     silentHint: "No document says anything about these.",
     openContradictions: (n: number) => `${n} open contradiction${n === 1 ? "" : "s"}`,
+    gapsHere: "Gaps here",
     status: "Status",
     source: "Source",
     name: "Document",

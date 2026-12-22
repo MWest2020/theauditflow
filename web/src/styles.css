@@ -513,3 +513,5 @@ input[type="search"] { width: 100%; min-height: 36px; padding: 6px var(--s-2); b
   .quote figcaption { font-size: 8.5pt; }
   .card, .table-wrap, .blockers, .tile { border-color: #999; }
 }
+
+.topic-gaps { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin: 0.5rem 0 0; font-size: 0.875rem; }

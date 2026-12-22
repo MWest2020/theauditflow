@@ -31,6 +31,17 @@ function topicsList(ctx: Ctx): Child[] {
             tp.open_contradictions ? h("span", { class: "badge", "data-state": "contradiction" }, icon("contradiction"), h("span", {}, t.land.openContradictions(tp.open_contradictions))) : null,
           ),
           h("ul", { class: "statements" }, ...tp.statements.map((st) => h("li", {}, st.text))),
+          tp.open_gap_keys.length
+            ? h(
+                "p",
+                { class: "topic-gaps" },
+                h("span", { class: "badge", "data-state": ctx.ix.req.get(tp.open_gap_keys[0] ?? "")?.effective_state ?? "minor" }, icon("minor"), h("span", {}, t.land.gapsHere)),
+                ...tp.open_gap_keys.map((k) => {
+                  const r = ctx.ix.req.get(k);
+                  return h("a", { href: href(["requirement", k]) }, r ? `${r.standard_short} ${r.clause}` : k);
+                }),
+              )
+            : null,
           h("p", { class: "sub" }, ...tp.document_ids.map((id) => h("span", {}, ctx.ix.doc.get(id)?.name ?? id))),
         ),
       ),
