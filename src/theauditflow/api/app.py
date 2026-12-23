@@ -886,6 +886,8 @@ def _reachable(url: str) -> bool:
 
 
 SITE_PAGES = {"": "index.html", "en/": "en/index.html"}
+# The only asset types the site serves: its stylesheet, icons, self-hosted fonts and app screenshots.
+SITE_MEDIA = {".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".webp": "image/webp"}
 
 
 def _mount_site(app: FastAPI, settings: Settings) -> None:
@@ -910,8 +912,8 @@ def _mount_site(app: FastAPI, settings: Settings) -> None:
         if page in pages:
             return HTMLResponse(pages[page], headers={"Cache-Control": "no-cache"})
         target = (site / page).resolve()
-        if page.endswith((".css", ".svg")) and target.is_file() and target.is_relative_to(site.resolve()):
-            media = "text/css" if page.endswith(".css") else "image/svg+xml"
+        media = SITE_MEDIA.get(target.suffix)
+        if media and target.is_file() and target.is_relative_to(site.resolve()):
             return Response(target.read_bytes(), media_type=media, headers={"Cache-Control": "public, max-age=300"})
         raise ApiError(404, "not_found", "No such page.")
 
