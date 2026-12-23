@@ -37,3 +37,5 @@ done_means:
   - {item: "Demo polish: Detail | Summary switch, sources panel with files and last scan, first run for a new organisation, organisation logo and colour in the report and the xlsx export", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/docs/explanation/dashboard-design.md"}
   - {item: "Product site in Dutch and English, served at /site/ behind the same login (public only after the owner's yes)", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/docs/reference/site.md"}
   - {item: "Demo runs in dev behind the login and the walkthrough is recorded", status: open, evidence: ""}
+  - {item: "Story redesign: design previews of every chapter, the landscape picture, the summary package, the chat and the site, with plan and effort", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/docs/plans/story-redesign.md"}
+  - {item: "Story redesign previews reviewed with the owner before anything is built", status: open, evidence: ""}

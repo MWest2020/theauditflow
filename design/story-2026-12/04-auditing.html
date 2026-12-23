@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="shots" content="1280:light 390:light 1280:dark">
+<meta name="states" content="default state=auditor">
+<title>4 Auditing · Noordwal Demo B.V. · {{DISPLAY_NAME}}</title>
+<link rel="stylesheet" href="story.css">
+<script src="mock.js"></script>
+<style>
+/* Auditing only: queue | evidence | decision. One requirement at a time. Role swap: html[data-state="auditor"] shows .for-auditor parts. */
+html:not([data-state="auditor"]) .for-auditor { display: none !important; }
+html[data-state="auditor"] .for-owner { display: none !important; }
+main.view { padding-top: var(--s-4); }
+.aud { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.aud > * { margin: 0; min-width: 0; }
+.queue { padding: var(--s-3) var(--s-4); }
+.queue > * + * { margin-top: var(--s-2); }
+.q-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-2); }
+.q-count { color: var(--ink-2); font-size: 0.8125rem; }
+.q-count b { color: var(--ink); font-weight: 650; }
+.q-tabs { display: none; }
+.q-tabs a { flex: 1 1 auto; text-align: center; min-height: 28px; line-height: 28px; font-size: 0.75rem; color: var(--ink-2); text-decoration: none; border-bottom: 2px solid var(--line); white-space: nowrap; }
+.q-tabs a b { color: var(--ink); }
+.q-tabs a.on-owner, html[data-state="auditor"] .q-tabs a.on-auditor { border-bottom-color: var(--accent); color: var(--ink); font-weight: 650; }
+html[data-state="auditor"] .q-tabs a.on-owner:not(.on-auditor) { border-bottom-color: var(--line); color: var(--ink-2); font-weight: 400; }
+.q-list, .q-legend { display: none; }
+.q-band { margin: var(--s-2) 0 2px; color: var(--ink-3); font-size: 0.6875rem; line-height: 1rem; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; }
+.q-item a { display: grid; grid-template-columns: 1.125rem 2.375rem minmax(0, 1fr) 16px; gap: 6px; align-items: center; min-height: 28px; margin: 0 calc(-1 * var(--s-2)); padding: 0 var(--s-2); border-radius: var(--r-s); color: var(--ink); text-decoration: none; font-size: 0.8125rem; line-height: 1.125rem; }
+.q-item a:hover { background: var(--surface-2); }
+.q-n { color: var(--ink-3); text-align: right; font-size: 0.75rem; }
+.q-std { color: var(--ink-3); font-size: 0.6875rem; font-weight: 600; }
+.q-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); }
+.q-t b { color: var(--ink); font-weight: 650; }
+.q-s { color: var(--ink-3); display: inline-grid; }
+.q-item.is-decided .q-s { color: var(--accent); }
+.q-item.is-confirmed .q-s { color: var(--ink); }
+html:not([data-state="auditor"]) .q-item.cur-owner a, html[data-state="auditor"] .q-item.cur-auditor a { background: var(--selected); box-shadow: inset 3px 0 0 var(--accent); min-height: 34px; }
+html:not([data-state="auditor"]) .q-item.cur-owner .q-t, html[data-state="auditor"] .q-item.cur-auditor .q-t { color: var(--ink); font-weight: 600; }
+html[data-state="auditor"] .q-item:not(.is-decided), html[data-state="auditor"] .q-band { display: none; }
+.q-filter-note { color: var(--ink-2); font-size: 0.75rem; line-height: 1rem; }
+.q-legend { border-top: 1px solid var(--line); padding-top: var(--s-2); color: var(--ink-2); font-size: 0.75rem; line-height: 1.25rem; }
+.q-legend span { white-space: nowrap; margin-right: var(--s-2); }
+.q-legend .icon { width: 12px; height: 12px; vertical-align: -1px; }
+.q-all { width: 100%; }
+.a-head { display: grid; gap: var(--s-2) var(--s-4); align-items: end; }
+.a-head h1 { margin-top: 2px; }
+.a-head h1 .tag { vertical-align: 3px; margin-right: 6px; }
+.a-nav { display: flex; gap: var(--s-2); align-items: center; }
+.a-nav .pos { color: var(--ink-2); margin-right: var(--s-1); white-space: nowrap; }
+.a-nav .pos b { color: var(--ink); }
+.ev > section + section { border-top: 1px solid var(--line); padding-top: var(--s-3); }
+.ev h2 { font-size: 0.8125rem; line-height: 1.125rem; color: var(--ink-2); font-weight: 600; }
+.ev h2 + * { margin-top: 6px; }
+.ev .q-own { font-size: 1rem; line-height: 1.5rem; }
+.prop-line { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.prop-line + p { margin-top: 6px; }
+.ev .pair { margin-top: var(--s-2); }
+.ev .neq { color: var(--st-minor); font-weight: 650; } .ev .neq b { font-size: 1rem; line-height: 1; margin-right: 3px; }
+.absent { display: flex; gap: var(--s-2); align-items: flex-start; background: var(--surface-2); border-left: 3px dashed var(--line-strong); border-radius: 0 var(--r-s) var(--r-s) 0; padding: var(--s-2) var(--s-3); }
+.absent .icon { margin-top: 2px; color: var(--ink-2); }
+.iq { display: grid; gap: var(--s-2); }
+.iq li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.iq .who { color: var(--ink-2); font-size: 0.75rem; line-height: 1rem; font-weight: 650; }
+.dec h2 { font-size: 1rem; }
+.dec > * + * { margin-top: var(--s-3); }
+.opts { display: grid; gap: 6px; }
+.opt { position: relative; display: flex; align-items: center; gap: var(--s-2); min-height: 40px; padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-s); background: var(--surface); cursor: pointer; }
+.opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opt .dot { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-items: center; }
+.opt:has(input:checked) { background: var(--selected); border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); font-weight: 650; }
+.opt:has(input:checked) .dot { border-color: var(--accent); }
+.opt:has(input:checked) .dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.opt:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.opt .icon { color: var(--ink-2); }
+.opt[data-s="conform"] .icon { color: var(--st-covered); } .opt[data-s="minor"] .icon { color: var(--st-minor); }
+.opt[data-s="major"] .icon { color: var(--st-major); } .opt[data-s="ask"] .icon { color: var(--st-ask); }
+.opt .by-scan { margin-left: auto; color: var(--ink-2); font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
+.lbl { display: block; font-weight: 600; font-size: 0.8125rem; line-height: 1.125rem; margin-bottom: var(--s-1); }
+.lbl small { font-weight: 400; color: var(--ink-3); font-size: 0.75rem; }
+textarea.field { display: block; width: 100%; min-height: 56px; resize: vertical; font: inherit; }
+.dec-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.dec-actions .button.primary { flex: 1 1 auto; }
+.dec:has(.opt.is-proposed input:checked) .reset { display: none; }
+.trail { border-top: 1px solid var(--line); padding-top: var(--s-3); display: grid; gap: var(--s-2); }
+.trail li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: var(--s-2); align-items: start; font-size: 0.8125rem; line-height: 1.125rem; color: var(--ink-2); }
+.trail li .icon { margin-top: 1px; color: var(--ink-3); }
+.trail li.done .icon { color: var(--accent); }
+.trail li b { color: var(--ink); font-weight: 600; }
+.trail li.wait { color: var(--ink); }
+.trail small { display: block; color: var(--ink-3); font-size: 0.75rem; line-height: 1rem; margin-top: 1px; }
+.decided-box { background: var(--selected); border: 1px solid var(--accent); border-radius: var(--r-s); padding: var(--s-3); }
+.decided-box > * + * { margin-top: var(--s-2); }
+.d-note { border-left: 3px solid var(--accent); padding-left: var(--s-3); }
+.d-note small { display: block; color: var(--ink-2); font-size: 0.75rem; line-height: 1rem; font-weight: 600; margin-bottom: 2px; }
+@container page (min-width: 760px) {
+  .aud { grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: "queue queue" "head head" "ev dec" "next next"; }
+  .queue { grid-area: queue; } .a-head { grid-area: head; grid-template-columns: minmax(0, 1fr) auto; } .ev { grid-area: ev; } .dec { grid-area: dec; } .aud > .next { grid-area: next; }
+  .queue { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-4); }
+  .queue > * + * { margin-top: 0; } .q-all { width: auto; }
+}
+@container page (min-width: 1000px) {
+  .aud { grid-template-columns: 288px minmax(0, 1fr) 340px; grid-template-areas: "queue head head" "queue ev dec" "queue next next"; grid-template-rows: auto auto 1fr; }
+  .queue { display: block; } .queue > * + * { margin-top: var(--s-2); }
+  .q-list { display: block; } .q-legend { display: block; } .q-tabs { display: flex; } .q-all { display: none; }
+  .aud > .next { align-self: start; }
+}
+@media (max-width: 639.98px) {
+  .opt { min-height: 46px; }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  .crumbs { align-items: center; }
+  .a-nav .button { flex: 1 1 0; }
+  .a-nav { flex-wrap: wrap; } .a-nav .pos { flex: 1 1 100%; }
+  .dec-actions .button { flex: 1 1 100%; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="app-main">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- header (same on every screen) -->
+  <header class="top"><div class="top-in">
+    <a class="brand" href="00-overview.html">
+      <svg class="org-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="currentColor"/><path class="om-ink" d="M8 20V8l12 12V8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-text"><span class="brand-org">Noordwal Demo B.V.</span><span class="brand-product">{{DISPLAY_NAME}}</span><span class="chip-sample">Sample data</span></span>
+    </a>
+    <span class="top-space"></span>
+    <button class="button ask" type="button" data-chat-toggle aria-expanded="false" aria-controls="chat"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Ask</button>
+    <button class="profile for-owner" type="button" aria-label="Profile: Ingrid Bakker, Owner"><span class="avatar" aria-hidden="true">IB</span><span class="profile-who wide-only">Ingrid Bakker<small>Owner</small></span></button>
+    <button class="profile for-auditor" type="button" aria-label="Profile: Jeroen Smit, Auditor"><span class="avatar" aria-hidden="true">JS</span><span class="profile-who wide-only">Jeroen Smit<small>Auditor</small></span></button>
+  </div></header>
+
+  <!-- chapter menu (same on every screen) -->
+  <nav class="chapters" aria-label="Chapters">
+    <button class="chapters-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="chapters-list">
+      <span class="ct-main"><span class="ct-where">Chapter 4 of 5 · Auditing</span><span class="ct-sub"><svg class="icon" aria-hidden="true"><use href="#i-progress"/></svg>In progress · 9 of 27 decided</span></span>
+      <svg class="icon ct-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+    </button>
+    <ol class="chapters-list" id="chapters-list">
+      <li class="ch ch-intro"><a href="00-overview.html"><span class="ch-n">0</span><span class="ch-t"><span class="ch-name">Overview</span><span class="ch-status">Where do we stand?</span></span></a></li>
+      <li class="ch" data-status="done"><a href="01-preparation.html"><span class="ch-n">1</span><span class="ch-t"><span class="ch-name">Preparation</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="02-landscape.html"><span class="ch-n">2</span><span class="ch-t"><span class="ch-name">Landscape</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="03-triage.html"><span class="ch-n">3</span><span class="ch-t"><span class="ch-name">Triage</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="progress"><a href="04-auditing.html" aria-current="page"><span class="ch-n">4</span><span class="ch-t"><span class="ch-name">Auditing</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-progress"/></svg>In progress · 9 of 27</span></span></a></li>
+      <li class="ch" data-status="todo"><a href="05-report.html"><span class="ch-n">5</span><span class="ch-t"><span class="ch-name">Report</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not yet</span></span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main" class="view">
+    <div class="aud">
+
+      <!-- queue: 27 in triage order -->
+      <aside class="card queue" aria-labelledby="q-h">
+        <div class="q-head"><h2 id="q-h">Queue</h2><span class="q-count">27 in triage order</span></div>
+        <p class="q-count"><b>9</b> of 27 decided · <b>3</b> confirmed</p>
+        <span class="meter-bar thin" style="--n:27;--v:9" aria-hidden="true"></span>
+        <div class="q-tabs" data-mock-ok><a class="on-owner" href="04-auditing.html">All <b>27</b></a><a href="04-auditing.html?list=open">To decide <b>18</b></a><a class="on-auditor" href="04-auditing.html?list=decided">To confirm <b>6</b></a></div>
+        <p class="q-filter-note for-auditor">The 6 decisions by Ingrid Bakker (owner) that wait for you, in queue order.</p>
+        <ol class="q-list" data-mock-ok>
+        <li class="q-band" aria-hidden="true">Look at these first</li>
+        <li class="q-item is-confirmed"><a href="04-auditing.html" title="ISO 9001 9.2 Planned audits of the system by the organisation itself: confirmed by the auditor"><span class="q-n">1</span><span class="q-std">9001</span><span class="q-t"><b>9.2</b> Planned audits of the system by the organisation itself</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg><span class="vh">confirmed by the auditor</span></span></a></li>
+        <li class="q-item is-confirmed"><a href="04-auditing.html" title="ISO 27001 9.2 Planned audits of the system by the organisation itself: confirmed by the auditor"><span class="q-n">2</span><span class="q-std">27001</span><span class="q-t"><b>9.2</b> Planned audits of the system by the organisation itself</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg><span class="vh">confirmed by the auditor</span></span></a></li>
+        <li class="q-item is-decided"><a href="04-auditing.html" title="ISO 9001 8.4.1 Choosing and rating suppliers: decided, waiting for the auditor"><span class="q-n">3</span><span class="q-std">9001</span><span class="q-t"><b>8.4.1</b> Choosing and rating suppliers</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">decided, waiting for the auditor</span></span></a></li>
+        <li class="q-item is-confirmed"><a href="04-auditing.html" title="ISO 27001 A.5.18 Granting, reviewing and removing access rights: confirmed by the auditor"><span class="q-n">4</span><span class="q-std">27001</span><span class="q-t"><b>A.5.18</b> Granting, reviewing and removing access rights</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg><span class="vh">confirmed by the auditor</span></span></a></li>
+        <li class="q-band" aria-hidden="true">Then</li>
+        <li class="q-item is-decided"><a href="04-auditing.html" title="ISO 9001 7.2 People are able to do their quality tasks: decided, waiting for the auditor"><span class="q-n">5</span><span class="q-std">9001</span><span class="q-t"><b>7.2</b> People are able to do their quality tasks</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">decided, waiting for the auditor</span></span></a></li>
+        <li class="q-item is-decided"><a href="04-auditing.html" title="ISO 9001 7.5.3 Documents are available, protected and versioned: decided, waiting for the auditor"><span class="q-n">6</span><span class="q-std">9001</span><span class="q-t"><b>7.5.3</b> Documents are available, protected and versioned</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">decided, waiting for the auditor</span></span></a></li>
+        <li class="q-item is-decided"><a href="04-auditing.html" title="ISO 9001 9.3 Management looks at the system: decided, waiting for the auditor"><span class="q-n">7</span><span class="q-std">9001</span><span class="q-t"><b>9.3</b> Management looks at the system</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">decided, waiting for the auditor</span></span></a></li>
+        <li class="q-item is-decided"><a href="04-auditing.html" title="ISO 27001 6.1.2 How risks are assessed: decided, waiting for the auditor"><span class="q-n">8</span><span class="q-std">27001</span><span class="q-t"><b>6.1.2</b> How risks are assessed</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">decided, waiting for the auditor</span></span></a></li>
+        <li class="q-item is-decided cur-auditor"><a href="04-auditing.html" title="ISO 27001 6.1.3 How risks are treated: decided, waiting for the auditor"><span class="q-n">9</span><span class="q-std">27001</span><span class="q-t"><b>6.1.3</b> How risks are treated</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">decided, waiting for the auditor</span></span></a></li>
+        <li class="q-item is-open cur-owner"><a href="04-auditing.html" title="ISO 9001 8.2.1 Talking with customers: not decided yet"><span class="q-n">10</span><span class="q-std">9001</span><span class="q-t"><b>8.2.1</b> Talking with customers</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 27001 A.5.24 Being ready for incidents: not decided yet"><span class="q-n">11</span><span class="q-std">27001</span><span class="q-t"><b>A.5.24</b> Being ready for incidents</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 27001 A.8.13 Backups: not decided yet"><span class="q-n">12</span><span class="q-std">27001</span><span class="q-t"><b>A.8.13</b> Backups</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-band" aria-hidden="true">Ask someone</li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 9001 8.7 Dealing with output that is not right: not decided yet"><span class="q-n">13</span><span class="q-std">9001</span><span class="q-t"><b>8.7</b> Dealing with output that is not right</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 27001 A.5.30 ICT continuity: not decided yet"><span class="q-n">14</span><span class="q-std">27001</span><span class="q-t"><b>A.5.30</b> ICT continuity</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 27001 A.8.15 Security-relevant events recorded and kept: not decided yet"><span class="q-n">15</span><span class="q-std">27001</span><span class="q-t"><b>A.8.15</b> Security-relevant events recorded and kept</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 27001 A.8.24 Rules for encryption and key handling: not decided yet"><span class="q-n">16</span><span class="q-std">27001</span><span class="q-t"><b>A.8.24</b> Rules for encryption and key handling</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 27001 A.8.28 Writing secure code: not decided yet"><span class="q-n">17</span><span class="q-std">27001</span><span class="q-t"><b>A.8.28</b> Writing secure code</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-band" aria-hidden="true">Covered</li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 9001 4.3 What the quality system covers: not decided yet"><span class="q-n">18</span><span class="q-std">9001</span><span class="q-t"><b>4.3</b> What the quality system covers</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 9001 5.2 Quality policy set and shared by management: not decided yet"><span class="q-n">19</span><span class="q-std">9001</span><span class="q-t"><b>5.2</b> Quality policy set and shared by management</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 9001 6.2 Measurable quality goals with a plan behind them: not decided yet"><span class="q-n">20</span><span class="q-std">9001</span><span class="q-t"><b>6.2</b> Measurable quality goals with a plan behind them</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 9001 9.1.2 How customers feel about the service: not decided yet"><span class="q-n">21</span><span class="q-std">9001</span><span class="q-t"><b>9.1.2</b> How customers feel about the service</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 9001 10.2 Fixing what went wrong and why it happened: not decided yet"><span class="q-n">22</span><span class="q-std">9001</span><span class="q-t"><b>10.2</b> Fixing what went wrong and why it happened</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 27001 5.2 Security policy set by top management: not decided yet"><span class="q-n">23</span><span class="q-std">27001</span><span class="q-t"><b>5.2</b> Security policy set by top management</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 27001 9.3 Management looks at the system: not decided yet"><span class="q-n">24</span><span class="q-std">27001</span><span class="q-t"><b>9.3</b> Management looks at the system</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 27001 A.5.1 Written security policies, approved and kept current: not decided yet"><span class="q-n">25</span><span class="q-std">27001</span><span class="q-t"><b>A.5.1</b> Written security policies, approved and kept current</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 27001 A.5.15 Rules for granting access: not decided yet"><span class="q-n">26</span><span class="q-std">27001</span><span class="q-t"><b>A.5.15</b> Rules for granting access</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        <li class="q-item is-open"><a href="04-auditing.html" title="ISO 27001 A.6.3 Awareness and training: not decided yet"><span class="q-n">27</span><span class="q-std">27001</span><span class="q-t"><b>A.6.3</b> Awareness and training</span><span class="q-s"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg><span class="vh">not decided yet</span></span></a></li>
+        </ol>
+        <p class="q-legend"><span><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg> not decided</span><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> decided by a person</span><span><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg> confirmed by the auditor</span></p>
+        <button class="button q-all for-owner" type="button"><svg class="icon" aria-hidden="true"><use href="#i-caret"/></svg>Show all 27</button><button class="button q-all for-auditor" type="button"><svg class="icon" aria-hidden="true"><use href="#i-caret"/></svg>Show the 6 to confirm</button>
+      </aside>
+
+      <!-- the current requirement -->
+      <div class="a-head">
+        <div>
+          <ol class="crumbs"><li><a href="00-overview.html">Overview</a></li><li><a href="04-auditing.html">4 Auditing</a></li><li class="for-owner">ISO 9001 · 8.2.1</li><li class="for-auditor">ISO 27001 · 6.1.3</li></ol>
+          <h1><span class="for-owner"><span class="tag">9001</span>8.2.1 Talking with customers</span><span class="for-auditor"><span class="tag">27001</span>6.1.3 How risks are treated</span></h1>
+        </div>
+        <div class="a-nav">
+          <span class="pos for-owner"><b>10</b> of 27</span><span class="pos for-auditor"><b>6</b> of 6 to confirm · 9 of 27 in the queue</span>
+          <a class="button" href="04-auditing.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Previous</a>
+          <a class="button for-owner" href="04-auditing.html">Skip for now <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+
+      <!-- OWNER view: ISO 9001 8.2.1, not decided yet -->
+      <article class="card ev stack for-owner">
+        <section><h2>Our question</h2>
+          <p class="q-own">Is there a clear way to inform customers, handle their orders and changes, collect their feedback and complaints, and agree on handling their property?</p></section>
+        <section><h2>The scan’s proposal</h2>
+          <p class="prop-line"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Proposal, not decided yet</span></p>
+          <p>Complaints are received, registered the same day and answered; the reply deadline is contradicted between handbook and procedure.</p></section>
+        <section><h2>Evidence · 1 quote from 1 document</h2>
+          <figure class="quote"><blockquote lang="nl">De ontvanger zet de klacht dezelfde dag in het klachtenregister.</blockquote><figcaption><a href="02-landscape.html">Procedure klachtenafhandeling v1.2.docx</a><span>Nextcloud</span><span class="q-anchor">Heading: 1 Ontvangst</span></figcaption></figure></section>
+        <section><h2><span class="neq"><b>≠</b>Contradiction C4</span> touches this requirement</h2>
+          <p>The quality handbook answers complaints within 5 working days; the complaint procedure within 10.</p>
+          <div class="pair"><figure class="quote"><blockquote lang="nl">Klachten worden binnen 5 werkdagen inhoudelijk beantwoord.</blockquote><figcaption><a href="02-landscape.html">Kwaliteitshandboek v2.0</a><span>Google Drive</span><span class="q-anchor">Heading: 3 Klachten</span></figcaption></figure><span class="versus" aria-hidden="true">≠</span><span class="vh"> contradicts </span><figure class="quote"><blockquote lang="nl">De kwaliteitscoördinator stuurt binnen 10 werkdagen een inhoudelijke reactie aan de klant.</blockquote><figcaption><a href="02-landscape.html">Procedure klachtenafhandeling v1.2.docx</a><span>Nextcloud</span><span class="q-anchor">Heading: 2 Behandeling</span></figcaption></figure></div></section>
+        <section><h2>Interview question</h2><p class="muted small">None prepared for this requirement: the proposal rests on quotes.</p></section>
+      </article>
+
+      <section class="card dec for-owner" aria-labelledby="dec-h">
+        <h2 id="dec-h">Your decision</h2>
+        <fieldset><legend class="vh">What do you conclude for ISO 9001 8.2.1?</legend>
+          <div class="opts">
+            <label class="opt is-proposed" data-s="conform"><input type="radio" name="d" value="conform" checked><span class="dot" aria-hidden="true"></span><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg><span>Covered</span><span class=by-scan>proposed by the scan</span></label>
+            <label class="opt" data-s="minor"><input type="radio" name="d" value="minor"><span class="dot" aria-hidden="true"></span><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg><span>Minor gap</span></label>
+            <label class="opt" data-s="major"><input type="radio" name="d" value="major"><span class="dot" aria-hidden="true"></span><svg class="icon" aria-hidden="true"><use href="#i-major"/></svg><span>Major gap</span></label>
+            <label class="opt" data-s="ask"><input type="radio" name="d" value="ask"><span class="dot" aria-hidden="true"></span><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg><span>Unclear: ask</span></label>
+            <label class="opt" data-s="na"><input type="radio" name="d" value="na"><span class="dot" aria-hidden="true"></span><svg class="icon" aria-hidden="true"><use href="#i-na"/></svg><span>Not applicable</span></label>
+          </div></fieldset>
+        <div><label class="lbl" for="note">Note <small>· optional, required for “Not applicable”</small></label>
+          <textarea class="field" id="note" rows="2" placeholder="Why you conclude this, in a sentence"></textarea></div>
+        <div class="dec-actions"><button class="button primary large" type="button">Save and next <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><!-- shown only once the choice differs from the scan's proposal (CSS :has below); hidden in this default state --><button class="button quiet reset" type="button">Reset to the scan’s proposal</button></div>
+        <ol class="trail" aria-label="Who stands behind this">
+          <li class="done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Proposed by the scan:</b> Covered</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg><span><b>Your decision</b> (Ingrid Bakker, owner): not saved yet</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg><span>Then: <b>waiting for Jeroen Smit (auditor) to confirm</b><small>Only the auditor can confirm or dispute. You see the outcome here.</small></span></li>
+        </ol>
+      </section>
+
+      <!-- AUDITOR view (?state=auditor): Jeroen Smit looks at ISO 27001 6.1.3, decided by the owner -->
+      <article class="card ev stack for-auditor">
+        <section><h2>Our question</h2>
+          <p class="q-own">Is there a treatment plan per risk, a list of chosen controls with reasons, and approval of the remaining risk by the risk owners?</p></section>
+        <section><h2>The scan’s proposal</h2>
+          <p class="prop-line"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided by a person</span></p>
+          <p>Treatments are named per risk in the register, but no treatment plan, list of chosen controls with reasons, or acceptance of remaining risk was found.</p></section>
+        <section><h2>Evidence · based on absence</h2>
+          <p class="absent"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>No quote: none of the 15 documents that were read has a passage on this. An absence cannot be quoted, so the interview questions below matter.</span></p></section>
+        <section><h2>Interview questions · 2</h2>
+          <ul class="iq">
+            <li><span class="who">Management</span><span>Who decided which risks are accepted, and where is that recorded?</span></li>
+            <li><span class="who">Security officer</span><span>Is there an overview of the controls you chose and why? Where is it kept?</span></li>
+          </ul></section>
+      </article>
+
+      <section class="card dec for-auditor" aria-labelledby="conf-h">
+        <h2 id="conf-h">Decision to confirm</h2>
+        <div class="decided-box">
+          <p class="prop-line"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span><span class="small muted">same as the scan’s proposal</span></p>
+          <p class="strong">Decided by Ingrid Bakker (owner), Sat 19 Dec</p>
+          <p class="d-note"><small>Her note</small>The register names a treatment per risk, but there is no plan and nobody signed off the remaining risk. Both interview questions are still open.</p>
+        </div>
+        <div><label class="lbl" for="reason">Reason <small>· required to dispute, optional to confirm</small></label>
+          <textarea class="field" id="reason" rows="2" placeholder="What you read differently, in a sentence"></textarea></div>
+        <div class="dec-actions"><button class="button primary large" type="button"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirm</button><button class="button large" type="button">Dispute (with a reason)</button></div>
+        <ol class="trail" aria-label="Who stands behind this">
+          <li class="done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Proposed by the scan:</b> Minor gap</span></li>
+          <li class="done"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg><span><b>Decided by Ingrid Bakker (owner)</b>, Sat 19 Dec: Minor gap</span></li>
+          <li class="wait"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg><span><b>Waiting for you (auditor) to confirm</b><small>Your name and the date are recorded. A dispute goes back to Ingrid Bakker with your reason. Then you return to your list.</small></span></li>
+        </ol>
+      </section>
+
+      <section class="next for-owner" aria-label="Next step">
+        <div class="next-text"><p class="next-what"><span class="next-kicker">Next</span>18 to decide, then 5 Report</p>
+          <p class="next-why">“Save and next” above takes you to ISO 27001 A.5.24 Being ready for incidents. The package can be previewed as a draft any time.</p></div>
+        <div class="next-actions"><a class="button" href="05-report.html">Preview 5 Report (draft)</a>
+          <a class="next-back" href="03-triage.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back to 3 Triage</a></div>
+      </section>
+      <section class="next for-auditor" aria-label="Next step">
+        <div class="next-text"><p class="next-what"><span class="next-kicker">Next</span>6 decisions wait for your confirmation</p>
+          <p class="next-why">This is the last in your list. Ingrid Bakker (owner) still has 18 to decide; they reach you as she saves them.</p></div>
+        <div class="next-actions"><a class="button" href="05-report.html">Preview 5 Report (draft)</a>
+          <a class="next-back" href="03-triage.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back to 3 Triage</a></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot"><p>Read-only: documents stay where they are. No text of the standards is shown. The auditor decides.</p></footer>
+</div>
+
+<!-- chat panel (shared structure; empty state) -->
+<aside class="chat" id="chat" aria-labelledby="chat-h"><div class="chat-in">
+  <header class="chat-head"><h2 id="chat-h">Ask about your documents</h2><button class="icon-btn" type="button" data-chat-toggle aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></button></header>
+  <p class="chat-scope">Answers come only from the 15 documents that were read and the decisions recorded here, with the quotes they rest on.</p>
+  <ol class="chat-log" aria-label="Conversation"></ol>
+  <div class="chat-suggest">
+    <h3>Try asking</h3>
+    <ul>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>What do our documents say about complaints?</button></li>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Which decisions has the auditor not confirmed yet?</button></li>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>What is still open before the audit on 2 March?</button></li>
+    </ul>
+  </div>
+  <form class="chat-input" action="#" onsubmit="return false">
+    <label class="vh" for="chat-q">Your question</label>
+    <input id="chat-q" type="text" placeholder="Ask a question" autocomplete="off">
+    <button class="button primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Ask</button>
+  </form>
+</div></aside>
+</div>
+</body>
+</html>

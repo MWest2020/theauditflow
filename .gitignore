@@ -8,3 +8,7 @@ dist/
 .ruff_cache/
 .pytest_cache/
 .env
+
+# Story previews: the render script rebuilds this
+design/story-2026-12/out/build/
+design/story-2026-12/out/png/

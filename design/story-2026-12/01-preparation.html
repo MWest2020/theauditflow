@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="shots" content="1280:light 390:light">
+<title>1 Preparation · Noordwal Demo B.V. · {{DISPLAY_NAME}}</title>
+<link rel="stylesheet" href="story.css">
+<script src="mock.js"></script>
+<!--
+Chapter 1 Preparation (status Done). A calm, read-mostly page: standards and scope, the audit plan, the sources,
+the people. It does not exist in the app today (standards and scope are fixed in code).
+Where the scan details live: this page shows only the counts per source (files seen / read / not read) and the
+last scan, with a quiet "Scan again". Which files were not read and why, duplicates and versions are in
+chapter 2 Landscape, where the owner judges whether the sources are right. The pipeline steps, model calls and
+tokens of today's Dashboard are not shown anywhere.
+Editable later: every quiet "Change" link (scope reason, scope list, audit plan, sources, people) marks a part
+that becomes editable; nothing is a form yet.
+Data the API does not give today: the scope reason, the audit date / auditor / firm as fields, and the auditor
+as a workspace member with a firm.
+-->
+<style>
+.prep-card { display: grid; gap: var(--s-3); align-content: start; }
+.prep-card > * + * { margin-top: 0; }
+.change { display: inline-flex; align-items: center; gap: var(--s-1); color: var(--ink-2); font-size: 0.8125rem; min-height: 28px; }
+.change .icon { width: 12px; height: 12px; }
+.scope-why { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-4); align-items: center; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r-s); padding: var(--s-3) var(--s-4); }
+.scope-why .what { font-size: 1rem; line-height: 1.5rem; }
+.reqs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--s-5); font-size: 0.8125rem; line-height: 1.125rem; }
+.reqs li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: var(--s-2); padding: 5px 0; border-top: 1px solid var(--line); }
+.reqs .clause { color: var(--ink); }
+.reqs .lab { color: var(--ink-2); }
+.of { color: var(--ink-2); font-size: 0.8125rem; }
+.plan { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3) var(--s-5); }
+.plan dt { color: var(--ink-2); font-size: 0.8125rem; line-height: 1.125rem; }
+.plan dd { font-weight: 600; margin: 0; }
+.plan dd small { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.8125rem; }
+.plan .kpi { font-size: 1.5rem; line-height: 1.75rem; }
+.src-head { display: flex; gap: var(--s-2); align-items: flex-start; }
+.src-head .icon { color: var(--accent); margin-top: 4px; }
+.src-head h3 { font-size: 1rem; line-height: 1.5rem; }
+.conn { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); color: var(--ink-2); font-size: 0.8125rem; }
+.conn .icon { width: 14px; height: 14px; color: var(--accent); margin-right: 2px; }
+.files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+.files div { background: var(--bg); border-radius: var(--r-s); padding: var(--s-2) var(--s-3); }
+.files b { display: block; font-size: 1.25rem; line-height: 1.5rem; font-weight: 600; }
+.files span { color: var(--ink-2); font-size: 0.8125rem; }
+.scanline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s-2) var(--s-4); }
+.scanline p .icon { color: var(--ink-3); margin-right: 4px; }
+.people { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.people li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-1) var(--s-3); align-items: center; padding: var(--s-3) var(--s-4); }
+.people li + li { border-top: 1px solid var(--line); }
+.people .who { font-weight: 600; }
+.people .who small { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.8125rem; }
+.people .pill { grid-row: 1; grid-column: 3; }
+.people .does { grid-column: 2 / -1; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.125rem; }
+@container page (min-width: 760px) {
+  .reqs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plan { grid-template-columns: auto auto minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .people li { grid-template-columns: auto minmax(0, 14rem) minmax(0, 1fr) auto; }
+  .people .does { grid-column: auto; }
+  .people .pill { grid-row: auto; grid-column: auto; }
+}
+@media (max-width: 639.98px) {
+  .change { min-height: 44px; }
+  .scope-why { grid-template-columns: minmax(0, 1fr); }
+  .scanline .button { width: 100%; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="l-versions" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.75 4.25h7.5v9.5h-7.5z"/><path d="M3 11.5V1.75h7.25"/><path d="M8 7.5h3M8 10h3"/></g></symbol>
+</defs></svg>
+<div class="app">
+<div class="app-main">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- header (same on every screen) -->
+  <header class="top"><div class="top-in">
+    <a class="brand" href="00-overview.html">
+      <svg class="org-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="currentColor"/><path class="om-ink" d="M8 20V8l12 12V8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-text"><span class="brand-org">Noordwal Demo B.V.</span><span class="brand-product">{{DISPLAY_NAME}}</span><span class="chip-sample">Sample data</span></span>
+    </a>
+    <span class="top-space"></span>
+    <button class="button ask" type="button" data-chat-toggle aria-expanded="false" aria-controls="chat"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Ask</button>
+    <button class="profile" type="button" aria-label="Profile: Ingrid Bakker, Owner"><span class="avatar" aria-hidden="true">IB</span><span class="profile-who wide-only">Ingrid Bakker<small>Owner</small></span></button>
+  </div></header>
+
+  <!-- chapter menu (same on every screen; move aria-current and edit the toggle text) -->
+  <nav class="chapters" aria-label="Chapters">
+    <button class="chapters-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="chapters-list">
+      <span class="ct-main"><span class="ct-where">Chapter 1 of 5 · Preparation</span><span class="ct-sub"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span>
+      <svg class="icon ct-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+    </button>
+    <ol class="chapters-list" id="chapters-list">
+      <li class="ch ch-intro"><a href="00-overview.html"><span class="ch-n">0</span><span class="ch-t"><span class="ch-name">Overview</span><span class="ch-status">Where do we stand?</span></span></a></li>
+      <li class="ch" data-status="done"><a href="01-preparation.html" aria-current="page"><span class="ch-n">1</span><span class="ch-t"><span class="ch-name">Preparation</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="02-landscape.html"><span class="ch-n">2</span><span class="ch-t"><span class="ch-name">Landscape</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="03-triage.html"><span class="ch-n">3</span><span class="ch-t"><span class="ch-name">Triage</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="progress"><a href="04-auditing.html"><span class="ch-n">4</span><span class="ch-t"><span class="ch-name">Auditing</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-progress"/></svg>In progress · 9 of 27</span></span></a></li>
+      <li class="ch" data-status="todo"><a href="05-report.html"><span class="ch-n">5</span><span class="ch-t"><span class="ch-name">Report</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not yet</span></span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main" class="view">
+    <div class="page-head">
+      <h1>What are we preparing for?</h1>
+      <p class="lede">Two standards with 27 requirements in scope, two sources connected read-only, and an audit on Tue 2 Mar 2027.</p>
+      <p class="micro"><span class="status" data-status="done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span> · nothing here needs your attention</p>
+    </div>
+
+    <section aria-labelledby="plan-h">
+      <div class="section-head"><h2 id="plan-h">The audit</h2><a class="change" href="#" aria-label="Change the audit plan"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Change</a></div>
+      <div class="card">
+        <dl class="plan">
+          <div><dt><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Date</dt><dd>Tue 2 Mar 2027</dd></div>
+          <div><dt>Days to go</dt><dd class="kpi">69</dd></div>
+          <div><dt>Auditor</dt><dd>Jeroen Smit<small>External auditor, Certa Audit</small></dd></div>
+          <div><dt>Kind of audit</dt><dd>Stage 1 readiness<small>ISO 9001:2015 and ISO/IEC 27001:2022</small></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section aria-labelledby="scope-h">
+      <div class="section-head"><h2 id="scope-h">Standards and scope</h2><p class="small muted">27 requirements in scope. The scope is a part of each standard, not a full assessment.</p></div>
+      <div class="stack">
+        <div class="scope-why"><div><p class="eyebrow">Why this scope</p><p class="what">Stage 1 readiness: the requirements that ask for documented information, plus last year’s findings.</p></div><a class="change" href="#" aria-label="Change the scope reason"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Change</a></div>
+        <div class="cols-2">
+          <article class="card prep-card"><div class="card-head"><h3>ISO 9001:2015</h3><span class="of"><b>12</b> of 53 requirements in scope</span></div><ol class="reqs"><li><span class="clause">4.3</span><span class="lab">What the quality system covers</span></li><li><span class="clause">5.2</span><span class="lab">Quality policy set and shared by management</span></li><li><span class="clause">6.2</span><span class="lab">Measurable quality goals with a plan behind them</span></li><li><span class="clause">7.2</span><span class="lab">People are able to do their quality tasks</span></li><li><span class="clause">7.5.3</span><span class="lab">Documents are available, protected and versioned</span></li><li><span class="clause">8.2.1</span><span class="lab">Talking with customers</span></li><li><span class="clause">8.4.1</span><span class="lab">Choosing and rating suppliers</span></li><li><span class="clause">8.7</span><span class="lab">Dealing with output that is not right</span></li><li><span class="clause">9.1.2</span><span class="lab">How customers feel about the service</span></li><li><span class="clause">9.2</span><span class="lab">Planned audits of the system by the organisation itself</span></li><li><span class="clause">9.3</span><span class="lab">Management looks at the system</span></li><li><span class="clause">10.2</span><span class="lab">Fixing what went wrong and why it happened</span></li></ol><p class="card-foot"><a href="03-triage.html?standard=9001">See these 12 in 3 Triage</a> · <a class="change" href="#" aria-label="Change the scope of ISO 9001:2015"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Change</a></p></article>
+          <article class="card prep-card"><div class="card-head"><h3>ISO/IEC 27001:2022</h3><span class="of"><b>15</b> of 120 requirements in scope</span></div><ol class="reqs"><li><span class="clause">5.2</span><span class="lab">Security policy set by top management</span></li><li><span class="clause">6.1.2</span><span class="lab">How risks are assessed</span></li><li><span class="clause">6.1.3</span><span class="lab">How risks are treated</span></li><li><span class="clause">9.2</span><span class="lab">Planned audits of the system by the organisation itself</span></li><li><span class="clause">9.3</span><span class="lab">Management looks at the system</span></li><li><span class="clause">A.5.1</span><span class="lab">Written security policies, approved and kept current</span></li><li><span class="clause">A.5.15</span><span class="lab">Rules for granting access</span></li><li><span class="clause">A.5.18</span><span class="lab">Granting, reviewing and removing access rights</span></li><li><span class="clause">A.5.24</span><span class="lab">Being ready for incidents</span></li><li><span class="clause">A.5.30</span><span class="lab">ICT continuity</span></li><li><span class="clause">A.6.3</span><span class="lab">Awareness and training</span></li><li><span class="clause">A.8.13</span><span class="lab">Backups</span></li><li><span class="clause">A.8.15</span><span class="lab">Security-relevant events recorded and kept</span></li><li><span class="clause">A.8.24</span><span class="lab">Rules for encryption and key handling</span></li><li><span class="clause">A.8.28</span><span class="lab">Writing secure code</span></li></ol><p class="card-foot"><a href="03-triage.html?standard=27001">See these 15 in 3 Triage</a> · <a class="change" href="#" aria-label="Change the scope of ISO/IEC 27001:2022"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Change</a></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sources-h" id="sources">
+      <div class="section-head"><h2 id="sources-h">Sources</h2><p class="small muted">18 files seen, 15 read. Documents stay where they are.</p></div>
+      <div class="stack">
+        <div class="cols-2">
+          <article class="card prep-card"><div class="src-head"><svg class="icon icon-20" aria-hidden="true"><use href="#i-folder"/></svg><div><h3>Nextcloud share</h3><p class="muted">“Noordwal demo”</p></div></div><p class="conn"><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Connected</span><span><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Read-only: nothing is moved or changed</span></p><div class="files"><div><b>11</b><span>files seen</span></div><div><b>9</b><span>read</span></div><div><b>2</b><span>not read</span></div></div><p class="card-foot"><a href="02-landscape.html#l-docs">Which files were not read, and why</a> · <a class="change" href="#" aria-label="Change the Nextcloud share"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Change</a></p></article>
+          <article class="card prep-card"><div class="src-head"><svg class="icon icon-20" aria-hidden="true"><use href="#i-folder"/></svg><div><h3>Google Drive folder</h3><p class="muted">“Noordwal demo”</p></div></div><p class="conn"><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Connected</span><span><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Read-only: nothing is moved or changed</span></p><div class="files"><div><b>7</b><span>files seen</span></div><div><b>6</b><span>read</span></div><div><b>1</b><span>not read</span></div></div><p class="card-foot"><a href="02-landscape.html#l-docs">Which files were not read, and why</a> · <a class="change" href="#" aria-label="Change the Google Drive folder"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Change</a></p></article>
+        </div>
+        <div class="scanline"><p><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Last scan <b>Mon 14 Dec 2026, 16:40</b> <span class="muted">· finished, both sources</span></p><button class="button" type="button">Scan again</button></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="people-h">
+      <div class="section-head"><h2 id="people-h">Who is in the workspace</h2><a class="change" href="#"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Invite someone</a></div>
+      <ul class="people">
+        <li><span class="avatar" aria-hidden="true">IB</span><span class="who">Ingrid Bakker <span class="muted" style="font-weight:400">(you)</span><small>Quality coordinator, Noordwal</small></span><span class="does">Prepares the audit and decides per requirement.</span><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Owner</span></li>
+        <li><span class="avatar" aria-hidden="true">JS</span><span class="who">Jeroen Smit<small>External auditor, Certa Audit</small></span><span class="does">Confirms or disputes each decision.</span><span class="pill" data-kind="confirmed"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Auditor</span></li>
+      </ul>
+    </section>
+
+    <section class="next" aria-label="Next step"><div class="next-text"><p class="next-what"><span class="next-kicker">Next</span>2 Landscape: check that the sources are right</p><p class="next-why">One picture of sources, documents, topics and owners, with 3 things to check.</p></div>
+      <div class="next-actions"><a class="button primary large" href="02-landscape.html">Open the landscape <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="next-back" href="00-overview.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back to Overview</a></div></section>
+  </main>
+  <footer class="foot"><p>Read-only: documents stay where they are. No text of the standards is shown. The auditor decides.</p></footer>
+</div>
+
+<!-- chat panel (shared structure) -->
+<aside class="chat" id="chat" aria-labelledby="chat-h"><div class="chat-in">
+  <header class="chat-head"><h2 id="chat-h">Ask about your documents</h2><button class="icon-btn" type="button" data-chat-toggle aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></button></header>
+  <p class="chat-scope">Answers come only from the 15 documents that were read and the decisions recorded here, with the quotes they rest on.</p>
+  <ol class="chat-log" aria-label="Conversation"></ol>
+  <div class="chat-suggest">
+    <h3>Try asking</h3>
+    <ul>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Why are only 27 requirements in scope?</button></li>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>When was the last scan, and what did it read?</button></li>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Who confirms my decisions?</button></li>
+    </ul>
+  </div>
+  <form class="chat-input" action="#" onsubmit="return false">
+    <label class="vh" for="chat-q">Your question</label>
+    <input id="chat-q" type="text" placeholder="Ask a question" autocomplete="off">
+    <button class="button primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Ask</button>
+  </form>
+</div></aside>
+</div>
+
+</body>
+</html>

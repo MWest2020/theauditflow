@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="shots" content="1280:light 390:light">
+<title>4 Auditing, all decided · Noordwal Demo B.V. · {{DISPLAY_NAME}}</title>
+<link rel="stylesheet" href="story.css">
+<script src="mock.js"></script>
+<style>
+/* End state of chapter 4: small on purpose. */
+.done-kpis { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+.done-kpis .card > * + * { margin-top: var(--s-1); }
+.done-kpis .eyebrow { display: flex; align-items: center; gap: var(--s-2); }
+.dispute { display: grid; gap: var(--s-2); }
+.dispute-line { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.std-foot { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+@container page (min-width: 760px) { .done-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="app">
+<div class="app-main">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- header (same on every screen) -->
+  <header class="top"><div class="top-in">
+    <a class="brand" href="00-overview.html">
+      <svg class="org-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="currentColor"/><path class="om-ink" d="M8 20V8l12 12V8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-text"><span class="brand-org">Noordwal Demo B.V.</span><span class="brand-product">{{DISPLAY_NAME}}</span><span class="chip-sample">Sample data</span></span>
+    </a>
+    <span class="top-space"></span>
+    <button class="button ask" type="button" data-chat-toggle aria-expanded="false" aria-controls="chat"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Ask</button>
+    <button class="profile" type="button" aria-label="Profile: Ingrid Bakker, Owner"><span class="avatar" aria-hidden="true">IB</span><span class="profile-who wide-only">Ingrid Bakker<small>Owner</small></span></button>
+  </div></header>
+
+  <!-- chapter menu (same on every screen) -->
+  <nav class="chapters" aria-label="Chapters">
+    <button class="chapters-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="chapters-list">
+      <span class="ct-main"><span class="ct-where">Chapter 4 of 5 · Auditing</span><span class="ct-sub"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done · 27 of 27 decided</span></span>
+      <svg class="icon ct-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+    </button>
+    <ol class="chapters-list" id="chapters-list">
+      <li class="ch ch-intro"><a href="00-overview.html"><span class="ch-n">0</span><span class="ch-t"><span class="ch-name">Overview</span><span class="ch-status">Where do we stand?</span></span></a></li>
+      <li class="ch" data-status="done"><a href="01-preparation.html"><span class="ch-n">1</span><span class="ch-t"><span class="ch-name">Preparation</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="02-landscape.html"><span class="ch-n">2</span><span class="ch-t"><span class="ch-name">Landscape</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="03-triage.html"><span class="ch-n">3</span><span class="ch-t"><span class="ch-name">Triage</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="04-auditing.html" aria-current="page"><span class="ch-n">4</span><span class="ch-t"><span class="ch-name">Auditing</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done · 27 of 27</span></span></a></li>
+      <li class="ch" data-status="todo"><a href="05-report.html"><span class="ch-n">5</span><span class="ch-t"><span class="ch-name">Report</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not yet</span></span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main" class="view">
+    <div class="page-head">
+      <h1>All 27 requirements are decided</h1>
+      <p class="lede">Jeroen Smit (auditor) has confirmed 21 of them and disputed 1. The last 5 wait for him; the package can be built now and says so for each.</p>
+    </div>
+
+    <div class="done-kpis">
+      <div class="card"><p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided by a person</p><p class="kpi">27 <small>of 27</small></p></div>
+      <div class="card"><p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed by the auditor</p><p class="kpi">21 <small>of 27 · 5 waiting</small></p></div>
+      <div class="card"><p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>Disputed by the auditor</p><p class="kpi">1 <small>needs your answer</small></p></div>
+    </div>
+
+    <section aria-labelledby="disp-h">
+      <h2 id="disp-h">The one dispute</h2>
+      <div class="note"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><div class="note-body dispute">
+        <p class="dispute-line"><span class="tag">9001</span><a class="strong" href="04-auditing.html">8.2.1 Talking with customers</a><span class="pill" data-kind="disputed"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>Disputed</span></p>
+        <p>Decided as Covered by Ingrid Bakker (owner). Jeroen Smit (auditor) disputes it: the handbook still says 5 working days for a reply and the procedure 10 (contradiction C4), so he reads a minor gap until one deadline is chosen.</p>
+        <p class="small muted">You can change your decision or leave it. Left as it is, the package shows both views side by side.</p>
+        <p><a class="button" href="04-auditing.html">Answer the dispute on 8.2.1 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div></div>
+    </section>
+
+    <section aria-labelledby="std-h">
+      <div class="section-head"><h2 id="std-h">Per standard</h2><p class="small muted">One cell is one requirement in scope.</p></div>
+      <div class="cols-2">
+        <article class="card">
+          <div class="card-head"><h3>ISO 9001:2015</h3><span class="muted small">12 requirements in scope</span></div>
+          <div class="meter" role="group" aria-label="ISO 9001:2015, 12 requirements in scope">
+            <a class="meter-row" data-measure="decided" href="04-auditing.html?list=decided">
+              <span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided by a person</span>
+              <span class="meter-bar" style="--n:12;--v:12" aria-hidden="true"></span>
+              <span class="meter-value"><b>12</b> of 12</span></a>
+            <a class="meter-row" data-measure="confirmed" href="04-auditing.html?list=confirmed">
+              <span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed by the auditor</span>
+              <span class="meter-bar" style="--n:12;--v:10" aria-hidden="true"></span>
+              <span class="meter-value"><b>10</b> of 12</span></a>
+          </div>
+          <p class="card-foot std-foot"><span class="pill" data-kind="disputed"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>Disputed 1</span><span>1 waiting for the auditor</span></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>ISO/IEC 27001:2022</h3><span class="muted small">15 requirements in scope</span></div>
+          <div class="meter" role="group" aria-label="ISO/IEC 27001:2022, 15 requirements in scope">
+            <a class="meter-row" data-measure="decided" href="04-auditing.html?list=decided">
+              <span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided by a person</span>
+              <span class="meter-bar" style="--n:15;--v:15" aria-hidden="true"></span>
+              <span class="meter-value"><b>15</b> of 15</span></a>
+            <a class="meter-row" data-measure="confirmed" href="04-auditing.html?list=confirmed">
+              <span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed by the auditor</span>
+              <span class="meter-bar" style="--n:15;--v:11" aria-hidden="true"></span>
+              <span class="meter-value"><b>11</b> of 15</span></a>
+          </div>
+          <p class="card-foot std-foot"><span>None disputed</span><span>·</span><span>4 waiting for the auditor</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="next" aria-label="Next step">
+      <div class="next-text"><p class="next-what"><span class="next-kicker">Next</span>5 Report: build the audit package</p>
+        <p class="next-why">The package can be built now. It shows both views of 8.2.1 side by side and marks the 5 decisions that still wait for the auditor.</p></div>
+      <div class="next-actions"><a class="button primary large" href="05-report.html">Build the audit package <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="next-back" href="04-auditing.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back to the queue</a></div>
+    </section>
+  </main>
+
+  <footer class="foot"><p>Read-only: documents stay where they are. No text of the standards is shown. The auditor decides.</p></footer>
+</div>
+
+<!-- chat panel (shared structure; empty state) -->
+<aside class="chat" id="chat" aria-labelledby="chat-h"><div class="chat-in">
+  <header class="chat-head"><h2 id="chat-h">Ask about your documents</h2><button class="icon-btn" type="button" data-chat-toggle aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></button></header>
+  <p class="chat-scope">Answers come only from the 15 documents that were read and the decisions recorded here, with the quotes they rest on.</p>
+  <ol class="chat-log" aria-label="Conversation"></ol>
+  <div class="chat-suggest">
+    <h3>Try asking</h3>
+    <ul>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Which decisions wait for the auditor?</button></li>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Why is 8.2.1 disputed?</button></li>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>What goes into the audit package?</button></li>
+    </ul>
+  </div>
+  <form class="chat-input" action="#" onsubmit="return false">
+    <label class="vh" for="chat-q">Your question</label>
+    <input id="chat-q" type="text" placeholder="Ask a question" autocomplete="off">
+    <button class="button primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Ask</button>
+  </form>
+</div></aside>
+</div>
+</body>
+</html>

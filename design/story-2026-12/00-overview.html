@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="shots" content="1280:light 390:light 1280:dark 390:dark">
+<meta name="states" content="default chat=open">
+<title>Overview · Noordwal Demo B.V. · {{DISPLAY_NAME}}</title>
+<link rel="stylesheet" href="story.css">
+<script src="mock.js"></script>
+<style>
+/* Overview only. "Continue where you were" is this screen's next step, so it sits at the top instead of the end. */
+.continue { background: var(--selected); border: 1px solid var(--accent); border-radius: var(--r); padding: var(--s-5); display: grid; gap: var(--s-4); align-content: space-between; }
+.continue h2 { font-size: 1.25rem; line-height: 1.75rem; }
+.continue-where { margin-top: var(--s-1); color: var(--ink-2); }
+.continue-queue { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; }
+.continue-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); }
+.audit-card { display: grid; gap: var(--s-2); align-content: start; height: 100%; }
+.audit-card > * + * { margin-top: 0; }
+.audit-card .kpi { margin-top: var(--s-1); }
+.open-line .badge { margin: 2px 2px 2px 0; }
+.story { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.story > li + li { border-top: 1px solid var(--line); }
+.story a { display: grid; grid-template-columns: auto minmax(0, 12rem) minmax(0, 1fr) auto; gap: var(--s-1) var(--s-3); align-items: center; min-height: 48px; padding: var(--s-2) var(--s-4); color: var(--ink); text-decoration: none; }
+.story a:hover { background: var(--surface-2); }
+.story a:hover .story-name { text-decoration: underline; text-underline-offset: 2px; }
+.story-name { font-weight: 600; }
+.story-line { color: var(--ink-2); }
+.story .ch-n { grid-row: 1; }
+.story [data-status="done"] .ch-n { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.story [data-status="progress"] .ch-n { border: 2px solid var(--accent); color: var(--accent); }
+.story [data-status="todo"] .ch-n { border-style: dashed; color: var(--ink-3); }
+@media (max-width: 639.98px) {
+  .continue { padding: var(--s-4); }
+  .continue-actions .button { width: 100%; }
+  .continue-queue { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
+  .story a { grid-template-columns: auto minmax(0, 1fr) auto; padding: var(--s-3) var(--s-4); }
+  .story-line { grid-column: 2 / -1; grid-row: 2; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="app-main">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- header (same on every screen) -->
+  <header class="top"><div class="top-in">
+    <a class="brand" href="00-overview.html">
+      <svg class="org-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="currentColor"/><path class="om-ink" d="M8 20V8l12 12V8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-text"><span class="brand-org">Noordwal Demo B.V.</span><span class="brand-product">{{DISPLAY_NAME}}</span><span class="chip-sample">Sample data</span></span>
+    </a>
+    <span class="top-space"></span>
+    <button class="button ask" type="button" data-chat-toggle aria-expanded="false" aria-controls="chat"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Ask</button>
+    <button class="profile" type="button" aria-label="Profile: Ingrid Bakker, Owner"><span class="avatar" aria-hidden="true">IB</span><span class="profile-who wide-only">Ingrid Bakker<small>Owner</small></span></button>
+  </div></header>
+
+  <!-- chapter menu (same on every screen; move aria-current and edit the toggle text) -->
+  <nav class="chapters" aria-label="Chapters">
+    <button class="chapters-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="chapters-list">
+      <span class="ct-main"><span class="ct-where">Overview</span><span class="ct-sub"><svg class="icon" aria-hidden="true"><use href="#i-progress"/></svg>The story is at chapter 4 of 5 · Auditing</span></span>
+      <svg class="icon ct-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+    </button>
+    <ol class="chapters-list" id="chapters-list">
+      <li class="ch ch-intro"><a href="00-overview.html" aria-current="page"><span class="ch-n">0</span><span class="ch-t"><span class="ch-name">Overview</span><span class="ch-status">Where do we stand?</span></span></a></li>
+      <li class="ch" data-status="done"><a href="01-preparation.html"><span class="ch-n">1</span><span class="ch-t"><span class="ch-name">Preparation</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="02-landscape.html"><span class="ch-n">2</span><span class="ch-t"><span class="ch-name">Landscape</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="03-triage.html"><span class="ch-n">3</span><span class="ch-t"><span class="ch-name">Triage</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="progress"><a href="04-auditing.html"><span class="ch-n">4</span><span class="ch-t"><span class="ch-name">Auditing</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-progress"/></svg>In progress · 9 of 27</span></span></a></li>
+      <li class="ch" data-status="todo"><a href="05-report.html"><span class="ch-n">5</span><span class="ch-t"><span class="ch-name">Report</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not yet</span></span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main" class="view">
+    <div class="page-head">
+      <h1>Where do we stand?</h1>
+      <p class="lede">13 of 27 requirements are covered by your documents. 9 are decided by a person, and the auditor has confirmed 3 of those.</p>
+      <p class="micro">ISO 9001:2015 and ISO/IEC 27001:2022 · last scan Mon 14 Dec 2026, 16:40</p>
+    </div>
+
+    <!-- 1. continue + audit date -->
+    <div class="split cols-stretch">
+      <section class="continue" aria-labelledby="continue-h">
+        <div>
+          <p class="eyebrow">Chapter 4 Auditing</p>
+          <h2 id="continue-h">Next up: ISO 9001 8.2.1 Talking with customers</h2>
+          <p class="continue-where">The 10th of 27 requirements. You were last here Sat 19 Dec.</p>
+        </div>
+        <div class="continue-queue">
+          <span class="meter-bar thin" style="--n:27;--v:9" aria-hidden="true"></span>
+          <span class="small"><b>9</b> of 27 decided</span>
+        </div>
+        <div class="continue-actions">
+          <a class="button primary large" href="04-auditing.html">Continue where you were <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+      <section class="card audit-card" aria-labelledby="audit-h">
+        <h2 id="audit-h" class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> The audit</h2>
+        <p class="kpi">69 <small>days to go</small></p>
+        <p><span class="strong">Tue 2 Mar 2027</span><br><span class="muted">Jeroen Smit, external auditor, Certa Audit</span></p>
+        <p class="card-foot">Stage 1 readiness. <a href="01-preparation.html">Plan and scope</a></p>
+      </section>
+    </div>
+
+    <!-- 2. one meter per standard -->
+    <section aria-labelledby="std-h">
+      <div class="section-head">
+        <h2 id="std-h">Per standard</h2>
+        <p class="small muted">One cell is one requirement in scope. Each line opens its list.</p>
+      </div>
+      <div class="cols-2">
+        <article class="card">
+          <div class="card-head"><h3>ISO 9001:2015</h3><span class="muted small">12 requirements in scope</span></div>
+          <div class="meter" role="group" aria-label="ISO 9001:2015, 12 requirements in scope">
+            <a class="meter-row" data-measure="covered" href="03-triage.html?standard=9001&amp;state=covered">
+              <span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered by documents</span>
+              <span class="meter-bar" style="--n:12;--v:6" aria-hidden="true"></span>
+              <span class="meter-value"><b>6</b> of 12</span></a>
+            <a class="meter-row" data-measure="decided" href="04-auditing.html?standard=9001&amp;list=decided">
+              <span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided by a person</span>
+              <span class="meter-bar" style="--n:12;--v:4" aria-hidden="true"></span>
+              <span class="meter-value"><b>4</b> of 12</span></a>
+            <a class="meter-row" data-measure="confirmed" href="04-auditing.html?standard=9001&amp;list=confirmed">
+              <span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed by the auditor</span>
+              <span class="meter-bar" style="--n:12;--v:1" aria-hidden="true"></span>
+              <span class="meter-value"><b>1</b> of 12</span></a>
+          </div>
+          <p class="card-foot open-line">6 not covered yet:
+            <a class="badge" data-state="major" href="03-triage.html?standard=9001&amp;state=major"><svg class="icon" aria-hidden="true"><use href="#i-major"/></svg>Major gap 1</a>
+            <a class="badge" data-state="minor" href="03-triage.html?standard=9001&amp;state=minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap 4</a>
+            <a class="badge" data-state="ask" href="03-triage.html?standard=9001&amp;state=ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask 1</a>
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>ISO/IEC 27001:2022</h3><span class="muted small">15 requirements in scope</span></div>
+          <div class="meter" role="group" aria-label="ISO/IEC 27001:2022, 15 requirements in scope">
+            <a class="meter-row" data-measure="covered" href="03-triage.html?standard=27001&amp;state=covered">
+              <span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered by documents</span>
+              <span class="meter-bar" style="--n:15;--v:7" aria-hidden="true"></span>
+              <span class="meter-value"><b>7</b> of 15</span></a>
+            <a class="meter-row" data-measure="decided" href="04-auditing.html?standard=27001&amp;list=decided">
+              <span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided by a person</span>
+              <span class="meter-bar" style="--n:15;--v:5" aria-hidden="true"></span>
+              <span class="meter-value"><b>5</b> of 15</span></a>
+            <a class="meter-row" data-measure="confirmed" href="04-auditing.html?standard=27001&amp;list=confirmed">
+              <span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed by the auditor</span>
+              <span class="meter-bar" style="--n:15;--v:2" aria-hidden="true"></span>
+              <span class="meter-value"><b>2</b> of 15</span></a>
+          </div>
+          <p class="card-foot open-line">8 not covered yet:
+            <a class="badge" data-state="major" href="03-triage.html?standard=27001&amp;state=major"><svg class="icon" aria-hidden="true"><use href="#i-major"/></svg>Major gap 1</a>
+            <a class="badge" data-state="minor" href="03-triage.html?standard=27001&amp;state=minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap 3</a>
+            <a class="badge" data-state="ask" href="03-triage.html?standard=27001&amp;state=ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask 4</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. the story so far -->
+    <section aria-labelledby="story-h">
+      <h2 id="story-h">The story so far</h2>
+      <ol class="story">
+        <li data-status="done"><a href="01-preparation.html"><span class="ch-n">1</span><span class="story-name">Preparation</span><span class="story-line">2 standards, 27 requirements in scope, 2 sources connected read-only.</span><span class="status" data-status="done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></a></li>
+        <li data-status="done"><a href="02-landscape.html"><span class="ch-n">2</span><span class="story-name">Landscape</span><span class="story-line">15 of 18 files read. 15 topics, and 5 no document mentions; 5 contradictions open. Checked 15 Dec, 3 notes.</span><span class="status" data-status="done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></a></li>
+        <li data-status="done"><a href="03-triage.html"><span class="ch-n">3</span><span class="story-name">Triage</span><span class="story-line">27 proposals from the scan: 13 covered, 7 minor gaps, 2 major gaps, 5 to ask about.</span><span class="status" data-status="done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></a></li>
+        <li data-status="progress"><a href="04-auditing.html"><span class="ch-n">4</span><span class="story-name">Auditing</span><span class="story-line">9 of 27 decided, 3 confirmed by the auditor, none disputed. 18 to go.</span><span class="status" data-status="progress"><svg class="icon" aria-hidden="true"><use href="#i-progress"/></svg>In progress</span></a></li>
+        <li data-status="todo"><a href="05-report.html"><span class="ch-n">5</span><span class="story-name">Report</span><span class="story-line">The package can be previewed any time; it says “draft” until every requirement is decided.</span><span class="status" data-status="todo"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not yet</span></a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot"><p>Read-only: documents stay where they are. No text of the standards is shown. The auditor decides.</p></footer>
+</div>
+
+<!-- chat panel (shared structure; this screen shows the empty state) -->
+<aside class="chat" id="chat" aria-labelledby="chat-h"><div class="chat-in">
+  <header class="chat-head"><h2 id="chat-h">Ask about your documents</h2><button class="icon-btn" type="button" data-chat-toggle aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></button></header>
+  <p class="chat-scope">Answers come only from the 15 documents that were read and the decisions recorded here, with the quotes they rest on.</p>
+  <ol class="chat-log" aria-label="Conversation"></ol>
+  <div class="chat-suggest">
+    <h3>Try asking</h3>
+    <ul>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>What is still open before the audit on 2 March?</button></li>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Which decisions has the auditor not confirmed yet?</button></li>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Where do our documents contradict each other?</button></li>
+    </ul>
+  </div>
+  <form class="chat-input" action="#" onsubmit="return false">
+    <label class="vh" for="chat-q">Your question</label>
+    <input id="chat-q" type="text" placeholder="Ask a question" autocomplete="off">
+    <button class="button primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Ask</button>
+  </form>
+</div></aside>
+</div>
+</body>
+</html>

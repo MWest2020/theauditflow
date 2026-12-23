@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="shots" content="1280:light 390:light">
+<meta name="print" content="a4 4">
+<title>Summary, print preview · Noordwal Demo B.V. · {{DISPLAY_NAME}}</title>
+<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="05-print.css">
+<script src="mock.js"></script>
+<script>
+/* Page-local: scale the sheets to the window (print preview), and ?page=N shows one bare sheet (used for thumbnails). */
+(function () {
+  var root = document.documentElement, n = new URLSearchParams(location.search).get("page");
+  if (n) root.setAttribute("data-embed", n);
+  function fit() { root.style.setProperty("--z", n ? 1 : Math.min(1, (root.clientWidth - 24) / 794).toFixed(4)); }
+  fit(); addEventListener("resize", fit); addEventListener("DOMContentLoaded", fit);
+})();
+</script>
+<style>
+/* Summary only. */
+.title { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; }
+.title-sub { font-size: 11pt; line-height: 15pt; color: var(--ink-2); margin-top: 0.5mm; }
+.stamp { flex: none; transform: rotate(-4deg); margin-top: 3mm; border: 0.5mm dashed var(--ink-2); border-radius: 1.5mm; padding: 1.5mm 3.5mm 2mm; text-align: center; color: var(--ink-2); font-size: 7.6pt; line-height: 10pt; background: #fff; }
+.stamp b { display: block; font-size: 17pt; line-height: 20pt; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.facts { display: grid; grid-template-columns: 1fr 1.45fr 1.25fr; gap: 3mm 6mm; margin-top: 4mm; padding: 3mm 0; border-top: 0.3mm solid var(--ink); border-bottom: 0.2mm solid var(--line); }
+.facts dt { font-size: 7.2pt; line-height: 10pt; font-weight: 650; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.facts dd { font-weight: 600; }
+.facts dd .sub { font-weight: 400; }
+.stand { margin-top: 4mm; }
+.answer { font-size: 10pt; line-height: 14.2pt; }
+.meters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8mm; }
+.pm { border: 0.2mm solid var(--line); border-radius: 1.5mm; padding: 2.5mm 3.5mm 2mm; }
+.pm-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1mm; }
+.pm-h b { font-size: 10pt; }
+.pm-h span { color: var(--ink-2); font-size: 7.6pt; }
+.sheet .meter-row { grid-template-columns: minmax(0, 1fr) auto; column-gap: 2.5mm; row-gap: 0.8mm; min-height: 0; padding: 0.9mm 0 1.2mm; margin: 0; }
+.sheet .meter-row .meter-bar { grid-column: 1 / -1; grid-row: 2; }
+.sheet .meter-label { white-space: nowrap; }
+.sheet .meter-label { gap: 1.5mm; }
+.sheet .meter-bar { height: 2.4mm; }
+.sheet .meter-value b { font-size: 9.5pt; }
+.legend { margin-top: 1.5mm; }
+.sheet h2 .badge { vertical-align: 1.5pt; margin-right: 1mm; display: none; }
+.lines > li { padding: 0.85mm 0; border-bottom: 0.2mm solid var(--line); }
+.lines > li:first-child { border-top: 0.2mm solid var(--line); }
+.neq { display: inline-block; width: 4.5mm; font-weight: 800; color: var(--st-minor); font-size: 10pt; }
+.disclaimer { margin-top: 3.2mm; padding: 2mm 3mm; border-left: 0.8mm solid var(--accent); background: var(--selected); font-weight: 600; }
+.h-big { font-size: 15pt !important; line-height: 18pt !important; color: var(--ink) !important; }
+.findings, .actions { margin-top: 3mm; }
+.findings td { font-size: 7.7pt; line-height: 10.2pt; padding-top: 1mm; padding-bottom: 1mm; }
+.findings .clause { white-space: nowrap; }
+.dec .who { display: block; font-size: 7pt; line-height: 9.6pt; color: var(--ink-2); margin-top: 0.6mm; }
+.sheet .refs { text-align: right; }
+.who { white-space: nowrap; }
+.tnote { margin-top: 2mm; }
+.actions td { padding-top: 0.6mm; padding-bottom: 0.6mm; font-size: 7.7pt; line-height: 9.8pt; }
+.actions .grp .neq { width: auto; font-size: 8pt; }
+.actions .n { color: var(--ink-3); font-weight: 650; }
+.actions th { white-space: nowrap; }
+.actions .grp td { padding-top: 1.5mm; border-bottom: 0.3mm solid var(--line-strong); }
+.actions .grp b { margin-left: 1mm; }
+.sheet .two { margin-top: 3.2mm; }
+.two { display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); gap: 9mm; }
+.two h2 + .sub { margin-top: 0; }
+.iv { margin-top: 1.5mm; border-top: 0.3mm solid var(--ink); }
+.iv li { display: grid; grid-template-columns: 5mm minmax(0, 1fr) auto; gap: 2mm; align-items: baseline; padding: 0.6mm 0; white-space: nowrap; border-bottom: 0.2mm solid var(--line); }
+.iv-n { font-size: 10pt; font-weight: 700; color: var(--accent); text-align: center; }
+.iv-t b { margin-right: 1.5mm; }
+.iv-t .sub { font-size: 7.4pt; white-space: nowrap; }
+.appx { margin-top: 1.5mm; }
+.appx td { padding-top: 0.75mm; padding-bottom: 0.75mm; white-space: nowrap; }
+.appx .sub { font-size: 7.4pt; }
+.appx tr:first-child td { border-top: 0.3mm solid var(--ink); }
+.letter { font-size: 9.5pt; font-weight: 800; color: var(--accent); }
+.size { text-align: right; white-space: nowrap; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<header class="desk-bar"><div class="desk-bar-in">
+  <a class="desk-back" href="05-report.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>5 Report</a>
+  <p class="desk-title"><b>Summary · print preview</b><span>4 pages, A4 · draft until all 27 requirements are decided</span></p>
+  <div class="desk-actions">
+    <button class="button" type="button" onclick="print()"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
+    <a class="button primary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download PDF</a>
+  </div>
+</div></header>
+<main class="desk" id="main">
+<p class="desk-note">This is how the summary prints. Every finding points to its place in the appendices (→ B-01, → C-04).</p>
+<section class="sheet p1" data-draft aria-label="Page 1 of 4">
+  <div class="run-head"><span><b>Noordwal Demo B.V.</b> · Audit readiness summary</span><span class="draft-tag">Draft <small>· 9 of 27 decided</small></span></div>
+  <div class="title">
+    <div>
+      <p class="kicker">Audit readiness summary</p>
+      <h1>Noordwal Demo B.V.</h1>
+      <p class="title-sub">Stage 1 readiness for ISO 9001:2015 and ISO/IEC 27001:2022</p>
+    </div>
+    <p class="stamp"><b>Draft</b><span>18 of 27 requirements<br>are not decided yet</span></p>
+  </div>
+  <dl class="facts">
+    <div><dt>Standards</dt><dd>ISO 9001:2015<br>ISO/IEC 27001:2022</dd></div>
+    <div><dt>Scope</dt><dd>A subset: 27 requirements (12 + 15).<br><span class="sub">Those that ask for documented information, plus last year's findings.</span></dd></div>
+    <div><dt>Audit</dt><dd>Tue 2 Mar 2027<br><span class="sub">Jeroen Smit, external auditor, Certa Audit</span></dd></div>
+    <div><dt>Documents</dt><dd>Scan of Mon 14 Dec 2026<br><span class="sub">18 files, 15 read</span> <span class="ref">A</span></dd></div>
+    <div><dt>Prepared by</dt><dd>Ingrid Bakker<br><span class="sub">Quality coordinator</span></dd></div>
+    <div><dt>This version</dt><dd>Wed 23 Dec 2026<br><span class="sub">69 days before the audit</span></dd></div>
+  </dl>
+
+  <div class="block stand">
+    <h2>Where do we stand?</h2>
+    <p class="answer">The documents cover 13 of the 27 requirements in scope. The two major gaps are the same gap twice: no internal audit was held this year, for either standard. The 5 contradictions and part of the 7 minor gaps are a matter of aligning documents; the rest needs real follow-up before 2 March (expired driver certificates, a supplier evaluation, a fuller management review), and 5 requirements need an interview.</p>
+  </div>
+
+  <div class="block meters">
+    <div class="pm"><p class="pm-h"><b>ISO 9001:2015</b><span>12 requirements in scope</span></p><div class="meter" role="group" aria-label="ISO 9001:2015"><div class="meter-row" data-measure="covered"><span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered by documents</span><span class="meter-bar" style="--n:12;--v:6" aria-hidden="true"></span><span class="meter-value"><b>6</b> of 12</span></div><div class="meter-row" data-measure="decided"><span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided by a person</span><span class="meter-bar" style="--n:12;--v:4" aria-hidden="true"></span><span class="meter-value"><b>4</b> of 12</span></div><div class="meter-row" data-measure="confirmed"><span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed by the auditor</span><span class="meter-bar" style="--n:12;--v:1" aria-hidden="true"></span><span class="meter-value"><b>1</b> of 12</span></div></div></div>
+    <div class="pm"><p class="pm-h"><b>ISO/IEC 27001:2022</b><span>15 requirements in scope</span></p><div class="meter" role="group" aria-label="ISO/IEC 27001:2022"><div class="meter-row" data-measure="covered"><span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered by documents</span><span class="meter-bar" style="--n:15;--v:7" aria-hidden="true"></span><span class="meter-value"><b>7</b> of 15</span></div><div class="meter-row" data-measure="decided"><span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided by a person</span><span class="meter-bar" style="--n:15;--v:5" aria-hidden="true"></span><span class="meter-value"><b>5</b> of 15</span></div><div class="meter-row" data-measure="confirmed"><span class="meter-label"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed by the auditor</span><span class="meter-bar" style="--n:15;--v:2" aria-hidden="true"></span><span class="meter-value"><b>2</b> of 15</span></div></div></div>
+  </div>
+  <p class="fine legend">One cell is one requirement in scope. Covered comes from the scan; people decide and confirm. Per requirement: pages 2 and 3.</p>
+
+  <div class="block">
+    <h2>2 major gaps</h2>
+    <ul class="lines"><li><span class="tag">9001</span> <span class="clause">9.2</span> Planned audits of the system by the organisation itself. <span class="sub">The handbook plans yearly internal audits, but no audit programme or report was found and the management review records no audit results this year.</span> <span class="ref">B-01</span></li><li><span class="tag">27001</span> <span class="clause">9.2</span> Planned audits of the system by the organisation itself. <span class="sub">No audit programme or audit report was found, and the management review states that there were no audit results this year.</span> <span class="ref">B-02</span></li></ul>
+  </div>
+  <div class="block">
+    <h2>5 contradictions between documents</h2>
+    <ul class="lines"><li><span class="neq" aria-hidden="true">≠</span><span class="vh">Contradiction: </span>The policy has access rights reviewed every year; the access procedure every two years. <span class="sub">Touches <span class="tag">27001</span> A.5.18.</span> <span class="ref">C-01</span></li><li><span class="neq" aria-hidden="true">≠</span><span class="vh">Contradiction: </span>The policy keeps backups 30 days; the backup procedure 14 days. <span class="sub">Touches <span class="tag">27001</span> A.8.13.</span> <span class="ref">C-02</span></li><li><span class="neq" aria-hidden="true">≠</span><span class="vh">Contradiction: </span>The staff handbook says report within 72 hours to your manager; the incident procedure says within 24 hours to the security officer. <span class="sub">Touches <span class="tag">27001</span> A.5.24.</span> <span class="ref">C-03</span></li><li><span class="neq" aria-hidden="true">≠</span><span class="vh">Contradiction: </span>The quality handbook answers complaints within 5 working days; the complaint procedure within 10. <span class="sub">Touches <span class="tag">9001</span> 8.2.1.</span> <span class="ref">C-04</span></li><li><span class="neq" aria-hidden="true">≠</span><span class="vh">Contradiction: </span>The quality handbook evaluates critical suppliers every year; the purchasing procedure every two years. <span class="sub">Touches <span class="tag">9001</span> 8.4.1.</span> <span class="ref">C-05</span></li></ul>
+  </div>
+  <p class="disclaimer">This is a readiness check, not a certification. It contains no text of the standards, only clause numbers and our own labels. The auditor decides.</p>
+
+  <div class="run-foot"><span>Audit readiness summary · draft of Wed 23 Dec 2026 · prepared with {{DISPLAY_NAME}} · sample data</span><span>Page 1 of 4</span></div>
+</section>
+<section class="sheet p2" data-draft aria-label="Page 2 of 4">
+  <div class="run-head"><span><b>Noordwal Demo B.V.</b> · Audit readiness summary</span><span class="draft-tag">Draft <small>· 9 of 27 decided</small></span></div>
+  <div class="block">
+    <p class="kicker">Findings per requirement</p>
+    <h2 class="h-big">ISO 9001:2015</h2>
+    <p class="sub">12 requirements in scope, highest priority first: 6 covered, 4 minor gaps, 1 major gap, 1 to ask about. 4 decided, 1 confirmed.</p>
+  </div>
+  <table class="ptable findings">
+    <colgroup><col style="width:13.5mm"><col style="width:33mm"><col style="width:27mm"><col style="width:35mm"><col><col style="width:13mm"></colgroup>
+    <thead><tr><th>Clause</th><th>Requirement, in our words</th><th>State</th><th>Decision</th><th>Reason</th><th class="refs">See</th></tr></thead>
+    <tbody>
+<tr><td class="clause">9.2</td><td>Planned audits of the system by the organisation itself</td><td class="dec"><span class="badge" data-state="major"><svg class="icon" aria-hidden="true"><use href="#i-major"/></svg>Major gap</span><span class="who">based on absence</span></td><td class="dec"><span class="pill" data-kind="confirmed"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed</span><span class="who">by J. Smit, 21 Dec<br>decided I. Bakker, 17 Dec</span></td><td>The handbook plans yearly internal audits, but no audit programme or report was found and the management review records no audit results this year.</td><td class="refs"><span class="ref">B-01</span></td></tr>
+<tr><td class="clause">8.4.1</td><td>Choosing and rating suppliers</td><td class="dec"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></td><td class="dec"><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided</span><span class="who">I. Bakker, 18 Dec</span></td><td>Critical suppliers are defined and evaluated, but the interval differs (yearly against every two years) and no evaluation results were found.</td><td class="refs"><span class="ref">B-03</span><br><span class="ref">C-05</span></td></tr>
+<tr><td class="clause">7.2</td><td>People are able to do their quality tasks</td><td class="dec"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></td><td class="dec"><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided</span><span class="who">I. Bakker, 18 Dec</span></td><td>Driver qualifications are recorded, but two drivers&#x27; Code 95 certificates have expired and one driver has no recorded toolbox session.</td><td class="refs"><span class="ref">B-05</span></td></tr>
+<tr><td class="clause">7.5.3</td><td>Documents are available, protected and versioned</td><td class="dec"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></td><td class="dec"><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided</span><span class="who">I. Bakker, 18 Dec</span></td><td>The handbook says superseded versions are archived and no longer used, yet two versions of the security policy (v3.0 on Nextcloud, v3.1 on Google Drive) are both in circulation.</td><td class="refs"><span class="ref">B-06</span></td></tr>
+<tr><td class="clause">9.3</td><td>Management looks at the system</td><td class="dec"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></td><td class="dec"><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided</span><span class="who">I. Bakker, 19 Dec</span></td><td>The 2025 management review covers audits, incidents and risks, but not customer satisfaction, quality objectives or supplier performance.</td><td class="refs"><span class="ref">B-07</span></td></tr>
+<tr><td class="clause">8.2.1</td><td>Talking with customers</td><td class="dec"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>Complaints are received, registered the same day and answered; the reply deadline is contradicted between handbook and procedure.</td><td class="refs"><span class="ref">B-10</span><br><span class="ref">C-04</span></td></tr>
+<tr><td class="clause">8.7</td><td>Dealing with output that is not right</td><td class="dec"><span class="badge" data-state="ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask</span><span class="who">based on absence</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>No document describes what happens with a damaged, late or wrongly delivered shipment.</td><td class="refs"><span class="ref">B-13</span></td></tr>
+<tr><td class="clause">4.3</td><td>What the quality system covers</td><td class="dec"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>The quality handbook states what the system covers (road transport and storage for business customers, office and warehouse) and why design is left out.</td><td class="refs"><span class="ref">B-18</span></td></tr>
+<tr><td class="clause">5.2</td><td>Quality policy set and shared by management</td><td class="dec"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>A quality policy is in the handbook, approved by management with a date, and made known to all staff.</td><td class="refs"><span class="ref">B-19</span></td></tr>
+<tr><td class="clause">6.2</td><td>Measurable quality goals with a plan behind them</td><td class="dec"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>Quality objectives for 2025 are measurable, have an owner and a measuring frequency, and are reviewed every quarter.</td><td class="refs"><span class="ref">B-20</span></td></tr>
+<tr><td class="clause">9.1.2</td><td>How customers feel about the service</td><td class="dec"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>Customer satisfaction is measured yearly by survey; the 2025 results were discussed by management with an action.</td><td class="refs"><span class="ref">B-21</span></td></tr>
+<tr><td class="clause">10.2</td><td>Fixing what went wrong and why it happened</td><td class="dec"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>For justified complaints the cause and the corrective measure are recorded, and the effect is checked after three months.</td><td class="refs"><span class="ref">B-22</span></td></tr>
+    </tbody>
+  </table>
+  <p class="fine tnote">State is the proposal from the scan until a person decides; “Not decided” rows can still change. “Based on absence” means no document answers the question. → B is the evidence per requirement, → C the contradiction side by side.</p>
+
+  <div class="run-foot"><span>Audit readiness summary · draft of Wed 23 Dec 2026 · prepared with {{DISPLAY_NAME}} · sample data</span><span>Page 2 of 4</span></div>
+</section>
+<section class="sheet p3" data-draft aria-label="Page 3 of 4">
+  <div class="run-head"><span><b>Noordwal Demo B.V.</b> · Audit readiness summary</span><span class="draft-tag">Draft <small>· 9 of 27 decided</small></span></div>
+  <div class="block">
+    <p class="kicker">Findings per requirement</p>
+    <h2 class="h-big">ISO/IEC 27001:2022</h2>
+    <p class="sub">15 requirements in scope, highest priority first: 7 covered, 3 minor gaps, 1 major gap, 4 to ask about. 5 decided, 2 confirmed.</p>
+  </div>
+  <table class="ptable findings">
+    <colgroup><col style="width:13.5mm"><col style="width:33mm"><col style="width:27mm"><col style="width:35mm"><col><col style="width:13mm"></colgroup>
+    <thead><tr><th>Clause</th><th>Requirement, in our words</th><th>State</th><th>Decision</th><th>Reason</th><th class="refs">See</th></tr></thead>
+    <tbody>
+<tr><td class="clause">9.2</td><td>Planned audits of the system by the organisation itself</td><td class="dec"><span class="badge" data-state="major"><svg class="icon" aria-hidden="true"><use href="#i-major"/></svg>Major gap</span><span class="who">based on absence</span></td><td class="dec"><span class="pill" data-kind="confirmed"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed</span><span class="who">by J. Smit, 21 Dec<br>decided I. Bakker, 17 Dec</span></td><td>No audit programme or audit report was found, and the management review states that there were no audit results this year.</td><td class="refs"><span class="ref">B-02</span></td></tr>
+<tr><td class="clause">A.5.18</td><td>Granting, reviewing and removing access rights</td><td class="dec"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></td><td class="dec"><span class="pill" data-kind="confirmed"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed</span><span class="who">by J. Smit, 21 Dec<br>decided I. Bakker, 18 Dec</span></td><td>Access rights are reviewed and removed on leaving, but the review interval differs between the policy (yearly) and the procedure (every two years).</td><td class="refs"><span class="ref">B-04</span><br><span class="ref">C-01</span></td></tr>
+<tr><td class="clause">6.1.2</td><td>How risks are assessed</td><td class="dec"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></td><td class="dec"><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided</span><span class="who">I. Bakker, 19 Dec</span></td><td>There is a risk register with owners and scores, but no written method or acceptance criteria explaining how a score is set.</td><td class="refs"><span class="ref">B-08</span></td></tr>
+<tr><td class="clause">6.1.3</td><td>How risks are treated</td><td class="dec"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span><span class="who">based on absence</span></td><td class="dec"><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided</span><span class="who">I. Bakker, 19 Dec</span></td><td>Treatments are named per risk in the register, but no treatment plan, list of chosen controls with reasons, or acceptance of remaining risk was found.</td><td class="refs"><span class="ref">B-09</span></td></tr>
+<tr><td class="clause">A.5.24</td><td>Being ready for incidents</td><td class="dec"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>The incident procedure defines reporting, roles, classes and evaluation.</td><td class="refs"><span class="ref">B-11</span><br><span class="ref">C-03</span></td></tr>
+<tr><td class="clause">A.8.13</td><td>Backups</td><td class="dec"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>Daily backups and a quarterly restore test are described; the retention period is contradicted between documents.</td><td class="refs"><span class="ref">B-12</span><br><span class="ref">C-02</span></td></tr>
+<tr><td class="clause">A.5.30</td><td>ICT continuity</td><td class="dec"><span class="badge" data-state="ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask</span><span class="who">based on absence</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>No document addresses how critical ICT services continue or recover after a disruption.</td><td class="refs"><span class="ref">B-14</span></td></tr>
+<tr><td class="clause">A.8.15</td><td>Security-relevant events recorded and kept</td><td class="dec"><span class="badge" data-state="ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask</span><span class="who">based on absence</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>No document addresses logging of security events.</td><td class="refs"><span class="ref">B-15</span></td></tr>
+<tr><td class="clause">A.8.24</td><td>Rules for encryption and key handling</td><td class="dec"><span class="badge" data-state="ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask</span><span class="who">based on absence</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>No rules for encryption or key management were found; the risk register mentions disk encryption on laptops only.</td><td class="refs"><span class="ref">B-16</span></td></tr>
+<tr><td class="clause">A.8.28</td><td>Writing secure code</td><td class="dec"><span class="badge" data-state="ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask</span><span class="who">based on absence</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>No document addresses software development; the organisation may not develop software at all.</td><td class="refs"><span class="ref">B-17</span></td></tr>
+<tr><td class="clause">5.2</td><td>Security policy set by top management</td><td class="dec"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>The policy names management as approver with a date, and says it was made known to all staff.</td><td class="refs"><span class="ref">B-23</span></td></tr>
+<tr><td class="clause">9.3</td><td>Management looks at the system</td><td class="dec"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>The minutes of the 2025 management review show inputs (audits, incidents, risks), decisions and actions with owners.</td><td class="refs"><span class="ref">B-24</span></td></tr>
+<tr><td class="clause">A.5.1</td><td>Written security policies, approved and kept current</td><td class="dec"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>The policy is approved, made known to staff and reviewed yearly by management.</td><td class="refs"><span class="ref">B-25</span></td></tr>
+<tr><td class="clause">A.5.15</td><td>Rules for granting access</td><td class="dec"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>Access is requested by the manager and approved by the system owner.</td><td class="refs"><span class="ref">B-26</span></td></tr>
+<tr><td class="clause">A.6.3</td><td>Awareness and training</td><td class="dec"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></td><td class="dec"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not decided</span><span class="who">proposal from the scan</span></td><td>Training at the start of employment and a yearly refresher are described.</td><td class="refs"><span class="ref">B-27</span></td></tr>
+    </tbody>
+  </table>
+  <p class="fine tnote">State is the proposal from the scan until a person decides; “Not decided” rows can still change. “Based on absence” means no document answers the question. → B is the evidence per requirement, → C the contradiction side by side.</p>
+
+  <div class="run-foot"><span>Audit readiness summary · draft of Wed 23 Dec 2026 · prepared with {{DISPLAY_NAME}} · sample data</span><span>Page 3 of 4</span></div>
+</section>
+<section class="sheet p4" data-draft aria-label="Page 4 of 4">
+  <div class="run-head"><span><b>Noordwal Demo B.V.</b> · Audit readiness summary</span><span class="draft-tag">Draft <small>· 9 of 27 decided</small></span></div>
+  <div class="block">
+    <p class="kicker">What to do before 2 March 2027</p>
+    <h2 class="h-big">Actions</h2>
+    <p class="sub">17 actions, highest priority first. Owners are proposed, not assigned yet.</p>
+  </div>
+  <table class="ptable actions">
+    <colgroup><col style="width:6mm"><col><col style="width:25mm"><col style="width:31mm"><col style="width:13mm"></colgroup>
+    <thead><tr><th>#</th><th>Action</th><th>For</th><th>Proposed owner</th><th class="refs">See</th></tr></thead>
+    <tbody>
+<tr class="grp"><td colspan="5"><span class="badge" data-state="major"><svg class="icon" aria-hidden="true"><use href="#i-major"/></svg>Major gap</span> <b>Close the 2 major gaps: hold the internal audit</b></td></tr>
+<tr><td class="n">1</td><td>Carry out an internal audit of the quality system (it can be combined with the security audit) before the certification audit, and report it to management.</td><td class="for"><span class="tag">9001</span> <span class="clause">9.2</span></td><td>Quality coordinator</td><td class="refs"><span class="ref">B-01</span></td></tr>
+<tr><td class="n">2</td><td>Plan an internal audit programme, carry out at least one internal audit before the certification audit, and report the results to management.</td><td class="for"><span class="tag">27001</span> <span class="clause">9.2</span></td><td>Security officer</td><td class="refs"><span class="ref">B-02</span></td></tr>
+<tr class="grp"><td colspan="5"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span> <b>Close the 7 minor gaps: align documents, and follow up where marked</b></td></tr>
+<tr><td class="n">3</td><td>Agree one evaluation interval for critical suppliers, align handbook and procedure, and record the results of the last evaluation.</td><td class="for"><span class="tag">9001</span> <span class="clause">8.4.1</span></td><td>Purchasing</td><td class="refs"><span class="ref">B-03</span></td></tr>
+<tr><td class="n">4</td><td>Align the access procedure with the policy on the review interval, and keep a record of the last review per system.</td><td class="for"><span class="tag">27001</span> <span class="clause">A.5.18</span></td><td>Head of IT</td><td class="refs"><span class="ref">B-04</span></td></tr>
+<tr><td class="n">5</td><td>Renew or stop scheduling the two drivers with an expired Code 95, and show how expiry dates are monitored.</td><td class="for"><span class="tag">9001</span> <span class="clause">7.2</span></td><td>HR</td><td class="refs"><span class="ref">B-05</span></td></tr>
+<tr><td class="n">6</td><td>Withdraw version 3.0 of the security policy from the Nextcloud share and show where the current version of each document is kept.</td><td class="for"><span class="tag">9001</span> <span class="clause">7.5.3</span></td><td>Quality coordinator</td><td class="refs"><span class="ref">B-06</span></td></tr>
+<tr><td class="n">7</td><td>Add the quality inputs (customer satisfaction, objectives, complaints, supplier performance) to the management review, or hold a separate quality review.</td><td class="for"><span class="tag">9001</span> <span class="clause">9.3</span></td><td>Management</td><td class="refs"><span class="ref">B-07</span></td></tr>
+<tr><td class="n">8</td><td>Write down how risks are scored (likelihood, impact, scale) and when a risk may be accepted; link the register to it.</td><td class="for"><span class="tag">27001</span> <span class="clause">6.1.2</span></td><td>Security officer</td><td class="refs"><span class="ref">B-08</span></td></tr>
+<tr><td class="n">9</td><td>Find or write the risk treatment plan and the overview of chosen controls with reasons, and get the risk owners&#x27; approval of the remaining risk.</td><td class="for"><span class="tag">27001</span> <span class="clause">6.1.3</span></td><td>Security officer</td><td class="refs"><span class="ref">B-09</span></td></tr>
+<tr class="grp"><td colspan="5"><span class="badge" data-state="ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask</span> <b>Ask first: 5 requirements the documents are silent on</b></td></tr>
+<tr><td class="n">10</td><td>Ask how damaged or wrong deliveries are handled, who decides, and where it is recorded.</td><td class="for"><span class="tag">9001</span> <span class="clause">8.7</span></td><td>Operations</td><td class="refs"><span class="ref">B-13</span></td></tr>
+<tr><td class="n">11</td><td>Ask how ICT continuity is arranged and tested, and whether it is written down anywhere.</td><td class="for"><span class="tag">27001</span> <span class="clause">A.5.30</span></td><td>Head of IT</td><td class="refs"><span class="ref">B-14</span></td></tr>
+<tr><td class="n">12</td><td>Ask which systems log security events, how long logs are kept, and who looks at them.</td><td class="for"><span class="tag">27001</span> <span class="clause">A.8.15</span></td><td>Head of IT</td><td class="refs"><span class="ref">B-15</span></td></tr>
+<tr><td class="n">13</td><td>Ask where encryption is used and who manages the keys.</td><td class="for"><span class="tag">27001</span> <span class="clause">A.8.24</span></td><td>Head of IT</td><td class="refs"><span class="ref">B-16</span></td></tr>
+<tr><td class="n">14</td><td>Ask whether the organisation develops or changes software itself; if not, the auditor may mark this not applicable.</td><td class="for"><span class="tag">27001</span> <span class="clause">A.8.28</span></td><td>Management</td><td class="refs"><span class="ref">B-17</span></td></tr>
+<tr class="grp"><td colspan="5"><span class="badge" data-state="contradiction"><span class="neq" aria-hidden="true">≠</span>Contradiction</span> <b>Resolve the remaining 3 contradictions</b> <span class="sub">(C-01 and C-05 are covered by actions 4 and 3)</span></td></tr>
+<tr><td class="n">15</td><td>Agree one backup retention period; align policy and backup procedure.</td><td class="for"><span class="tag">27001</span> <span class="clause">A.8.13</span></td><td>Head of IT</td><td class="refs"><span class="ref">C-02</span></td></tr>
+<tr><td class="n">16</td><td>Agree one deadline and recipient for incident reports; align both documents.</td><td class="for"><span class="tag">27001</span> <span class="clause">A.5.24</span></td><td>Security officer</td><td class="refs"><span class="ref">C-03</span></td></tr>
+<tr><td class="n">17</td><td>Agree one reply deadline for complaints; align handbook and procedure.</td><td class="for"><span class="tag">9001</span> <span class="clause">8.2.1</span></td><td>Quality coordinator</td><td class="refs"><span class="ref">C-04</span></td></tr>
+    </tbody>
+  </table>
+  <div class="block two">
+    <div>
+      <h2>Interviews to hold</h2>
+      <p class="sub">17 questions for 7 roles.</p>
+      <ul class="iv"><li><span class="iv-n">4</span><span class="iv-t"><b>Management</b><span class="sub">B-02, B-07, B-09, B-17</span></span><span class="ref">D-1</span></li><li><span class="iv-n">3</span><span class="iv-t"><b>Security officer</b><span class="sub">B-02, B-08, B-09</span></span><span class="ref">D-2</span></li><li><span class="iv-n">3</span><span class="iv-t"><b>Head of IT</b><span class="sub">B-14, B-15, B-16</span></span><span class="ref">D-3</span></li><li><span class="iv-n">2</span><span class="iv-t"><b>Quality coordinator</b><span class="sub">B-01, B-06</span></span><span class="ref">D-4</span></li><li><span class="iv-n">2</span><span class="iv-t"><b>Operations</b><span class="sub">B-05, B-13</span></span><span class="ref">D-5</span></li><li><span class="iv-n">2</span><span class="iv-t"><b>Purchasing</b><span class="sub">B-03, B-14</span></span><span class="ref">D-6</span></li><li><span class="iv-n">1</span><span class="iv-t"><b>HR</b><span class="sub">B-05</span></span><span class="ref">D-7</span></li></ul>
+    </div>
+    <div>
+      <h2>Appendices</h2>
+      <p class="sub">The evidence this summary points to.</p>
+      <table class="ptable appx">
+        <colgroup><col style="width:6mm"><col><col style="width:16mm"></colgroup>
+        <tbody>
+<tr><td class="letter">A</td><td><b>Scope and sources</b> <span class="sub">· document register</span></td><td class="size">2 pages</td></tr>
+<tr><td class="letter">B</td><td><b>Evidence per requirement</b> <span class="sub">· B-01 to B-27</span></td><td class="size">14 pages</td></tr>
+<tr><td class="letter">C</td><td><b>Contradictions side by side</b> <span class="sub">· C-01 to C-05</span></td><td class="size">3 pages</td></tr>
+<tr><td class="letter">D</td><td><b>Interview questions per role</b> <span class="sub">· D-1 to D-7</span></td><td class="size">2 pages</td></tr>
+<tr><td class="letter">E</td><td><b>Decisions and audit log</b> <span class="sub">· who, what, when</span></td><td class="size">2 pages</td></tr>
+<tr><td class="letter">F</td><td><b>Workbook</b> <span class="sub">· to work in</span></td><td class="size">xlsx</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="run-foot"><span>Audit readiness summary · draft of Wed 23 Dec 2026 · prepared with {{DISPLAY_NAME}} · sample data</span><span>Page 4 of 4</span></div>
+</section>
+</main>
+</body>
+</html>

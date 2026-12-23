@@ -1,0 +1,97 @@
+/* Chapter 5 print documents (summary, appendix samples). Shared by 05-summary-print.html and 05-appendix-b.html.
+   On screen: A4 sheets on a grey desk (print preview), scaled to the window by --z (set by the page script).
+   On paper: just the sheets, one per A4 page. Paper is always light, whatever the app theme is. */
+@page { size: A4; margin: 0; }
+
+.desk-bar { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 3; }
+.desk-bar-in { max-width: 1280px; margin: 0 auto; padding: var(--s-2) var(--pad); display: flex; align-items: center; gap: var(--s-2) var(--s-4); flex-wrap: wrap; min-height: 56px; }
+.desk-back { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; font-weight: 600; text-decoration: none; }
+.desk-title { flex: 1 1 14rem; min-width: 0; }
+.desk-title b { display: block; font-weight: 650; }
+.desk-title span { color: var(--ink-2); font-size: 0.8125rem; line-height: 1.125rem; }
+.desk-actions { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+.desk { background: var(--surface-2); padding: var(--s-5) 12px var(--s-7); display: grid; gap: var(--s-5); justify-items: center; min-height: 100vh; align-content: start; }
+.desk-note { color: var(--ink-2); font-size: 0.8125rem; line-height: 1.125rem; text-align: center; max-width: 60ch; }
+
+/* ---------- the sheet ---------- */
+.sheet {
+  /* paper tokens: fixed light values */
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #eef0f3; --selected: #e3f0ef;
+  --line: #d2d7de; --line-strong: #7f8894;
+  --ink: #15181c; --ink-2: #48515c; --ink-3: #626b76;
+  --accent: #175e59; --accent-ink: #ffffff;
+  --st-covered: #17663a; --st-covered-bg: #e4f3ea; --st-covered-solid: #2a8a55;
+  --st-minor: #7a4a00; --st-minor-bg: #fdf0d5; --st-minor-solid: #b26a00;
+  --st-major: #9b1c1c; --st-major-bg: #fbe4e2; --st-major-solid: #c73a32;
+  --st-ask: #3d3d9c; --st-ask-bg: #e9e9fb; --st-ask-solid: #5b5bd6;
+  --st-na: #48515c; --st-na-bg: #eceef2; --st-na-solid: #7f8894;
+  zoom: var(--z, 1);
+  width: 210mm; height: 297mm; flex: none; overflow: hidden; position: relative;
+  padding: 11mm 15mm 9mm; display: flex; flex-direction: column;
+  background: #fff; color: var(--ink); color-scheme: light;
+  font-size: 8.4pt; line-height: 11.6pt;
+  box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 8px 24px rgba(0,0,0,.12);
+}
+.sheet a { color: inherit; text-decoration: none; }
+.sheet .icon { width: 9pt; height: 9pt; vertical-align: -1.5pt; --icon-cut: #fff; }
+.sheet > * { position: relative; z-index: 1; }
+
+/* running head and foot */
+.run-head, .run-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; color: var(--ink-3); font-size: 7.4pt; line-height: 10pt; }
+.run-head { padding-bottom: 2mm; border-bottom: 0.3mm solid var(--accent); margin-bottom: 4.5mm; }
+.run-head b { color: var(--ink); font-weight: 650; }
+.run-foot { margin-top: auto; padding-top: 2mm; border-top: 0.2mm solid var(--line); }
+.draft-tag { border: 0.3mm dashed var(--ink-2); border-radius: 1mm; padding: 0 1.6mm; color: var(--ink); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.draft-tag small { font-weight: 500; letter-spacing: 0; text-transform: none; font-size: inherit; color: var(--ink-2); }
+/* watermark: on every page while the package is a draft */
+.sheet[data-draft]::before {
+  content: "DRAFT"; position: absolute; z-index: 0; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-32deg);
+  font-size: 150pt; line-height: 1; font-weight: 800; letter-spacing: .06em; color: #15181c; opacity: .045; pointer-events: none;
+}
+
+/* type */
+.sheet h1 { font-size: 22pt; line-height: 26pt; font-weight: 700; letter-spacing: -.01em; }
+.sheet h2 { font-size: 11.5pt; line-height: 15pt; font-weight: 700; color: var(--accent); }
+.sheet h3 { font-size: 8.6pt; line-height: 12pt; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+.sheet .kicker { font-size: 8.6pt; font-weight: 650; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+.sheet .sub { color: var(--ink-2); }
+.sheet .fine { font-size: 7.4pt; line-height: 10pt; color: var(--ink-3); }
+.sheet .ref { font-weight: 650; color: var(--accent); white-space: nowrap; }
+.sheet .ref::before { content: "→ "; font-weight: 400; }
+.sheet .clause { font-weight: 700; }
+.sheet .tag { font-size: 7pt; line-height: 9.5pt; padding: 0 1mm; border-width: 0.2mm; border-radius: 0.8mm; }
+.sheet .badge, .sheet .pill { font-size: 7.6pt; line-height: 10pt; padding: 0.3mm 1.5mm 0.3mm 1mm; gap: 1mm; border-radius: 0.8mm; }
+.sheet .badge .icon, .sheet .pill .icon { width: 8pt; height: 8pt; }
+.sheet .badge[data-state="major"] { --icon-cut: var(--st-major-bg); }
+.sheet * + .block { margin-top: 4.5mm; }
+.sheet .block > h2 + *, .sheet .block > h3 + * { margin-top: 1.5mm; }
+
+/* print tables */
+.ptable { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.ptable th { text-align: left; font-size: 7.2pt; line-height: 10pt; font-weight: 650; color: var(--ink-2); text-transform: uppercase; letter-spacing: .05em; padding: 1mm 1.5mm 1mm 0; border-bottom: 0.3mm solid var(--ink); vertical-align: bottom; }
+.ptable td { padding: 1.5mm 1.5mm 1.5mm 0; border-bottom: 0.2mm solid var(--line); vertical-align: top; }
+.ptable tr > :last-child { padding-right: 0; }
+.ptable tr { break-inside: avoid; }
+
+/* quotes on paper */
+.sheet .quote { background: var(--surface-2); border-left: 0.6mm solid var(--line-strong); border-radius: 0 1mm 1mm 0; padding: 1.6mm 2.4mm; }
+.sheet .quote blockquote { font-size: 8.8pt; line-height: 12.5pt; }
+.sheet .quote figcaption { font-size: 7.2pt; line-height: 10pt; margin-top: 0.8mm; }
+.sheet .pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 2mm; align-items: stretch; }
+.sheet .versus { font-size: 12pt; }
+
+/* embedded as a thumbnail (?page=N): one sheet, no desk */
+html[data-embed] body { background: #fff; overflow: hidden; }
+html[data-embed] .desk-bar, html[data-embed] .desk-note { display: none; }
+html[data-embed] .desk { padding: 0; gap: 0; background: #fff; min-height: 0; display: block; }
+html[data-embed] .sheet { zoom: 1; box-shadow: none; display: none; }
+html[data-embed="1"] .sheet:nth-of-type(1), html[data-embed="2"] .sheet:nth-of-type(2),
+html[data-embed="3"] .sheet:nth-of-type(3), html[data-embed="4"] .sheet:nth-of-type(4) { display: flex; }
+
+@media print {
+  html, body { background: #fff !important; }
+  .desk-bar, .desk-note { display: none !important; }
+  .desk { display: block; padding: 0; background: #fff; min-height: 0; }
+  .sheet { zoom: 1 !important; box-shadow: none; break-after: page; page-break-after: always; }
+  .sheet:last-of-type { break-after: auto; page-break-after: auto; }
+}

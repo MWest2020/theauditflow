@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 ---
 
 # theauditflow
@@ -12,6 +12,7 @@ xlsx export read from it.
 
 - [Start here](how-to/start-here.md): handover for the agent that builds and runs this.
 - [Brief: the app as a story, a site, previews first](how-to/story-redesign-brief.md): the owner's redesign request of 2026-12-22.
+- [Plan: the app as a story](plans/story-redesign.md): design previews per chapter, effort, open questions with defaults; nothing built before the owner's review.
 - [Run it locally](how-to/run-locally.md) and [deploy to dev](how-to/deploy-dev.md)
 - [Configuration](reference/configuration.md), including where the provisional name lives
 - [Product site](reference/site.md): the static Dutch and English site under `/site/`, behind the login until the owner says it may be public

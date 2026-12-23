@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="shots" content="1280:light">
+<meta name="print" content="a4 2">
+<title>Appendix B, sample pages · Noordwal Demo B.V. · {{DISPLAY_NAME}}</title>
+<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="05-print.css">
+<script src="mock.js"></script>
+<script>
+/* Page-local: scale the sheets to the window (print preview), and ?page=N shows one bare sheet (used for thumbnails). */
+(function () {
+  var root = document.documentElement, n = new URLSearchParams(location.search).get("page");
+  if (n) root.setAttribute("data-embed", n);
+  function fit() { root.style.setProperty("--z", n ? 1 : Math.min(1, (root.clientWidth - 24) / 794).toFixed(4)); }
+  fit(); addEventListener("resize", fit); addEventListener("DOMContentLoaded", fit);
+})();
+</script>
+<style>
+/* Appendix B only. */
+.b-title { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; padding-bottom: 3mm; border-bottom: 0.3mm solid var(--ink); }
+.sheet h1 { font-size: 18pt; line-height: 22pt; }
+.b-how { margin-top: 2.5mm; color: var(--ink-2); }
+.item { margin-top: 4.5mm; border: 0.2mm solid var(--line-strong); border-radius: 1.5mm; break-inside: avoid; }
+.item-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 3.5mm; align-items: center; padding: 2.2mm 3.5mm; background: var(--surface-2); border-bottom: 0.2mm solid var(--line-strong); border-radius: 1.5mm 1.5mm 0 0; }
+.item-ref { font-size: 13pt; line-height: 16pt; font-weight: 800; color: var(--accent); }
+.item-std { font-size: 7.6pt; line-height: 10pt; color: var(--ink-2); font-weight: 600; }
+.item-label { font-size: 11pt; line-height: 14pt; font-weight: 700; }
+.row { display: grid; grid-template-columns: 29mm minmax(0, 1fr); gap: 3mm; padding: 1.6mm 3.5mm; }
+.row + .row { border-top: 0.2mm solid var(--line); }
+.row h3 { font-size: 7.2pt; line-height: 12pt; }
+.rec { display: grid; gap: 1.2mm; }
+.rec li { display: grid; grid-template-columns: 27mm minmax(0, 1fr); gap: 2mm; align-items: start; }
+.rec .pill { justify-self: start; }
+.qstack { display: grid; gap: 1.5mm; }
+.row .pair { margin-top: 1.5mm; }
+.neq { font-weight: 800; color: var(--st-minor); font-size: 10pt; }
+.qs li + li { margin-top: 1mm; }
+.qs b { margin-right: 1mm; }
+.gap-note { margin-top: 4mm; text-align: center; color: var(--ink-3); font-size: 7.6pt; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<header class="desk-bar"><div class="desk-bar-in">
+  <a class="desk-back" href="05-report.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>5 Report</a>
+  <p class="desk-title"><b>Appendix B · Evidence per requirement</b><span>Sample: 2 of 14 pages (B-01, B-04 and B-13)</span></p>
+  <div class="desk-actions">
+    <button class="button" type="button" onclick="print()"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
+    <a class="button primary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download appendix B</a>
+  </div>
+</div></header>
+<main class="desk" id="main">
+<p class="desk-note">Two sample pages of appendix B. The summary points here with → B-01, → B-04 and so on.</p>
+<section class="sheet " data-draft aria-label="B · page 1 of 14">
+  <div class="run-head"><span><b>Noordwal Demo B.V.</b> · Appendix B · Evidence per requirement</span><span class="draft-tag">Draft <small>· 9 of 27 decided</small></span></div>
+  <div class="b-title">
+    <div><p class="kicker">Appendix B</p><h1>Evidence per requirement</h1></div>
+    <p class="sub">27 requirements · B-01 to B-27 · 14 pages</p>
+  </div>
+  <p class="b-how">One block per requirement, in the order of the summary (highest priority first). Each block gives the chain requirement → quote → document. Quotes are literal and in the language of the document. → C points to appendix C, → D to appendix D.</p>
+  <article class="item">
+    <header class="item-head">
+      <span class="item-ref">B-01</span>
+      <div class="item-t"><p class="item-std">ISO 9001:2015 · clause 9.2</p><p class="item-label">Planned audits of the system by the organisation itself</p></div>
+      <span class="badge" data-state="major"><svg class="icon" aria-hidden="true"><use href="#i-major"/></svg>Major gap</span>
+    </header>
+    <div class="row"><h3>The question</h3><p>Are internal audits planned in a programme, done by objective auditors against criteria, reported to management, and are results kept?</p></div>
+    <div class="row"><h3>Decision record</h3><ol class="rec"><li><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Proposal</span><span><b>Major gap</b>, proposed by the scan of Mon 14 Dec 2026, 16:40. Based on absence: nothing in the 15 documents read answers the question.</span></li><li><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided</span><span><b>Major gap</b>, by Ingrid Bakker (Owner) on 17 Dec 2026. The proposal was kept.</span></li><li><span class="pill" data-kind="confirmed"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed</span><span>by Jeroen Smit (Auditor, Certa Audit) on 21 Dec 2026.</span></li></ol></div>
+    <div class="row"><h3>Reason</h3><p>The handbook plans yearly internal audits, but no audit programme or report was found and the management review records no audit results this year.</p></div>
+    <div class="row"><h3>Literal quotes (2)</h3><div class="qstack"><figure class="quote"><blockquote lang="nl">Interne audits worden jaarlijks gepland volgens het auditprogramma.</blockquote><figcaption><span>Kwaliteitshandboek v2.0</span><span>Google Drive</span><span class="q-anchor">Heading: 6 Interne audits</span></figcaption></figure><figure class="quote"><blockquote lang="nl">Resultaten van audits: geen dit jaar.</blockquote><figcaption><span>Directiebeoordeling 2025.md</span><span>Nextcloud</span><span class="q-anchor">Heading: Inbreng</span></figcaption></figure><p class="fine searched">Looked for and not found: interne audit, auditprogramma, auditplanning, auditrapport, auditor, bevindingen. The quotes show what the documents do say.</p></div></div>
+    <div class="row"><h3>Contradiction</h3><p class="sub">None linked to this requirement.</p></div>
+    <div class="row"><h3>Action</h3><p>Carry out an internal audit of the quality system (it can be combined with the security audit) before the certification audit, and report it to management. <span class="sub">Owner (proposed): Quality coordinator.</span></p></div>
+    <div class="row"><h3>Interview questions</h3><ul class="qs"><li><b>Quality coordinator</b> Who would carry out the internal quality audit, and is there a programme for the coming year? <span class="ref">D-4</span></li></ul></div>
+  </article>
+  <p class="gap-note">This sample leaves out B-02 (ISO/IEC 27001:2022 clause 9.2, the same gap) and B-03. In the real appendix the blocks follow each other without gaps.</p>
+
+  <div class="run-foot"><span>Appendix B · Evidence per requirement · draft of Wed 23 Dec 2026 · prepared with {{DISPLAY_NAME}} · sample data</span><span>B · page 1 of 14</span></div>
+</section>
+<section class="sheet " data-draft aria-label="B · page 3 of 14">
+  <div class="run-head"><span><b>Noordwal Demo B.V.</b> · Appendix B · Evidence per requirement</span><span class="draft-tag">Draft <small>· 9 of 27 decided</small></span></div>
+  <article class="item">
+    <header class="item-head">
+      <span class="item-ref">B-04</span>
+      <div class="item-t"><p class="item-std">ISO/IEC 27001:2022 · clause A.5.18</p><p class="item-label">Granting, reviewing and removing access rights</p></div>
+      <span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span>
+    </header>
+    <div class="row"><h3>The question</h3><p>Are access rights granted on approval, reviewed at a fixed interval, and removed promptly when someone leaves or changes role?</p></div>
+    <div class="row"><h3>Decision record</h3><ol class="rec"><li><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Proposal</span><span><b>Minor gap</b>, proposed by the scan of Mon 14 Dec 2026, 16:40. Based on the quotes below.</span></li><li><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided</span><span><b>Minor gap</b>, by Ingrid Bakker (Owner) on 18 Dec 2026. The proposal was kept.</span></li><li><span class="pill" data-kind="confirmed"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed</span><span>by Jeroen Smit (Auditor, Certa Audit) on 21 Dec 2026.</span></li></ol></div>
+    <div class="row"><h3>Reason</h3><p>Access rights are reviewed and removed on leaving, but the review interval differs between the policy (yearly) and the procedure (every two years).</p></div>
+    <div class="row"><h3>Literal quote (1)</h3><div class="qstack"><figure class="quote"><blockquote lang="nl">De toegangsrechten worden elke twee jaar herbeoordeeld door de systeemeigenaar.</blockquote><figcaption><span>Procedure toegangsbeheer v2.0.docx</span><span>Nextcloud</span><span class="q-anchor">Heading: 2 Herbeoordeling</span></figcaption></figure></div></div>
+    <div class="row"><h3><span class="neq" aria-hidden="true">≠</span> Contradiction <span class="ref">C-01</span></h3><div><p>The policy has access rights reviewed every year; the access procedure every two years.</p><div class="pair"><figure class="quote"><blockquote lang="nl">Toegangsrechten worden elk jaar beoordeeld door de eigenaar van het systeem.</blockquote><figcaption><span>Informatiebeveiligingsbeleid v3.1</span><span>Google Drive</span><span class="q-anchor">Heading: 4 Toegang</span></figcaption></figure><span class="versus">≠<span class="vh"> contradicts </span></span><figure class="quote"><blockquote lang="nl">De toegangsrechten worden elke twee jaar herbeoordeeld door de systeemeigenaar.</blockquote><figcaption><span>Procedure toegangsbeheer v2.0.docx</span><span>Nextcloud</span><span class="q-anchor">Heading: 2 Herbeoordeling</span></figcaption></figure></div></div></div>
+    <div class="row"><h3>Action</h3><p>Align the access procedure with the policy on the review interval, and keep a record of the last review per system. <span class="sub">Owner (proposed): Head of IT.</span></p></div>
+    <div class="row"><h3>Interview questions</h3><p class="sub">None proposed.</p></div>
+  </article>
+  <p class="gap-note">B-05 to B-12 are left out of this sample; B-14 to B-27 follow in the same form.</p>
+  <article class="item">
+    <header class="item-head">
+      <span class="item-ref">B-13</span>
+      <div class="item-t"><p class="item-std">ISO 9001:2015 · clause 8.7</p><p class="item-label">Dealing with output that is not right</p></div>
+      <span class="badge" data-state="ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask</span>
+    </header>
+    <div class="row"><h3>The question</h3><p>Is output that does not meet requirements recognised and stopped, handled by correction or concession, and recorded with the decision made?</p></div>
+    <div class="row"><h3>Decision record</h3><ol class="rec"><li><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Proposal</span><span><b>Unclear: ask</b>, proposed by the scan of Mon 14 Dec 2026, 16:40. Based on absence: nothing in the 15 documents read answers the question.</span></li><li><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Not decided</span><span>Nobody has decided yet; the state above is the proposal. It is 13th in the queue of chapter 4.</span></li></ol></div>
+    <div class="row"><h3>Reason</h3><p>No document describes what happens with a damaged, late or wrongly delivered shipment.</p></div>
+    <div class="row"><h3>Literal quotes (0)</h3><div class="qstack"><p class="sub">No quote: no document addresses this.</p><p class="fine searched">Looked for and not found: afwijking, non-conformiteit, schademelding, vertraging, blokkeren, herstel, concessie.</p></div></div>
+    <div class="row"><h3>Contradiction</h3><p class="sub">None linked to this requirement.</p></div>
+    <div class="row"><h3>Action</h3><p>Ask how damaged or wrong deliveries are handled, who decides, and where it is recorded. <span class="sub">Owner (proposed): Operations.</span></p></div>
+    <div class="row"><h3>Interview questions</h3><ul class="qs"><li><b>Operations</b> A pallet arrives damaged at the customer: what happens next, who decides, and where is it recorded? <span class="ref">D-5</span></li></ul></div>
+  </article>
+
+
+  <div class="run-foot"><span>Appendix B · Evidence per requirement · draft of Wed 23 Dec 2026 · prepared with {{DISPLAY_NAME}} · sample data</span><span>B · page 3 of 14</span></div>
+</section>
+</main>
+</body>
+</html>

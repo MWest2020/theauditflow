@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="shots" content="1280:light 390:light">
+<title>3 Triage · Noordwal Demo B.V. · {{DISPLAY_NAME}}</title>
+<link rel="stylesheet" href="story.css">
+<script src="mock.js"></script>
+<style>
+/* Triage only. Bands instead of one 27-row table; a row is a <details> that opens its evidence in place. No decision form here. */
+.tri-top { display: grid; gap: var(--s-3) var(--s-5); align-items: center; }
+.mix { display: flex; gap: 2px; height: 12px; }
+.mix > span { border-radius: 2px; min-width: 0; }
+.mix [data-s="major"] { background: var(--st-major-solid); } .mix [data-s="minor"] { background: var(--st-minor-solid); }
+.mix [data-s="ask"] { background: var(--st-ask-solid); } .mix [data-s="conform"] { background: var(--st-covered-solid); }
+.mix-legend { margin-top: var(--s-2); display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; color: var(--ink-2); }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--r-s); overflow: hidden; background: var(--surface); }
+.seg a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 var(--s-3); color: var(--ink); text-decoration: none; font-weight: 500; white-space: nowrap; }
+.seg a + a { border-left: 1px solid var(--line-strong); }
+.seg a[aria-current] { background: var(--selected); font-weight: 650; box-shadow: inset 0 -2px 0 var(--accent); }
+.seg a small { color: var(--ink-2); font-size: 0.8125rem; font-weight: 500; }
+.filter { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.band-head { display: flex; align-items: baseline; gap: var(--s-1) var(--s-3); flex-wrap: wrap; }
+.band-head h2 { display: inline-flex; align-items: baseline; gap: var(--s-2); }
+.count { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); background: var(--surface-2); border-radius: 999px; padding: 0 var(--s-2); line-height: 1.25rem; }
+.band-head + * { margin-top: var(--s-2); }
+.rows { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.rows > li + li { border-top: 1px solid var(--line); }
+.row > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 6px var(--s-3); align-items: start; padding: var(--s-3) var(--s-4); min-height: 44px; }
+.row > summary::-webkit-details-marker { display: none; }
+.row > summary:hover { background: var(--surface-2); }
+.row[open] > summary { background: var(--selected); }
+.r-n { display: none; color: var(--ink-3); font-size: 0.8125rem; text-align: right; padding-top: 1px; }
+.r-req { font-weight: 500; }
+.r-req .clause { font-weight: 700; }
+.r-hash { color: var(--ink-3); font-size: 0.8125rem; font-weight: 500; margin-right: 2px; }
+.r-sub { display: flex; flex-wrap: wrap; gap: 6px var(--s-2); align-items: center; margin-top: var(--s-1); font-weight: 400; }
+.neq { color: var(--st-minor); font-weight: 600; font-size: 0.8125rem; white-space: nowrap; }
+.neq b { font-size: 1rem; line-height: 1; margin-right: 2px; }
+.r-state, .r-says, .r-who { grid-column: 1; }
+.r-says { color: var(--ink); }
+.r-ev { display: block; margin-top: 2px; color: var(--ink-3); font-size: 0.75rem; line-height: 1rem; }
+.r-who { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--s-2); }
+.r-who small { color: var(--ink-3); font-size: 0.75rem; line-height: 1rem; }
+.r-caret { grid-column: 2; grid-row: 1; color: var(--ink-2); margin-top: 2px; transition: transform 120ms; }
+.row[open] .r-caret { transform: rotate(180deg); }
+.is-next > .row > summary { box-shadow: inset 3px 0 0 var(--accent); }
+.next-chip { display: inline-block; padding: 0 6px; border-radius: var(--r-s); background: var(--accent); color: var(--accent-ink); font-size: 0.75rem; line-height: 1.125rem; font-weight: 650; }
+.row-body { padding: var(--s-4); border-top: 1px solid var(--line); display: grid; gap: var(--s-4); }
+.row-body h3 { color: var(--ink-2); font-size: 0.8125rem; line-height: 1.125rem; font-weight: 600; }
+.row-body h3 + * { margin-top: var(--s-2); }
+.row-body .stack > * + * { margin-top: var(--s-2); }
+.row-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: var(--s-3); }
+.trail-line { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); align-items: center; color: var(--ink-2); font-size: 0.8125rem; }
+.compact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); display: grid; grid-template-columns: minmax(0, 1fr); }
+.compact a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--s-2); align-items: center; align-content: center; min-height: 48px; padding: 6px var(--s-4); color: var(--ink); text-decoration: none; border-top: 1px solid var(--line); height: 100%; }
+.compact li:first-child a { border-top: 0; }
+.compact a:hover { background: var(--surface-2); }
+.compact .c-ev { grid-column: 2; color: var(--ink-3); font-size: 0.75rem; line-height: 1rem; }
+.compact .tag { align-self: start; margin-top: 1px; }
+@container page (min-width: 760px) {
+  .tri-top { grid-template-columns: minmax(0, 1fr) auto; }
+  .row > summary { grid-template-columns: 1.5rem minmax(0, 19rem) 7.25rem minmax(0, 1fr) 10.5rem 16px; align-items: center; gap: var(--s-3); padding: 10px var(--s-4); }
+  .r-n { display: block; } .r-hash { display: none; }
+  .r-state, .r-says, .r-who, .r-caret { grid-column: auto; grid-row: auto; }
+  .r-who { display: grid; justify-items: start; }
+  .row-body { padding-left: calc(var(--s-4) + 1.5rem + var(--s-3)); }
+  .row-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--s-5); align-items: start; }
+  .compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .compact li:nth-child(2) a { border-top: 0; }
+  .compact li:nth-child(odd) a { border-right: 1px solid var(--line); }
+}
+@media (max-width: 639.98px) {
+  .seg { display: flex; width: 100%; } .seg a { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 0 var(--s-2); }
+  .filter { align-items: stretch; flex-direction: column; gap: var(--s-1); }
+  .row-cols > * + * { margin-top: var(--s-4); }
+  .row > summary { grid-template-columns: auto minmax(0, 1fr) 16px; }
+  .r-req, .r-says { grid-column: 1 / 3; }
+  .r-state { grid-column: 1; grid-row: 2; } .r-who { grid-column: 2; grid-row: 2; } .r-says { grid-row: 3; }
+  .r-caret { grid-column: 3; }
+  .row-foot .button { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="app-main">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- header (same on every screen) -->
+  <header class="top"><div class="top-in">
+    <a class="brand" href="00-overview.html">
+      <svg class="org-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="currentColor"/><path class="om-ink" d="M8 20V8l12 12V8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-text"><span class="brand-org">Noordwal Demo B.V.</span><span class="brand-product">{{DISPLAY_NAME}}</span><span class="chip-sample">Sample data</span></span>
+    </a>
+    <span class="top-space"></span>
+    <button class="button ask" type="button" data-chat-toggle aria-expanded="false" aria-controls="chat"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Ask</button>
+    <button class="profile" type="button" aria-label="Profile: Ingrid Bakker, Owner"><span class="avatar" aria-hidden="true">IB</span><span class="profile-who wide-only">Ingrid Bakker<small>Owner</small></span></button>
+  </div></header>
+
+  <!-- chapter menu (same on every screen) -->
+  <nav class="chapters" aria-label="Chapters">
+    <button class="chapters-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="chapters-list">
+      <span class="ct-main"><span class="ct-where">Chapter 3 of 5 · Triage</span><span class="ct-sub"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done · 27 proposals</span></span>
+      <svg class="icon ct-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+    </button>
+    <ol class="chapters-list" id="chapters-list">
+      <li class="ch ch-intro"><a href="00-overview.html"><span class="ch-n">0</span><span class="ch-t"><span class="ch-name">Overview</span><span class="ch-status">Where do we stand?</span></span></a></li>
+      <li class="ch" data-status="done"><a href="01-preparation.html"><span class="ch-n">1</span><span class="ch-t"><span class="ch-name">Preparation</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="02-landscape.html"><span class="ch-n">2</span><span class="ch-t"><span class="ch-name">Landscape</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="03-triage.html" aria-current="page"><span class="ch-n">3</span><span class="ch-t"><span class="ch-name">Triage</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="progress"><a href="04-auditing.html"><span class="ch-n">4</span><span class="ch-t"><span class="ch-name">Auditing</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-progress"/></svg>In progress · 9 of 27</span></span></a></li>
+      <li class="ch" data-status="todo"><a href="05-report.html"><span class="ch-n">5</span><span class="ch-t"><span class="ch-name">Report</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not yet</span></span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main" class="view">
+    <div class="page-head">
+      <h1>What do the documents cover per requirement, highest priority first?</h1>
+      <p class="lede">The scan read 15 documents and made one proposal for each of the 27 requirements. Open a row to see the quotes behind it. Nothing is decided here: that is chapter 4.</p>
+      <p class="micro">ISO 9001:2015 and ISO/IEC 27001:2022 · last scan Mon 14 Dec 2026, 16:40</p>
+    </div>
+
+    <div class="card tri-top">
+      <div>
+        <div class="mix" aria-hidden="true"><span data-s="major" style="flex:2"></span><span data-s="minor" style="flex:7"></span><span data-s="ask" style="flex:5"></span><span data-s="conform" style="flex:13"></span></div>
+        <p class="mix-legend"><span class="small">27 proposals:</span>
+          <a class="badge" data-state="major" href="03-triage.html?state=major"><svg class="icon" aria-hidden="true"><use href="#i-major"/></svg>Major gap 2</a>
+          <a class="badge" data-state="minor" href="03-triage.html?state=minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap 7</a>
+          <a class="badge" data-state="ask" href="03-triage.html?state=ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask 5</a>
+          <a class="badge" data-state="conform" href="03-triage.html?state=covered"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered 13</a></p>
+      </div>
+      <div class="filter"><span class="small muted" id="f-std">Standard</span>
+        <div class="seg" role="group" aria-labelledby="f-std">
+          <a href="03-triage.html" aria-current="true">All <small>27</small></a><a href="03-triage.html?standard=9001">ISO 9001 <small>12</small></a><a href="03-triage.html?standard=27001">ISO 27001 <small>15</small></a>
+        </div>
+      </div>
+    </div>
+
+    <section aria-labelledby="band-1">
+      <div class="band-head"><h2 id="band-1">Look at these first <span class="count">4</span></h2><p class="small muted">Major gaps, and minor gaps where two documents also disagree. All four are decided.</p></div>
+      <ol class="rows">
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">1</span>
+            <span class="r-req"><span class="r-hash">#1</span> <span class="clause">9.2</span> Planned audits of the system by the organisation itself<span class="r-sub"><span class="tag">9001</span></span></span>
+            <span class="r-state"><span class="badge" data-state="major"><svg class="icon" aria-hidden="true"><use href="#i-major"/></svg>Major gap</span></span>
+            <span class="r-says">The handbook plans yearly internal audits, but no programme or report was found.<span class="r-ev">Based on absence · 1 quote from 1 document</span></span>
+            <span class="r-who"><span class="pill" data-kind="confirmed"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed</span><small>by the auditor, Mon 21 Dec</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">2</span>
+            <span class="r-req"><span class="r-hash">#2</span> <span class="clause">9.2</span> Planned audits of the system by the organisation itself<span class="r-sub"><span class="tag">27001</span></span></span>
+            <span class="r-state"><span class="badge" data-state="major"><svg class="icon" aria-hidden="true"><use href="#i-major"/></svg>Major gap</span></span>
+            <span class="r-says">No audit programme or report was found; the management review records no audit results this year.<span class="r-ev">Based on absence · 1 quote from 1 document</span></span>
+            <span class="r-who"><span class="pill" data-kind="confirmed"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed</span><small>by the auditor, Mon 21 Dec</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">3</span>
+            <span class="r-req"><span class="r-hash">#3</span> <span class="clause">8.4.1</span> Choosing and rating suppliers<span class="r-sub"><span class="tag">9001</span><span class="neq"><b>≠</b>Contradiction C5</span></span></span>
+            <span class="r-state"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></span>
+            <span class="r-says">Critical suppliers are defined and evaluated, but the interval differs and no results were found.<span class="r-ev">1 quote from 1 document</span></span>
+            <span class="r-who"><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided</span><small>by the owner, 18 Dec</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+        <li><details class="row" open>
+          <summary>
+            <span class="r-n" aria-hidden="true">4</span>
+            <span class="r-req"><span class="r-hash">#4</span> <span class="clause">A.5.18</span> Granting, reviewing and removing access rights<span class="r-sub"><span class="tag">27001</span><span class="neq"><b>≠</b>Contradiction C1</span></span></span>
+            <span class="r-state"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></span>
+            <span class="r-says">Access rights are reviewed and removed on leaving, but the review interval differs between policy and procedure.<span class="r-ev">1 quote from 1 document</span></span>
+            <span class="r-who"><span class="pill" data-kind="confirmed"><svg class="icon" aria-hidden="true"><use href="#i-confirmed"/></svg>Confirmed</span><small>by the auditor, Mon 21 Dec</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+          <div class="row-body">
+            <div class="row-cols">
+              <div class="stack">
+                <div><h3>What the documents say</h3>
+                <p>Access rights are reviewed and removed on leaving, but the review interval differs between the policy (yearly) and the procedure (every two years).</p></div>
+                <div><h3>Evidence · 1 quote from 1 document</h3>
+                <p class="muted">The quote is the right-hand side of the contradiction: Procedure toegangsbeheer v2.0.docx, Heading: 2 Herbeoordeling.</p></div>
+              </div>
+              <div>
+                <h3><span class="neq"><b>≠</b>Contradiction C1</span> · open since the scan</h3>
+                <p>The policy has access rights reviewed every year; the access procedure every two years.</p>
+                <div style="margin-top:var(--s-2)"><div class="pair"><figure class="quote"><blockquote lang="nl">Toegangsrechten worden elk jaar beoordeeld door de eigenaar van het systeem.</blockquote><figcaption><a href="02-landscape.html">Informatiebeveiligingsbeleid v3.1</a><span>Google Drive</span><span class="q-anchor">Heading: 4 Toegang</span></figcaption></figure><span class="versus" aria-hidden="true">≠</span><span class="vh"> contradicts </span><figure class="quote"><blockquote lang="nl">De toegangsrechten worden elke twee jaar herbeoordeeld door de systeemeigenaar.</blockquote><figcaption><a href="02-landscape.html">Procedure toegangsbeheer v2.0.docx</a><span>Nextcloud</span><span class="q-anchor">Heading: 2 Herbeoordeling</span></figcaption></figure></div></div>
+              </div>
+            </div>
+            <div class="row-foot">
+              <p class="trail-line"><span><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></span><span>Decided by Ingrid Bakker (owner), Fri 18 Dec</span><span>Confirmed by Jeroen Smit (auditor), Mon 21 Dec</span></p>
+              <a class="button" href="04-auditing.html">Open in 4 Auditing <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </details></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="band-2">
+      <div class="band-head"><h2 id="band-2">Then <span class="count">8</span></h2><p class="small muted">The other minor gaps, and covered requirements where two documents disagree.</p></div>
+      <ol class="rows">
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">5</span>
+            <span class="r-req"><span class="r-hash">#5</span> <span class="clause">7.2</span> People are able to do their quality tasks<span class="r-sub"><span class="tag">9001</span></span></span>
+            <span class="r-state"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></span>
+            <span class="r-says">Driver qualifications are recorded, but two Code 95 certificates have expired.<span class="r-ev">2 quotes from 1 document</span></span>
+            <span class="r-who"><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided</span><small>by the owner, 18 Dec</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">6</span>
+            <span class="r-req"><span class="r-hash">#6</span> <span class="clause">7.5.3</span> Documents are available, protected and versioned<span class="r-sub"><span class="tag">9001</span></span></span>
+            <span class="r-state"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></span>
+            <span class="r-says">Superseded versions should be archived, yet two versions of the security policy are in circulation.<span class="r-ev">2 quotes from 2 documents</span></span>
+            <span class="r-who"><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided</span><small>by the owner, 18 Dec</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">7</span>
+            <span class="r-req"><span class="r-hash">#7</span> <span class="clause">9.3</span> Management looks at the system<span class="r-sub"><span class="tag">9001</span></span></span>
+            <span class="r-state"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></span>
+            <span class="r-says">The 2025 review covers audits, incidents and risks, but not customer satisfaction, objectives or suppliers.<span class="r-ev">1 quote from 1 document</span></span>
+            <span class="r-who"><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided</span><small>by the owner, 19 Dec</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">8</span>
+            <span class="r-req"><span class="r-hash">#8</span> <span class="clause">6.1.2</span> How risks are assessed<span class="r-sub"><span class="tag">27001</span></span></span>
+            <span class="r-state"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></span>
+            <span class="r-says">A risk register with owners and scores exists, but no written method for setting a score.<span class="r-ev">1 quote from 1 document</span></span>
+            <span class="r-who"><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided</span><small>by the owner, 19 Dec</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">9</span>
+            <span class="r-req"><span class="r-hash">#9</span> <span class="clause">6.1.3</span> How risks are treated<span class="r-sub"><span class="tag">27001</span></span></span>
+            <span class="r-state"><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></span>
+            <span class="r-says">Treatments are named per risk, but no treatment plan or acceptance of remaining risk was found.<span class="r-ev">Based on absence</span></span>
+            <span class="r-who"><span class="pill" data-kind="decided"><svg class="icon" aria-hidden="true"><use href="#i-decided"/></svg>Decided</span><small>by the owner, 19 Dec</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+        <li class="is-next"><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">10</span>
+            <span class="r-req"><span class="r-hash">#10</span> <span class="clause">8.2.1</span> Talking with customers<span class="r-sub"><span class="tag">9001</span><span class="neq"><b>≠</b>Contradiction C4</span><span class="next-chip">Next up</span></span></span>
+            <span class="r-state"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></span>
+            <span class="r-says">Complaints are registered the same day and answered; the reply deadline is contradicted.<span class="r-ev">1 quote from 1 document</span></span>
+            <span class="r-who"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Proposal</span><small>Decide in 4 Auditing</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">11</span>
+            <span class="r-req"><span class="r-hash">#11</span> <span class="clause">A.5.24</span> Being ready for incidents<span class="r-sub"><span class="tag">27001</span><span class="neq"><b>≠</b>Contradiction C3</span></span></span>
+            <span class="r-state"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></span>
+            <span class="r-says">The incident procedure defines reporting, roles, classes and evaluation.<span class="r-ev">1 quote from 1 document</span></span>
+            <span class="r-who"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Proposal</span><small>Decide in 4 Auditing</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">12</span>
+            <span class="r-req"><span class="r-hash">#12</span> <span class="clause">A.8.13</span> Backups<span class="r-sub"><span class="tag">27001</span><span class="neq"><b>≠</b>Contradiction C2</span></span></span>
+            <span class="r-state"><span class="badge" data-state="conform"><svg class="icon" aria-hidden="true"><use href="#i-conform"/></svg>Covered</span></span>
+            <span class="r-says">Daily backups and a quarterly restore test are described; the retention period is contradicted.<span class="r-ev">1 quote from 1 document</span></span>
+            <span class="r-who"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Proposal</span><small>Decide in 4 Auditing</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="band-3">
+      <div class="band-head"><h2 id="band-3">Ask someone <span class="count">5</span></h2><p class="small muted">The documents are silent. An interview question is ready for each.</p></div>
+      <ol class="rows">
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">13</span>
+            <span class="r-req"><span class="r-hash">#13</span> <span class="clause">8.7</span> Dealing with output that is not right<span class="r-sub"><span class="tag">9001</span></span></span>
+            <span class="r-state"><span class="badge" data-state="ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask</span></span>
+            <span class="r-says">No document describes what happens with a damaged, late or wrongly delivered shipment.<span class="r-ev">Based on absence · 1 interview question</span></span>
+            <span class="r-who"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Proposal</span><small>Decide in 4 Auditing</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">14</span>
+            <span class="r-req"><span class="r-hash">#14</span> <span class="clause">A.5.30</span> ICT continuity<span class="r-sub"><span class="tag">27001</span></span></span>
+            <span class="r-state"><span class="badge" data-state="ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask</span></span>
+            <span class="r-says">No document addresses how critical ICT services continue or recover after a disruption.<span class="r-ev">Based on absence · 2 interview questions</span></span>
+            <span class="r-who"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Proposal</span><small>Decide in 4 Auditing</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">15</span>
+            <span class="r-req"><span class="r-hash">#15</span> <span class="clause">A.8.15</span> Security-relevant events recorded and kept<span class="r-sub"><span class="tag">27001</span></span></span>
+            <span class="r-state"><span class="badge" data-state="ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask</span></span>
+            <span class="r-says">No document addresses logging of security events.<span class="r-ev">Based on absence · 1 interview question</span></span>
+            <span class="r-who"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Proposal</span><small>Decide in 4 Auditing</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">16</span>
+            <span class="r-req"><span class="r-hash">#16</span> <span class="clause">A.8.24</span> Rules for encryption and key handling<span class="r-sub"><span class="tag">27001</span></span></span>
+            <span class="r-state"><span class="badge" data-state="ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask</span></span>
+            <span class="r-says">No rules for encryption or key management were found.<span class="r-ev">Based on absence · 1 interview question</span></span>
+            <span class="r-who"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Proposal</span><small>Decide in 4 Auditing</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+        <li><details class="row">
+          <summary>
+            <span class="r-n" aria-hidden="true">17</span>
+            <span class="r-req"><span class="r-hash">#17</span> <span class="clause">A.8.28</span> Writing secure code<span class="r-sub"><span class="tag">27001</span></span></span>
+            <span class="r-state"><span class="badge" data-state="ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask</span></span>
+            <span class="r-says">No document addresses software development; Noordwal may not develop software at all.<span class="r-ev">Based on absence · 1 interview question</span></span>
+            <span class="r-who"><span class="pill" data-kind="proposal"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Proposal</span><small>Decide in 4 Auditing</small></span>
+            <svg class="icon r-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </summary>
+        </details></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="band-4">
+      <div class="band-head"><h2 id="band-4">Covered <span class="count">10</span></h2><p class="small muted">Covered by quotes and nothing in the way. The other 3 covered requirements are under “Then”, because documents disagree.</p></div>
+      <ul class="compact">
+        <li><a href="04-auditing.html"><span class="tag">9001</span><span><span class="clause">4.3</span> What the quality system covers</span><span class="c-ev">1 quote from 1 document · proposal, decide in 4 Auditing</span></a></li>
+        <li><a href="04-auditing.html"><span class="tag">9001</span><span><span class="clause">5.2</span> Quality policy set and shared by management</span><span class="c-ev">2 quotes from 1 document · proposal, decide in 4 Auditing</span></a></li>
+        <li><a href="04-auditing.html"><span class="tag">9001</span><span><span class="clause">6.2</span> Measurable quality goals with a plan behind them</span><span class="c-ev">2 quotes from 1 document · proposal, decide in 4 Auditing</span></a></li>
+        <li><a href="04-auditing.html"><span class="tag">9001</span><span><span class="clause">9.1.2</span> How customers feel about the service</span><span class="c-ev">2 quotes from 1 document · proposal, decide in 4 Auditing</span></a></li>
+        <li><a href="04-auditing.html"><span class="tag">9001</span><span><span class="clause">10.2</span> Fixing what went wrong and why it happened</span><span class="c-ev">2 quotes from 1 document · proposal, decide in 4 Auditing</span></a></li>
+        <li><a href="04-auditing.html"><span class="tag">27001</span><span><span class="clause">5.2</span> Security policy set by top management</span><span class="c-ev">2 quotes from 1 document · proposal, decide in 4 Auditing</span></a></li>
+        <li><a href="04-auditing.html"><span class="tag">27001</span><span><span class="clause">9.3</span> Management looks at the system</span><span class="c-ev">2 quotes from 1 document · proposal, decide in 4 Auditing</span></a></li>
+        <li><a href="04-auditing.html"><span class="tag">27001</span><span><span class="clause">A.5.1</span> Written security policies, approved and kept current</span><span class="c-ev">1 quote from 1 document · proposal, decide in 4 Auditing</span></a></li>
+        <li><a href="04-auditing.html"><span class="tag">27001</span><span><span class="clause">A.5.15</span> Rules for granting access</span><span class="c-ev">1 quote from 1 document · proposal, decide in 4 Auditing</span></a></li>
+        <li><a href="04-auditing.html"><span class="tag">27001</span><span><span class="clause">A.6.3</span> Awareness and training</span><span class="c-ev">1 quote from 1 document · proposal, decide in 4 Auditing</span></a></li>
+      </ul>
+    </section>
+
+    <section class="next" aria-label="Next step">
+      <div class="next-text"><p class="next-what"><span class="next-kicker">Next</span>4 Auditing: decide the 18 open proposals, starting with ISO 9001 8.2.1</p>
+        <p class="next-why">9 of 27 are decided. You continue where you were on Sat 19 Dec, in the order of this list.</p></div>
+      <div class="next-actions"><a class="button primary large" href="04-auditing.html">Decide 8.2.1 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="next-back" href="02-landscape.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back to 2 Landscape</a></div>
+    </section>
+  </main>
+
+  <footer class="foot"><p>Read-only: documents stay where they are. No text of the standards is shown. The auditor decides.</p></footer>
+</div>
+
+<!-- chat panel (shared structure; empty state) -->
+<aside class="chat" id="chat" aria-labelledby="chat-h"><div class="chat-in">
+  <header class="chat-head"><h2 id="chat-h">Ask about your documents</h2><button class="icon-btn" type="button" data-chat-toggle aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></button></header>
+  <p class="chat-scope">Answers come only from the 15 documents that were read and the decisions recorded here, with the quotes they rest on.</p>
+  <ol class="chat-log" aria-label="Conversation"></ol>
+  <div class="chat-suggest">
+    <h3>Try asking</h3>
+    <ul>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Which requirements have no document at all?</button></li>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Why is A.5.18 a minor gap?</button></li>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Where do our documents contradict each other?</button></li>
+    </ul>
+  </div>
+  <form class="chat-input" action="#" onsubmit="return false">
+    <label class="vh" for="chat-q">Your question</label>
+    <input id="chat-q" type="text" placeholder="Ask a question" autocomplete="off">
+    <button class="button primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Ask</button>
+  </form>
+</div></aside>
+</div>
+</body>
+</html>

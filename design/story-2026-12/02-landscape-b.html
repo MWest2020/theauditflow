@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="shots" content="1280:light 390:light">
+<title>2 Landscape (by owner) · Noordwal Demo B.V. · {{DISPLAY_NAME}}</title>
+<link rel="stylesheet" href="story.css">
+<script src="mock.js"></script>
+<!--
+Chapter 2 Landscape, variant B: the same facts, arranged by OWNER instead of by source.
+Idea: the six owners (document authors) are laid out as three facing pairs, because in this data every
+contradiction between two owners falls inside one pair: Management ≠ Head of IT, HR ≠ Security officer,
+Quality coordinator ≠ Purchasing. The amber bridge between two cards names what they disagree on. A
+contradiction inside one owner's own documents (Complaint handling) sits in that owner's card. What nobody
+owns (5 silent topics, 2 files without an author) is the dashed block at the bottom.
+At 390 the pairs stack: owner, bridge, owner, joined by a vertical amber line.
+Picture only: the lists live in 02-landscape.html (variant A), which the nodes link to.
+Note for a real build: the pairing is laid out by hand for this data set; with other data an owner may
+contradict more than one other owner, and the layout would need a fallback (a list of bridges under the cards).
+Data the API does not give today: owner per document as a role (today a free-text author).
+-->
+<style>
+/* ---- shared by both landscape variants (page-local on purpose; story.css is not touched) ---- */
+.pic-canvas { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s-4); }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--r-s); overflow: hidden; }
+.seg a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--s-3); color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 0.8125rem; background: var(--surface); }
+.seg a + a { border-left: 1px solid var(--line-strong); }
+.seg a[aria-current] { background: var(--selected); color: var(--ink); font-weight: 650; box-shadow: inset 0 -2px 0 var(--accent); }
+/* a document node */
+.doc { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--s-2); align-items: start; min-height: 44px; padding: 5px var(--s-2) 5px var(--s-2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-s); color: var(--ink); text-decoration: none; }
+.doc:hover, .topic-main:hover, .src-card:hover { border-color: var(--accent); }
+.doc > .icon { margin-top: 3px; color: var(--ink-2); }
+.doc-name { display: block; font-weight: 500; font-size: 0.8125rem; line-height: 1.125rem; }
+.doc-meta { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: center; color: var(--ink-3); font-size: 0.75rem; line-height: 1rem; }
+.doc-meta .icon { width: 12px; height: 12px; vertical-align: -2px; margin-right: 2px; }
+.due { white-space: nowrap; }
+.doc[data-read="no"] { background: var(--st-na-bg); border-style: solid; border-color: var(--line); }
+.doc[data-read="no"] .doc-name { color: var(--ink-2); font-weight: 500; }
+.flag { display: inline-flex; align-items: center; gap: 3px; border-radius: var(--r-s); padding: 0 5px 0 3px; font-size: 0.75rem; line-height: 1.125rem; font-weight: 500; color: var(--st-na); background: var(--surface-2); }
+.flag .icon { width: 12px; height: 12px; }
+.flag[data-f="version"] { color: var(--st-minor); background: var(--st-minor-bg); }
+.flag[data-f="notread"] { background: var(--surface); outline: 1px solid var(--line-strong); outline-offset: -1px; }
+.doc-flags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+/* topic chips (used inside document rows) */
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.chip { display: inline-flex; align-items: center; gap: 3px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 7px; font-size: 0.75rem; line-height: 1.125rem; color: var(--ink-2); background: var(--surface); max-width: 100%; border-radius: 10px; }
+.chip .icon { width: 12px; height: 12px; }
+.chip b { font-weight: 650; }
+.chip[data-k="con"] { border-color: var(--st-minor-solid); color: var(--st-minor); background: var(--st-minor-bg); }
+.chip[data-k="minor"] { color: var(--st-minor); border-color: var(--st-minor-solid); }
+.chip[data-k="major"] { color: var(--st-major); border-color: var(--st-major-solid); --icon-cut: var(--surface); }
+.chip[data-k="silent"] { border-style: dashed; color: var(--ink-2); background: none; }
+.neq { font-weight: 700; color: var(--st-minor); }
+/* "You" marker on the viewer's own role */
+.you { border-radius: 999px; background: var(--selected); color: var(--accent); padding: 0 6px; font-size: 0.6875rem; line-height: 1rem; font-weight: 650; }
+/* legend */
+.legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.8125rem; line-height: 1.125rem; }
+.legend li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; }
+@media (max-width: 639.98px) { .legend li { flex-wrap: nowrap; align-items: flex-start; } .legend li:last-child { flex-wrap: wrap; } .legend li:last-child > span:last-child { flex: 1 1 100% !important; } .legend li > span:last-child { flex: 1 1 0; min-width: 0; } .legend li:last-child > span:last-child { flex-basis: 100%; } .legend li > .icon { margin-top: 1px; } .legend .lg-line { margin-top: 8px; } }
+.legend li > .icon, .legend li > .lg-line, .legend li > .lg-box, .legend li > .neq { flex: none; }
+.legend .lg-line { width: 26px; height: 0; border-top: 1.5px solid var(--line-strong); }
+.legend .lg-line.con { border-top: 2px solid var(--st-minor-solid); }
+.legend .lg-box { width: 22px; height: 14px; border: 1px dashed var(--line-strong); border-radius: 3px; }
+.legend b { color: var(--ink); font-weight: 600; }
+/* the "things to check" block */
+.checks { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.checks-head { padding: var(--s-4) var(--s-4) 0; }
+.checks-list { display: grid; grid-template-columns: minmax(0, 1fr); }
+.checks-list > li { padding: var(--s-4); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-1) var(--s-3); align-content: start; }
+.checks-list > li + li { border-top: 1px solid var(--line); }
+.check-n { grid-row: 1 / span 4; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-items: center; font-weight: 650; font-size: 0.8125rem; color: var(--ink-2); }
+.checks-list h3 { font-size: 0.9375rem; }
+.checks-list .file { color: var(--ink-2); font-size: 0.8125rem; }
+.my-note { display: flex; gap: 6px; align-items: flex-start; margin-top: var(--s-1); padding: 6px var(--s-2); background: var(--selected); border-radius: var(--r-s); font-size: 0.8125rem; line-height: 1.125rem; }
+.my-note .icon { color: var(--accent); margin-top: 1px; }
+.my-note small { display: block; color: var(--ink-2); font-size: 0.75rem; }
+.checks-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); padding: var(--s-3) var(--s-4); border-top: 1px solid var(--line); background: var(--bg); border-radius: 0 0 var(--r) var(--r); }
+.confirmed { display: flex; gap: var(--s-2); align-items: flex-start; flex: 1 1 22rem; }
+.confirmed .icon { color: var(--accent); margin-top: 2px; }
+.quiet-link { display: inline-flex; align-items: center; min-height: 36px; color: var(--ink-2); font-size: 0.8125rem; }
+@container page (min-width: 760px) {
+  .checks-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .checks-list > li + li { border-top: 0; border-left: 1px solid var(--line); }
+}
+@media (max-width: 639.98px) {
+  .pic-canvas { padding: var(--s-3); }
+  .seg a { min-height: 44px; }
+  .quiet-link { min-height: 44px; }
+  .checks-foot .button { width: 100%; }
+  .legend { gap: var(--s-2) var(--s-4); }
+}
+
+/* ---- variant B: owners in facing pairs ---- */
+.omap { display: grid; gap: var(--s-5); }
+.pairrow { display: grid; grid-template-columns: minmax(0, 1fr); }
+.owner { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r); padding: var(--s-3); display: grid; gap: var(--s-2); align-content: start; }
+.owner-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s-2); }
+.owner-head h3 { font-size: 1rem; line-height: 1.5rem; display: inline-flex; align-items: center; gap: 6px; }
+.owner-head h3 .icon { color: var(--accent); }
+.owner-head .nl { color: var(--ink-3); font-size: 0.75rem; }
+.owner-head .count { margin-left: auto; color: var(--ink-2); font-size: 0.8125rem; }
+.odocs { display: grid; gap: 4px; }
+.self { display: flex; gap: var(--s-2); align-items: flex-start; padding: 6px var(--s-2); border: 1px solid var(--st-minor-solid); background: var(--st-minor-bg); color: var(--st-minor); border-radius: var(--r-s); font-size: 0.8125rem; line-height: 1.125rem; }
+.self a { color: inherit; font-weight: 650; }
+.bridge { position: relative; display: grid; justify-items: center; padding: 22px 0; }
+.bridge::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px solid var(--st-minor-solid); }
+.bridge-in { position: relative; width: min(100%, 300px); background: var(--st-minor-bg); border: 1.5px solid var(--st-minor-solid); border-radius: var(--r); padding: var(--s-2) var(--s-3) var(--s-3); color: var(--st-minor); text-align: center; }
+.bridge-mark { display: block; font-size: 1.5rem; line-height: 1.75rem; font-weight: 700; }
+.bridge-t { font-weight: 650; }
+.bridge-in ul { margin-top: var(--s-2); display: grid; gap: var(--s-2); text-align: left; }
+.bridge-in li { background: var(--surface); border-radius: var(--r-s); padding: 6px var(--s-2); color: var(--ink); font-size: 0.8125rem; line-height: 1.125rem; }
+.bridge-in li a { font-weight: 650; color: var(--ink); }
+.sides { margin-top: 2px; color: var(--ink-2); }
+.nobody { border: 1px dashed var(--line-strong); border-radius: var(--r); padding: var(--s-3); display: grid; gap: var(--s-3) var(--s-5); grid-template-columns: minmax(0, 1fr); }
+.nobody h3 { display: flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.nobody > div > * + * { margin-top: var(--s-2); }
+@container page (min-width: 900px) {
+  .pairrow { grid-template-columns: minmax(0, 1fr) 280px minmax(0, 1fr); align-items: stretch; }
+  .bridge { padding: 0 26px; align-content: center; }
+  .bridge::before { left: 0; right: 0; top: 50%; bottom: auto; border-left: 0; border-top: 2px solid var(--st-minor-solid); }
+  .bridge-in { width: 100%; }
+  .nobody { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+}
+.when-unchecked { display: none !important; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="l-versions" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.75 4.25h7.5v9.5h-7.5z"/><path d="M3 11.5V1.75h7.25"/><path d="M8 7.5h3M8 10h3"/></g></symbol>
+</defs></svg>
+<div class="app">
+<div class="app-main">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- header (same on every screen) -->
+  <header class="top"><div class="top-in">
+    <a class="brand" href="00-overview.html">
+      <svg class="org-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="currentColor"/><path class="om-ink" d="M8 20V8l12 12V8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-text"><span class="brand-org">Noordwal Demo B.V.</span><span class="brand-product">{{DISPLAY_NAME}}</span><span class="chip-sample">Sample data</span></span>
+    </a>
+    <span class="top-space"></span>
+    <button class="button ask" type="button" data-chat-toggle aria-expanded="false" aria-controls="chat"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Ask</button>
+    <button class="profile" type="button" aria-label="Profile: Ingrid Bakker, Owner"><span class="avatar" aria-hidden="true">IB</span><span class="profile-who wide-only">Ingrid Bakker<small>Owner</small></span></button>
+  </div></header>
+
+  <!-- chapter menu (same on every screen; move aria-current and edit the toggle text) -->
+  <nav class="chapters" aria-label="Chapters">
+    <button class="chapters-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="chapters-list">
+      <span class="ct-main"><span class="ct-where">Chapter 2 of 5 · Landscape</span><span class="ct-sub"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done · checked 15 Dec, 3 notes</span></span>
+      <svg class="icon ct-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+    </button>
+    <ol class="chapters-list" id="chapters-list">
+      <li class="ch ch-intro"><a href="00-overview.html"><span class="ch-n">0</span><span class="ch-t"><span class="ch-name">Overview</span><span class="ch-status">Where do we stand?</span></span></a></li>
+      <li class="ch" data-status="done"><a href="01-preparation.html"><span class="ch-n">1</span><span class="ch-t"><span class="ch-name">Preparation</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="02-landscape.html" aria-current="page"><span class="ch-n">2</span><span class="ch-t"><span class="ch-name">Landscape</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="03-triage.html"><span class="ch-n">3</span><span class="ch-t"><span class="ch-name">Triage</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="progress"><a href="04-auditing.html"><span class="ch-n">4</span><span class="ch-t"><span class="ch-name">Auditing</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-progress"/></svg>In progress · 9 of 27</span></span></a></li>
+      <li class="ch" data-status="todo"><a href="05-report.html"><span class="ch-n">5</span><span class="ch-t"><span class="ch-name">Report</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not yet</span></span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main" class="view">
+    <div class="page-head">
+      <h1>What is our landscape, and are the sources right?</h1>
+      <p class="lede">Six owners wrote the 15 documents that were read. Three pairs of owners contradict each other, on 4 topics; one owner contradicts itself on a fifth. 5 topics have no owner at all.</p>
+      <p class="micro">2 sources, connected read-only · last scan Mon 14 Dec 2026, 16:40 · owner = the author named on the document</p>
+    </div>
+
+    <section aria-labelledby="pic-h">
+      <div class="section-head">
+        <h2 id="pic-h">The picture</h2>
+        <div class="seg" role="group" aria-label="Arrange the picture"><a href="02-landscape.html">By source</a><a href="02-landscape-b.html" aria-current="true">By owner</a></div>
+      </div>
+      <div class="pic-canvas">
+        <div class="omap">
+          <div class="pairrow"><article class="owner" id="o-management" aria-labelledby="oh-management"><div class="owner-head"><h3 id="oh-management"><svg class="icon" aria-hidden="true"><use href="#i-members"/></svg>Management</h3><span class="nl" lang="nl">Directie</span><span class="count">4 documents · 7 topics</span></div><ol class="odocs"><li><a class="doc" href="02-landscape.html#doc-D7"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Klanttevredenheidsonderzoek 2025.pdf</span><span class="doc-meta"><span>Google Drive</span><span aria-hidden="true">·</span><span class="due" title="Last changed Oct 2025: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Oct 2025</span></span><span class="chips"><span class="chip">Customer satisfaction</span></span></span></a></li><li><a class="doc" href="02-landscape.html#doc-D1"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Informatiebeveiligingsbeleid v3.1</span><span class="doc-meta"><span>Google Drive</span><span aria-hidden="true">·</span><span class="due" title="Last changed Mar 2025: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Mar 2025</span></span><span class="doc-flags"><span class="flag" data-f="version"><svg class="icon" aria-hidden="true"><use href="#l-versions"/></svg>v3.1 · the newer of 2 versions in use</span></span><span class="chips"><span class="chip">Policy approval and review</span><span class="chip">Password rules</span><span class="chip" data-k="con" title="Minor gap 27001 A.5.18"><b aria-hidden="true">≠</b>Access review<span class="vh"> (contradiction)</span> · <svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span><span class="chip" data-k="con"><b aria-hidden="true">≠</b>Backup retention<span class="vh"> (contradiction)</span></span></span></span></a></li><li><a class="doc" href="02-landscape.html#doc-N5"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Directiebeoordeling 2025.md</span><span class="doc-meta"><span>Nextcloud</span><span aria-hidden="true">·</span><span class="due" title="Last changed Nov 2025: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Nov 2025</span></span><span class="chips"><span class="chip" data-k="major" title="Major gap 9001 9.2 · 27001 9.2"><svg class="icon" aria-hidden="true"><use href="#i-major"/></svg>Internal audit · Major gap</span><span class="chip" data-k="minor" title="Minor gap 9001 9.3"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Management review · Minor gap</span></span></span></a></li><li><a class="doc" href="02-landscape.html#doc-N4"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Informatiebeveiligingsbeleid v3.0.docx</span><span class="doc-meta"><span>Nextcloud</span><span aria-hidden="true">·</span><span class="due" title="Last changed Feb 2024: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Feb 2024</span></span><span class="doc-flags"><span class="flag" data-f="version"><svg class="icon" aria-hidden="true"><use href="#l-versions"/></svg>v3.0 · older version, still on the share</span></span></span></a></li></ol></article><div class="bridge"><div class="bridge-in"><span class="bridge-mark" aria-hidden="true">≠</span><p class="bridge-t">2 contradictions</p><ul><li><p><a href="04-auditing.html">Access review</a></p><p class="sides">every year <b class="neq" aria-hidden="true">≠</b><span class="vh"> against </span> every two years</p></li><li><p><a href="04-auditing.html">Backup retention</a></p><p class="sides">30 days <b class="neq" aria-hidden="true">≠</b><span class="vh"> against </span> 14 days</p></li></ul></div></div><article class="owner" id="o-it" aria-labelledby="oh-it"><div class="owner-head"><h3 id="oh-it"><svg class="icon" aria-hidden="true"><use href="#i-members"/></svg>Head of IT</h3><span class="nl" lang="nl">Hoofd IT</span><span class="count">3 documents · 2 topics</span></div><ol class="odocs"><li><a class="doc" href="02-landscape.html#doc-N1"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Procedure toegangsbeheer v2.0.docx</span><span class="doc-meta"><span>Nextcloud</span><span aria-hidden="true">·</span><span class="due" title="Last changed Sep 2024: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Sep 2024</span></span><span class="chips"><span class="chip" data-k="con" title="Minor gap 27001 A.5.18"><b aria-hidden="true">≠</b>Access review<span class="vh"> (contradiction)</span> · <svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></span></span></a></li><li><a class="doc" href="02-landscape.html#doc-N2"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Back-upprocedure.pdf</span><span class="doc-meta"><span>Nextcloud</span><span aria-hidden="true">·</span><span class="due" title="Last changed Jun 2025: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Jun 2025</span></span><span class="doc-flags"><span class="flag"><svg class="icon" aria-hidden="true"><use href="#l-versions"/></svg>Same file is also on Google Drive</span></span><span class="chips"><span class="chip" data-k="con"><b aria-hidden="true">≠</b>Backup retention<span class="vh"> (contradiction)</span></span></span></span></a></li><li><a class="doc" href="02-landscape.html#doc-D4" data-read="no"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Back-upprocedure.pdf</span><span class="doc-meta"><span>Google Drive</span><span aria-hidden="true">·</span><span>Jun 2025</span></span><span class="doc-flags"><span class="flag" data-f="notread"><svg class="icon" aria-hidden="true"><use href="#i-na"/></svg>Not read: exact copy of the Nextcloud one</span></span></span></a></li></ol></article></div>
+          <div class="pairrow"><article class="owner" id="o-hr" aria-labelledby="oh-hr"><div class="owner-head"><h3 id="oh-hr"><svg class="icon" aria-hidden="true"><use href="#i-members"/></svg>HR</h3><span class="count">2 documents · 3 topics</span></div><ol class="odocs"><li><a class="doc" href="02-landscape.html#doc-D3"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Personeelshandboek.pdf</span><span class="doc-meta"><span>Google Drive</span><span aria-hidden="true">·</span><span class="due" title="Last changed Jan 2025: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Jan 2025</span></span><span class="chips"><span class="chip" data-k="con"><b aria-hidden="true">≠</b>Incident reporting<span class="vh"> (contradiction)</span></span><span class="chip">Security awareness</span></span></span></a></li><li><a class="doc" href="02-landscape.html#doc-N9"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Opleidingsmatrix chauffeurs.xlsx</span><span class="doc-meta"><span>Nextcloud</span><span aria-hidden="true">·</span><span class="due" title="Last changed Sep 2025: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Sep 2025</span></span><span class="chips"><span class="chip" data-k="minor" title="Minor gap 9001 7.2"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Competence and qualifications · Minor gap</span></span></span></a></li></ol></article><div class="bridge"><div class="bridge-in"><span class="bridge-mark" aria-hidden="true">≠</span><p class="bridge-t">1 contradiction</p><ul><li><p><a href="04-auditing.html">Incident reporting</a></p><p class="sides">72 hours, to your manager <b class="neq" aria-hidden="true">≠</b><span class="vh"> against </span> 24 hours, to the security officer</p></li></ul></div></div><article class="owner" id="o-so" aria-labelledby="oh-so"><div class="owner-head"><h3 id="oh-so"><svg class="icon" aria-hidden="true"><use href="#i-members"/></svg>Security officer</h3><span class="nl" lang="nl">Securityofficer</span><span class="count">2 documents · 2 topics</span></div><ol class="odocs"><li><a class="doc" href="02-landscape.html#doc-D2"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Risicoregister</span><span class="doc-meta"><span>Google Drive</span><span aria-hidden="true">·</span><span class="due" title="Last changed Oct 2025: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Oct 2025</span></span><span class="chips"><span class="chip" data-k="minor" title="Minor gap 27001 6.1.2"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Risk assessment · Minor gap</span></span></span></a></li><li><a class="doc" href="02-landscape.html#doc-N3"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Incidentprocedure v1.0.docx</span><span class="doc-meta"><span>Nextcloud</span><span aria-hidden="true">·</span><span class="due" title="Last changed Nov 2024: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Nov 2024</span></span><span class="chips"><span class="chip" data-k="con"><b aria-hidden="true">≠</b>Incident reporting<span class="vh"> (contradiction)</span></span></span></span></a></li></ol></article></div>
+          <div class="pairrow"><article class="owner" id="o-qc" aria-labelledby="oh-qc"><div class="owner-head"><h3 id="oh-qc"><svg class="icon" aria-hidden="true"><use href="#i-members"/></svg>Quality coordinator</h3><span class="nl" lang="nl">Kwaliteitscoördinator</span><span class="you">You</span><span class="count">3 documents · 5 topics</span></div><ol class="odocs"><li><a class="doc" href="02-landscape.html#doc-D6"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Kwaliteitsdoelstellingen 2025</span><span class="doc-meta"><span>Google Drive</span><span aria-hidden="true">·</span><span class="due" title="Last changed Oct 2025: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Oct 2025</span></span><span class="chips"><span class="chip">Quality objectives</span></span></span></a></li><li><a class="doc" href="02-landscape.html#doc-D5"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Kwaliteitshandboek v2.0</span><span class="doc-meta"><span>Google Drive</span><span aria-hidden="true">·</span><span class="due" title="Last changed Jan 2025: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Jan 2025</span></span><span class="chips"><span class="chip" data-k="minor" title="Minor gap 9001 7.5.3"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Document control · Minor gap</span><span class="chip" data-k="con"><b aria-hidden="true">≠</b>Complaint handling<span class="vh"> (contradiction)</span></span><span class="chip" data-k="con" title="Minor gap 9001 8.4.1"><b aria-hidden="true">≠</b>Supplier management<span class="vh"> (contradiction)</span> · <svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span><span class="chip" data-k="major" title="Major gap 9001 9.2 · 27001 9.2"><svg class="icon" aria-hidden="true"><use href="#i-major"/></svg>Internal audit · Major gap</span></span></span></a></li><li><a class="doc" href="02-landscape.html#doc-N10"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Procedure klachtenafhandeling v1.2.docx</span><span class="doc-meta"><span>Nextcloud</span><span aria-hidden="true">·</span><span class="due" title="Last changed Jun 2024: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Jun 2024</span></span><span class="chips"><span class="chip" data-k="con"><b aria-hidden="true">≠</b>Complaint handling<span class="vh"> (contradiction)</span></span></span></span></a></li></ol><p class="self"><svg class="icon" aria-hidden="true"><use href="#i-contradiction"/></svg><span><b>Contradicts itself</b> on <a href="04-auditing.html">Complaint handling</a>: reply in 5 working days in the handbook <b class="neq" aria-hidden="true">≠</b><span class="vh">against</span> 10 in the procedure.</span></p></article><div class="bridge"><div class="bridge-in"><span class="bridge-mark" aria-hidden="true">≠</span><p class="bridge-t">1 contradiction</p><ul><li><p><a href="04-auditing.html">Supplier management</a></p><p class="sides">evaluated every year <b class="neq" aria-hidden="true">≠</b><span class="vh"> against </span> evaluated every two years</p></li></ul></div></div><article class="owner" id="o-purchasing" aria-labelledby="oh-purchasing"><div class="owner-head"><h3 id="oh-purchasing"><svg class="icon" aria-hidden="true"><use href="#i-members"/></svg>Purchasing</h3><span class="nl" lang="nl">Inkoop</span><span class="count">2 documents · 1 topic</span></div><ol class="odocs"><li><a class="doc" href="02-landscape.html#doc-N11"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Procedure inkoop en leveranciersbeoordeling v1.0.docx</span><span class="doc-meta"><span>Nextcloud</span><span aria-hidden="true">·</span><span class="due" title="Last changed Nov 2023: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Nov 2023</span></span><span class="chips"><span class="chip" data-k="con" title="Minor gap 9001 8.4.1"><b aria-hidden="true">≠</b>Supplier management<span class="vh"> (contradiction)</span> · <svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span></span></span></a></li><li><a class="doc" href="02-landscape.html#doc-N7"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Leveranciersoverzicht.txt</span><span class="doc-meta"><span>Nextcloud</span><span aria-hidden="true">·</span><span class="due" title="Last changed Aug 2025: over a year ago, review due"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Aug 2025</span></span><span class="chips"><span class="chip" data-k="minor" title="Minor gap 9001 8.4.1"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Supplier management · Minor gap</span></span></span></a></li></ol></article></div>
+          <div class="nobody"><div><h3><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>No owner: 5 silent topics</h3><p class="small muted">No document says anything about these, so nobody is known to answer for them.</p><p class="taglist"><span class="chip" data-k="silent"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Cryptography · Unclear: ask 27001 A.8.24</span><span class="chip" data-k="silent"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Logging and monitoring · Unclear: ask 27001 A.8.15</span><span class="chip" data-k="silent"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>ICT continuity · Unclear: ask 27001 A.5.30</span><span class="chip" data-k="silent"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Secure development · Unclear: ask 27001 A.8.28</span><span class="chip" data-k="silent"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Faulty or damaged deliveries · Unclear: ask 9001 8.7</span></p></div><div><h3><svg class="icon" aria-hidden="true"><use href="#i-na"/></svg>No owner: 2 files without an author</h3><ol class="odocs"><li><a class="doc" href="02-landscape.html#doc-N6" data-read="no"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">Getekende verklaring.pdf</span><span class="doc-meta"><span>Nextcloud</span><span aria-hidden="true">·</span><span>Apr 2025</span></span><span class="doc-flags"><span class="flag" data-f="notread"><svg class="icon" aria-hidden="true"><use href="#i-na"/></svg>Not read: scan without text</span></span></span></a></li><li><a class="doc" href="02-landscape.html#doc-N8" data-read="no"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span><span class="doc-name">logo.png</span><span class="doc-meta"><span>Nextcloud</span><span aria-hidden="true">·</span><span>May 2023</span></span><span class="doc-flags"><span class="flag" data-f="notread"><svg class="icon" aria-hidden="true"><use href="#i-na"/></svg>Not read: not a document</span></span></span></a></li></ol></div></div>
+        </div>
+        <ul class="legend" aria-label="Legend"><li><span class="neq" aria-hidden="true">≠</span><span><b>Contradiction</b>: documents disagree on a topic (5)</span></li><li><span class="lg-box" aria-hidden="true"></span><span><b>Silent topic</b>: no document says anything (5)</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-na"/></svg><span><b>Not read</b>: scan without text, exact copy, not a document (3)</span></li><li><svg class="icon" aria-hidden="true"><use href="#l-versions"/></svg><span><b>Two versions</b> of one document in circulation (1 pair)</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span><b>Review due</b>: last changed over a year ago, shown with the month (all 15 that were read)</span></li><li><span class="badge" data-state="minor"><svg class="icon" aria-hidden="true"><use href="#i-minor"/></svg>Minor gap</span><span class="badge" data-state="major"><svg class="icon" aria-hidden="true"><use href="#i-major"/></svg>Major gap</span><span class="badge" data-state="ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Unclear: ask</span><span>the topic is tied to a gap in Triage</span></li></ul>
+      </div>
+    </section>
+
+    <section class="checks" aria-labelledby="checks-h"><div class="checks-head"><div class="section-head"><h2 id="checks-h">3 things to check about the sources</h2><p class="small muted">Everything else was read without trouble: 15 of 18 files.</p></div></div><ol class="checks-list"><li><span class="check-n" aria-hidden="true">1</span><h3>Unreadable signed statement</h3><p class="file">Getekende verklaring.pdf · Nextcloud</p><p class="small">A scanned page without a text layer, so nothing in it could be read. If it matters for the audit, a text version is needed.</p><div class="my-note when-checked"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg><span>Ask the office for a version with text, or bring the paper original.<small>Your note, Tue 15 Dec</small></span></div></li><li><span class="check-n" aria-hidden="true">2</span><h3>Duplicate backup procedure</h3><p class="file">Back-upprocedure.pdf · Nextcloud and Google Drive</p><p class="small">The same file sits in both sources. The Nextcloud copy was read, the Google Drive copy was skipped.</p><div class="my-note when-checked"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg><span>Fine as it is: one file kept in two places.<small>Your note, Tue 15 Dec</small></span></div></li><li><span class="check-n" aria-hidden="true">3</span><h3>Two versions of the security policy</h3><p class="file">Informatiebeveiligingsbeleid v3.0 (Nextcloud, Feb 2024) · v3.1 (Google Drive, Mar 2025)</p><p class="small">Both are in circulation. The newer one, v3.1, is used for the topics; the two differ on the approval date and the password length.</p><div class="my-note when-checked"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg><span>v3.1 is the current one; v3.0 still has to come off the share.<small>Your note, Tue 15 Dec</small></span></div></li></ol><div class="checks-foot when-checked"><p class="confirmed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>The sources are right.</b> You confirmed this on Tue 15 Dec 2026, with 3 notes. <a href="#">Change</a> · <a href="#">Something is missing</a></span></p></div></section>
+    <section class="next when-checked" aria-label="Next step"><div class="next-text"><p class="next-what"><span class="next-kicker">Next</span>3 Triage: see what the documents cover per requirement</p><p class="next-why">27 proposals from the scan, highest priority first.</p></div><div class="next-actions"><a class="button primary large" href="03-triage.html">Open the triage <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="next-back" href="01-preparation.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back to 1 Preparation</a></div></section>
+  </main>
+  <footer class="foot"><p>Read-only: documents stay where they are. No text of the standards is shown. The auditor decides.</p></footer>
+</div>
+
+<!-- chat panel (shared structure) -->
+<aside class="chat" id="chat" aria-labelledby="chat-h"><div class="chat-in">
+  <header class="chat-head"><h2 id="chat-h">Ask about your documents</h2><button class="icon-btn" type="button" data-chat-toggle aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></button></header>
+  <p class="chat-scope">Answers come only from the 15 documents that were read and the decisions recorded here, with the quotes they rest on.</p>
+  <ol class="chat-log" aria-label="Conversation"></ol>
+  <div class="chat-suggest">
+    <h3>Try asking</h3>
+    <ul>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Where do Management and IT disagree?</button></li>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Which topics have no owner?</button></li>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>What could not be read, and why?</button></li>
+    </ul>
+  </div>
+  <form class="chat-input" action="#" onsubmit="return false">
+    <label class="vh" for="chat-q">Your question</label>
+    <input id="chat-q" type="text" placeholder="Ask a question" autocomplete="off">
+    <button class="button primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Ask</button>
+  </form>
+</div></aside>
+</div>
+
+</body>
+</html>

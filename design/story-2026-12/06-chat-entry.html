@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="shots" content="1280:light 390:light">
+<title>Ask: the entry on every screen · {{DISPLAY_NAME}}</title>
+<link rel="stylesheet" href="story.css">
+<script src="mock.js"></script>
+<style>
+.spec { max-width: 1280px; margin: 0 auto; padding: var(--s-5) var(--pad) var(--s-7); }
+.entry-grid { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@container page (min-width: 900px) { .entry-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+.shot > figcaption { margin-bottom: var(--s-2); font-weight: 600; }
+.shot > figcaption small { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.125rem; }
+.shot + .shot { margin-top: var(--s-4); }
+.frame .top-in { padding: 0 var(--s-3); }
+.frame-phone { max-width: 390px; }
+.frame-phone .profile-who, .frame-phone .brand-product { display: none; }
+.frame .is-open { background: var(--selected); box-shadow: inset 0 -2px 0 var(--accent); }
+.frame-body { padding: var(--s-3); color: var(--ink-3); font-size: 0.8125rem; display: flex; justify-content: space-between; gap: var(--s-3); }
+.frame-split { display: grid; grid-template-columns: minmax(0, 1fr) 42%; }
+.frame-split .frame-chat { border-left: 1px solid var(--line); background: var(--surface); padding: var(--s-3); font-size: 0.8125rem; line-height: 1.125rem; }
+.frame-chat b { display: block; font-size: 0.875rem; margin-bottom: var(--s-1); }
+@media (max-width: 639.98px) { .frame-split .brand-text { display: none; } }
+.rules { display: grid; gap: var(--s-2); }
+.rules li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: var(--s-2); }
+.rules .icon { margin-top: 3px; color: var(--accent); }
+.composer { display: grid; gap: var(--s-2); border: 1px solid var(--line); border-radius: var(--r-s); padding: var(--s-3); background: var(--surface); }
+.about-chip { justify-self: start; display: inline-flex; align-items: center; gap: var(--s-1); padding: 2px var(--s-2); border-radius: var(--r-s); background: var(--selected); font-size: 0.8125rem; line-height: 1.25rem; font-weight: 500; }
+.fake-input { display: flex; align-items: center; min-height: 44px; padding: 6px var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-s); background: var(--surface); color: var(--ink-3); }
+.chapter-grid { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
+@container page (min-width: 700px) { .chapter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container page (min-width: 1100px) { .chapter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ch-card { display: grid; gap: var(--s-3); align-content: start; }
+.ch-card > * + * { margin-top: 0; }
+.ch-card-head { display: flex; align-items: center; gap: var(--s-2); }
+.ch-card-head .ch-n { flex: none; }
+.ch-card-head small { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.125rem; }
+.ch-card ul { display: grid; gap: var(--s-2); }
+.ch-card .micro { margin-bottom: calc(-1 * var(--s-2)); }
+</style>
+</head>
+<body>
+<div class="app"><div class="app-main">
+<main class="spec view" id="main">
+  <div class="page-head">
+    <p class="eyebrow">Chat · entry and suggested questions</p>
+    <h1>“Ask” is in the same place on every screen</h1>
+    <p class="lede">One button in the header, to the left of your profile. It opens a panel for questions about the documents that were read. The suggested questions and the hint in the input follow the chapter you are in.</p>
+  </div>
+
+  <section aria-labelledby="entry-h">
+    <h2 id="entry-h" class="vh">The entry</h2>
+    <div class="entry-grid">
+      <div>
+        <figure class="shot">
+          <figcaption>Closed <small>An outlined button with an icon and the word “Ask”. Never an icon alone, never a floating bubble over the content.</small></figcaption>
+          <div class="frame">
+            <div class="top"><div class="top-in">
+              <span class="brand"><svg class="org-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="currentColor"/><path class="om-ink" d="M8 20V8l12 12V8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><span class="brand-org">Noordwal Demo B.V.</span><span class="brand-product">{{DISPLAY_NAME}}</span><span class="chip-sample">Sample data</span></span></span>
+              <span class="top-space"></span>
+              <button class="button ask" type="button" data-mock-ok><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Ask</button>
+              <span class="profile" data-mock-ok><span class="avatar" aria-hidden="true">IB</span><span class="profile-who wide-only">Ingrid Bakker<small>Owner</small></span></span>
+            </div></div>
+            <div class="frame-body"><span>3 Triage · the page</span></div>
+          </div>
+        </figure>
+        <figure class="shot">
+          <figcaption>Open at 1280 <small>The button shows it is on. The panel sits beside the page (380 px), the page stays usable and reflows. Close with the cross, the button or Esc.</small></figcaption>
+          <div class="frame">
+            <div class="frame-split">
+              <div>
+                <div class="top"><div class="top-in">
+                  <span class="brand"><svg class="org-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="currentColor"/><path class="om-ink" d="M8 20V8l12 12V8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><span class="brand-org">Noordwal Demo B.V.</span></span></span>
+                  <span class="top-space"></span>
+                  <button class="button ask is-open" type="button" aria-pressed="true" data-mock-ok><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Ask</button>
+                  <span class="profile" data-mock-ok><span class="avatar" aria-hidden="true">IB</span></span>
+                </div></div>
+                <div class="frame-body"><span>3 Triage · the page, narrower</span></div>
+              </div>
+              <div class="frame-chat"><b>Ask about your documents</b>Only from the 15 documents that were read.</div>
+            </div>
+          </div>
+        </figure>
+        <figure class="shot">
+          <figcaption>At 390 <small>Same button, 44 px high. The panel opens as a full sheet over the page; the cross brings you back to where you were.</small></figcaption>
+          <div class="frame frame-phone">
+            <div class="top"><div class="top-in">
+              <span class="brand"><svg class="org-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="currentColor"/><path class="om-ink" d="M8 20V8l12 12V8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><span class="brand-org">Noordwal Demo B.V.</span></span></span>
+              <span class="top-space"></span>
+              <button class="button ask" type="button" style="min-height:44px"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Ask</button>
+              <span class="profile" data-mock-ok><span class="avatar" aria-hidden="true">IB</span></span>
+            </div></div>
+          </div>
+        </figure>
+      </div>
+
+      <div class="card stack">
+        <h3>How it behaves</h3>
+        <ul class="rules">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>The conversation stays when you move to another chapter. “New” in the panel head starts a new conversation.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>On a record (chapter 4), a chip “About: …” appears above the input; the question is about that record unless you remove the chip. Chapter pages such as Triage have no chip.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>A suggested question is sent as typed text, so you see exactly what was asked.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Every answer names its quotes, or says plainly that there are none.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Questions and answers go to the audit log.</span></li>
+        </ul>
+        <div class="composer" aria-label="Example: the input on a record">
+          <span class="about-chip"><svg class="icon icon-12" aria-hidden="true"><use href="#i-document"/></svg>About: ISO 9001 8.2.1 <svg class="icon icon-12" aria-hidden="true"><use href="#i-cross"/></svg></span>
+          <span class="fake-input">Ask about 8.2.1 Talking with customers</span>
+        </div>
+        <p class="micro">The input in chapter 4, on the record you are deciding.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sug-h">
+    <div class="section-head">
+      <h2 id="sug-h">Suggested questions per chapter</h2>
+      <p class="small muted">Shown while the conversation is empty. Each one can be answered from the sample data.</p>
+    </div>
+    <div class="chapter-grid">
+      <article class="card ch-card">
+        <h3 class="ch-card-head"><span class="ch-n">0</span><span>Overview<small>Where do we stand?</small></span></h3>
+        <p class="micro">Hint in the input</p><span class="fake-input">Ask where things stand</span>
+        <ul>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>What is still open before the audit on 2 March?</button></li>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Which decisions has the auditor not confirmed yet?</button></li>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Where do our documents contradict each other?</button></li>
+        </ul>
+      </article>
+      <article class="card ch-card">
+        <h3 class="ch-card-head"><span class="ch-n">1</span><span>Preparation<small>Standards, scope and sources</small></span></h3>
+        <p class="micro">Hint in the input</p><span class="fake-input">Ask about scope or sources</span>
+        <ul>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Why are these 27 requirements in scope?</button></li>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Which files were not read, and why?</button></li>
+        </ul>
+      </article>
+      <article class="card ch-card">
+        <h3 class="ch-card-head"><span class="ch-n">2</span><span>Landscape<small>What the documents say</small></span></h3>
+        <p class="micro">Hint in the input</p><span class="fake-input">Ask about a document or a topic</span>
+        <ul>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Which documents contradict each other?</button></li>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Which topics does no document cover?</button></li>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>What changed between v3.0 and v3.1 of the security policy?</button></li>
+        </ul>
+      </article>
+      <article class="card ch-card">
+        <h3 class="ch-card-head"><span class="ch-n">3</span><span>Triage<small>What needs attention first</small></span></h3>
+        <p class="micro">Hint in the input</p><span class="fake-input">Ask about a proposal or a gap</span>
+        <ul>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Why is 9.2 a major gap?</button></li>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>How long do we keep backups?</button></li>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Who should I ask about logging?</button></li>
+        </ul>
+      </article>
+      <article class="card ch-card">
+        <h3 class="ch-card-head"><span class="ch-n">4</span><span>Auditing<small>On the record you are deciding</small></span></h3>
+        <p class="micro">Hint in the input</p><span class="fake-input">Ask about 8.2.1 Talking with customers</span>
+        <ul>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Why is 8.2.1 proposed as covered?</button></li>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>What do the documents say about replying to complaints?</button></li>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Who should I ask about this?</button></li>
+        </ul>
+      </article>
+      <article class="card ch-card">
+        <h3 class="ch-card-head"><span class="ch-n">5</span><span>Report<small>The package for the auditor</small></span></h3>
+        <p class="micro">Hint in the input</p><span class="fake-input">Ask about what goes in the report</span>
+        <ul>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Which requirements are still undecided?</button></li>
+          <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Which interview questions are still open, per role?</button></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="foot"><p>Read-only: documents stay where they are. No text of the standards is shown. The auditor decides.</p></footer>
+</div></div>
+</body>
+</html>

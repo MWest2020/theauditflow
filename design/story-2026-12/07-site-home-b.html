@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="shots" content="1280:light 390:light">
+<title>{{DISPLAY_NAME}}: auditvoorbereiding, variant B</title>
+<link rel="stylesheet" href="07-site.css">
+<script src="mock.js"></script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="07-site-home.html"><span class="mark" aria-hidden="true"></span><span class="name">{{DISPLAY_NAME}}</span></a>
+    <nav class="nav" aria-label="Onderdelen">
+      <a href="07-site-home.html#verhaal">Het verhaal</a>
+      <a href="07-site-home.html#niet">Wat het niet is</a>
+      <a href="07-site-home.html#privacy">Privacy</a>
+      <a href="07-site-home.html#aanbod">Aanbod</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu<svg class="icon" aria-hidden="true"><use href="#i-caret"/></svg></summary>
+      <nav aria-label="Onderdelen, menu">
+        <a href="07-site-home.html#verhaal">Het verhaal</a>
+        <a href="07-site-home.html#niet">Wat het niet is</a>
+        <a href="07-site-home.html#privacy">Privacy</a>
+        <a href="07-site-home.html#aanbod">Aanbod</a>
+        <a href="07-site-home.html#contact">Contact</a>
+      </nav>
+    </details>
+    <a class="btn btn-s" href="mailto:mark@westerweel.work?subject=Demo%20audit-prep%20scan">Plan een demo</a>
+  </div>
+</header>
+<main id="inhoud">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">Auditvoorbereiding · ISO/IEC 27001 en ISO 9001</p>
+      <h1 class="hook"><span class="hook-nums"><span>30 dagen</span><span class="ne" aria-hidden="true">≠</span><span class="vh"> tegenover </span><span>14 dagen.</span></span><span class="vh"> </span><span>Je beleid en je procedure zeggen iets anders. Weet jij welke klopt?</span></h1>
+      <p class="lede">{{DISPLAY_NAME}} leest je documenten waar ze al staan en legt zulke verschillen naast elkaar, met het letterlijke citaat en de vindplaats. Vóór de auditor ze vindt.</p>
+      <p class="cta">
+        <a class="btn" href="mailto:mark@westerweel.work?subject=Demo%20audit-prep%20scan">Plan een demo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span class="cta-note">Eén mail is genoeg. Geen formulier.</span>
+      </p>
+    </div>
+
+    <figure class="mini" aria-label="Voorbeeld van een tegenstrijdigheid, met fictieve gegevens">
+      <div class="mini-top"><span class="mini-org"><span class="mark" aria-hidden="true"></span>Noordwal Demo B.V.</span><span class="sample">Voorbeelddata</span></div>
+      <div class="mini-body">
+        <div class="req"><span class="req-title">Hoe lang bewaren we back-ups?</span><span class="chip c-minor"><svg class="icon" aria-hidden="true"><use href="#i-contradiction"/></svg>Tegenstrijdig</span></div>
+        <div class="pair">
+          <figure class="quote">
+            <blockquote>“Back-ups worden 30 dagen bewaard.”</blockquote>
+            <figcaption>Informatiebeveiligingsbeleid v3.1 · Google Drive · Kop: 6 Back-ups</figcaption>
+          </figure>
+          <span class="versus"><b>≠</b> spreekt tegen</span>
+          <figure class="quote q-other">
+            <blockquote>“Back-ups worden 14 dagen bewaard op een aparte locatie.”</blockquote>
+            <figcaption>Back-upprocedure.pdf · Nextcloud · Pagina 2</figcaption>
+          </figure>
+        </div>
+        <p class="loc">Raakt ISO/IEC 27001 A.8.13 Back-ups · vraag voor het hoofd IT</p>
+      </div>
+      <figcaption class="mini-note">Fictief voorbeeld. Noordwal Demo B.V. bestaat niet.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="verhaal" aria-labelledby="meer-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Dit was er één</p>
+      <h2 id="meer-h">In 15 documenten stonden er vijf</h2>
+      <p class="lede">Niemand schreef iets fout. Twee mensen schreven op een ander moment iets anders op. Een auditor leest beide.</p>
+    </div>
+    <ol class="clashes">
+      <li><span class="what">Toegangsrechten beoordelen</span><span class="vs">elk jaar<b>≠</b>elke twee jaar</span><span class="where">Informatiebeveiligingsbeleid v3.1 · Procedure toegangsbeheer v2.0.docx</span></li>
+      <li><span class="what">Back-ups bewaren</span><span class="vs">30 dagen<b>≠</b>14 dagen</span><span class="where">Informatiebeveiligingsbeleid v3.1 · Back-upprocedure.pdf</span></li>
+      <li><span class="what">Een incident melden</span><span class="vs">binnen 72 uur, bij je leidinggevende<b>≠</b>binnen 24 uur, bij de securityofficer</span><span class="where">Personeelshandboek.pdf · Incidentprocedure v1.0.docx</span></li>
+      <li><span class="what">Een klacht beantwoorden</span><span class="vs">binnen 5 werkdagen<b>≠</b>binnen 10 werkdagen</span><span class="where">Kwaliteitshandboek v2.0 · Procedure klachtenafhandeling v1.2.docx</span></li>
+      <li><span class="what">Kritieke leveranciers beoordelen</span><span class="vs">elk jaar<b>≠</b>elke twee jaar</span><span class="where">Kwaliteitshandboek v2.0 · Procedure inkoop en leveranciersbeoordeling v1.0.docx</span></li>
+    </ol>
+    <p class="next-line"><span>Tegenstrijdigheden vinden is hoofdstuk 2 van vijf: Voorbereiding, Landschap, Triage, Auditen, Rapport.</span><a href="07-site-home.html#verhaal">Lees het hele verhaal</a></p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <a class="brand" href="07-site-home.html"><span class="mark" aria-hidden="true"></span><span class="name">{{DISPLAY_NAME}}</span></a>
+      <ul>
+        <li>Broncode onder EUPL-1.2</li>
+        <li>Geen tracking, geen cookies</li>
+        <li><a href="mailto:mark@westerweel.work">mark@westerweel.work</a></li>
+      </ul>
+    </div>
+    <p class="foot-line">Alleen-lezen: documenten blijven waar ze staan. Er wordt geen tekst van de normen getoond. De auditor beslist.</p>
+  </div>
+</footer>
+</body>
+</html>

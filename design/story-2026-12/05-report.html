@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="shots" content="1280:light 390:light">
+<title>Report · Noordwal Demo B.V. · {{DISPLAY_NAME}}</title>
+<link rel="stylesheet" href="story.css">
+<script src="mock.js"></script>
+<!-- thumbnails 05-thumb-N.png are renders of 05-summary-print.html?page=N -->
+<style>
+/* Report only. */
+.draft { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3) var(--s-5); align-items: center; background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--r); padding: var(--s-4); }
+.draft-stamp { justify-self: start; border: 2px dashed var(--ink-2); border-radius: var(--r-s); padding: 2px var(--s-3); font-size: 1.125rem; line-height: 1.75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; transform: rotate(-4deg); color: var(--ink); }
+.draft-body > * + * { margin-top: var(--s-1); }
+.draft-body p { max-width: 70ch; color: var(--ink-2); }
+.draft-queue { display: grid; grid-template-columns: minmax(0, 22rem) auto; gap: var(--s-1) var(--s-3); align-items: center; margin-top: var(--s-3); }
+@media (max-width: 639.98px) { .draft-queue { grid-template-columns: minmax(0, 1fr); } }
+@container page (min-width: 760px) { .draft { grid-template-columns: auto minmax(0, 1fr) auto; padding: var(--s-4) var(--s-5); } }
+.pk { align-items: stretch; }
+@container page (min-width: 760px) { .pk { grid-template-columns: minmax(0, 1fr) 20rem; } }
+.thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+@container page (min-width: 760px) { .thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.thumb { display: grid; gap: var(--s-2); color: var(--ink); text-decoration: none; }
+.thumb-paper { display: block; position: relative; aspect-ratio: 210 / 297; overflow: hidden; background: #fff; border: 1px solid var(--line-strong); border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.thumb:hover .thumb-paper { border-color: var(--accent); box-shadow: 0 0 0 2px var(--selected); }
+.thumb-paper img { display: block; width: 100%; height: 100%; }
+.thumb-draft { position: absolute; right: 6px; top: 6px; background: var(--ink); color: var(--bg); font-size: 0.6875rem; line-height: 1rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 0 6px; border-radius: 2px; }
+.thumb-cap { display: grid; font-size: 0.8125rem; line-height: 1.125rem; }
+.thumb-cap b { font-weight: 600; }
+.thumb-cap span { color: var(--ink-2); }
+.thumbs-note { margin-top: var(--s-3); }
+.get { display: flex; flex-direction: column; }
+.dl { display: grid; gap: var(--s-3); }
+.dl li { display: grid; gap: var(--s-1); }
+.dl .button { justify-content: flex-start; padding: 0 var(--s-4); font-size: 0.9375rem; width: 100%; min-width: 0; }
+.get .card-foot { margin-top: auto; }
+.axs { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.ax { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-1) var(--s-3); padding: var(--s-3) var(--s-4); align-items: start; }
+.ax + .ax { border-top: 1px solid var(--line); }
+.ax-letter { grid-row: span 3; width: 32px; height: 32px; border-radius: var(--r-s); display: grid; place-items: center; background: var(--selected); color: var(--accent); font-weight: 800; font-size: 1rem; }
+.ax-size { color: var(--ink-2); font-size: 0.8125rem; white-space: nowrap; grid-column: 2; }
+.ax .status { grid-column: 2; }
+@container page (min-width: 760px) {
+  .ax { grid-template-columns: auto minmax(0, 1fr) 7.5rem 12.5rem; align-items: center; gap: var(--s-4); }
+  .ax-letter { grid-row: auto; }
+  .ax-size, .ax .status { grid-column: auto; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="app-main">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- header (same on every screen) -->
+  <header class="top"><div class="top-in">
+    <a class="brand" href="00-overview.html">
+      <svg class="org-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="currentColor"/><path class="om-ink" d="M8 20V8l12 12V8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-text"><span class="brand-org">Noordwal Demo B.V.</span><span class="brand-product">{{DISPLAY_NAME}}</span><span class="chip-sample">Sample data</span></span>
+    </a>
+    <span class="top-space"></span>
+    <button class="button ask" type="button" data-chat-toggle aria-expanded="false" aria-controls="chat"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Ask</button>
+    <button class="profile" type="button" aria-label="Profile: Ingrid Bakker, Owner"><span class="avatar" aria-hidden="true">IB</span><span class="profile-who wide-only">Ingrid Bakker<small>Owner</small></span></button>
+  </div></header>
+
+  <!-- chapter menu (same on every screen; move aria-current and edit the toggle text) -->
+  <nav class="chapters" aria-label="Chapters">
+    <button class="chapters-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="chapters-list">
+      <span class="ct-main"><span class="ct-where">Chapter 5 of 5 · Report</span><span class="ct-sub"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not yet · a draft can be previewed</span></span>
+      <svg class="icon ct-caret" aria-hidden="true"><use href="#i-caret"/></svg>
+    </button>
+    <ol class="chapters-list" id="chapters-list">
+      <li class="ch ch-intro"><a href="00-overview.html"><span class="ch-n">0</span><span class="ch-t"><span class="ch-name">Overview</span><span class="ch-status">Where do we stand?</span></span></a></li>
+      <li class="ch" data-status="done"><a href="01-preparation.html"><span class="ch-n">1</span><span class="ch-t"><span class="ch-name">Preparation</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="02-landscape.html"><span class="ch-n">2</span><span class="ch-t"><span class="ch-name">Landscape</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="done"><a href="03-triage.html"><span class="ch-n">3</span><span class="ch-t"><span class="ch-name">Triage</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Done</span></span></a></li>
+      <li class="ch" data-status="progress"><a href="04-auditing.html"><span class="ch-n">4</span><span class="ch-t"><span class="ch-name">Auditing</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-progress"/></svg>In progress · 9 of 27</span></span></a></li>
+      <li class="ch" data-status="todo"><a href="05-report.html" aria-current="page"><span class="ch-n">5</span><span class="ch-t"><span class="ch-name">Report</span><span class="ch-status"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Not yet</span></span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main" class="view">
+    <div class="page-head">
+      <p class="eyebrow">Chapter 5 · Report</p>
+      <h1>The package for the audit</h1>
+      <p class="lede">A summary of at most four pages that points to the evidence, with the evidence as appendices. You can preview and download it at any time.</p>
+    </div>
+
+    <!-- 1. draft state: why, and what to do -->
+    <section class="draft" aria-labelledby="draft-h">
+      <p class="draft-stamp" aria-hidden="true">Draft</p>
+      <div class="draft-body">
+        <h2 id="draft-h">This package is a draft</h2>
+        <p>18 of 27 requirements are not decided yet. The package says “draft” on every page until they are; undecided requirements show the proposal from the scan.</p>
+        <div class="draft-queue">
+          <span class="meter-bar thin" style="--n:27;--v:9" aria-hidden="true"></span>
+          <span class="small"><b>9</b> of 27 decided · 3 confirmed by the auditor</span>
+        </div>
+      </div>
+      <a class="button primary large" href="04-auditing.html">Continue at 8.2.1 in 4 Auditing <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </section>
+
+    <!-- 2. the summary + downloads -->
+    <div class="split pk">
+      <section aria-labelledby="sum-h">
+        <div class="section-head">
+          <h2 id="sum-h">The summary · 4 pages</h2>
+          <a class="more" href="05-summary-print.html"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg> Print preview</a>
+        </div>
+        <ol class="thumbs"><li><a class="thumb" href="05-summary-print.html" aria-label="Page 1: Where we stand. Open the print preview"><span class="thumb-paper"><img src="05-thumb-1.png" alt="" width="476" height="674"><span class="thumb-draft">Draft</span></span><span class="thumb-cap"><b>Page 1 · Where we stand</b><span>Scope, meters, 2 major gaps, 5 contradictions</span></span></a></li><li><a class="thumb" href="05-summary-print.html" aria-label="Page 2: Findings · ISO 9001. Open the print preview"><span class="thumb-paper"><img src="05-thumb-2.png" alt="" width="476" height="674"><span class="thumb-draft">Draft</span></span><span class="thumb-cap"><b>Page 2 · Findings · ISO 9001</b><span>12 requirements, highest priority first</span></span></a></li><li><a class="thumb" href="05-summary-print.html" aria-label="Page 3: Findings · ISO/IEC 27001. Open the print preview"><span class="thumb-paper"><img src="05-thumb-3.png" alt="" width="476" height="674"><span class="thumb-draft">Draft</span></span><span class="thumb-cap"><b>Page 3 · Findings · ISO/IEC 27001</b><span>15 requirements, highest priority first</span></span></a></li><li><a class="thumb" href="05-summary-print.html" aria-label="Page 4: Actions and interviews. Open the print preview"><span class="thumb-paper"><img src="05-thumb-4.png" alt="" width="476" height="674"><span class="thumb-draft">Draft</span></span><span class="thumb-cap"><b>Page 4 · Actions and interviews</b><span>17 actions, 17 questions, appendix index</span></span></a></li></ol>
+        <p class="small muted thumbs-note">Every finding in the summary points to its place in the appendices, for example → B-04 or → C-01.</p>
+      </section>
+      <section class="card get" aria-labelledby="get-h">
+        <h2 id="get-h">Get the draft</h2>
+        <ul class="dl">
+          <li><a class="button large" href="#"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download package (PDF)</a><span class="micro">Summary and appendices A to E · 27 pages · marked draft</span></li>
+          <li><a class="button large" href="#"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download workbook (xlsx)</a><span class="micro">Appendix F · 5 sheets · marked draft</span></li>
+          <li><a class="button large" href="05-summary-print.html"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print preview</a><span class="micro">The 4 summary pages as they print on A4</span></li>
+        </ul>
+        <p class="card-foot">Made from the scan of Mon 14 Dec 2026 and the decisions and confirmations up to Mon 21 Dec.</p>
+      </section>
+    </div>
+
+    <!-- 3. appendices -->
+    <section aria-labelledby="ax-h">
+      <div class="section-head">
+        <h2 id="ax-h">The appendices · A to F</h2>
+        <p class="small muted">The evidence the summary points to.</p>
+      </div>
+      <ol class="axs"><li class="ax"><span class="ax-letter" aria-hidden="true">A</span><div class="ax-t"><h3><span class="vh">Appendix A: </span>Scope and sources</h3><p class="muted">Why these 27 requirements, the register of 18 documents, the 3 that were not read and why, and the version pair of the security policy.</p></div><span class="ax-size">2 pages</span><span class="status" data-status="done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ready</span></li><li class="ax"><span class="ax-letter" aria-hidden="true">B</span><div class="ax-t"><h3><span class="vh">Appendix B: </span>Evidence per requirement</h3><p class="muted">Full evidence per requirement: requirement → quote → document, for all 27 (B-01 to B-27). <a href="05-appendix-b.html">See two sample pages</a></p></div><span class="ax-size">14 pages</span><span class="status" data-status="todo"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Draft · 9 of 27 decided</span></li><li class="ax"><span class="ax-letter" aria-hidden="true">C</span><div class="ax-t"><h3><span class="vh">Appendix C: </span>Contradictions side by side</h3><p class="muted">The two quotes of each of the 5 contradictions next to each other (C-01 to C-05).</p></div><span class="ax-size">3 pages</span><span class="status" data-status="done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ready</span></li><li class="ax"><span class="ax-letter" aria-hidden="true">D</span><div class="ax-t"><h3><span class="vh">Appendix D: </span>Interview questions per role</h3><p class="muted">17 questions for 7 roles, each with the requirement it belongs to (D-1 to D-7).</p></div><span class="ax-size">2 pages</span><span class="status" data-status="done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ready</span></li><li class="ax"><span class="ax-letter" aria-hidden="true">E</span><div class="ax-t"><h3><span class="vh">Appendix E: </span>Decisions and audit log</h3><p class="muted">Who decided and confirmed what, and when: 9 decisions and 3 confirmations so far.</p></div><span class="ax-size">2 pages</span><span class="status" data-status="todo"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Draft · 9 decisions so far</span></li><li class="ax"><span class="ax-letter" aria-hidden="true">F</span><div class="ax-t"><h3><span class="vh">Appendix F: </span>Workbook</h3><p class="muted">The same findings, actions and questions as a spreadsheet to work in.</p></div><span class="ax-size">xlsx · 5 sheets</span><span class="status" data-status="todo"><svg class="icon" aria-hidden="true"><use href="#i-todo"/></svg>Draft · 9 of 27 decided</span></li></ol>
+    </section>
+
+    <!-- 4. sharing: a quiet note, not a feature -->
+    <div class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><div class="note-body"><p><span class="strong">When all 27 are decided</span>, the draft mark disappears and the next step here becomes “Send the package to Jeroen Smit”. Until then he can open this draft himself; nothing is sent.</p></div></div>
+
+    <section class="next" aria-label="Next step">
+      <div class="next-text"><p class="next-what"><span class="next-kicker">Next</span>Finish 4 Auditing (18 to decide)</p><p class="next-why">You continue at ISO 9001 8.2.1 Talking with customers, the 10th of 27.</p></div>
+      <div class="next-actions"><a class="button primary large" href="04-auditing.html">Continue at 8.2.1 in 4 Auditing <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </section>
+  </main>
+
+  <footer class="foot"><p>Read-only: documents stay where they are. No text of the standards is shown. The auditor decides.</p></footer>
+</div>
+
+<!-- chat panel (shared structure; this screen shows the empty state) -->
+<aside class="chat" id="chat" aria-labelledby="chat-h"><div class="chat-in">
+  <header class="chat-head"><h2 id="chat-h">Ask about your documents</h2><button class="icon-btn" type="button" data-chat-toggle aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></button></header>
+  <p class="chat-scope">Answers come only from the 15 documents that were read and the decisions recorded here, with the quotes they rest on.</p>
+  <ol class="chat-log" aria-label="Conversation"></ol>
+  <div class="chat-suggest">
+    <h3>Try asking</h3>
+    <ul>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>What must be decided before the package is final?</button></li>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>What will Jeroen Smit see in the package?</button></li>
+      <li><button class="suggest" type="button"><svg class="icon" aria-hidden="true"><use href="#i-ask-chat"/></svg>Which findings rest on absence, not on a quote?</button></li>
+    </ul>
+  </div>
+  <form class="chat-input" action="#" onsubmit="return false">
+    <label class="vh" for="chat-q">Your question</label>
+    <input id="chat-q" type="text" placeholder="Ask a question" autocomplete="off">
+    <button class="button primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Ask</button>
+  </form>
+</div></aside>
+</div>
+</body>
+</html>
