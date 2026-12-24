@@ -17,9 +17,9 @@
 <section class="hero" id="top">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="eyebrow">Audit preparation · ISO/IEC 27001 and ISO 9001</p>
+      <p class="eyebrow"><span class="eb-a">Audit preparation · </span>ISO/IEC 27001 and ISO 9001</p>
       <h1>Are we ready? <em>Let your own documents answer.</em></h1>
-      <p class="lede">{{DISPLAY_NAME}} reads your policies and procedures where they already live, <span class="nb">read-only</span>. For each requirement, you see what is documented, what is missing and who needs to do what, always alongside the <mark class="mk">exact sentence</mark> from your own document.</p>
+      <p class="lede">{{DISPLAY_NAME}} reads your policies and procedures where they already live, <span class="nb">read-only</span>. For each requirement, you see what is documented, what is missing and who needs to do what, always alongside the exact sentence from your own document.</p>
       <div class="cta">
         <a class="btn btn-l" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Book a demo
           <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -43,18 +43,18 @@
           <div class="quote q-a">
             <blockquote lang="nl">“Toegangsrechten worden <mark class="mk mk-1">elk jaar</mark> beoordeeld door de eigenaar van het systeem.”</blockquote>
             <p class="gloss">The policy: access rights are reviewed <b>every year</b>.</p>
-            <p class="src">Google Drive · Informatiebeveiligingsbeleid v3.1 · heading 4 Toegang</p>
+            <p class="src"><span>Google Drive</span> <span>Informatiebeveiligingsbeleid v3.1</span> <span>heading 4 Toegang</span></p>
           </div>
-          <p class="vs"><span aria-hidden="true">≠</span><span class="vs-t">contradicts</span></p>
+          <p class="vs"><svg class="ic ic-neq" aria-hidden="true"><use href="#i-neq"/></svg><span class="vs-t">contradicts</span></p>
           <div class="quote q-b">
             <blockquote lang="nl">“De toegangsrechten worden <mark class="mk mk-2">elke twee jaar</mark> herbeoordeeld door de systeemeigenaar.”</blockquote>
             <p class="gloss">The procedure: access rights are reviewed <b>every two years</b>.</p>
-            <p class="src">Nextcloud · Procedure toegangsbeheer v2.0.docx · heading 2 Herbeoordeling</p>
+            <p class="src"><span>Nextcloud</span> <span>Procedure toegangsbeheer v2.0.docx</span> <span>heading 2 Herbeoordeling</span></p>
           </div>
         </div>
         <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Both quotes compared word for word with the source</p>
         <div class="stand" role="img" aria-label="Status of the 27 requirements in the example: 13 covered, 7 minor gaps, 2 major gaps, 5 to ask.">
-          <div class="bar" aria-hidden="true"><i class="s-covered" style="flex:13"></i><i class="s-minor" style="flex:7"></i><i class="s-major" style="flex:2"></i><i class="s-ask" style="flex:5"></i></div>
+          <div class="bar" aria-hidden="true"><i class="s-covered"></i><i class="s-minor"></i><i class="s-major"></i><i class="s-ask"></i></div>
           <ul class="legend" aria-hidden="true">
             <li class="l-covered"><b>13</b> covered</li>
             <li class="l-minor"><b>7</b> minor gaps</li>
@@ -71,9 +71,32 @@
     <ol class="line" aria-label="How it works, in three steps">
       <li><span class="line-n" aria-hidden="true">1</span><span><b>Connect your folders</b>, read-only, in Nextcloud or Google Drive.</span></li>
       <li><span class="line-n" aria-hidden="true">2</span><span><b>Read and quote.</b> Code checks every quote word for word.</span></li>
-      <li><span class="line-n" aria-hidden="true">3</span><span><b>People decide.</b> The owner decides, the auditor confirms.</span></li>
+      <li><span class="line-n" aria-hidden="true">3</span><span><b>People decide.</b> The owner decides, the auditor confirms. <a class="line-more" href="proof/#decide">Try step 3 yourself <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></span></li>
     </ol>
-    <p class="line-more"><a href="proof/#decide">Try step 3 yourself <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<section class="sec sec-app" id="app" aria-labelledby="h-app">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">The app</p>
+      <h2 id="h-app">One view, for both standards.</h2>
+      <p class="lede">The dashboard of the example: what is open, what comes first and what has been read.</p>
+    </div>
+    <figure class="shot shot-hero">
+      <div class="shot-frame" tabindex="0">
+        <picture>
+          <source srcset="{{ROOT}}img/app-dashboard-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+          <img src="{{ROOT}}img/app-dashboard-light.webp" width="2528" height="1724" loading="lazy" decoding="async" alt="Screenshot of the dashboard in the app: 10 of 27 requirements ready, not ready because major gaps are open. Tiles for 2 major gaps, 7 minor gaps, 5 to ask and 5 open contradictions, below that what there is to do, the five top blockers with their priority and the two sources, connected and read-only.">
+        </picture>
+      </div>
+      <figcaption><b>This is what it looks like in the app.</b> The dashboard with the sample data. Ready means covered without an open contradiction: 13 requirements are covered, and for 3 of them documents contradict each other. The documents are Dutch. Noordwal Demo B.V. is fictitious.</figcaption>
+    </figure>
+    <ul class="feat">
+      <li><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Are we ready?</h3><p>One of four outcomes per requirement, both standards in one view.</p></li>
+      <li><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><h3>What still needs to be done?</h3><p>The major gaps and the contradictions at the top. Highest priority first.</p></li>
+      <li><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Who does what?</h3><p>Questions by role, for example for the IT manager or HR.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -94,15 +117,14 @@
 
 <section class="sec sec-tint" aria-labelledby="h-more">
   <div class="wrap grid">
-    <p class="kicker">Read on</p>
     <div class="col">
-      <h2 id="h-more" class="vh">Read on</h2>
+      <h2 id="h-more">Read on</h2>
       <ul class="cards">
-        <li><a class="card" href="proof/"><span class="card-h">The proof</span><span class="card-t">Three findings with their quotes, and an example where you decide.</span></a></li>
-        <li><a class="card" href="what-you-get/"><span class="card-h">What you get</span><span class="card-t">Four pages for the management meeting, the evidence in the appendices.</span></a></li>
-        <li><a class="card" href="pricing/"><span class="card-h">Pricing</span><span class="card-t">Run it yourself or as a service, and the questions to ask before you say yes.</span></a></li>
-        <li><a class="card" href="trust/"><span class="card-h">Trust</span><span class="card-t">What is already true, what is still a plan, and what it is not.</span></a></li>
-        <li><a class="card" href="open-source/"><span class="card-h">Open source</span><span class="card-t">The source code under the EUPL-1.2, and running it yourself.</span></a></li>
+        <li><a class="card" href="proof/"><span class="card-h">The proof <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">Three findings with their quotes, and an example where you decide.</span></a></li>
+        <li><a class="card" href="what-you-get/"><span class="card-h">What you get <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">Four pages for the management meeting, the evidence in the appendices.</span></a></li>
+        <li><a class="card" href="pricing/"><span class="card-h">Pricing <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">Run it yourself or as a service, and the questions to ask before you say yes.</span></a></li>
+        <li><a class="card" href="trust/"><span class="card-h">Trust <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">What is already true, what is still a plan, and what it is not.</span></a></li>
+        <li><a class="card" href="open-source/"><span class="card-h">Open source <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">The source code under the EUPL-1.2, and running it yourself.</span></a></li>
       </ul>
     </div>
   </div>

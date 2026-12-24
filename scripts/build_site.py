@@ -13,6 +13,7 @@ from __future__ import annotations
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site-src"
@@ -38,6 +39,15 @@ class Lang:
     main_nav: str
     menu: str
     other_label: str  # the switch to the other language, written in that language
+    foot_pages: str  # heading above the page links in the footer
+    foot_contact: str
+    foot_note: str
+    close_h: str
+    close_p: str
+    close_prices: str
+    close_consultant: str
+    close_consultant_subject: str
+    nxt: str
     demo: str
     demo_subject: str
     tagline: str
@@ -53,6 +63,16 @@ NL = Lang(
     main_nav="Hoofdnavigatie",
     menu="Menu",
     other_label="English version",
+    foot_pages="Pagina\u2019s",
+    foot_contact="Contact",
+    foot_note="Eén mail is genoeg. Geen formulier, en je komt niet op een lijst.",
+    close_h="Eerst een demo.",
+    close_p="Mail je situatie: welke norm, welke audit en wanneer, en ongeveer hoeveel documenten. "
+    "Dan laten we het voorbeeld zien.",
+    close_prices="Bekijk de prijzen",
+    close_consultant="Ik ben consultant",
+    close_consultant_subject="Audit-prep%20scan%20voor%20meerdere%20klanten",
+    nxt="Volgende",
     demo="Plan een demo",
     demo_subject="Demo%20audit-prep%20scan",
     tagline="Klaar voor de audit, geen certificaat.",
@@ -90,9 +110,9 @@ NL = Lang(
             "prijs/",
             "price",
             "Prijs",
-            "Prijs: open source of als dienst · {{DISPLAY_NAME}}",
-            "Zelf draaien of als dienst, met of zonder modelgebruik in de prijs. Waar de prijs van afhangt, "
-            "en de vragen die je stelt voordat je ja zegt.",
+            "Prijs: de audit-prep scan, een abonnement of open source · {{DISPLAY_NAME}}",
+            "Eén prijs per aanbod: de audit-prep scan, de scan met adviesdag, een abonnement of zelf draaien. "
+            "Wat je krijgt, wat er niet in zit, en de vragen die je stelt voordat je ja zegt.",
         ),
         Page(
             "trust",
@@ -122,6 +142,16 @@ EN = Lang(
     main_nav="Main navigation",
     menu="Menu",
     other_label="Nederlandse versie",
+    foot_pages="Pages",
+    foot_contact="Contact",
+    foot_note="One email is enough. No form, and you will not be added to a mailing list.",
+    close_h="A demo first.",
+    close_p="Email us your situation: which standard, which audit and when, and roughly how many documents. "
+    "We will show you the example.",
+    close_prices="See the prices",
+    close_consultant="I am a consultant",
+    close_consultant_subject="Audit-prep%20scan%20for%20several%20clients",
+    nxt="Next",
     demo="Book a demo",
     demo_subject="Demo%20audit-prep%20scan",
     tagline="Audit-ready, not a certificate.",
@@ -159,9 +189,9 @@ EN = Lang(
             "en/pricing/",
             "price",
             "Pricing",
-            "Price: open source or as a service · {{DISPLAY_NAME}}",
-            "Run it yourself or as a service, with or without model use in the price. What the price depends "
-            "on, and the questions to ask before you say yes.",
+            "Pricing: the audit-prep scan, a subscription or open source · {{DISPLAY_NAME}}",
+            "One price per offer: the audit-prep scan, the scan with an advice day, a subscription or running it "
+            "yourself. What you get, what is not included, and the questions to ask before you say yes.",
         ),
         Page(
             "trust",
@@ -185,17 +215,207 @@ EN = Lang(
 
 LANGS = (NL, EN)
 FONTS = (
-    "newsreader/newsreader-latin-500-normal.woff2",
-    "ibm-plex-sans/ibm-plex-sans-latin-400-normal.woff2",
-    "newsreader/newsreader-latin-400-italic.woff2",
-    "ibm-plex-sans/ibm-plex-sans-latin-600-normal.woff2",
+    "geist/geist-latin-wght-normal.woff2",
+    "newsreader/newsreader-latin-400-normal.woff2",
+    "geist-mono/geist-mono-latin-wght-normal.woff2",
 )
-SPRITE = """<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
-  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/>{LOCK}</symbol>
-  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
-</svg>""".replace("{LOCK}", '<path d="M5.5 7V5a2.5 2.5 0 015 0v2"/>')
+
+# One icon set: 24 px grid, stroke only (width and caps are set in site.css on .ic), drawn for this site.
+ICONS = {
+    "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    "arrow": '<path d="M4 12h16M14 6l6 6-6 6"/>',
+    "chevron": '<path d="M6 9l6 6 6-6"/>',
+    "x": '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+    "minus": '<path d="M6 12h12"/>',
+    "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    "neq": '<path d="M5 9h14M5 15h14M16 4.5L8 19.5"/>',
+    "lock": '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 017 0v3"/>',
+    "file": '<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"/>',
+    "folder": '<path d="M3 8a2 2 0 012-2h4l2 2h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
+    "shield": '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10.4"/>',
+    "quote": '<path d="M5 5h14v11h-8l-4 4v-4H5z"/><path d="M9 9.5h6M9 12.5h4"/>',
+    "users": '<circle cx="9" cy="8.5" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/>'
+    '<circle cx="17" cy="9.5" r="2.3"/><path d="M17 14.3c2.3.3 4 2.6 4 5.7"/>',
+    "chart": '<path d="M4 4v16h16M8.5 16v-4M12.5 16V8M16.5 16v-6"/>',
+    "list": '<path d="M10 7h10M10 12h10M10 17h10M4 7l1.2 1.2L7.4 6M4 12l1.2 1.2L7.4 11M4 17l1.2 1.2L7.4 16"/>',
+    "eye": '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',  # noqa: E501
+    "code": '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>',
+    "tag": '<path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.8" cy="8.8" r="1.3"/>',
+    "server": '<rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/>'  # noqa: E501
+    '<path d="M7.5 7.25h.01M7.5 16.75h.01"/>',
+    "db": '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',  # noqa: E501
+    "key": '<circle cx="8" cy="15.5" r="4"/><path d="M11 12.5L20 3.5M16 7.5l3 3"/>',
+    "model": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.8 5.8l2.7 2.7M15.5 15.5l2.7 2.7M18.2 5.8l-2.7 2.7M8.5 15.5l-2.7 2.7"/>',  # noqa: E501
+    "search": '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.6-4.6M8.6 11l1.8 1.8 3-3.2"/>',
+    "decide": '<circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-3.9 3.1-7 7-7 1 0 2 .2 2.9.6M14.5 17.5l2.2 2.2 4.3-4.6"/>',  # noqa: E501
+    "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5L12 13l8.5-5.5"/>',
+}
+SPRITE = (
+    '<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">\n'
+    + "\n".join(f'  <symbol id="i-{k}" viewBox="0 0 24 24">{v}</symbol>' for k, v in ICONS.items())
+    + "\n</svg>"
+)
+
+
+def icon(name: str, cls: str = "ic") -> str:
+    return f'<svg class="{cls}" aria-hidden="true"><use href="#i-{name}"/></svg>'
+
+
+# ---------------------------------------------------------------------------------------------------
+# Diagrams: inline SVG, one definition for both languages. A fragment asks for one with {{DIAGRAM:name}}.
+# Each is drawn twice, as a row (wide screens) and as a column (narrow screens); site.css shows one.
+# A node is (icon, title, [lines], tag); an edge is (label, [lines of the refused way back]).
+
+DIAGRAMS: dict[str, dict[str, dict[str, Any]]] = {
+    "trace": {
+        "nl": {
+            "label": "Van samenvatting naar bewijs: een bevinding op pagina 1 van de samenvatting verwijst naar de "
+            "bijlage met de eis, het letterlijke citaat en de vindplaats, en die vindplaats wijst naar je eigen document.",  # noqa: E501
+            "nodes": [
+                ("file", "Samenvatting, pagina 1", ["de bevinding in één regel,", "met een pijl naar de bijlage"], ""),
+                ("quote", "Bijlage B of C", ["de eis, het letterlijke citaat", "en de vindplaats"], ""),
+                ("folder", "Je eigen document", ["in Nextcloud of Google Drive,", "op de genoemde kop of pagina"], ""),
+            ],
+            "edges": [("pijl naar B-02", []), ("vindplaats", [])],
+        },
+        "en": {
+            "label": "From summary to evidence: a finding on page 1 of the summary points to the appendix with the "
+            "requirement, the exact quote and where it was found, and that location points to your own document.",
+            "nodes": [
+                ("file", "Summary, page 1", ["the finding in one line,", "with an arrow to the appendix"], ""),
+                ("quote", "Appendix B or C", ["the requirement, the exact", "quote and where it was found"], ""),
+                ("folder", "Your own document", ["in Nextcloud or Google Drive,", "at the heading or page named"], ""),
+            ],
+            "edges": [("arrow to B-02", []), ("location", [])],
+        },
+    },
+    "data": {
+        "nl": {
+            "label": "Waar de tekst heen gaat: de bestanden blijven in je Nextcloud of Google Drive en worden alleen-lezen "  # noqa: E501
+            "gelezen; schrijven wordt door code geweigerd. {{DISPLAY_NAME}} bewaart de uitgelezen tekst, de citaten, de "  # noqa: E501
+            "besluiten en het auditlog, nooit de bestanden. Het taalmodel krijgt tekst in stukken met de vraag per eis, "  # noqa: E501
+            "geen bestanden en geen inloggegevens. Een EU-regio voor het model is een plan.",
+            "nodes": [
+                ("folder", "Je Nextcloud of Drive", ["de bestanden blijven hier,", "ongewijzigd"], ""),
+                (
+                    "db",
+                    "{{DISPLAY_NAME}}",
+                    ["bewaart tekst, citaten, besluiten", "en auditlog; nooit de bestanden"],
+                    "",
+                ),
+                (
+                    "model",
+                    "Taalmodel",
+                    ["krijgt tekst en de vraag per eis;", "geen bestanden of logins"],
+                    "EU-regio: plan",
+                ),
+            ],
+            "edges": [("alleen-lezen", ["schrijven: door", "code geweigerd"]), ("tekst in stukken", [])],
+        },
+        "en": {
+            "label": "Where the text goes: the files stay in your Nextcloud or Google Drive and are read read-only; "
+            "writing is refused by code. {{DISPLAY_NAME}} keeps the extracted text, the quotes, the decisions and the "
+            "audit log, never the files. The language model gets text in chunks with the question per requirement, "
+            "no files and no logins. An EU region for the model is a plan.",
+            "nodes": [
+                ("folder", "Your Nextcloud or Drive", ["the files stay here,", "unchanged"], ""),
+                ("db", "{{DISPLAY_NAME}}", ["keeps text, quotes, decisions and", "the audit log; never the files"], ""),
+                (
+                    "model",
+                    "Language model",
+                    ["gets text and the question per", "requirement; no files or logins"],
+                    "EU region: plan",
+                ),
+            ],
+            "edges": [("read-only", ["writing:", "refused by code"]), ("text in chunks", [])],
+        },
+    },
+}
+
+
+def _tag(x: float, y: float, text: str, anchor_end: bool = True) -> str:
+    w = 22 + 6.6 * len(text)
+    x0 = x - w if anchor_end else x
+    return (
+        f'<rect class="dg-tagbox" x="{x0:.1f}" y="{y:.1f}" width="{w:.1f}" height="24" rx="12"/>'
+        f'<text class="dg-tag" x="{x0 + w / 2:.1f}" y="{y + 16:.1f}" text-anchor="middle">{text}</text>'
+    )
+
+
+def _diagram_row(d: dict[str, Any]) -> str:
+    nodes, edges = d["nodes"], d["edges"]
+    n = len(nodes)
+    width, h, top, gap = 1120, 160, 8, 158
+    w = (width - gap * (n - 1)) / n
+    out = [f'<svg class="dg dg-row" viewBox="0 0 {width} {top * 2 + h}" role="img" aria-label="{d["label"]}">']
+    for i, (ic, title, lines, tag) in enumerate(nodes):
+        x = i * (w + gap)
+        out.append(
+            f'<rect class="dg-node" x="{x + 0.5:.1f}" y="{top + 0.5}" width="{w - 1:.1f}" height="{h - 1}" rx="16"/>'
+        )
+        out.append(f'<rect class="dg-tile" x="{x + 20:.1f}" y="{top + 20}" width="44" height="44" rx="11"/>')
+        out.append(f'<use class="dg-ic" href="#i-{ic}" x="{x + 31:.1f}" y="{top + 31}" width="22" height="22"/>')
+        out.append(f'<text class="dg-t" x="{x + 20:.1f}" y="{top + 96}">{title}</text>')
+        for j, line in enumerate(lines):
+            out.append(f'<text class="dg-l" x="{x + 20:.1f}" y="{top + 120 + j * 20}">{line}</text>')
+        if tag:
+            out.append(_tag(x + w - 18, top + 30, tag))
+    for i, (label, back) in enumerate(edges):
+        x0, x1 = i * (w + gap) + w + 16, (i + 1) * (w + gap) - 16
+        mid, cy = (x0 + x1) / 2, top + h / 2 - (20 if back else 0)
+        out.append(f'<path class="dg-edge" d="M{x0:.1f} {cy}H{x1 - 1:.1f}"/>')
+        out.append(f'<path class="dg-edge" d="M{x1 - 7:.1f} {cy - 6}l6.5 6-6.5 6"/>')
+        out.append(f'<text class="dg-e" x="{mid:.1f}" y="{cy - 14}" text-anchor="middle">{label}</text>')
+        if back:
+            by = cy + 34
+            out.append(f'<path class="dg-dash dg-no" d="M{x1:.1f} {by}H{mid + 15:.1f}"/>')
+            out.append(f'<circle class="dg-nobox" cx="{mid:.1f}" cy="{by}" r="11"/>')
+            out.append(f'<path class="dg-nox" d="M{mid - 4:.1f} {by - 4}l8 8m0-8l-8 8"/>')
+            for j, line in enumerate(back):
+                out.append(
+                    f'<text class="dg-no-t" x="{mid:.1f}" y="{by + 30 + j * 17}" text-anchor="middle">{line}</text>'
+                )
+    out.append("</svg>")
+    return "".join(out)
+
+
+def _diagram_col(d: dict[str, Any]) -> str:
+    nodes, edges = d["nodes"], d["edges"]
+    width, gap = 360, 64
+    y = 4.0
+    body: list[str] = []
+    for i, (ic, title, lines, tag) in enumerate(nodes):
+        h = 104 + (32 if tag else 0)
+        body.append(f'<rect class="dg-node" x="0.5" y="{y + 0.5}" width="{width - 1}" height="{h - 1}" rx="16"/>')
+        body.append(f'<rect class="dg-tile" x="16" y="{y + 16}" width="44" height="44" rx="11"/>')
+        body.append(f'<use class="dg-ic" href="#i-{ic}" x="27" y="{y + 27}" width="22" height="22"/>')
+        body.append(f'<text class="dg-t" x="76" y="{y + 36}">{title}</text>')
+        for j, line in enumerate(lines):
+            body.append(f'<text class="dg-l" x="76" y="{y + 60 + j * 20}">{line}</text>')
+        if tag:
+            body.append(_tag(76, y + 96, tag, anchor_end=False))
+        y += h
+        if i < len(edges):
+            label, back = edges[i]
+            body.append(f'<path class="dg-edge" d="M38 {y + 9}V{y + gap - 10}"/>')
+            body.append(f'<path class="dg-edge" d="M32 {y + gap - 17}l6 6.5 6-6.5"/>')
+            if back:
+                body.append(f'<text class="dg-e" x="62" y="{y + gap / 2 - 5}">{label}</text>')
+                body.append(f'<text class="dg-no-t" x="62" y="{y + gap / 2 + 14}">{" ".join(back)}</text>')
+            else:
+                body.append(f'<text class="dg-e" x="62" y="{y + gap / 2 + 5}">{label}</text>')
+            y += gap
+    return (
+        f'<svg class="dg dg-col" viewBox="0 0 {width} {y + 4:.0f}" role="img" aria-label="{d["label"]}">'
+        + "".join(body)
+        + "</svg>"
+    )
+
+
+def diagram(name: str, lang: str) -> str:
+    d = DIAGRAMS[name][lang]
+    return f'<div class="diagram diagram-{name}">{_diagram_row(d)}{_diagram_col(d)}</div>'
 
 
 def root_of(path: str) -> str:
@@ -220,20 +440,32 @@ def render(lang: Lang, page: Page) -> str:
     twin_href = root + twin.path if twin.path else root
     home_href = root + lang.prefix if lang.prefix else root or "./"
     body = (SRC / lang.code / f"{page.src}.html").read_text(encoding="utf-8").replace("{{ROOT}}", root)
+    for name in DIAGRAMS:
+        body = body.replace(f"{{{{DIAGRAM:{name}}}}}", diagram(name, lang.code))
     preload = "\n".join(
         f'<link rel="preload" href="{root}fonts/{f}" as="font" type="font/woff2" crossorigin>' for f in FONTS
     )
-    brand = '<span class="mark" aria-hidden="true"></span><span class="name">{{DISPLAY_NAME}}</span>'
+    brand = (
+        '<svg class="mark" aria-hidden="true" viewBox="0 0 28 28"><rect class="mark-bg" width="28" height="28" rx="8"/>'
+        '<path class="mark-fg" d="M8 14.5l4.2 4.2L20.5 10"/></svg><span class="name">{{DISPLAY_NAME}}</span>'
+    )
     switch = f'lang="{other.code}" hreflang="{other.code}"'
     mail = f"mailto:{{{{CONTACT_EMAIL}}}}?subject={lang.demo_subject}"
-    footer_links = "\n".join(
-        [
-            *(f'      <li><a href="{root + p.path}">{p.nav}</a></li>' for p in lang.pages if p.key != "home"),
-            f'      <li><a href="{mail}">{{{{CONTACT_EMAIL}}}}</a></li>',
-            f'      <li><a href="{twin_href}" {switch}>{lang.other_label}</a></li>',
-        ]
+    price = next(p for p in lang.pages if p.key == "price")
+    if page.key == "price":  # the contact box of the price page: old links to #contact land here
+        close_id = ' id="contact"'
+        consult = f"mailto:{{{{CONTACT_EMAIL}}}}?subject={lang.close_consultant_subject}"
+        second = f'<a class="btn btn-ghost btn-l" href="{consult}">'
+        second += f"{lang.close_consultant}</a>"
+    else:
+        close_id = ""
+        second = f'<a class="btn btn-ghost btn-l" href="{root + price.path}">{lang.close_prices}</a>'
+    lang_code = other.code.upper()
+    lang_label = f"{lang_code}: {lang.other_label}"
+    page_links = "\n".join(
+        f'        <li><a href="{root + p.path if p.path else root or "./"}">{p.nav}</a></li>' for p in lang.pages
     )
-    facts = "\n".join(f"      <li>{f}</li>" for f in lang.facts)
+    facts = "\n".join(f"      <li>{icon('check')}{f}</li>" for f in lang.facts)
     return f"""<!doctype html>
 <html lang="{lang.code}">
 <head>
@@ -262,19 +494,38 @@ def render(lang: Lang, page: Page) -> str:
     <nav class="nav" aria-label="{lang.main_nav}">
 {links(lang, page, root, "      ")}
     </nav>
-    <details class="menu">
-      <summary aria-label="{lang.menu}"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
-      <nav class="menu-panel" aria-label="{lang.menu}">
-{links(lang, page, root, "        ", with_home=True)}
-      </nav>
-    </details>
-    <a class="lang" href="{twin_href}" {switch} aria-label="{lang.other_label}">{other.code.upper()}</a>
-    <a class="btn btn-s" href="{mail}">{lang.demo}</a>
+    <div class="top-act">
+      <a class="lang" href="{twin_href}" {switch} aria-label="{lang_label}">{lang_code}</a>
+      <a class="btn btn-s" href="{mail}">{lang.demo}</a>
+      <details class="menu">
+        <summary aria-label="{lang.menu}">{icon("menu")}</summary>
+        <nav class="menu-panel" aria-label="{lang.menu}">
+{links(lang, page, root, "          ", with_home=True)}
+          <a class="menu-lang" href="{twin_href}" {switch}>{lang.other_label}</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 
 <main id="main">
 {body.rstrip()}
+
+<section class="close" aria-labelledby="h-close">
+  <div class="wrap">
+    <div class="close-in"{close_id}>
+      <div class="close-main">
+        <h2 id="h-close">{lang.close_h}</h2>
+        <p>{lang.close_p}</p>
+        <p class="close-small">{lang.foot_note} <a class="mail" href="{mail}">{{{{CONTACT_EMAIL}}}}</a></p>
+      </div>
+      <div class="close-act">
+        <a class="btn btn-l" href="{mail}">{lang.demo} {icon("arrow")}</a>
+        {second}
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="foot">
@@ -282,13 +533,24 @@ def render(lang: Lang, page: Page) -> str:
     <div class="foot-brand">
       <span class="brand">{brand}</span>
       <p>{lang.tagline}</p>
-    </div>
-    <ul class="foot-facts">
+      <ul class="foot-facts">
 {facts}
-    </ul>
-    <ul class="foot-links">
-{footer_links}
-    </ul>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <p class="foot-h">{lang.foot_pages}</p>
+      <ul class="foot-links">
+{page_links}
+      </ul>
+    </div>
+    <div class="foot-col">
+      <p class="foot-h">{lang.foot_contact}</p>
+      <ul class="foot-links">
+        <li><a href="{mail}">{{{{CONTACT_EMAIL}}}}</a></li>
+        <li><a href="{twin_href}" {switch}>{lang.other_label}</a></li>
+      </ul>
+      <p class="foot-note">{lang.foot_note}</p>
+    </div>
   </div>
 </footer>
 </body>

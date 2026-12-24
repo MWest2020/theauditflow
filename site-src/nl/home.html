@@ -17,9 +17,9 @@
 <section class="hero" id="top">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="eyebrow">Auditvoorbereiding · ISO/IEC 27001 en ISO 9001</p>
+      <p class="eyebrow"><span class="eb-a">Auditvoorbereiding · </span>ISO/IEC 27001 en ISO 9001</p>
       <h1>Staan we er goed voor? <em>Laat je eigen documenten antwoorden.</em></h1>
-      <p class="lede">{{DISPLAY_NAME}} leest je beleid en procedures waar ze al staan, <span class="nb">alleen-lezen</span>. Per eis zie je wat is vastgelegd, wat ontbreekt en wie wat moet doen. Altijd met de <mark class="mk">letterlijke zin</mark> uit je eigen document erbij.</p>
+      <p class="lede">{{DISPLAY_NAME}} leest je beleid en procedures waar ze al staan, <span class="nb">alleen-lezen</span>. Per eis zie je wat is vastgelegd, wat ontbreekt en wie wat moet doen. Altijd met de letterlijke zin uit je eigen document erbij.</p>
       <div class="cta">
         <a class="btn btn-l" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Plan een demo
           <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -42,17 +42,17 @@
         <div class="versus">
           <div class="quote q-a">
             <blockquote>“Toegangsrechten worden <mark class="mk mk-1">elk jaar</mark> beoordeeld door de eigenaar van het systeem.”</blockquote>
-            <p class="src">Google Drive · Informatiebeveiligingsbeleid v3.1 · kop 4 Toegang</p>
+            <p class="src"><span>Google Drive</span> <span>Informatiebeveiligingsbeleid v3.1</span> <span>kop 4 Toegang</span></p>
           </div>
-          <p class="vs"><span aria-hidden="true">≠</span><span class="vs-t">spreekt tegen</span></p>
+          <p class="vs"><svg class="ic ic-neq" aria-hidden="true"><use href="#i-neq"/></svg><span class="vs-t">spreekt tegen</span></p>
           <div class="quote q-b">
             <blockquote>“De toegangsrechten worden <mark class="mk mk-2">elke twee jaar</mark> herbeoordeeld door de systeemeigenaar.”</blockquote>
-            <p class="src">Nextcloud · Procedure toegangsbeheer v2.0.docx · kop 2 Herbeoordeling</p>
+            <p class="src"><span>Nextcloud</span> <span>Procedure toegangsbeheer v2.0.docx</span> <span>kop 2 Herbeoordeling</span></p>
           </div>
         </div>
         <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Beide citaten woord voor woord vergeleken met de bron</p>
         <div class="stand" role="img" aria-label="Stand van 27 eisen in het voorbeeld: 13 gedekt, 7 kleine gap, 2 grote gap, 5 navragen.">
-          <div class="bar" aria-hidden="true"><i class="s-covered" style="flex:13"></i><i class="s-minor" style="flex:7"></i><i class="s-major" style="flex:2"></i><i class="s-ask" style="flex:5"></i></div>
+          <div class="bar" aria-hidden="true"><i class="s-covered"></i><i class="s-minor"></i><i class="s-major"></i><i class="s-ask"></i></div>
           <ul class="legend" aria-hidden="true">
             <li class="l-covered"><b>13</b> gedekt</li>
             <li class="l-minor"><b>7</b> kleine gap</li>
@@ -69,9 +69,32 @@
     <ol class="line" aria-label="Zo werkt het, in drie stappen">
       <li><span class="line-n" aria-hidden="true">1</span><span><b>Koppel je mappen</b>, alleen-lezen, in Nextcloud of Google Drive.</span></li>
       <li><span class="line-n" aria-hidden="true">2</span><span><b>Lezen en citeren.</b> Code controleert elk citaat woord voor woord.</span></li>
-      <li><span class="line-n" aria-hidden="true">3</span><span><b>Mensen beslissen.</b> De eigenaar besluit, de auditor bevestigt.</span></li>
+      <li><span class="line-n" aria-hidden="true">3</span><span><b>Mensen beslissen.</b> De eigenaar besluit, de auditor bevestigt. <a class="line-more" href="bewijs/#zelf-beslissen">Probeer stap 3 zelf <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></span></li>
     </ol>
-    <p class="line-more"><a href="bewijs/#zelf-beslissen">Probeer stap 3 zelf <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<section class="sec sec-app" id="app" aria-labelledby="h-app">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">De app</p>
+      <h2 id="h-app">Eén overzicht, voor beide normen.</h2>
+      <p class="lede">Het dashboard van het voorbeeld: wat openstaat, wat eerst moet en wat er gelezen is.</p>
+    </div>
+    <figure class="shot shot-hero">
+      <div class="shot-frame" tabindex="0">
+        <picture>
+          <source srcset="{{ROOT}}img/app-dashboard-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+          <img src="{{ROOT}}img/app-dashboard-light.webp" width="2528" height="1724" loading="lazy" decoding="async" alt="Schermafbeelding van het dashboard in de app: 10 van 27 eisen gereed, nog niet klaar omdat er grote gaps openstaan. Tegels voor 2 grote gaps, 7 kleine gaps, 5 keer navragen en 5 open tegenstrijdigheden, daaronder wat er te doen is, de vijf belangrijkste blokkades met hun prioriteit en de twee bronnen, gekoppeld en alleen-lezen.">
+        </picture>
+      </div>
+      <figcaption><b>Zo ziet het er in de app uit.</b> Het dashboard met de voorbeeldgegevens. Gereed betekent gedekt zonder open tegenstrijdigheid: 13 eisen zijn gedekt, bij 3 daarvan spreken documenten elkaar tegen. De app is nu nog Engelstalig; de documenten zijn Nederlands. Noordwal Demo B.V. is fictief.</figcaption>
+    </figure>
+    <ul class="feat">
+      <li><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Staan we er goed voor?</h3><p>Per eis één van vier uitkomsten, voor beide normen in één overzicht.</p></li>
+      <li><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><h3>Wat moet er nog gebeuren?</h3><p>De grote gaps en de tegenstrijdigheden bovenaan. Hoogste prioriteit eerst.</p></li>
+      <li><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Wie doet wat?</h3><p>Vragen per rol, bijvoorbeeld voor de IT-manager of HR.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -92,15 +115,14 @@
 
 <section class="sec sec-tint" aria-labelledby="h-verder">
   <div class="wrap grid">
-    <p class="kicker">Verder lezen</p>
     <div class="col">
-      <h2 id="h-verder" class="vh">Verder lezen</h2>
+      <h2 id="h-verder">Verder lezen</h2>
       <ul class="cards">
-        <li><a class="card" href="bewijs/"><span class="card-h">Het bewijs</span><span class="card-t">Drie bevindingen met hun citaat, en een voorbeeld waarin je zelf besluit.</span></a></li>
-        <li><a class="card" href="wat-je-krijgt/"><span class="card-h">Wat je krijgt</span><span class="card-t">Vier pagina’s voor het managementoverleg, het bewijs in de bijlagen.</span></a></li>
-        <li><a class="card" href="prijs/"><span class="card-h">Prijs</span><span class="card-t">Zelf draaien of als dienst, en de vragen die je stelt voordat je ja zegt.</span></a></li>
-        <li><a class="card" href="vertrouwen/"><span class="card-h">Vertrouwen</span><span class="card-t">Wat nu al zo is, wat nog een plan is, en wat het niet is.</span></a></li>
-        <li><a class="card" href="open-source/"><span class="card-h">Open source</span><span class="card-t">De broncode onder de EUPL-1.2, en zelf draaien.</span></a></li>
+        <li><a class="card" href="bewijs/"><span class="card-h">Het bewijs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">Drie bevindingen met hun citaat, en een voorbeeld waarin je zelf besluit.</span></a></li>
+        <li><a class="card" href="wat-je-krijgt/"><span class="card-h">Wat je krijgt <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">Vier pagina’s voor het managementoverleg, het bewijs in de bijlagen.</span></a></li>
+        <li><a class="card" href="prijs/"><span class="card-h">Prijs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">Zelf draaien of als dienst, en de vragen die je stelt voordat je ja zegt.</span></a></li>
+        <li><a class="card" href="vertrouwen/"><span class="card-h">Vertrouwen <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">Wat nu al zo is, wat nog een plan is, en wat het niet is.</span></a></li>
+        <li><a class="card" href="open-source/"><span class="card-h">Open source <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">De broncode onder de EUPL-1.2, en zelf draaien.</span></a></li>
       </ul>
     </div>
   </div>

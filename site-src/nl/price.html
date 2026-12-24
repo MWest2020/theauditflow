@@ -2,67 +2,164 @@
   <div class="wrap">
     <p class="eyebrow">Prijs</p>
     <h1>Zelf draaien of als dienst. <em>Je betaalt voor wat er gelezen wordt.</em></h1>
-    <p class="lede">Vier manieren om {{DISPLAY_NAME}} te gebruiken, van gratis zelf draaien tot een dienst waarin het modelgebruik al zit. De bedragen zijn een eerste voorstel op basis van de markt.</p>
-    <p class="price-note"><span class="plan-pill">Indicatief, nog niet vastgesteld</span> Bedragen exclusief btw. Vraag in de demo naar de actuele prijs.</p>
+    <p class="lede">Begin met één scan vóór je audit, of blijf het hele jaar audit-klaar met een abonnement. Bij elk aanbod staat wat je krijgt, wat er niet in zit en hoe lang het duurt.</p>
+    <p class="price-note">Prijsvoorstel, nog niet vastgesteld · Alle prijzen exclusief btw</p>
   </div>
 </section>
 
-<section class="sec" id="manieren" aria-labelledby="h-manieren">
+<section class="sec sec-offers" id="manieren" aria-labelledby="h-manieren">
   <div class="wrap">
-    <h2 id="h-manieren" class="vh">Vier manieren</h2>
-    <ol class="tiers">
-      <li class="tier">
-        <p class="tier-k">Open source</p>
-        <h3 class="tier-h">Zelf draaien</h3>
-        <p class="tier-price">Gratis</p>
-        <dl class="tier-dl">
-          <div><dt>Wie host</dt><dd>Jij</dd></div>
-          <div><dt>Modelgebruik</dt><dd>Jij, met je eigen sleutel</dd></div>
-          <div><dt>Hulp</dt><dd>Geen</dd></div>
-        </dl>
-        <p class="tier-st">De broncode staat open. Scannen met je eigen modelsleutel komt nog. <a href="{{ROOT}}open-source/">Open source</a></p>
+    <h2 id="h-manieren" class="vh">Het aanbod</h2>
+    <ul class="plans">
+      <li class="plan plan-main" id="scan">
+        <div class="plan-top">
+          <p class="plan-tag">Om mee te beginnen</p>
+          <h3 class="plan-h">Audit-prep scan</h3>
+          <p class="plan-for">Voor een mkb-organisatie die zich voorbereidt op een ISO/IEC&nbsp;27001- of ISO&nbsp;9001-audit: fase 1 of 2, een controle-audit of een overgangsaudit.</p>
+        </div>
+        <p class="plan-price"><span class="amt">€&nbsp;850</span> <span class="unit">eenmalig</span></p>
+        <p class="plan-cta"><a class="btn btn-block" href="mailto:{{CONTACT_EMAIL}}?subject=Audit-prep%20scan">Vraag de scan aan <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <div class="plan-list">
+          <p class="plan-lh">Je krijgt</p>
+          <ul class="inc">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Eén scan van maximaal 250 documenten uit Nextcloud of Google Drive, alleen-lezen</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Getoetst aan ISO/IEC&nbsp;27001 en ISO&nbsp;9001, allebei</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>De samenvatting van hooguit vier pagina’s, de bijlagen A tot en met F en het werkboek (xlsx)</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Elke bevinding met het letterlijke citaat en de vindplaats</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Het modelgebruik</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Eén uur online om de uitkomst samen door te nemen</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>60 dagen toegang tot de app om besluiten vast te leggen</span></li>
+          </ul>
+          <p class="plan-lh">Niet inbegrepen</p>
+          <ul class="exc">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span>Advies over wat je moet doen</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span>Meer dan 250 documenten: zie het abonnement</span></li>
+          </ul>
+        </div>
+        <p class="plan-time"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span><b>Doorlooptijd.</b> De scan zelf duurt ongeveer een uur. De uitkomst en de bespreking volgen binnen 5 werkdagen nadat de leestoegang er is.</span></p>
       </li>
-      <li class="tier">
-        <p class="tier-k">Als dienst</p>
-        <h3 class="tier-h">Zelf doen, eigen sleutel</h3>
-        <p class="tier-price">€&nbsp;99 tot 149 <small>per maand</small></p>
-        <dl class="tier-dl">
-          <div><dt>Wie host</dt><dd>{{DISPLAY_NAME}}</dd></div>
-          <div><dt>Modelgebruik</dt><dd>Jij, met je eigen sleutel</dd></div>
-          <div><dt>Hulp</dt><dd>Geen</dd></div>
-        </dl>
-        <p class="tier-st">Nog niet beschikbaar.</p>
+      <li class="plan" id="adviesdag">
+        <div class="plan-top">
+          <p class="plan-kind">Eenmalig</p>
+          <h3 class="plan-h">Scan met adviesdag</h3>
+          <p class="plan-for">Voor wie naast de uitkomst hulp wil bij wat eerst moet en hoe je het met de auditor bespreekt.</p>
+        </div>
+        <p class="plan-price"><span class="amt">€&nbsp;2.250</span> <span class="unit">eenmalig</span></p>
+        <p class="plan-cta"><a class="btn btn-ghost btn-block" href="mailto:{{CONTACT_EMAIL}}?subject=Scan%20met%20adviesdag">Vraag dit pakket aan <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <div class="plan-list">
+          <p class="plan-lh">Je krijgt</p>
+          <ul class="inc">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Alles van de audit-prep scan</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Eén adviesdag (8 uur) van de oprichter of een partner die je vooraf kent</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>De gaps doorlopen, de volgorde bepalen en de gesprekken met de auditor voorbereiden</span></li>
+          </ul>
+          <p class="plan-lh">Niet inbegrepen</p>
+          <ul class="exc">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span>Meer dan 250 documenten: zie het abonnement</span></li>
+          </ul>
+        </div>
+        <p class="plan-time"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span><b>Doorlooptijd.</b> Binnen twee weken nadat de leestoegang er is.</span></p>
       </li>
-      <li class="tier">
-        <p class="tier-k">Als dienst</p>
-        <h3 class="tier-h">Met consultancy</h3>
-        <p class="tier-price">€&nbsp;1.950 tot 2.450 <small>scan plus één dag</small></p>
-        <dl class="tier-dl">
-          <div><dt>Wie host</dt><dd>{{DISPLAY_NAME}}</dd></div>
-          <div><dt>Modelgebruik</dt><dd>Jij, of in een pakket</dd></div>
-          <div><dt>Hulp</dt><dd>Uren van de oprichter of een partner</dd></div>
-        </dl>
-        <p class="tier-st">Een dag om de gaps door te nemen en de gesprekken voor te bereiden.</p>
+      <li class="plan" id="abonnement">
+        <div class="plan-top">
+          <p class="plan-kind">Abonnement</p>
+          <h3 class="plan-h">Inclusief modelgebruik</h3>
+          <p class="plan-for">Voor wie het hele jaar audit-klaar wil blijven, of meer dan 250 documenten heeft.</p>
+        </div>
+        <p class="plan-price"><span class="amt">€&nbsp;299</span> <span class="unit">per maand, jaarcontract</span> <span class="sub">€&nbsp;3.588 per jaar</span></p>
+        <p class="plan-cta"><a class="btn btn-ghost btn-block" href="mailto:{{CONTACT_EMAIL}}?subject=Abonnement%20inclusief%20modelgebruik">Vraag het abonnement aan <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <div class="plan-list">
+          <p class="plan-lh">Je krijgt</p>
+          <ul class="inc">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Tot 1.000 documenten</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>ISO/IEC&nbsp;27001 en ISO&nbsp;9001</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Vier scans per jaar</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Na elke scan de samenvatting, de bijlagen en het werkboek</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>De app met login, updates en back-ups</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Besluiten en auditlog blijven bewaard</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Het modelgebruik</span></li>
+          </ul>
+          <p class="plan-lh">Niet inbegrepen</p>
+          <ul class="exc">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span>Advies: een losse adviesdag is €&nbsp;1.400</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span>Meer dan 1.000 documenten: zie Groot</span></li>
+          </ul>
+        </div>
+        <p class="plan-time"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span><b>Doorlooptijd.</b> De eerste scan binnen 5 werkdagen na de leestoegang. Een scan van 1.000 documenten duurt een paar uur.</span></p>
       </li>
-      <li class="tier tier-main">
-        <p class="tier-k">Als dienst</p>
-        <h3 class="tier-h">Inclusief modelgebruik</h3>
-        <p class="tier-price">€&nbsp;750 tot 950 <small>per scan</small></p>
-        <p class="tier-sub">Eén scan, tot 250 documenten, twee normen.</p>
-        <p class="tier-price tier-price-2">€&nbsp;249 tot 349 <small>per maand</small></p>
-        <p class="tier-sub">Tot 1.000 documenten, vier scans per jaar.</p>
-        <dl class="tier-dl">
-          <div><dt>Wie host</dt><dd>{{DISPLAY_NAME}}</dd></div>
-          <div><dt>Modelgebruik</dt><dd>In de prijs</dd></div>
-          <div><dt>Hulp</dt><dd>Naar keuze</dd></div>
-        </dl>
-      </li>
-    </ol>
+    </ul>
+    <p class="never"><b>Bij geen enkel aanbod:</b> documenten schrijven of herschrijven, aanwezig zijn bij de audit, een certificaat.</p>
 
-    <div class="tiers-more">
-      <p><b>Groter dan 1.000 documenten of meer normen?</b> Dan maken we een afspraak op maat, vanaf ongeveer €&nbsp;7.500 per jaar.</p>
-      <p><b>Consultant met meerdere klanten?</b> Een bundel, bijvoorbeeld tien scans voor de prijs van zeven.</p>
-    </div>
+    <h3 class="offers-h">Zelf doen</h3>
+    <ul class="plans2">
+      <li class="plan2" id="zelf">
+        <div class="p2-head">
+          <p class="plan-kind">Open source</p>
+          <h3 class="plan-h">Zelf draaien</h3>
+          <p class="plan-for">Voor wie het op een eigen server wil draaien.</p>
+          <p class="plan-price"><span class="amt">€&nbsp;0</span></p>
+        </div>
+        <div class="p2-lists">
+          <div>
+            <p class="plan-lh">Je krijgt</p>
+            <ul class="inc">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>De volledige broncode onder de EUPL-1.2</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>De normpakketten in eigen woorden</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>De voorbeeldset</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="plan-lh">Niet inbegrepen</p>
+            <ul class="exc">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span>Hosting</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span>Hulp</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span>Updates die wij voor je installeren</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span>Scannen met een eigen modelsleutel: dat komt nog</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="p2-foot">
+          <p class="p2-time"><b>Doorlooptijd.</b> Direct. Je installeert het zelf.</p>
+          <a class="tlink" href="{{ROOT}}open-source/">Naar Open source <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </li>
+      <li class="plan2 plan-soon" id="eigen-sleutel">
+        <div class="p2-head">
+          <p class="plan-kind">Abonnement <span class="plan-pill">Nog niet beschikbaar</span></p>
+          <h3 class="plan-h">Eigen modelsleutel</h3>
+          <p class="plan-for">Voor wie al een eigen contract heeft bij een modelaanbieder.</p>
+          <p class="plan-price"><span class="amt">€&nbsp;129</span> <span class="unit">per maand, jaarcontract</span> <span class="sub">€&nbsp;1.548 per jaar</span></p>
+        </div>
+        <div class="p2-lists">
+          <div>
+            <p class="plan-lh">Je krijgt</p>
+            <ul class="inc">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Hetzelfde als het abonnement inclusief modelgebruik, tot 1.000 documenten</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Zo vaak scannen als je wilt</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Het modelgebruik loopt via je eigen sleutel</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="plan-lh">Niet inbegrepen</p>
+            <ul class="exc">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span>Het modelgebruik: dat betaal je aan je eigen aanbieder</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg><span>Hulp of advies</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="p2-foot">
+          <p class="p2-time"><b>Doorlooptijd.</b> Komt beschikbaar zodra de koppeling met een eigen sleutel klaar is.</p>
+          <a class="tlink" href="mailto:{{CONTACT_EMAIL}}?subject=Abonnement%20met%20eigen%20modelsleutel">Mail als je dit wilt <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </li>
+    </ul>
+
+    <h3 class="offers-h">Ook mogelijk</h3>
+    <ul class="extras-list">
+        <li><div class="ex-main"><h4 class="ex-h">Groot</h4><p>Tot 3.000 documenten, ISO/IEC&nbsp;27001 en ISO&nbsp;9001, vier scans per jaar, één adviesdag per jaar en een verwerkersovereenkomst op maat.</p></div><p class="ex-price"><span class="amt">€&nbsp;7.500</span> <span class="unit">per jaar</span></p><a class="tlink ex-ask" href="mailto:{{CONTACT_EMAIL}}?subject=Groot" aria-label="Vraag aan: Groot">Vraag aan <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><div class="ex-main"><h4 class="ex-h">Bundel voor consultants</h4><p>Tien scans voor de prijs van zeven, elk tot 250 documenten, twee jaar geldig.</p></div><p class="ex-price"><span class="amt">€&nbsp;5.950</span> <span class="unit">voor tien scans</span></p><a class="tlink ex-ask" href="mailto:{{CONTACT_EMAIL}}?subject=Bundel%20voor%20consultants" aria-label="Vraag aan: Bundel voor consultants">Vraag aan <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><div class="ex-main"><h4 class="ex-h">Losse adviesdag</h4><p>Acht uur van de oprichter of een partner die je vooraf kent.</p></div><p class="ex-price"><span class="amt">€&nbsp;1.400</span> <span class="unit">per dag</span></p><a class="tlink ex-ask" href="mailto:{{CONTACT_EMAIL}}?subject=Losse%20adviesdag" aria-label="Vraag aan: Losse adviesdag">Vraag aan <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
   </div>
 </section>
 
@@ -72,44 +169,16 @@
     <div class="col">
       <h2 id="h-afhankelijk">Documenten, normen en scans. <em>Niet je bedrijfsgrootte.</em></h2>
       <ul class="drivers">
-        <li><span class="drv-n" aria-hidden="true">×</span><b>Documenten per scan.</b> Hoeveel beleid, procedures en registraties er gelezen worden. Een tweede versie van hetzelfde document telt niet mee.</li>
-        <li><span class="drv-n" aria-hidden="true">×</span><b>Aantal normen.</b> Elke norm brengt eigen eisen mee, en elke eis wordt apart getoetst.</li>
-        <li><span class="drv-n" aria-hidden="true">×</span><b>Scans per jaar.</b> Een nieuwe scan van documenten die niet zijn veranderd, kost bijna niets: die antwoorden worden hergebruikt.</li>
+        <li><b>Documenten per scan</b> Hoeveel beleid, procedures en registraties er gelezen worden. Een tweede versie van hetzelfde document telt niet mee.</li>
+        <li><b>Aantal normen</b> Elke norm brengt eigen eisen mee, en elke eis wordt apart getoetst.</li>
+        <li><b>Scans per jaar</b> Een nieuwe scan van documenten die niet zijn veranderd, kost bijna niets: die antwoorden worden hergebruikt.</li>
       </ul>
       <p class="drivers-not">Niet het aantal bronnen: één Drive kan tien of tienduizend documenten bevatten. En niet het aantal medewerkers: dat zegt weinig over hoeveel er gelezen moet worden.</p>
     </div>
   </div>
 </section>
 
-<section class="sec" id="scan" aria-labelledby="h-scan">
-  <div class="wrap grid">
-    <p class="kicker">Beginnen</p>
-    <div class="col">
-      <div class="offer">
-        <div class="offer-main">
-          <p class="offer-tag">Om mee te beginnen</p>
-          <h2 id="h-scan">Audit-prep scan</h2>
-          <p class="offer-lede">Een eenmalige scan van je documenten vóór een audit. Je krijgt de samenvatting van hooguit vier pagina’s en de bijlagen A tot en met F, met het werkboek.</p>
-          <ul class="offer-when">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Vóór een fase 1- of fase 2-audit</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Vóór een controle-audit</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Vóór een overgangsaudit naar een nieuwe versie van een norm</li>
-          </ul>
-        </div>
-        <div class="offer-side" id="contact">
-          <p class="price">Eerst een demo</p>
-          <p>Mail je situatie: welke norm, welke audit en wanneer, en ongeveer hoeveel documenten. Dan laten we het voorbeeld zien en hoor je wat de scan voor jou kost.</p>
-          <a class="btn btn-l btn-block" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Plan een demo
-            <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost btn-block" href="mailto:{{CONTACT_EMAIL}}?subject=Audit-prep%20scan%20voor%20meerdere%20klanten">Ik ben consultant</a>
-          <p class="small">Eén mail is genoeg. Geen formulier.<br><a class="mail" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">{{CONTACT_EMAIL}}</a></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec-tint" id="vragen" aria-labelledby="h-vragen">
+<section class="sec" id="vragen" aria-labelledby="h-vragen">
   <div class="wrap grid">
     <p class="kicker">Vragen</p>
     <div class="col">
@@ -117,7 +186,7 @@
       <div class="faq">
         <details>
           <summary>Wat kost het, en waarvan hangt dat af?</summary>
-          <div class="a"><p>Van drie dingen: hoeveel documenten er per scan worden gelezen, hoeveel normen je laat toetsen en hoe vaak per jaar je scant. Niet van het aantal bronnen of de grootte van je bedrijf. De bedragen hierboven zijn een eerste voorstel en nog niet vastgesteld; in de demo hoor je wat het voor jou kost.</p></div>
+          <div class="a"><p>De audit-prep scan kost €&nbsp;850, eenmalig. De scan met adviesdag kost €&nbsp;2.250. Het abonnement met modelgebruik kost €&nbsp;299 per maand bij een jaarcontract. Zelf draaien kost niets.</p><p>De prijs volgt uit drie dingen: hoeveel documenten er per scan worden gelezen, hoeveel normen je laat toetsen en hoe vaak per jaar je scant. Niet uit het aantal bronnen of de grootte van je bedrijf. <a href="#manieren">Het hele aanbod</a></p></div>
         </details>
         <details>
           <summary>Hoe lang duurt een scan, en wat moet ik regelen?</summary>
@@ -129,7 +198,7 @@
               <li>Eén persoon die over de bevindingen besluit.</li>
               <li>Een uur om de uitkomst samen door te nemen.</li>
             </ol>
-            <p>Tijdens de scan hoef je niets te doen. Hoe lang een scan op echte omvang duurt, hebben we nog niet gemeten; dat doen we bij de eerste scans en dan staat het hier.</p>
+            <p>Tijdens de scan hoef je niets te doen. Een scan van 250 documenten duurt ongeveer een uur, een scan van 1.000 documenten een paar uur. De uitkomst en de bespreking volgen binnen 5 werkdagen nadat de leestoegang er is.</p>
           </div>
         </details>
         <details>

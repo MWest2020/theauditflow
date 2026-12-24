@@ -6,10 +6,10 @@
   </div>
   <div class="wrap">
     <ul class="pledges">
-      <li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span><b>Read-only.</b> No file is ever changed.</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>No migration.</b> Your documents stay in Nextcloud or Google Drive.</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>No quote, no “covered”.</b> Without one, it reads “not demonstrated”.</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>The auditor decides.</b> No certificate, no text of the standards.</span></li>
+      <li><span class="pl-ic"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><span><b>Read-only</b> No file is ever changed.</span></li>
+      <li><span class="pl-ic"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></span><span><b>No migration</b> Your documents stay in Nextcloud or Google Drive.</span></li>
+      <li><span class="pl-ic"><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg></span><span><b>No quote, no “covered”</b> Without one, it reads “not demonstrated”.</span></li>
+      <li><span class="pl-ic"><svg class="ic" aria-hidden="true"><use href="#i-decide"/></svg></span><span><b>The auditor decides</b> No certificate, no text of the standards.</span></li>
     </ul>
   </div>
 </section>
@@ -19,6 +19,7 @@
     <p class="kicker">Privacy</p>
     <div class="col">
       <h2 id="h-privacy">Your documents, the text and the EU.</h2>
+      {{DIAGRAM:data}}
       <div class="now-plan now-plan-light">
         <div class="np np-now">
           <p class="np-tag"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>How it works today</p>
@@ -37,6 +38,15 @@
           <p class="np-small"><b>What is settled:</b> we do not scan real client documents until EU processing and no training are written into a data processing agreement. Until then, everything runs on the made-up example.</p>
         </div>
       </div>
+      <figure class="shot shot-s shot-flush">
+        <div class="shot-frame" tabindex="0">
+          <picture>
+            <source srcset="{{ROOT}}img/app-sources-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+            <img src="{{ROOT}}img/app-sources-light.webp" width="1984" height="572" loading="lazy" decoding="async" alt="Screenshot of the app: the two sources Nextcloud and Google Drive, each labelled connected and read-only, with 11 and 7 files, and the sentence that documents stay where they are and nothing is moved or changed.">
+          </picture>
+        </div>
+        <figcaption><b>The sources in the app.</b> Connected and read-only, with the number of files that were and were not read. Sample data.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -80,14 +90,17 @@
       <p class="lede">It is an aid for finding what is there. The judgement stays with people.</p>
       <ul class="nots">
         <li>
+          <span class="not-ic"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span>
           <h3>Not certification</h3>
           <p>{{DISPLAY_NAME}} issues no certificate and offers no guarantee that you will pass. Only an accredited certification body can certify.</p>
         </li>
         <li>
+          <span class="not-ic"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span>
           <h3>Not a replacement for the auditor</h3>
           <p>The auditor decides. You see what your documents say. Whether practice matches is established in interviews and on the shop floor.</p>
         </li>
         <li>
+          <span class="not-ic"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span>
           <h3>No text of the standards</h3>
           <p>The text of the standards is not in the product. We refer to clause numbers and use our own questions. You buy the standard itself from the publisher.</p>
         </li>

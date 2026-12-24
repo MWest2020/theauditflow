@@ -7,8 +7,8 @@ last_reviewed: 2026-12-24
 
 What one scan costs in model use and how long it takes, so the owner's price bands (250 and 1,000
 documents) and their margin can be checked. The owner's model and the market figures are in the
-[site and pricing brief](../how-to/site-and-pricing-brief.md); the price page shows them as
-"indicative, not yet decided". Recompute every table here with:
+[site and pricing brief](../how-to/site-and-pricing-brief.md); the price page shows one price per
+offer, labelled once as a proposal, not yet decided. Recompute every table here with:
 
 ```
 uv run python scripts/cost_model.py
@@ -158,18 +158,27 @@ on `claude-sonnet-5-6` (the alias moved) while the 22 December baseline ran on `
 and was not rerun on 5.6; and on a real corpus the cut is far harsher (40 of 2,521 passages at 250
 documents, against 40 of 57 here). A cap below 200 needs a gold set at real size first.
 
-## Margin at the indicated prices
+## Margin at the proposed prices
 
-Model use only; hosting, support and payment costs are not in these numbers. Both full packs, 200
-passages, standard price, every scan a full rescan.
+On 24 December the owner asked for one price per offer instead of ranges. Each price below is a round
+number inside his first proposal; the price page shows them once labelled as a proposal, not yet
+decided ([issue #10](https://github.com/MWest2020/theauditflow/issues/10)). Model use only;
+hosting, support and payment costs are not in these numbers. Both full packs, 200 passages,
+standard price, every scan a full rescan: the worst case modelled.
 
-| Offer (indicative) | Price | Model cost | Margin on model use |
-|---|---|---|---|
-| One scan, up to 250 documents, two standards, tokens included | EUR 750 to 950 | EUR 65 (batch: 32) | 91 to 93 % (batch: 96 to 97 %) |
-| SaaS including tokens, up to 1,000 documents, four scans a year | EUR 249 to 349 a month (EUR 2,988 to 4,188 a year) | 4 × EUR 129 = EUR 516 a year | 83 to 88 % (batch: 91 to 94 %) |
-| Scan with one day of consultancy | EUR 1,950 to 2,450 | EUR 65 plus the day | depends on whose day |
-| SaaS do it yourself, own key | EUR 99 to 149 a month | none: the customer pays the model | hosting only |
-| Enterprise | from about EUR 7,500 a year | per agreement | per agreement |
+| Offer | Price (excl. VAT) | First proposal | Model cost | Margin on model use |
+|---|---|---|---|---|
+| Audit-prep scan: up to 250 documents, both standards, model use included | EUR 850 one-off | EUR 750 to 950 | EUR 65 (batch: 32) | 92 % (batch: 96 %) |
+| Scan with one advice day (8 hours) | EUR 2,250 one-off: the scan plus EUR 1,400 for the day | EUR 1,950 to 2,450 | EUR 65 plus the day | 92 % on the scan; the day is in the market's EUR 800 to 1,500 |
+| Subscription with model use: up to 1,000 documents, both standards, four scans a year | EUR 299 a month, annual (EUR 3,588 a year) | EUR 249 to 349 a month | 4 × EUR 129 = EUR 516 a year | 86 % (batch: 93 %) |
+| Subscription with own model key (not built) | EUR 129 a month, annual (EUR 1,548 a year) | EUR 99 to 149 a month | none: the customer pays the model | hosting only |
+| Open source | EUR 0 | free | none | n/a |
+| Large: up to 3,000 documents, both standards, four scans a year, one advice day | EUR 7,500 a year | from about EUR 7,500 | about EUR 266 a scan, 4 × = EUR 1,064 a year (extrapolated: the 1,000-document passages, documents scaled) | 86 % before the advice day |
+| Consultant bundle: ten scans of up to 250 documents, valid two years | EUR 5,950 (ten for the price of seven) | "ten for seven" | 10 × EUR 65 = EUR 650 | 89 % |
+| Separate advice day | EUR 1,400 | n/a | none | n/a |
+
+Durations on the price page follow the table above: about an hour for a scan of 250 documents
+(71 minutes at three calls at once), a few hours for 1,000 (3.4 hours; 78 minutes at eight).
 
 ## Limits of the measurement
 

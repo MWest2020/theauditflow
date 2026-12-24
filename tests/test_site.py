@@ -175,3 +175,22 @@ def test_every_page_has_one_h1_and_the_same_menu(client: WsClient) -> None:
         html = client.get(path).text
         assert html.count("<h1") == 1, path
         assert html.count('aria-current="page"') == (1 if path in ("/site/", "/site/en/") else 2), path
+
+
+def test_no_inline_styles() -> None:
+    """The API's content security policy (`style-src 'self'`) refuses style attributes; one once collapsed a bar."""
+    for page in [*SITE.rglob("*.html"), *(REPO / "site-src").rglob("*.html")]:
+        assert not re.search(r"\sstyle=", page.read_text(encoding="utf-8")), page
+
+
+def test_prices_are_concrete(client: WsClient) -> None:
+    """One price per offer: no ranges anywhere, and the proposal note once on each price page (owner, 24 Dec)."""
+    amount = r"€(?:&nbsp;|\s)?[\d.,]+"
+    ranges = re.compile(rf"{amount}\s*(?:tot|to|-|\u2013)\s*(?:€(?:&nbsp;|\s)?)?[\d.,]+|\bvanaf\b|\bfrom about\b", re.I)
+    for path in PAGES:
+        assert not ranges.search(client.get(path).text), path
+    for path, note in (("/site/prijs/", "nog niet vastgesteld"), ("/site/en/pricing/", "not yet decided")):
+        html = client.get(path).text
+        assert html.lower().count(note) == 1, path
+        for price in ("850", "2.250" if "prijs" in path else "2,250", "299", "129"):
+            assert price in html, (path, price)

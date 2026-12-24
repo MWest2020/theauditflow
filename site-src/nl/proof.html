@@ -15,11 +15,6 @@
         <div class="prob-copy">
           <p class="big">Het beleid staat in Drive, de procedures in Nextcloud. Er zwerft nog een oude versie rond. Niemand heeft ze dit jaar allemaal naast elkaar gelegd.</p>
           <p>De auditor doet dat wel. Wat hij dan vindt, is een bevinding. Zes weken eerder was het een actiepunt geweest.</p>
-          <ul class="worries">
-            <li><b>Staan we er goed voor?</b> Per eis één van vier uitkomsten, voor beide normen in één overzicht.</li>
-            <li><b>Wat moet er nog gebeuren?</b> De grote gaps en de tegenstrijdigheden bovenaan. Hoogste prioriteit eerst.</li>
-            <li><b>Wie doet wat?</b> Vragen per rol, bijvoorbeeld voor de IT-manager of HR.</li>
-          </ul>
         </div>
 
         <figure class="pile" aria-labelledby="pile-cap">
@@ -49,6 +44,15 @@
           <figcaption id="pile-cap">Dertien van de 18 bestanden van Noordwal Demo B.V. (fictief). 15 zijn gelezen, 2 overgeslagen, 1 was niet leesbaar. Ook dat staat in het overzicht.</figcaption>
         </figure>
       </div>
+      <figure class="shot shot-flush">
+        <div class="shot-frame" tabindex="0">
+          <picture>
+            <source srcset="{{ROOT}}img/app-triage-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+            <img src="{{ROOT}}img/app-triage-light.webp" width="1984" height="1046" loading="lazy" decoding="async" alt="Schermafbeelding van de app: de eerste acht eisen van de lijst, met per eis de uitkomst (grote gap of kleine gap), de prioriteit en of er al is besloten. Bij twee eisen staat dat documenten elkaar tegenspreken.">
+          </picture>
+        </div>
+        <figcaption><b>De eisen op prioriteit.</b> De eerste acht van de 27 eisen in de app, van beide normen in één lijst: de grote gaps bovenaan, dan de kleine. Voorbeeldgegevens.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -64,7 +68,7 @@
         <fieldset class="tabs">
           <legend>Kies een bevinding</legend>
           <input type="radio" name="proof" id="pr-1" class="vh" checked>
-          <label for="pr-1"><span class="dot s-covered" aria-hidden="true"></span>Aangetoond</label>
+          <label for="pr-1"><span class="dot s-covered" aria-hidden="true"></span>Gedekt</label>
           <input type="radio" name="proof" id="pr-2" class="vh">
           <label for="pr-2"><span class="dot s-major" aria-hidden="true"></span>Tegenstrijdig</label>
           <input type="radio" name="proof" id="pr-3" class="vh">
@@ -87,12 +91,12 @@
               <div>
                 <div class="quote">
                   <blockquote>“Vastgesteld door de directie op 14 maart 2025.”</blockquote>
-                  <p class="src">Google Drive · Informatiebeveiligingsbeleid v3.1 · kop Informatiebeveiligingsbeleid</p>
+                  <p class="src"><span>Google Drive</span> <span>Informatiebeveiligingsbeleid v3.1</span> <span>kop Informatiebeveiligingsbeleid</span></p>
                   <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Woord voor woord gecontroleerd</p>
                 </div>
                 <div class="quote">
                   <blockquote>“Dit beleid is bekendgemaakt aan alle medewerkers via het intranet”</blockquote>
-                  <p class="src">Google Drive · Informatiebeveiligingsbeleid v3.1 · kop 7 Bekendmaking en herziening</p>
+                  <p class="src"><span>Google Drive</span> <span>Informatiebeveiligingsbeleid v3.1</span> <span>kop 7 Bekendmaking en herziening</span></p>
                   <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Woord voor woord gecontroleerd</p>
                 </div>
               </div>
@@ -114,14 +118,14 @@
               <div class="quote q-a">
                 <p class="q-label">Het beleid</p>
                 <blockquote>“Back-ups worden <mark class="mk">30 dagen</mark> bewaard.”</blockquote>
-                <p class="src">Google Drive · Informatiebeveiligingsbeleid v3.1 · kop 6 Back-ups</p>
+                <p class="src"><span>Google Drive</span> <span>Informatiebeveiligingsbeleid v3.1</span> <span>kop 6 Back-ups</span></p>
                 <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Woord voor woord gecontroleerd</p>
               </div>
-              <p class="vs"><span aria-hidden="true">≠</span><span class="vs-t">spreekt tegen</span></p>
+              <p class="vs"><svg class="ic ic-neq" aria-hidden="true"><use href="#i-neq"/></svg><span class="vs-t">spreekt tegen</span></p>
               <div class="quote q-b">
                 <p class="q-label">De procedure</p>
                 <blockquote>“Back-ups worden <mark class="mk">14 dagen</mark> bewaard op een aparte locatie.”</blockquote>
-                <p class="src">Nextcloud · Back-upprocedure.pdf · pagina 2</p>
+                <p class="src"><span>Nextcloud</span> <span>Back-upprocedure.pdf</span> <span>pagina 2</span></p>
                 <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Woord voor woord gecontroleerd</p>
               </div>
             </div>
@@ -134,7 +138,7 @@
           <article class="panel p-3" aria-labelledby="p3-h">
             <div class="req">
               <span class="clause">27001 · A.5.30</span>
-              <span class="chip c-ask">Onduidelijk: navragen</span>
+              <span class="chip c-ask">Niet aangetoond</span>
               <h3 class="req-title" id="p3-h">ICT-continuïteit</h3>
             </div>
             <div class="panel-grid">
@@ -159,17 +163,14 @@
       </div>
     </div>
 
-    <figure class="shot" aria-labelledby="shot1-cap">
-      <div class="shot-frame">
-        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="shot-crop crop-contra">
-          <picture>
-            <source srcset="{{ROOT}}img/app-contradiction-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
-            <img src="{{ROOT}}img/app-contradiction-light.webp" width="1920" height="960" loading="lazy" decoding="async" alt="Schermafbeelding van de app: tegenstrijdigheid C1 over toegangsrechten. Links de zin uit het Informatiebeveiligingsbeleid v3.1 op Google Drive, rechts de zin uit de Procedure toegangsbeheer v2.0 op Nextcloud, met tussen beide een ongelijkteken. Daarnaast een paneel waarin de eigenaar de tegenstrijdigheid bevestigt of afwijst.">
-          </picture>
-        </div>
+    <figure class="shot">
+      <div class="shot-frame" tabindex="0">
+        <picture>
+          <source srcset="{{ROOT}}img/app-contradiction-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+          <img src="{{ROOT}}img/app-contradiction-light.webp" width="2040" height="1262" loading="lazy" decoding="async" alt="Schermafbeelding van de app: tegenstrijdigheid C1 over toegangsrechten. Links de zin uit het Informatiebeveiligingsbeleid v3.1 op Google Drive, rechts de zin uit de Procedure toegangsbeheer v2.0 op Nextcloud, met tussen beide een ongelijkteken. Daaronder een paneel waarin de eigenaar de tegenstrijdigheid bevestigt of afwijst.">
+        </picture>
       </div>
-      <figcaption id="shot1-cap"><b>Zo ziet het er in de app uit.</b> Dezelfde tegenstrijdigheid als op de startpagina, met het besluit ernaast. De app is nu nog Engelstalig; de documenten zijn Nederlands. Noordwal Demo B.V. is fictief.</figcaption>
+      <figcaption><b>Zo ziet het er in de app uit.</b> Dezelfde tegenstrijdigheid als op de startpagina, met het besluit eronder. De app is nu nog Engelstalig; de documenten zijn Nederlands. Noordwal Demo B.V. is fictief.</figcaption>
     </figure>
   </div>
 </section>
@@ -179,19 +180,19 @@
     <p class="kicker">Zo werkt het</p>
     <div class="col">
       <h2 id="h-werkwijze">Drie stappen. Je documenten verlaten hun map niet.</h2>
-      <ol class="steps">
+      <ol class="steps steps-flow">
         <li>
-          <span class="step-n" aria-hidden="true">1</span>
+          <span class="step-top"><span class="step-ic"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></span><span class="step-n" aria-hidden="true">1</span><span class="step-edge" aria-hidden="true"><span class="se-l">alleen-lezen</span><span class="se-a"></span></span></span>
           <h3>Koppel je bronnen, <span class="nb">alleen-lezen</span></h3>
           <p>Je geeft leestoegang tot de mappen in Nextcloud of Google Drive. Geen import, geen nieuw documentsysteem. Bestanden worden nooit gewijzigd.</p>
         </li>
         <li>
-          <span class="step-n" aria-hidden="true">2</span>
+          <span class="step-top"><span class="step-ic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><span class="step-n" aria-hidden="true">2</span><span class="step-edge" aria-hidden="true"><span class="se-l">voorstel met citaat</span><span class="se-a"></span></span></span>
           <h3>Lezen, citeren, controleren</h3>
           <p>Een taalmodel leest en stelt voor. Code vergelijkt elk citaat woord voor woord met de brontekst. Staat het er niet letterlijk, dan telt het niet.</p>
         </li>
         <li>
-          <span class="step-n" aria-hidden="true">3</span>
+          <span class="step-top"><span class="step-ic"><svg class="ic" aria-hidden="true"><use href="#i-decide"/></svg></span><span class="step-n" aria-hidden="true">3</span></span>
           <h3>Mensen beslissen</h3>
           <p>Elke eis krijgt een voorgestelde uitkomst en een prioriteit. De eigenaar besluit, de auditor bevestigt of betwist. Alles komt in het auditlog.</p>
         </li>
@@ -210,12 +211,12 @@
           <div class="versus">
             <div class="quote q-a">
               <blockquote>“Klachten worden binnen <mark class="mk">5 werkdagen</mark> inhoudelijk beantwoord.”</blockquote>
-              <p class="src">Google Drive · Kwaliteitshandboek v2.0 · kop 3 Klachten</p>
+              <p class="src"><span>Google Drive</span> <span>Kwaliteitshandboek v2.0</span> <span>kop 3 Klachten</span></p>
             </div>
-            <p class="vs"><span aria-hidden="true">≠</span><span class="vs-t">spreekt tegen</span></p>
+            <p class="vs"><svg class="ic ic-neq" aria-hidden="true"><use href="#i-neq"/></svg><span class="vs-t">spreekt tegen</span></p>
             <div class="quote q-b">
               <blockquote>“De kwaliteitscoördinator stuurt binnen <mark class="mk">10 werkdagen</mark> een inhoudelijke reactie aan de klant.”</blockquote>
-              <p class="src">Nextcloud · Procedure klachtenafhandeling v1.2.docx · kop 2 Behandeling</p>
+              <p class="src"><span>Nextcloud</span> <span>Procedure klachtenafhandeling v1.2.docx</span> <span>kop 2 Behandeling</span></p>
             </div>
           </div>
         </div>

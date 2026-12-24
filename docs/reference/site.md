@@ -6,14 +6,14 @@ last_reviewed: 2026-12-24
 # Product site
 
 A static product site in `site/`: six pages in Dutch and the same six in English, one stylesheet, a
-favicon, two self-hosted font families in `site/fonts/` and app screenshots in `site/img/`.
+favicon, three self-hosted font families in `site/fonts/` and app screenshots in `site/img/`.
 
 | Dutch | English | Content |
 |---|---|---|
-| `/site/` | `/site/en/` | The promise, one real contradiction from the sample as proof, the three steps in one line, the demo button, who it is for, links to the other pages |
-| `bewijs/` | `en/proof/` | Where it starts (the file pile), three findings to switch between, the app screenshot, how it works with the decision demo (`#zelf-beslissen`, `#decide`) |
+| `/site/` | `/site/en/` | The promise, one real contradiction from the sample as proof, the three steps in one line, the demo button, the dashboard of the app, who it is for, links to the other pages |
+| `bewijs/` | `en/proof/` | Where it starts (the file pile), three findings to switch between, an app screenshot of the list and of a contradiction, how it works (the three steps as one flow) with the decision demo (`#zelf-beslissen`, `#decide`) |
 | `wat-je-krijgt/` | `en/what-you-get/` | Page 1 of the summary with arrows into appendices B and C, the list of appendices, how it differs from typical tools |
-| `prijs/` | `en/pricing/` | The owner's four ways (open source, SaaS with own key, SaaS with consultancy, SaaS with model use included) with his first proposal of amounts, labelled "indicative, not yet decided"; what the price depends on; the audit-prep scan and contact (`#contact`); twelve buyer questions (`#vragen`, `#questions`) |
+| `prijs/` | `en/pricing/` | One price per offer, labelled once as a price proposal that is not yet decided: three cards with the same anatomy (the audit-prep scan `#scan`, the scan with an advice day, the subscription with model use) and one line with what no offer includes, two compact do-it-yourself options (open source, subscription with an own key, not available yet) and three smaller items; per offer what you get, what is not included and how long it takes; what the price depends on; twelve buyer questions (`#vragen`, `#questions`); contact is the closing band (`#contact`). No price ranges anywhere on the site |
 | `vertrouwen/` | `en/trust/` | The four pledges, privacy now and plan (`#privacy`), the language model and where the text goes (`#model`), what we keep and deletion (`#bewaren`, `#kept`), what it is not |
 | `open-source/` | `en/open-source/` | Licence, repository (as text), what you need to run it yourself, what is not built yet |
 
@@ -26,7 +26,10 @@ section moved to. The note is shown by CSS `:target`; there is no script.
 
 The body of each page is a fragment in `site-src/<lang>/`; `scripts/build_site.py` adds the shared
 head, header (menu with the current page marked, language switch to the same page in the other
-language, demo button) and footer, and writes `site/**/index.html`. Edit the fragment, then run
+language, demo button), the icon sprite, the closing band above the footer (demo mail plus a link
+to the prices; on the price page it is the contact box with `id="contact"`) and the footer, fills in `{{DIAGRAM:name}}` with an inline SVG diagram
+(defined once in the script for both languages, drawn as a row for wide and as a column for narrow
+screens), and writes `site/**/index.html`. Edit the fragment, then run
 `uv run python scripts/build_site.py`; a test fails when a built page is out of date.
 
 ### Placeholders the API fills in
@@ -48,26 +51,31 @@ and 1280 px with a slowed network: every anchor tested lands just under the head
 
 ### The December 2026 design
 
-The style was chosen by a judge panel on 22 December. Three designs were built (story-led around
-the printed summary, product-led around a clickable demo, trust-led around the evidence). Two
-independent reviewers, each playing an SME director three months before an ISO 27001 audit, scored
-them. The trust-led design won and took over the summary page and file pile of the first and the
-decision demo of the second. Three other style flavours of the home page (business, dark with the
-lantern, editorial) are previews in `design/site-styles-2026-12/`, for the owner to choose from;
-the live style is unchanged.
+The first style (22 December, chosen by a judge panel) and three style previews
+(`design/site-styles-2026-12/`) were rejected by the owner on 24 December as unfinished. The style was
+redone that day as one new style: white and cool grey with the app's deep teal as the only accent, Geist
+for our own words, Newsreader only for text quoted from a document, Geist Mono for where a quote was
+found; real screenshots of the app in sample mode (light and dark, 2x, cropped at whole cards and rows,
+with the app's font mapped to Geist at capture time), two diagrams as inline SVG, one
+stroke icon set in the sprite in `scripts/build_site.py`, and a dark mode that is finished like the light
+one. Boxes are kept for real artefacts (the evidence sheet, app frames, the printed summary, price
+cards); other rows are open columns under a hairline. Motion is one short entrance on the page head plus hover states, and is off under
+`prefers-reduced-motion`.
 
 ## Rules the pages keep
 
 - **No product name in the files.** Every place the name appears holds `{{DISPLAY_NAME}}`; the API
   fills it in from `DISPLAY_NAME` when it serves the page, like the app's `index.html`.
+- **No inline styles.** The API's content security policy (`style-src 'self'`) refuses `style="…"`
+  attributes, so every style lives in `site.css` (an inline `flex` once collapsed the hero's bar).
 - **Nothing leaves the page.** No scripts, no forms, no cookies, no analytics, no fonts or images from
   elsewhere; every link is relative or `mailto:`. Interaction is HTML and CSS only (radio buttons,
   `<details>`, `:target`). `tests/test_site.py` checks this, and that every link, anchor (also into
   another page) and font on every page resolves.
 - **Assets.** The API serves only `.css`, `.svg`, `.woff2` and `.webp` under `/site/`. The fonts are
-  Newsreader and IBM Plex Sans (SIL Open Font License 1.1, licence files next to them, latin subset
-  from Fontsource). The screenshot is the running app in sample mode, cropped below the app header
-  so the product name is not baked into the image.
+  Geist and Geist Mono (variable) and Newsreader 400 (SIL Open Font License 1.1, licence files next to
+  them, latin subset from Fontsource; about 75 kB together). The screenshots are the running app in sample mode, cropped below the app header
+  so the product name is not baked into the image, each in a light and a dark variant.
 - **Quotes are real.** Every quote from a document on the site occurs word for word in the synthetic
   set (`eval/demo/documents/text/`); Noordwal Demo B.V. is fictitious and the page says so.
 - **No text of a standard.** Standard names and clause numbers only, with our own wording, as in the

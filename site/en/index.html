@@ -8,10 +8,9 @@
 <meta name="color-scheme" content="light dark">
 <title>{{DISPLAY_NAME}}: know where you stand before the audit (ISO 27001 and ISO 9001)</title>
 <meta name="description" content="{{DISPLAY_NAME}} reads your policies and procedures where they already live, read-only. For each requirement you see what is documented and what is missing, with the exact quote and where it was found.">
-<link rel="preload" href="../fonts/newsreader/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/ibm-plex-sans/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/newsreader/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/ibm-plex-sans/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/newsreader/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-mono/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css">
 <link rel="alternate" hreflang="nl" href="../">
@@ -20,16 +19,38 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
-  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-neq" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M16 4.5L8 19.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 017 0v3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 8a2 2 0 012-2h4l2 2h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10.4"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 5h14v11h-8l-4 4v-4H5z"/><path d="M9 9.5h6M9 12.5h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9.5" r="2.3"/><path d="M17 14.3c2.3.3 4 2.6 4 5.7"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8.5 16v-4M12.5 16V8M16.5 16v-6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10M4 7l1.2 1.2L7.4 6M4 12l1.2 1.2L7.4 11M4 17l1.2 1.2L7.4 16"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.8" cy="8.8" r="1.3"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M7.5 7.25h.01M7.5 16.75h.01"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.5L20 3.5M16 7.5l3 3"/></symbol>
+  <symbol id="i-model" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.8 5.8l2.7 2.7M15.5 15.5l2.7 2.7M18.2 5.8l-2.7 2.7M8.5 15.5l-2.7 2.7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.6-4.6M8.6 11l1.8 1.8 3-3.2"/></symbol>
+  <symbol id="i-decide" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-3.9 3.1-7 7-7 1 0 2 .2 2.9.6M14.5 17.5l2.2 2.2 4.3-4.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5L12 13l8.5-5.5"/></symbol>
 </svg>
 
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="../en/" aria-label="{{DISPLAY_NAME}}, to the home page">
-      <span class="mark" aria-hidden="true"></span><span class="name">{{DISPLAY_NAME}}</span>
+      <svg class="mark" aria-hidden="true" viewBox="0 0 28 28"><rect class="mark-bg" width="28" height="28" rx="8"/><path class="mark-fg" d="M8 14.5l4.2 4.2L20.5 10"/></svg><span class="name">{{DISPLAY_NAME}}</span>
     </a>
     <nav class="nav" aria-label="Main navigation">
       <a href="../en/proof/">The proof</a>
@@ -38,19 +59,22 @@
       <a href="../en/trust/">Trust</a>
       <a href="../en/open-source/">Open source</a>
     </nav>
-    <details class="menu">
-      <summary aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
-      <nav class="menu-panel" aria-label="Menu">
-        <a href="../en/" aria-current="page">Home</a>
-        <a href="../en/proof/">The proof</a>
-        <a href="../en/what-you-get/">What you get</a>
-        <a href="../en/pricing/">Pricing</a>
-        <a href="../en/trust/">Trust</a>
-        <a href="../en/open-source/">Open source</a>
-      </nav>
-    </details>
-    <a class="lang" href="../" lang="nl" hreflang="nl" aria-label="Nederlandse versie">NL</a>
-    <a class="btn btn-s" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Book a demo</a>
+    <div class="top-act">
+      <a class="lang" href="../" lang="nl" hreflang="nl" aria-label="NL: Nederlandse versie">NL</a>
+      <a class="btn btn-s" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Book a demo</a>
+      <details class="menu">
+        <summary aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+        <nav class="menu-panel" aria-label="Menu">
+          <a href="../en/" aria-current="page">Home</a>
+          <a href="../en/proof/">The proof</a>
+          <a href="../en/what-you-get/">What you get</a>
+          <a href="../en/pricing/">Pricing</a>
+          <a href="../en/trust/">Trust</a>
+          <a href="../en/open-source/">Open source</a>
+          <a class="menu-lang" href="../" lang="nl" hreflang="nl">Nederlandse versie</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 
@@ -74,9 +98,9 @@
 <section class="hero" id="top">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="eyebrow">Audit preparation · ISO/IEC 27001 and ISO 9001</p>
+      <p class="eyebrow"><span class="eb-a">Audit preparation · </span>ISO/IEC 27001 and ISO 9001</p>
       <h1>Are we ready? <em>Let your own documents answer.</em></h1>
-      <p class="lede">{{DISPLAY_NAME}} reads your policies and procedures where they already live, <span class="nb">read-only</span>. For each requirement, you see what is documented, what is missing and who needs to do what, always alongside the <mark class="mk">exact sentence</mark> from your own document.</p>
+      <p class="lede">{{DISPLAY_NAME}} reads your policies and procedures where they already live, <span class="nb">read-only</span>. For each requirement, you see what is documented, what is missing and who needs to do what, always alongside the exact sentence from your own document.</p>
       <div class="cta">
         <a class="btn btn-l" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Book a demo
           <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -100,18 +124,18 @@
           <div class="quote q-a">
             <blockquote lang="nl">“Toegangsrechten worden <mark class="mk mk-1">elk jaar</mark> beoordeeld door de eigenaar van het systeem.”</blockquote>
             <p class="gloss">The policy: access rights are reviewed <b>every year</b>.</p>
-            <p class="src">Google Drive · Informatiebeveiligingsbeleid v3.1 · heading 4 Toegang</p>
+            <p class="src"><span>Google Drive</span> <span>Informatiebeveiligingsbeleid v3.1</span> <span>heading 4 Toegang</span></p>
           </div>
-          <p class="vs"><span aria-hidden="true">≠</span><span class="vs-t">contradicts</span></p>
+          <p class="vs"><svg class="ic ic-neq" aria-hidden="true"><use href="#i-neq"/></svg><span class="vs-t">contradicts</span></p>
           <div class="quote q-b">
             <blockquote lang="nl">“De toegangsrechten worden <mark class="mk mk-2">elke twee jaar</mark> herbeoordeeld door de systeemeigenaar.”</blockquote>
             <p class="gloss">The procedure: access rights are reviewed <b>every two years</b>.</p>
-            <p class="src">Nextcloud · Procedure toegangsbeheer v2.0.docx · heading 2 Herbeoordeling</p>
+            <p class="src"><span>Nextcloud</span> <span>Procedure toegangsbeheer v2.0.docx</span> <span>heading 2 Herbeoordeling</span></p>
           </div>
         </div>
         <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Both quotes compared word for word with the source</p>
         <div class="stand" role="img" aria-label="Status of the 27 requirements in the example: 13 covered, 7 minor gaps, 2 major gaps, 5 to ask.">
-          <div class="bar" aria-hidden="true"><i class="s-covered" style="flex:13"></i><i class="s-minor" style="flex:7"></i><i class="s-major" style="flex:2"></i><i class="s-ask" style="flex:5"></i></div>
+          <div class="bar" aria-hidden="true"><i class="s-covered"></i><i class="s-minor"></i><i class="s-major"></i><i class="s-ask"></i></div>
           <ul class="legend" aria-hidden="true">
             <li class="l-covered"><b>13</b> covered</li>
             <li class="l-minor"><b>7</b> minor gaps</li>
@@ -128,9 +152,32 @@
     <ol class="line" aria-label="How it works, in three steps">
       <li><span class="line-n" aria-hidden="true">1</span><span><b>Connect your folders</b>, read-only, in Nextcloud or Google Drive.</span></li>
       <li><span class="line-n" aria-hidden="true">2</span><span><b>Read and quote.</b> Code checks every quote word for word.</span></li>
-      <li><span class="line-n" aria-hidden="true">3</span><span><b>People decide.</b> The owner decides, the auditor confirms.</span></li>
+      <li><span class="line-n" aria-hidden="true">3</span><span><b>People decide.</b> The owner decides, the auditor confirms. <a class="line-more" href="proof/#decide">Try step 3 yourself <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></span></li>
     </ol>
-    <p class="line-more"><a href="proof/#decide">Try step 3 yourself <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<section class="sec sec-app" id="app" aria-labelledby="h-app">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">The app</p>
+      <h2 id="h-app">One view, for both standards.</h2>
+      <p class="lede">The dashboard of the example: what is open, what comes first and what has been read.</p>
+    </div>
+    <figure class="shot shot-hero">
+      <div class="shot-frame" tabindex="0">
+        <picture>
+          <source srcset="../img/app-dashboard-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+          <img src="../img/app-dashboard-light.webp" width="2528" height="1724" loading="lazy" decoding="async" alt="Screenshot of the dashboard in the app: 10 of 27 requirements ready, not ready because major gaps are open. Tiles for 2 major gaps, 7 minor gaps, 5 to ask and 5 open contradictions, below that what there is to do, the five top blockers with their priority and the two sources, connected and read-only.">
+        </picture>
+      </div>
+      <figcaption><b>This is what it looks like in the app.</b> The dashboard with the sample data. Ready means covered without an open contradiction: 13 requirements are covered, and for 3 of them documents contradict each other. The documents are Dutch. Noordwal Demo B.V. is fictitious.</figcaption>
+    </figure>
+    <ul class="feat">
+      <li><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Are we ready?</h3><p>One of four outcomes per requirement, both standards in one view.</p></li>
+      <li><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><h3>What still needs to be done?</h3><p>The major gaps and the contradictions at the top. Highest priority first.</p></li>
+      <li><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Who does what?</h3><p>Questions by role, for example for the IT manager or HR.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -151,16 +198,31 @@
 
 <section class="sec sec-tint" aria-labelledby="h-more">
   <div class="wrap grid">
-    <p class="kicker">Read on</p>
     <div class="col">
-      <h2 id="h-more" class="vh">Read on</h2>
+      <h2 id="h-more">Read on</h2>
       <ul class="cards">
-        <li><a class="card" href="proof/"><span class="card-h">The proof</span><span class="card-t">Three findings with their quotes, and an example where you decide.</span></a></li>
-        <li><a class="card" href="what-you-get/"><span class="card-h">What you get</span><span class="card-t">Four pages for the management meeting, the evidence in the appendices.</span></a></li>
-        <li><a class="card" href="pricing/"><span class="card-h">Pricing</span><span class="card-t">Run it yourself or as a service, and the questions to ask before you say yes.</span></a></li>
-        <li><a class="card" href="trust/"><span class="card-h">Trust</span><span class="card-t">What is already true, what is still a plan, and what it is not.</span></a></li>
-        <li><a class="card" href="open-source/"><span class="card-h">Open source</span><span class="card-t">The source code under the EUPL-1.2, and running it yourself.</span></a></li>
+        <li><a class="card" href="proof/"><span class="card-h">The proof <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">Three findings with their quotes, and an example where you decide.</span></a></li>
+        <li><a class="card" href="what-you-get/"><span class="card-h">What you get <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">Four pages for the management meeting, the evidence in the appendices.</span></a></li>
+        <li><a class="card" href="pricing/"><span class="card-h">Pricing <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">Run it yourself or as a service, and the questions to ask before you say yes.</span></a></li>
+        <li><a class="card" href="trust/"><span class="card-h">Trust <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">What is already true, what is still a plan, and what it is not.</span></a></li>
+        <li><a class="card" href="open-source/"><span class="card-h">Open source <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="card-t">The source code under the EUPL-1.2, and running it yourself.</span></a></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="h-close">
+  <div class="wrap">
+    <div class="close-in">
+      <div class="close-main">
+        <h2 id="h-close">A demo first.</h2>
+        <p>Email us your situation: which standard, which audit and when, and roughly how many documents. We will show you the example.</p>
+        <p class="close-small">One email is enough. No form, and you will not be added to a mailing list. <a class="mail" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">{{CONTACT_EMAIL}}</a></p>
+      </div>
+      <div class="close-act">
+        <a class="btn btn-l" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Book a demo <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost btn-l" href="../en/pricing/">See the prices</a>
+      </div>
     </div>
   </div>
 </section>
@@ -169,23 +231,33 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand">
-      <span class="brand"><span class="mark" aria-hidden="true"></span><span class="name">{{DISPLAY_NAME}}</span></span>
+      <span class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 28 28"><rect class="mark-bg" width="28" height="28" rx="8"/><path class="mark-fg" d="M8 14.5l4.2 4.2L20.5 10"/></svg><span class="name">{{DISPLAY_NAME}}</span></span>
       <p>Audit-ready, not a certificate.</p>
+      <ul class="foot-facts">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>A finding aid, not certification</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>No tracking, no cookies</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Source code under EUPL-1.2</li>
+      </ul>
     </div>
-    <ul class="foot-facts">
-      <li>A finding aid, not certification</li>
-      <li>No tracking, no cookies</li>
-      <li>Source code under EUPL-1.2</li>
-    </ul>
-    <ul class="foot-links">
-      <li><a href="../en/proof/">The proof</a></li>
-      <li><a href="../en/what-you-get/">What you get</a></li>
-      <li><a href="../en/pricing/">Pricing</a></li>
-      <li><a href="../en/trust/">Trust</a></li>
-      <li><a href="../en/open-source/">Open source</a></li>
-      <li><a href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">{{CONTACT_EMAIL}}</a></li>
-      <li><a href="../" lang="nl" hreflang="nl">Nederlandse versie</a></li>
-    </ul>
+    <div class="foot-col">
+      <p class="foot-h">Pages</p>
+      <ul class="foot-links">
+        <li><a href="../en/">Home</a></li>
+        <li><a href="../en/proof/">The proof</a></li>
+        <li><a href="../en/what-you-get/">What you get</a></li>
+        <li><a href="../en/pricing/">Pricing</a></li>
+        <li><a href="../en/trust/">Trust</a></li>
+        <li><a href="../en/open-source/">Open source</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <p class="foot-h">Contact</p>
+      <ul class="foot-links">
+        <li><a href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">{{CONTACT_EMAIL}}</a></li>
+        <li><a href="../" lang="nl" hreflang="nl">Nederlandse versie</a></li>
+      </ul>
+      <p class="foot-note">One email is enough. No form, and you will not be added to a mailing list.</p>
+    </div>
   </div>
 </footer>
 </body>

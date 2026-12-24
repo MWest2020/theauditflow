@@ -2,12 +2,19 @@
 
 Static previews of the Dutch home page in three style flavours, next to the current style, so a
 direction can be chosen. These are previews, not the live style: the live site is `site/` and its
-stylesheet is `site/site.css`. Nothing here is linked from the site, and every page carries
-`noindex, nofollow`.
+stylesheet is `site/site.css`.
+
+**Rejected.** On 24 December the owner rejected the current style and all three variants as
+unfinished; the site got one new style that day (see [the site reference](../../docs/reference/site.md)).
+The files stay as a record. `00-current.html` links the live stylesheet, so it now renders the old
+markup in the new style; the screenshots in `png/` show the old look. The IBM Plex and Newsreader 500 font files the
+variants load were removed from `site/fonts/` with the new style, so the variants fall back to
+system fonts; the screenshots are the record of how they looked. Nothing here is linked from the
+site, and every page carries `noindex, nofollow`.
 
 | File | What it is |
 |---|---|
-| `00-current.html` | The current home page, unchanged in look. It links the live `../../site/site.css`. |
+| `00-current.html` | The home page of 23 December. It links the live `../../site/site.css`, so it no longer shows its own look (see `png/00-current-*.png`). |
 | `01-business.html`, `01-business.css` | Business and clean: white, IBM Plex Sans only, one cobalt accent, thin rules. |
 | `02-dark.html`, `02-dark.css` | Dark: night-blue ground, a lantern drawn as inline SVG, its warm light as the accent. |
 | `03-editorial.html`, `03-editorial.css` | Editorial: masthead, rules and columns, Newsreader, ink only; the finding is set as a quoted passage. |
