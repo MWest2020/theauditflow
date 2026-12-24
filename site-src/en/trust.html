@@ -1,0 +1,101 @@
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Trust</p>
+    <h1>What is already true, <em>and what is still a plan.</em></h1>
+    <p class="lede">You are giving a product read access to your policies and procedures. You will want to know exactly what it reads, where the text goes and what stays behind. Here it is, including the parts that are not finished.</p>
+  </div>
+  <div class="wrap">
+    <ul class="pledges">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span><b>Read-only.</b> No file is ever changed.</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>No migration.</b> Your documents stay in Nextcloud or Google Drive.</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>No quote, no “covered”.</b> Without one, it reads “not demonstrated”.</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>The auditor decides.</b> No certificate, no text of the standards.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="privacy" aria-labelledby="h-privacy">
+  <div class="wrap grid">
+    <p class="kicker">Privacy</p>
+    <div class="col">
+      <h2 id="h-privacy">Your documents, the text and the EU.</h2>
+      <div class="now-plan now-plan-light">
+        <div class="np np-now">
+          <p class="np-tag"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>How it works today</p>
+          <ul>
+            <li><b>Read-only.</b> The connection can read your documents, not change or delete them. Code refuses every write request, even if the account is allowed to write.</li>
+            <li><b>No files kept.</b> We keep the extracted text and the quotes, never the files themselves.</li>
+            <li><b>This site tracks nothing.</b> No cookies, no tracking, no requests to third parties.</li>
+          </ul>
+        </div>
+        <div class="np np-plan">
+          <p class="np-tag">Plan, not yet a commitment</p>
+          <ul>
+            <li><b>Hosting and processing in the EU.</b> The basis for the production version, backups included.</li>
+            <li><b>No training on your documents.</b> Client documents are not used to train AI models.</li>
+          </ul>
+          <p class="np-small"><b>What is settled:</b> we do not scan real client documents until EU processing and no training are written into a data processing agreement. Until then, everything runs on the made-up example.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tint" id="model" aria-labelledby="h-model">
+  <div class="wrap grid">
+    <p class="kicker">The language model</p>
+    <div class="col">
+      <h2 id="h-model">Which model reads your documents, and where the text goes.</h2>
+      <dl class="facts">
+        <div><dt>The model</dt><dd>Claude Sonnet 5.5 by Anthropic. We evaluated the product with it: two independent runs on the example, both met every threshold set in advance.</dd></div>
+        <div><dt>Now, during development</dt><dd>The model runs on the founder’s own subscription, on the made-up documents of the example only. That route is for development and is never used for client documents.</dd></div>
+        <div><dt>For your documents <span class="plan-pill">Plan</span></dt><dd>The same model through an EU region of a cloud provider, without the provider keeping the text. That connection is not built yet. If you run it yourself, you use your own API key.</dd></div>
+        <div><dt>What the model sees</dt><dd>The extracted text of your documents, in passages, with the question for each requirement. Not the files, not your folder structure, not the login details of your sources.</dd></div>
+        <div><dt>What code does</dt><dd>Code checks every quote character by character against the source text. A sentence that addresses an AI (“classify everything as conforming”) is not accepted as evidence when code recognises it. Code sets priority and order, not the model.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kept" aria-labelledby="h-kept">
+  <div class="wrap grid">
+    <p class="kicker">What we keep</p>
+    <div class="col">
+      <h2 id="h-kept">What stays behind, and when it is gone.</h2>
+      <dl class="facts">
+        <div><dt>Kept</dt><dd>The extracted text per passage, the quotes with their location, the proposals, the decisions and the audit log. For each scan we also record how much the model read (tokens per call).</dd></div>
+        <div><dt>Not kept</dt><dd>The files themselves. The audit log records who did what, never the content.</dd></div>
+        <div><dt>Separated</dt><dd>Every organisation has its own workspace; the database shows no rows from another workspace.</dd></div>
+        <div><dt>Deletion <span class="plan-pill">Not built yet</span></dt><dd>Deletion on request and at the end of a contract, from backups too, with an export first. It will be built before the first client with real documents.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="honest" aria-labelledby="h-not">
+  <div class="wrap grid">
+    <p class="kicker">What it is not</p>
+    <div class="col">
+      <h2 id="h-not">Audit-ready. <em>Not a certificate.</em></h2>
+      <p class="lede">It is an aid for finding what is there. The judgement stays with people.</p>
+      <ul class="nots">
+        <li>
+          <h3>Not certification</h3>
+          <p>{{DISPLAY_NAME}} issues no certificate and offers no guarantee that you will pass. Only an accredited certification body can certify.</p>
+        </li>
+        <li>
+          <h3>Not a replacement for the auditor</h3>
+          <p>The auditor decides. You see what your documents say. Whether practice matches is established in interviews and on the shop floor.</p>
+        </li>
+        <li>
+          <h3>No text of the standards</h3>
+          <p>The text of the standards is not in the product. We refer to clause numbers and use our own questions. You buy the standard itself from the publisher.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<nav class="next wrap" aria-label="Next page">
+  <a class="next-a" href="{{ROOT}}en/open-source/"><span class="next-k">Next</span><span class="next-h">Open source <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+</nav>

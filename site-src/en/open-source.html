@@ -1,0 +1,49 @@
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Open source</p>
+    <h1>The source code is open. <em>Read the code, or run it yourself.</em></h1>
+    <p class="lede">A product that reads your documents should be one you can check. Everything {{DISPLAY_NAME}} does is in the source code, including the questions per requirement and the rules code applies to the model’s answers.</p>
+  </div>
+</section>
+
+<section class="sec" id="licence" aria-labelledby="h-licence">
+  <div class="wrap grid">
+    <p class="kicker">Licence and code</p>
+    <div class="col">
+      <h2 id="h-licence">EUPL-1.2, the open licence of the European Union.</h2>
+      <dl class="facts">
+        <div><dt>Licence</dt><dd>EUPL-1.2. You may use, study, change and distribute the software. Anyone who distributes a modified version, or offers it as a service, must share those changes under the same licence.</dd></div>
+        <div><dt>Repository</dt><dd><code class="repo">{{SOURCE_REPO}}</code> <span class="small">Type or copy the address; this site does not link to third parties.</span></dd></div>
+        <div><dt>What is in it</dt><dd>The connections to Nextcloud and Google Drive, reading and quoting, the check of every quote, the rules for the outcomes, the web app, the evaluation on the made-up example, and this site.</dd></div>
+        <div><dt>What is not in it</dt><dd>The text of the standards. The standard packs hold clause numbers and our own questions in our own words.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tint" id="run-it" aria-labelledby="h-run">
+  <div class="wrap grid">
+    <p class="kicker">Running it yourself</p>
+    <div class="col">
+      <h2 id="h-run">What you need.</h2>
+      <ol class="steps steps-tight">
+        <li><span class="step-n" aria-hidden="true">1</span><h3>A server</h3><p>Linux with Python 3.12 and Node.js 20, or an environment that runs containers.</p></li>
+        <li><span class="step-n" aria-hidden="true">2</span><h3>PostgreSQL 16 or later</h3><p>For users, workspaces, decisions and the audit log. Each workspace is fenced off in the database.</p></li>
+        <li><span class="step-n" aria-hidden="true">3</span><h3>Read access to your folders</h3><p>A Nextcloud account that can only read, or a Google service account with a shared folder.</p></li>
+        <li><span class="step-n" aria-hidden="true">4</span><h3>An API key from a model provider <span class="plan-pill">Not built yet</span></h3><p>Scanning with your own key is still to come. For now, the software runs with the fixed answers from the example; everything except the language model works as it would for real.</p></li>
+      </ol>
+      <p class="os-note">The steps are in the repository, in <code>docs/how-to/run-locally.md</code>. When you run it yourself, you get no help from us; a question by email is always fine.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rather-not" aria-labelledby="h-rather">
+  <div class="wrap grid">
+    <p class="kicker">Rather not run it yourself?</p>
+    <div class="col">
+      <h2 id="h-rather">We can run it for you.</h2>
+      <p class="lede">As a service, with or without model use in the price, and with hours from the founder or a partner if you want.</p>
+      <p class="cta"><a class="btn btn-l" href="{{ROOT}}en/pricing/">See pricing <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+</section>

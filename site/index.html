@@ -14,9 +14,10 @@
 <link rel="preload" href="fonts/ibm-plex-sans/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
+<link rel="alternate" hreflang="en" href="en/">
 </head>
-<body>
-<a class="skip" href="#inhoud">Naar de inhoud</a>
+<body class="pg-home">
+<a class="skip" href="#main">Naar de inhoud</a>
 
 <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
   <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></symbol>
@@ -27,36 +28,49 @@
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#top" aria-label="{{DISPLAY_NAME}}, naar boven">
+    <a class="brand" href="./" aria-label="{{DISPLAY_NAME}}, naar de startpagina">
       <span class="mark" aria-hidden="true"></span><span class="name">{{DISPLAY_NAME}}</span>
     </a>
     <nav class="nav" aria-label="Hoofdnavigatie">
-      <a href="#bewijs">Het bewijs</a>
-      <a href="#werkwijze">Zo werkt het</a>
-      <a href="#pakket">Wat je krijgt</a>
-      <a href="#voor-wie">Voor wie</a>
-      <a href="#prijs">Prijs</a>
+      <a href="bewijs/">Het bewijs</a>
+      <a href="wat-je-krijgt/">Wat je krijgt</a>
+      <a href="prijs/">Prijs</a>
+      <a href="vertrouwen/">Vertrouwen</a>
+      <a href="open-source/">Open source</a>
     </nav>
     <details class="menu">
       <summary aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
-      <nav class="menu-panel" aria-label="Navigatie op deze pagina">
-        <a href="#probleem">Het probleem</a>
-        <a href="#bewijs">Het bewijs</a>
-        <a href="#werkwijze">Zo werkt het</a>
-        <a href="#pakket">Wat je krijgt</a>
-        <a href="#voor-wie">Voor wie</a>
-        <a href="#eerlijk">Wat het niet is</a>
-        <a href="#prijs">Prijs en vragen</a>
+      <nav class="menu-panel" aria-label="Menu">
+        <a href="./" aria-current="page">Home</a>
+        <a href="bewijs/">Het bewijs</a>
+        <a href="wat-je-krijgt/">Wat je krijgt</a>
+        <a href="prijs/">Prijs</a>
+        <a href="vertrouwen/">Vertrouwen</a>
+        <a href="open-source/">Open source</a>
       </nav>
     </details>
     <a class="lang" href="en/" lang="en" hreflang="en" aria-label="English version">EN</a>
-    <a class="btn btn-s" href="mailto:mark@westerweel.work?subject=Demo%20audit-prep%20scan">Plan een demo</a>
+    <a class="btn btn-s" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Plan een demo</a>
   </div>
 </header>
 
-<main id="inhoud">
+<main id="main">
+<!-- Old links into the single page (/site/#prijs and so on) land here. Each note shows only when it is
+     the target, and says where the section moved: a redirect without a script. -->
+<div class="moved wrap" role="status">
+  <p class="moved-n" id="probleem">Het probleem en de bestanden staan nu bij <a href="bewijs/">Het bewijs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="bewijs">Het bewijs heeft nu een eigen pagina: <a href="bewijs/">Naar Het bewijs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="werkwijze">Zo werkt het, met het voorbeeld om zelf te beslissen: <a href="bewijs/#zelf-beslissen">Naar Zelf beslissen <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="pakket">Wat je krijgt heeft nu een eigen pagina: <a href="wat-je-krijgt/">Naar Wat je krijgt <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="b-02">Bijlage B-02 staat nu bij <a href="wat-je-krijgt/#b-02">Wat je krijgt <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="c-01">Bijlage C-01 staat nu bij <a href="wat-je-krijgt/#c-01">Wat je krijgt <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="eerlijk">Wat het niet is staat nu bij <a href="vertrouwen/">Vertrouwen <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="privacy">Privacy staat nu bij <a href="vertrouwen/#privacy">Vertrouwen <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="prijs">De prijs heeft nu een eigen pagina: <a href="prijs/">Naar Prijs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="vragen">De vragen staan nu bij <a href="prijs/#vragen">Prijs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="contact">Contact staat nu bij <a href="prijs/#contact">Prijs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+</div>
 
-<!-- ================= HERO ================= -->
 <section class="hero" id="top">
   <div class="wrap hero-in">
     <div class="hero-copy">
@@ -64,9 +78,9 @@
       <h1>Staan we er goed voor? <em>Laat je eigen documenten antwoorden.</em></h1>
       <p class="lede">{{DISPLAY_NAME}} leest je beleid en procedures waar ze al staan, <span class="nb">alleen-lezen</span>. Per eis zie je wat is vastgelegd, wat ontbreekt en wie wat moet doen. Altijd met de <mark class="mk">letterlijke zin</mark> uit je eigen document erbij.</p>
       <div class="cta">
-        <a class="btn btn-l" href="mailto:mark@westerweel.work?subject=Demo%20audit-prep%20scan">Vraag een audit-prep scan aan
+        <a class="btn btn-l" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Plan een demo
           <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost btn-l" href="#bewijs">Bekijk het bewijs</a>
+        <a class="btn btn-ghost btn-l" href="bewijs/">Bekijk het bewijs</a>
       </div>
       <p class="cta-note">Eén mail is genoeg. Geen formulier, en je komt niet op een lijst.</p>
     </div>
@@ -109,534 +123,45 @@
   </div>
 
   <div class="wrap">
-    <ul class="pledges">
-      <li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span><b>Alleen-lezen.</b> Er wordt nooit een bestand gewijzigd.</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Geen migratie.</b> Je documenten blijven in Nextcloud of Google Drive.</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Geen citaat, geen “gedekt”.</b> Dan staat er “niet aangetoond”.</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>De auditor beslist.</b> Geen certificaat, geen normtekst.</span></li>
-    </ul>
+    <ol class="line" aria-label="Zo werkt het, in drie stappen">
+      <li><span class="line-n" aria-hidden="true">1</span><span><b>Koppel je mappen</b>, alleen-lezen, in Nextcloud of Google Drive.</span></li>
+      <li><span class="line-n" aria-hidden="true">2</span><span><b>Lezen en citeren.</b> Code controleert elk citaat woord voor woord.</span></li>
+      <li><span class="line-n" aria-hidden="true">3</span><span><b>Mensen beslissen.</b> De eigenaar besluit, de auditor bevestigt.</span></li>
+    </ol>
+    <p class="line-more"><a href="bewijs/#zelf-beslissen">Probeer stap 3 zelf <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
-<!-- ================= 01 PROBLEEM ================= -->
-<section class="sec" id="probleem" aria-labelledby="h-probleem">
-  <div class="wrap grid">
-    <p class="kicker"><span class="num">01</span> Het probleem</p>
-    <div class="col">
-      <h2 id="h-probleem">De audit staat gepland. Niemand weet precies wat er op papier staat.</h2>
-      <div class="prob">
-        <div class="prob-copy">
-          <p class="big">Het beleid staat in Drive, de procedures in Nextcloud. Er zwerft nog een oude versie rond. Niemand heeft ze dit jaar allemaal naast elkaar gelegd.</p>
-          <p>De auditor doet dat wel. Wat hij dan vindt, is een bevinding. Zes weken eerder was het een actiepunt geweest.</p>
-          <ul class="worries">
-            <li><b>Staan we er goed voor?</b> Per eis één van vier uitkomsten, voor beide normen in één overzicht.</li>
-            <li><b>Wat moet er nog gebeuren?</b> De grote gaps en de tegenstrijdigheden bovenaan. Hoogste prioriteit eerst.</li>
-            <li><b>Wie doet wat?</b> Vragen per rol, bijvoorbeeld voor de IT-manager of HR.</li>
-          </ul>
-        </div>
-
-        <figure class="pile" aria-labelledby="pile-cap">
-          <div class="pile-col">
-            <p class="pile-src"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Nextcloud</p>
-            <ul>
-              <li>Informatiebeveiligingsbeleid v3.0.docx <span class="note n-warn"><span>oude versie, nog in omloop</span></span></li>
-              <li>Procedure toegangsbeheer v2.0.docx</li>
-              <li>Back-upprocedure.pdf <span class="note"><span>staat er twee keer</span></span></li>
-              <li>Incidentprocedure v1.0.docx</li>
-              <li>Directiebeoordeling 2025.md</li>
-              <li>Getekende verklaring.pdf <span class="note n-warn"><span>scan zonder tekst: niet te lezen</span></span></li>
-              <li>Procedure klachtenafhandeling v1.2.docx</li>
-            </ul>
-          </div>
-          <div class="pile-col">
-            <p class="pile-src"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Google Drive</p>
-            <ul>
-              <li>Informatiebeveiligingsbeleid v3.1 <span class="note n-warn"><span>minimaal 12 tekens, v3.0 zegt 8</span></span></li>
-              <li>Risicoregister</li>
-              <li>Personeelshandboek.pdf</li>
-              <li>Back-upprocedure.pdf <span class="note"><span>hetzelfde bestand</span></span></li>
-              <li>Kwaliteitshandboek v2.0</li>
-              <li>Klanttevredenheidsonderzoek 2025.pdf</li>
-            </ul>
-          </div>
-          <figcaption id="pile-cap">Dertien van de 18 bestanden van Noordwal Demo B.V. (fictief). 15 zijn gelezen, 2 overgeslagen, 1 was niet leesbaar. Ook dat staat in het overzicht.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 02 BEWIJS ================= -->
-<section class="sec sec-tint" id="bewijs" aria-labelledby="h-bewijs">
-  <div class="wrap grid">
-    <p class="kicker"><span class="num">02</span> Het bewijs</p>
-    <div class="col">
-      <h2 id="h-bewijs">Bewijs in plaats van beloftes.</h2>
-      <p class="lede">Drie bevindingen uit het voorbeeld. Elke zin tussen aanhalingstekens komt letterlijk uit een document van Noordwal Demo B.V., een verzonnen bedrijf.</p>
-
-      <div class="proof">
-        <fieldset class="tabs">
-          <legend>Kies een bevinding</legend>
-          <input type="radio" name="proof" id="pr-1" class="vh" checked>
-          <label for="pr-1"><span class="dot s-covered" aria-hidden="true"></span>Aangetoond</label>
-          <input type="radio" name="proof" id="pr-2" class="vh">
-          <label for="pr-2"><span class="dot s-major" aria-hidden="true"></span>Tegenstrijdig</label>
-          <input type="radio" name="proof" id="pr-3" class="vh">
-          <label for="pr-3"><span class="dot s-ask" aria-hidden="true"></span>Niet aangetoond</label>
-        </fieldset>
-
-        <div class="sheet proof-sheet">
-          <div class="sheet-head">
-            <span class="sheet-org">Noordwal Demo B.V.</span>
-            <span class="tag">Fictief voorbeeld</span>
-          </div>
-
-          <article class="panel p-1" aria-labelledby="p1-h">
-            <div class="req">
-              <span class="clause">27001 · 5.2</span>
-              <span class="chip c-covered">Gedekt</span>
-              <h3 class="req-title" id="p1-h">Beveiligingsbeleid vastgesteld door de directie</h3>
-            </div>
-            <div class="panel-grid">
-              <div>
-                <div class="quote">
-                  <blockquote>“Vastgesteld door de directie op 14 maart 2025.”</blockquote>
-                  <p class="src">Google Drive · Informatiebeveiligingsbeleid v3.1 · kop Informatiebeveiligingsbeleid</p>
-                  <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Woord voor woord gecontroleerd</p>
-                </div>
-                <div class="quote">
-                  <blockquote>“Dit beleid is bekendgemaakt aan alle medewerkers via het intranet”</blockquote>
-                  <p class="src">Google Drive · Informatiebeveiligingsbeleid v3.1 · kop 7 Bekendmaking en herziening</p>
-                  <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Woord voor woord gecontroleerd</p>
-                </div>
-              </div>
-              <div class="expl">
-                <p class="note-h">Wat je hier ziet</p>
-                <p>De eis, het voorgestelde oordeel en de zinnen waar dat oordeel op rust. Elke zin heeft een vindplaats. Je kunt het zelf nalezen, en de auditor ook.</p>
-                <p>Het vinkje betekent één ding: code heeft het citaat teken voor teken naast de brontekst gelegd, en het staat er zo.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="panel p-2" aria-labelledby="p2-h">
-            <div class="req">
-              <span class="clause">27001 · A.8.13</span>
-              <span class="chip c-major">Tegenstrijdig</span>
-              <h3 class="req-title" id="p2-h">Back-ups: hoe lang bewaren we ze?</h3>
-            </div>
-            <div class="versus wide">
-              <div class="quote q-a">
-                <p class="q-label">Het beleid</p>
-                <blockquote>“Back-ups worden <mark class="mk">30 dagen</mark> bewaard.”</blockquote>
-                <p class="src">Google Drive · Informatiebeveiligingsbeleid v3.1 · kop 6 Back-ups</p>
-                <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Woord voor woord gecontroleerd</p>
-              </div>
-              <p class="vs"><span aria-hidden="true">≠</span><span class="vs-t">spreekt tegen</span></p>
-              <div class="quote q-b">
-                <p class="q-label">De procedure</p>
-                <blockquote>“Back-ups worden <mark class="mk">14 dagen</mark> bewaard op een aparte locatie.”</blockquote>
-                <p class="src">Nextcloud · Back-upprocedure.pdf · pagina 2</p>
-                <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Woord voor woord gecontroleerd</p>
-              </div>
-            </div>
-            <div class="expl expl-row">
-              <p class="note-h">Wat je hier ziet</p>
-              <p>Twee documenten die elkaar tegenspreken, naast elkaar. Het product kiest geen winnaar. De eigenaar besluit welke termijn geldt. In dit voorbeeld staan vijf van zulke tegenstrijdigheden.</p>
-            </div>
-          </article>
-
-          <article class="panel p-3" aria-labelledby="p3-h">
-            <div class="req">
-              <span class="clause">27001 · A.5.30</span>
-              <span class="chip c-ask">Onduidelijk: navragen</span>
-              <h3 class="req-title" id="p3-h">ICT-continuïteit</h3>
-            </div>
-            <div class="panel-grid">
-              <div>
-                <div class="absent">
-                  <p class="absent-h">Niet aangetoond</p>
-                  <p>Geen enkel gelezen document gaat over hoe kritieke ICT-diensten doorgaan of herstellen na een verstoring. Er is geen citaat, dus er staat geen “voldoet”.</p>
-                </div>
-                <div class="ask">
-                  <p class="ask-h">Vraag voor de IT-manager</p>
-                  <p>Als het transportplanningssysteem een dag uitvalt, wat gebeurt er dan, en is dat getest?</p>
-                </div>
-              </div>
-              <div class="expl">
-                <p class="note-h">Wat je hier ziet</p>
-                <p>Eerlijkheid over wat er niet staat. Misschien is het goed geregeld en alleen niet opgeschreven. Dat weet een document niet, dus krijg je de vraag die je moet stellen, en aan wie.</p>
-                <p>Een taalmodel dat iets aannemelijks bedenkt, komt hier niet doorheen: zonder letterlijk citaat telt het niet.</p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-
-    <figure class="shot" aria-labelledby="shot1-cap">
-      <div class="shot-frame">
-        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="shot-crop crop-contra">
-          <picture>
-            <source srcset="img/app-contradiction-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
-            <img src="img/app-contradiction-light.webp" width="1920" height="960" loading="lazy" decoding="async" alt="Schermafbeelding van de app: tegenstrijdigheid C1 over toegangsrechten. Links de zin uit het Informatiebeveiligingsbeleid v3.1 op Google Drive, rechts de zin uit de Procedure toegangsbeheer v2.0 op Nextcloud, met tussen beide een ongelijkteken. Daarnaast een paneel waarin de eigenaar de tegenstrijdigheid bevestigt of afwijst.">
-          </picture>
-        </div>
-      </div>
-      <figcaption id="shot1-cap"><b>Zo ziet het er in de app uit.</b> Dezelfde tegenstrijdigheid als bovenaan deze pagina, met het besluit ernaast. De app is nu nog Engelstalig; de documenten zijn Nederlands. Noordwal Demo B.V. is fictief.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ================= 03 WERKWIJZE ================= -->
-<section class="sec" id="werkwijze" aria-labelledby="h-werkwijze">
-  <div class="wrap grid">
-    <p class="kicker"><span class="num">03</span> Zo werkt het</p>
-    <div class="col">
-      <h2 id="h-werkwijze">Drie stappen. Je documenten verlaten hun map niet.</h2>
-      <ol class="steps">
-        <li>
-          <span class="step-n" aria-hidden="true">1</span>
-          <h3>Koppel je bronnen, <span class="nb">alleen-lezen</span></h3>
-          <p>Je geeft leestoegang tot de mappen in Nextcloud of Google Drive. Geen import, geen nieuw documentsysteem. Bestanden worden nooit gewijzigd.</p>
-        </li>
-        <li>
-          <span class="step-n" aria-hidden="true">2</span>
-          <h3>Lezen, citeren, controleren</h3>
-          <p>Een taalmodel leest en stelt voor. Code vergelijkt elk citaat woord voor woord met de brontekst. Staat het er niet letterlijk, dan telt het niet.</p>
-        </li>
-        <li>
-          <span class="step-n" aria-hidden="true">3</span>
-          <h3>Mensen beslissen</h3>
-          <p>Elke eis krijgt een voorgestelde uitkomst en een prioriteit. De eigenaar besluit, de auditor bevestigt of betwist. Alles komt in het auditlog.</p>
-        </li>
-      </ol>
-
-      <div class="dec" role="group" aria-labelledby="dec-h">
-        <div class="dec-ev">
-          <p class="dec-k">Probeer stap 3 zelf</p>
-          <h3 class="dec-h" id="dec-h">De scan stelt voor. Jij besluit.</h3>
-          <div class="req">
-            <span class="clause">9001 · 8.2.1</span>
-            <span class="chip c-covered">Voorstel: gedekt</span>
-            <p class="req-title">Contact met klanten</p>
-          </div>
-          <p class="dec-why">Klachten worden dezelfde dag geregistreerd en beantwoord. Maar over de termijn spreken twee documenten elkaar tegen:</p>
-          <div class="versus">
-            <div class="quote q-a">
-              <blockquote>“Klachten worden binnen <mark class="mk">5 werkdagen</mark> inhoudelijk beantwoord.”</blockquote>
-              <p class="src">Google Drive · Kwaliteitshandboek v2.0 · kop 3 Klachten</p>
-            </div>
-            <p class="vs"><span aria-hidden="true">≠</span><span class="vs-t">spreekt tegen</span></p>
-            <div class="quote q-b">
-              <blockquote>“De kwaliteitscoördinator stuurt binnen <mark class="mk">10 werkdagen</mark> een inhoudelijke reactie aan de klant.”</blockquote>
-              <p class="src">Nextcloud · Procedure klachtenafhandeling v1.2.docx · kop 2 Behandeling</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="dec-side">
-          <fieldset class="choice own">
-            <legend><span class="who">Eigenaar</span> Wat besluit jij voor 8.2.1?</legend>
-            <label><input type="radio" name="dec" id="d-none" checked><span>Nog niet besloten</span></label>
-            <label><input type="radio" name="dec" id="d-cov"><span><i class="dot s-covered" aria-hidden="true"></i>Gedekt <small>zoals voorgesteld</small></span></label>
-            <label><input type="radio" name="dec" id="d-min"><span><i class="dot s-minor" aria-hidden="true"></i>Kleine gap</span></label>
-            <label><input type="radio" name="dec" id="d-maj"><span><i class="dot s-major" aria-hidden="true"></i>Grote gap</span></label>
-            <label><input type="radio" name="dec" id="d-ask"><span><i class="dot s-ask" aria-hidden="true"></i>Onduidelijk: navragen</span></label>
-          </fieldset>
-
-          <fieldset class="choice aud">
-            <legend><span class="who who-aud">Auditor</span> Bevestigen of betwisten?</legend>
-            <label><input type="radio" name="aud" id="a-wait" checked><span>Nog niet bekeken</span></label>
-            <label><input type="radio" name="aud" id="a-ok"><span>Bevestigen</span></label>
-            <label><input type="radio" name="aud" id="a-no"><span>Betwisten <small>met een reden</small></span></label>
-          </fieldset>
-          <p class="aud-wait">De auditor komt aan bod zodra de eigenaar heeft besloten.</p>
-
-          <div class="log" role="group" aria-labelledby="log-h">
-            <p class="log-h" id="log-h">Auditlog van deze eis</p>
-            <ol>
-              <li class="lg-scan"><b>Scan</b> stelt voor: gedekt. Eén citaat, door code vergeleken met de brontekst.</li>
-              <li class="lg-own lg-none"><b>Eigenaar</b> heeft nog niet besloten.</li>
-              <li class="lg-own lg-cov"><b>Eigenaar</b> besluit: gedekt. Gelijk aan het voorstel.</li>
-              <li class="lg-own lg-min"><b>Eigenaar</b> besluit: kleine gap. <em>Wijkt af van het voorstel.</em> Het voorstel blijft zichtbaar in het log.</li>
-              <li class="lg-own lg-maj"><b>Eigenaar</b> besluit: grote gap. <em>Wijkt af van het voorstel.</em> Het voorstel blijft zichtbaar in het log.</li>
-              <li class="lg-own lg-ask"><b>Eigenaar</b> besluit: onduidelijk, navragen. <em>Wijkt af van het voorstel.</em> Het voorstel blijft zichtbaar in het log.</li>
-              <li class="lg-aud lg-wait"><b>Auditor</b> heeft het besluit nog niet bekeken.</li>
-              <li class="lg-aud lg-ok"><b>Auditor</b> bevestigt het besluit.</li>
-              <li class="lg-aud lg-no"><b>Auditor</b> betwist het besluit, met een reden.</li>
-            </ol>
-          </div>
-          <p class="dec-foot">Nagebouwd voorbeeld op de voorbeeldgegevens, niet de app zelf.</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ================= 04 PAKKET ================= -->
-<section class="sec sec-tint" id="pakket" aria-labelledby="h-pakket">
-  <div class="wrap grid">
-    <p class="kicker"><span class="num">04</span> Wat je krijgt</p>
-    <div class="col">
-      <h2 id="h-pakket">Vier pagina’s op je bureau. <em>Elke bevinding met haar citaat.</em></h2>
-      <p class="lede">Een samenvatting van hooguit vier pagina’s voor het managementoverleg. Elke bevinding wijst met een pijl naar haar bewijs in de bijlagen.</p>
-
-      <div class="pack">
-        <figure class="desk" aria-labelledby="desk-cap">
-          <div class="stack">
-            <div class="paper page1">
-              <p class="p-run"><span>Noordwal Demo B.V. · fictief voorbeeld</span><span class="stamp">Concept</span></p>
-              <p class="p-title">Samenvatting auditgereedheid</p>
-              <dl class="p-meta">
-                <div><dt>Normen</dt><dd>ISO 9001:2015<br>ISO/IEC 27001:2022</dd></div>
-                <div><dt>Scope</dt><dd>27 eisen<br>12 + 15</dd></div>
-                <div><dt>Documenten</dt><dd>18 bestanden,<br>15 gelezen <span class="ref">→&nbsp;A</span></dd></div>
-              </dl>
-
-              <p class="p-h">Waar staan we?</p>
-              <p class="p-body">De documenten dekken <b>13 van de 27 eisen</b>. Beide grote gaps gaan over hetzelfde: er is dit jaar geen interne audit gehouden, voor geen van beide normen. Bij de vijf tegenstrijdigheden moet iemand besluiten welke tekst geldt. Vijf eisen vragen om een gesprek.</p>
-
-              <div class="p-strips">
-                <p class="p-strip"><span class="p-strip-name">ISO 9001</span><span class="cells" aria-hidden="true"><i class="s-major"></i><i class="s-minor"></i><i class="s-minor"></i><i class="s-minor"></i><i class="s-minor"></i><i class="s-ask"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i></span><span class="p-strip-n">6 van 12 gedekt</span></p>
-                <p class="p-strip"><span class="p-strip-name">ISO/IEC 27001</span><span class="cells" aria-hidden="true"><i class="s-major"></i><i class="s-minor"></i><i class="s-minor"></i><i class="s-minor"></i><i class="s-ask"></i><i class="s-ask"></i><i class="s-ask"></i><i class="s-ask"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i></span><span class="p-strip-n">7 van 15 gedekt</span></p>
-              </div>
-
-              <p class="p-h"><span class="dot s-major" aria-hidden="true"></span>2 grote gaps</p>
-              <ul class="p-list">
-                <li><span class="p-cl">9001 · 9.2</span><span class="p-tx">Interne audits. Het handboek plant ze jaarlijks, maar er is geen auditprogramma of rapport gevonden.</span><span class="ref">→&nbsp;B-01</span></li>
-                <li><span class="p-cl">27001 · 9.2</span><span class="p-tx">Interne audits. De directiebeoordeling meldt zelf dat er dit jaar geen auditresultaten waren.</span><a class="ref" href="#b-02" aria-label="Naar bijlage B-02 hieronder">→&nbsp;B-02</a></li>
-              </ul>
-
-              <p class="p-h"><span class="neq" aria-hidden="true">≠</span>5 tegenstrijdigheden tussen documenten</p>
-              <ul class="p-list p-contra">
-                <li><span class="p-tx">Toegangsrechten beoordelen: elk jaar of elke twee jaar.</span><a class="ref" href="#c-01" aria-label="Naar bijlage C-01 hieronder">→&nbsp;C-01</a></li>
-                <li><span class="p-tx">Back-ups bewaren: 30 dagen of 14 dagen.</span><span class="ref">→&nbsp;C-02</span></li>
-                <li><span class="p-tx">Incident melden: binnen 72 uur of binnen 24 uur.</span><span class="ref">→&nbsp;C-03</span></li>
-                <li><span class="p-tx">Klacht beantwoorden: binnen 5 of binnen 10 werkdagen.</span><span class="ref">→&nbsp;C-04</span></li>
-                <li><span class="p-tx">Leveranciers beoordelen: elk jaar of elke twee jaar.</span><span class="ref">→&nbsp;C-05</span></li>
-              </ul>
-
-              <p class="p-foot"><span>Gereedheidscheck, geen certificering. Geen tekst van de normen. De auditor beslist.</span><span>Pagina 1 van 4</span></p>
-            </div>
-          </div>
-          <figcaption id="desk-cap">Pagina 1 van de samenvatting, nagebouwd met voorbeeldgegevens. De twee onderstreepte pijlen, B-02 en C-01, kun je volgen: die bijlagen staan hieronder.</figcaption>
-        </figure>
-
-        <div class="toc">
-          <p class="toc-h">De samenvatting</p>
-          <p class="toc-lede">Waar we staan, de grote gaps, tegenstrijdigheden, bevindingen per norm, acties en interviews.</p>
-          <p class="toc-h">De bijlagen</p>
-          <ol class="toc-list">
-            <li><span class="toc-l">A</span><span class="toc-t"><b>Scope en bronnen</b> Wat is bekeken, en welke bestanden zijn gelezen.</span></li>
-            <li><span class="toc-l">B</span><span class="toc-t"><b>Bewijs per eis</b> Eis, citaat, document. In die volgorde.</span></li>
-            <li><span class="toc-l">C</span><span class="toc-t"><b>Tegenstrijdigheden</b> Naast elkaar, met beide vindplaatsen.</span></li>
-            <li><span class="toc-l">D</span><span class="toc-t"><b>Interviewvragen per rol</b> Wat je navraagt, en bij wie.</span></li>
-            <li><span class="toc-l">E</span><span class="toc-t"><b>Besluiten en auditlog</b> Wie besloot wat.</span></li>
-            <li><span class="toc-l">F</span><span class="toc-t"><b>Werkboek (xlsx)</b> Alles als lijst, om mee verder te werken.</span></li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="trail">
-        <p class="trail-h"><span aria-hidden="true">→</span> Volg de pijl. Zo ziet het bewijs eruit.</p>
-        <div class="trail-grid">
-          <article class="paper leaf" id="b-02" tabindex="-1" aria-labelledby="b-02-h">
-            <p class="p-run"><span>Bijlage B · Bewijs per eis</span><span class="ref-tag">B-02</span></p>
-            <p class="leaf-cl">ISO/IEC 27001 · 9.2</p>
-            <h3 class="leaf-t" id="b-02-h">Interne audits van het eigen systeem</h3>
-            <p class="leaf-st"><span class="chip c-major">Grote gap</span> op basis van afwezigheid</p>
-            <div class="quote">
-              <blockquote>“Resultaten van audits: geen dit jaar.”</blockquote>
-              <p class="src">Nextcloud · Directiebeoordeling 2025.md · kop Inbreng</p>
-              <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Woord voor woord gecontroleerd</p>
-            </div>
-            <dl class="leaf-dl">
-              <div><dt>Niet gevonden</dt><dd>Een auditprogramma of een auditrapport.</dd></div>
-              <div><dt>Actie</dt><dd>Plan een intern auditprogramma en voer vóór de certificeringsaudit ten minste één interne audit uit. Rapporteer de uitkomst aan de directie.</dd></div>
-              <div><dt>Vraag voor de directie</dt><dd>Wanneer was de laatste interne audit, en wie voerde die uit?</dd></div>
-            </dl>
-          </article>
-
-          <article class="paper leaf" id="c-01" tabindex="-1" aria-labelledby="c-01-h">
-            <p class="p-run"><span>Bijlage C · Tegenstrijdigheden</span><span class="ref-tag">C-01</span></p>
-            <p class="leaf-cl">Raakt ISO/IEC 27001 · A.5.18</p>
-            <h3 class="leaf-t" id="c-01-h">Toegangsrechten: elk jaar of elke twee jaar?</h3>
-            <div class="versus">
-              <div class="quote q-a">
-                <blockquote>“Toegangsrechten worden elk jaar beoordeeld door de eigenaar van het systeem.”</blockquote>
-                <p class="src">Google Drive · Informatiebeveiligingsbeleid v3.1 · kop 4 Toegang</p>
-              </div>
-              <p class="vs"><span aria-hidden="true">≠</span><span class="vs-t">spreekt tegen</span></p>
-              <div class="quote q-b">
-                <blockquote>“De toegangsrechten worden elke twee jaar herbeoordeeld door de systeemeigenaar.”</blockquote>
-                <p class="src">Nextcloud · Procedure toegangsbeheer v2.0.docx · kop 2 Herbeoordeling</p>
-              </div>
-            </div>
-            <dl class="leaf-dl">
-              <div><dt>Besluit nodig</dt><dd>Welke termijn geldt? Trek daarna beleid en procedure gelijk.</dd></div>
-            </dl>
-          </article>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 05 VOOR WIE ================= -->
 <section class="sec" id="voor-wie" aria-labelledby="h-wie">
   <div class="wrap grid">
-    <p class="kicker"><span class="num">05</span> Voor wie</p>
+    <p class="kicker">Voor wie</p>
     <div class="col">
       <h2 id="h-wie">Vier lezers, dezelfde gegevens.</h2>
-      <div class="readers">
-        <article class="who-card who-main">
-          <p class="who-role">Directeur</p>
-          <h3>“Staan we er goed voor, en wat moet er nog gebeuren?”</h3>
-          <p>De stand op hooguit vier pagina’s: de grote gaps, de besluiten die op jou wachten en wie welke actie heeft.</p>
-        </article>
-        <article class="who-card who-main">
-          <p class="who-role">Consultant</p>
-          <h3>“Ik bereid meerdere klanten voor. Waar begin ik bij deze?”</h3>
-          <p>Na de scan weet je wat er ligt, zonder dat je klant eerst alles moet overzetten. Jouw uren gaan naar de gaps en de gesprekken.</p>
-        </article>
-        <article class="who-card">
-          <p class="who-role">Kwaliteitsmanager of ISO-coördinator</p>
-          <h3>“Wat pak ik eerst op, en wat vraag ik aan wie?”</h3>
-          <p>Alle passages per onderwerp bij elkaar, de acties op prioriteit en de vragen per rol.</p>
-        </article>
-        <article class="who-card">
-          <p class="who-role">Auditor</p>
-          <h3>“Laat maar zien.”</h3>
-          <p>Eis, citaat, document. Elk citaat is na te lezen op de vindplaats. Jij bevestigt of betwist.</p>
-        </article>
-      </div>
-
-      <h3 class="cmp-h">En anders dan wat je al kent</h3>
-      <table class="cmp">
-        <thead><tr><th scope="col">Gebruikelijk</th><th scope="col">Bij {{DISPLAY_NAME}}</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>Een platform</b> waarin je je managementsysteem opnieuw opbouwt.</td>
-            <td><b>Je documenten blijven waar ze staan.</b> Alleen-lezen, geen import, voor beide normen tegelijk.</td>
-          </tr>
-          <tr>
-            <td><b>Uploaden en chatten.</b> Een vlot antwoord, en zelf uitzoeken of het klopt.</td>
-            <td><b>Per eis het letterlijke citaat met vindplaats.</b> Code controleert elk citaat.</td>
-          </tr>
-          <tr>
-            <td><b>Sjablonen.</b> Nieuwe documenten erbij, terwijl niemand weet wat de bestaande zeggen.</td>
-            <td><b>Eerst lezen wat er ligt.</b> Met de tegenstrijdigheden, en de onderwerpen waar niets over staat.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 06 EERLIJK ================= -->
-<section class="sec band" id="eerlijk" aria-labelledby="h-niet">
-  <div class="wrap grid">
-    <p class="kicker"><span class="num">06</span> Wat het niet is</p>
-    <div class="col">
-      <h2 id="h-niet">Klaar voor de audit. <em>Geen certificaat.</em></h2>
-      <p class="lede">Het is een hulpmiddel om te vinden wat er ligt. Het oordeel blijft bij mensen.</p>
-      <ul class="nots">
-        <li>
-          <h3>Geen certificering</h3>
-          <p>{{DISPLAY_NAME}} geeft geen certificaat en geen garantie dat je slaagt. Alleen een geaccrediteerde certificerende instelling certificeert.</p>
-        </li>
-        <li>
-          <h3>Geen vervanger van de auditor</h3>
-          <p>De auditor beslist. Je ziet wat er in je documenten staat. Of het in de praktijk ook zo gaat, stel je vast in gesprekken en op de werkvloer.</p>
-        </li>
-        <li>
-          <h3>Geen normtekst</h3>
-          <p>De tekst van de normen staat niet in het product. We verwijzen naar clausulenummers en gebruiken eigen vragen. De norm zelf koop je bij de uitgever.</p>
-        </li>
+      <ul class="who-line">
+        <li><p class="who-role">Directeur</p><p>“Staan we er goed voor, en wat moet er nog gebeuren?” De stand op hooguit vier pagina’s.</p></li>
+        <li><p class="who-role">Consultant</p><p>“Ik bereid meerdere klanten voor. Waar begin ik bij deze?” Je uren gaan naar de gaps, niet naar het zoeken.</p></li>
+        <li><p class="who-role">Kwaliteitsmanager</p><p>“Wat pak ik eerst op, en wat vraag ik aan wie?” Acties op prioriteit, vragen per rol.</p></li>
+        <li><p class="who-role">Auditor</p><p>“Laat maar zien.” Eis, citaat, document. Jij bevestigt of betwist.</p></li>
       </ul>
-
-      <h3 class="np-h" id="privacy">Privacy: wat nu al zo is, en wat nog een plan is</h3>
-      <div class="now-plan">
-        <div class="np np-now">
-          <p class="np-tag"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Zo werkt het nu</p>
-          <ul>
-            <li><b>Alleen-lezen.</b> De koppeling kan je documenten lezen, niet wijzigen of verwijderen.</li>
-            <li><b>Geen migratie.</b> Je documenten blijven staan waar ze staan.</li>
-            <li><b>Deze site meet niets.</b> Geen cookies, geen tracking, geen verzoeken naar andere partijen.</li>
-          </ul>
-        </div>
-        <div class="np np-plan">
-          <p class="np-tag">Plan, nog geen toezegging</p>
-          <ul>
-            <li><b>Hosting en verwerking in de EU.</b> Dat is ons uitgangspunt voor de productieversie.</li>
-            <li><b>Geen training op je documenten.</b> Ons uitgangspunt is dat documenten van klanten niet worden gebruikt om AI-modellen te trainen.</li>
-          </ul>
-          <p class="np-small">Liever een eerlijk “nog niet toegezegd” dan een belofte die we niet kunnen waarmaken. Vraag in de demo naar de actuele stand.</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 07 PRIJS + VRAGEN ================= -->
-<section class="sec" id="prijs" aria-labelledby="h-prijs">
+<section class="sec sec-tint" aria-labelledby="h-verder">
   <div class="wrap grid">
-    <p class="kicker"><span class="num">07</span> Prijs en vragen</p>
+    <p class="kicker">Verder lezen</p>
     <div class="col">
-      <div class="offer">
-        <div class="offer-main">
-          <p class="offer-tag">Eén aanbod</p>
-          <h2 id="h-prijs">Audit-prep scan</h2>
-          <p class="offer-lede">Een eenmalige scan van je documenten vóór een audit. Je krijgt de samenvatting van hooguit vier pagina’s, de bijlagen A tot en met F en het werkboek.</p>
-          <ul class="offer-when">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Vóór een fase 1- of fase 2-audit</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Vóór een controle-audit</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Vóór een overgangsaudit naar een nieuwe versie van een norm</li>
-          </ul>
-        </div>
-        <div class="offer-side" id="contact">
-          <p class="price">Op aanvraag</p>
-          <p>Mail je situatie: welke norm, welke audit en wanneer. Dan hoor je wat de scan voor jou kost, en plannen we een demo op het voorbeeld.</p>
-          <a class="btn btn-l btn-block" href="mailto:mark@westerweel.work?subject=Demo%20audit-prep%20scan">Vraag de scan aan
-            <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost btn-block" href="mailto:mark@westerweel.work?subject=Audit-prep%20scan%20voor%20meerdere%20klanten">Ik ben consultant</a>
-          <p class="small">Eén mail is genoeg. Geen formulier.<br><a class="mail" href="mailto:mark@westerweel.work?subject=Demo%20audit-prep%20scan">mark@westerweel.work</a></p>
-        </div>
-      </div>
-
-      <h3 class="faq-h" id="vragen">Wat je wilt weten voordat je ja zegt</h3>
-      <div class="faq">
-        <details>
-          <summary>Wat gebeurt er met onze documenten?</summary>
-          <div class="a"><p>Ze blijven in je eigen Nextcloud of Google Drive. De koppeling is alleen-lezen: er wordt niets verplaatst, gewijzigd of verwijderd. Voor het overzicht worden de uitgelezen tekst en de citaten bewaard.</p></div>
-        </details>
-        <details>
-          <summary>Blijft alles in de EU, en wordt er AI op getraind?</summary>
-          <div class="a"><p><span class="plan-pill">Plan, nog geen toezegging</span> Ons uitgangspunt voor de productieversie is hosting en verwerking in de EU, en dat documenten van klanten niet worden gebruikt om AI-modellen te trainen. Zolang dat niet is toegezegd, zeggen we het zo.</p></div>
-        </details>
-        <details>
-          <summary>Wat doet de AI precies, en hoe weet ik dat een citaat klopt?</summary>
-          <div class="a"><p>Een taalmodel leest en stelt voor: welke passages ertoe doen en welke status daarbij past. Daarna vergelijkt code elk citaat woord voor woord met de brontekst. Staat het er niet letterlijk, dan telt het niet. Is er geen citaat, dan staat er “niet aangetoond”, nooit “voldoet” omdat het aannemelijk klinkt.</p></div>
-        </details>
-        <details>
-          <summary>Waarom staat de tekst van de norm er niet in?</summary>
-          <div class="a"><p>De normen zijn auteursrechtelijk beschermd. Het product verwijst naar clausulenummers en gebruikt eigen vragen in eigen woorden. De norm zelf koop je bij de uitgever.</p></div>
-        </details>
-        <details>
-          <summary>Welke bronnen kan het lezen?</summary>
-          <div class="a"><p>Nextcloud en Google Drive. Andere bronnen zijn er nu niet. Een bestand dat niet gelezen kan worden, bijvoorbeeld een scan zonder tekstlaag, staat als “niet leesbaar” in de bronnenlijst. Het verdwijnt niet stilletjes.</p></div>
-        </details>
-        <details>
-          <summary>Kunnen we de software inzien?</summary>
-          <div class="a"><p>De broncode valt onder de EUPL-1.2, de open licentie van de Europese Unie. Vraag ernaar in de demo.</p></div>
-        </details>
-      </div>
+      <h2 id="h-verder" class="vh">Verder lezen</h2>
+      <ul class="cards">
+        <li><a class="card" href="bewijs/"><span class="card-h">Het bewijs</span><span class="card-t">Drie bevindingen met hun citaat, en een voorbeeld waarin je zelf besluit.</span></a></li>
+        <li><a class="card" href="wat-je-krijgt/"><span class="card-h">Wat je krijgt</span><span class="card-t">Vier pagina’s voor het managementoverleg, het bewijs in de bijlagen.</span></a></li>
+        <li><a class="card" href="prijs/"><span class="card-h">Prijs</span><span class="card-t">Zelf draaien of als dienst, en de vragen die je stelt voordat je ja zegt.</span></a></li>
+        <li><a class="card" href="vertrouwen/"><span class="card-h">Vertrouwen</span><span class="card-t">Wat nu al zo is, wat nog een plan is, en wat het niet is.</span></a></li>
+        <li><a class="card" href="open-source/"><span class="card-h">Open source</span><span class="card-t">De broncode onder de EUPL-1.2, en zelf draaien.</span></a></li>
+      </ul>
     </div>
   </div>
 </section>
-
 </main>
 
 <footer class="foot">
@@ -651,8 +176,13 @@
       <li>Broncode onder EUPL-1.2</li>
     </ul>
     <ul class="foot-links">
-      <li><a href="mailto:mark@westerweel.work?subject=Demo%20audit-prep%20scan">mark@westerweel.work</a></li>
-      <li><a href="en/" lang="en" hreflang="en">English</a></li>
+      <li><a href="bewijs/">Het bewijs</a></li>
+      <li><a href="wat-je-krijgt/">Wat je krijgt</a></li>
+      <li><a href="prijs/">Prijs</a></li>
+      <li><a href="vertrouwen/">Vertrouwen</a></li>
+      <li><a href="open-source/">Open source</a></li>
+      <li><a href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">{{CONTACT_EMAIL}}</a></li>
+      <li><a href="en/" lang="en" hreflang="en">English version</a></li>
     </ul>
   </div>
 </footer>

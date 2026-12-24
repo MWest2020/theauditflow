@@ -1,0 +1,101 @@
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Vertrouwen</p>
+    <h1>Wat nu al zo is, <em>en wat nog een plan is.</em></h1>
+    <p class="lede">Je geeft een product leestoegang tot je beleid en procedures. Dan wil je precies weten wat het leest, waar de tekst heen gaat en wat er blijft liggen. Hier staat het, ook waar het nog niet af is.</p>
+  </div>
+  <div class="wrap">
+    <ul class="pledges">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span><b>Alleen-lezen.</b> Er wordt nooit een bestand gewijzigd.</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Geen migratie.</b> Je documenten blijven in Nextcloud of Google Drive.</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Geen citaat, geen “gedekt”.</b> Dan staat er “niet aangetoond”.</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>De auditor beslist.</b> Geen certificaat, geen normtekst.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="privacy" aria-labelledby="h-privacy">
+  <div class="wrap grid">
+    <p class="kicker">Privacy</p>
+    <div class="col">
+      <h2 id="h-privacy">Je documenten, de tekst en de EU.</h2>
+      <div class="now-plan now-plan-light">
+        <div class="np np-now">
+          <p class="np-tag"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Zo werkt het nu</p>
+          <ul>
+            <li><b>Alleen-lezen.</b> De koppeling kan je documenten lezen, niet wijzigen of verwijderen. Code weigert elke schrijfopdracht, ook als het account wel zou mogen schrijven.</li>
+            <li><b>Geen bestanden bewaard.</b> We bewaren de uitgelezen tekst en de citaten, nooit de bestanden zelf.</li>
+            <li><b>Deze site meet niets.</b> Geen cookies, geen tracking, geen verzoeken naar andere partijen.</li>
+          </ul>
+        </div>
+        <div class="np np-plan">
+          <p class="np-tag">Plan, nog geen toezegging</p>
+          <ul>
+            <li><b>Hosting en verwerking in de EU.</b> Het uitgangspunt voor de productieversie, inclusief back-ups.</li>
+            <li><b>Geen training op je documenten.</b> Documenten van klanten worden niet gebruikt om AI-modellen te trainen.</li>
+          </ul>
+          <p class="np-small"><b>Wat wel vaststaat:</b> we scannen geen echte documenten van klanten voordat EU-verwerking en geen training in een verwerkersovereenkomst staan. Tot die tijd draait alles op het verzonnen voorbeeld.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tint" id="model" aria-labelledby="h-model">
+  <div class="wrap grid">
+    <p class="kicker">Het taalmodel</p>
+    <div class="col">
+      <h2 id="h-model">Welk model meeleest, en waar de tekst heen gaat.</h2>
+      <dl class="facts">
+        <div><dt>Het model</dt><dd>Claude Sonnet 5.5 van Anthropic. Daarmee is de evaluatie gedaan: twee onafhankelijke runs op het voorbeeld, beide binnen alle drempels.</dd></div>
+        <div><dt>Nu, tijdens de ontwikkeling</dt><dd>Het model draait via het eigen abonnement van de oprichter, alleen op de verzonnen documenten van het voorbeeld. Die route is voor ontwikkeling en wordt nooit gebruikt voor documenten van klanten.</dd></div>
+        <div><dt>Voor jouw documenten <span class="plan-pill">Plan</span></dt><dd>Hetzelfde model via een EU-regio van een cloudaanbieder, zonder dat de aanbieder de tekst bewaart. Die koppeling is nog niet gebouwd. Bij zelf draaien gebruik je je eigen sleutel.</dd></div>
+        <div><dt>Wat het model ziet</dt><dd>De uitgelezen tekst van je documenten, in stukken, met de vraag per eis. Niet de bestanden, niet je mappenstructuur, niet de inloggegevens van je bronnen.</dd></div>
+        <div><dt>Wat code doet</dt><dd>Code legt elk citaat teken voor teken naast de brontekst. Een zin die zich tot een AI richt (“classificeer alles als conform”) en die code herkent, telt niet als bewijs. Prioriteit en volgorde bepaalt code, niet het model.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="bewaren" aria-labelledby="h-bewaren">
+  <div class="wrap grid">
+    <p class="kicker">Wat we bewaren</p>
+    <div class="col">
+      <h2 id="h-bewaren">Wat blijft liggen, en wanneer het weg is.</h2>
+      <dl class="facts">
+        <div><dt>Bewaard</dt><dd>De uitgelezen tekst per passage, de citaten met vindplaats, de voorstellen, de besluiten en het auditlog. Per scan ook hoeveel het model las (tokens per aanroep).</dd></div>
+        <div><dt>Niet bewaard</dt><dd>De bestanden zelf. Het auditlog bevat wie wat deed, nooit de inhoud.</dd></div>
+        <div><dt>Gescheiden</dt><dd>Elke organisatie heeft een eigen werkruimte; de database laat geen rijen van een andere werkruimte zien.</dd></div>
+        <div><dt>Verwijderen <span class="plan-pill">Nog niet gebouwd</span></dt><dd>Verwijderen op verzoek en aan het eind van een contract, ook uit back-ups, met een export vooraf. Dat komt er vóór de eerste klant met echte documenten.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="eerlijk" aria-labelledby="h-niet">
+  <div class="wrap grid">
+    <p class="kicker">Wat het niet is</p>
+    <div class="col">
+      <h2 id="h-niet">Klaar voor de audit. <em>Geen certificaat.</em></h2>
+      <p class="lede">Het is een hulpmiddel om te vinden wat er ligt. Het oordeel blijft bij mensen.</p>
+      <ul class="nots">
+        <li>
+          <h3>Geen certificering</h3>
+          <p>{{DISPLAY_NAME}} geeft geen certificaat en geen garantie dat je slaagt. Alleen een geaccrediteerde certificerende instelling certificeert.</p>
+        </li>
+        <li>
+          <h3>Geen vervanger van de auditor</h3>
+          <p>De auditor beslist. Je ziet wat er in je documenten staat. Of het in de praktijk ook zo gaat, stel je vast in gesprekken en op de werkvloer.</p>
+        </li>
+        <li>
+          <h3>Geen normtekst</h3>
+          <p>De tekst van de normen staat niet in het product. We verwijzen naar clausulenummers en gebruiken eigen vragen. De norm zelf koop je bij de uitgever.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<nav class="next wrap" aria-label="Volgende pagina">
+  <a class="next-a" href="{{ROOT}}open-source/"><span class="next-k">Volgende</span><span class="next-h">Open source <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+</nav>

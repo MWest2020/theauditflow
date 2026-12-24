@@ -1,0 +1,49 @@
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Open source</p>
+    <h1>De broncode is open. <em>Lees mee, of draai het zelf.</em></h1>
+    <p class="lede">Een product dat je documenten leest, moet je kunnen nalezen. Alles wat {{DISPLAY_NAME}} doet, staat in de broncode, ook de vragen per eis en de regels die code op de antwoorden van het model toepast.</p>
+  </div>
+</section>
+
+<section class="sec" id="licentie" aria-labelledby="h-licentie">
+  <div class="wrap grid">
+    <p class="kicker">Licentie en code</p>
+    <div class="col">
+      <h2 id="h-licentie">EUPL-1.2, de open licentie van de Europese Unie.</h2>
+      <dl class="facts">
+        <div><dt>Licentie</dt><dd>EUPL-1.2. Je mag de software gebruiken, bestuderen, aanpassen en verspreiden. Wie een aangepaste versie verspreidt of als dienst aanbiedt, moet die aanpassingen onder dezelfde licentie delen.</dd></div>
+        <div><dt>Repository</dt><dd><code class="repo">{{SOURCE_REPO}}</code> <span class="small">Typ of kopieer het adres; deze site linkt niet naar andere partijen.</span></dd></div>
+        <div><dt>Wat erin staat</dt><dd>De koppelingen met Nextcloud en Google Drive, het lezen en citeren, de controle van elk citaat, de regels voor de uitkomsten, de webapp, de evaluatie op het verzonnen voorbeeld en deze site.</dd></div>
+        <div><dt>Wat er niet in staat</dt><dd>De tekst van de normen. De normpakketten bevatten clausulenummers en eigen vragen in eigen woorden.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tint" id="zelf-draaien" aria-labelledby="h-zelf">
+  <div class="wrap grid">
+    <p class="kicker">Zelf draaien</p>
+    <div class="col">
+      <h2 id="h-zelf">Wat je nodig hebt.</h2>
+      <ol class="steps steps-tight">
+        <li><span class="step-n" aria-hidden="true">1</span><h3>Een server</h3><p>Linux met Python 3.12 en Node.js 20, of een omgeving die containers draait.</p></li>
+        <li><span class="step-n" aria-hidden="true">2</span><h3>PostgreSQL 16 of nieuwer</h3><p>Voor gebruikers, werkruimtes, besluiten en het auditlog. Elke werkruimte is in de database afgeschermd.</p></li>
+        <li><span class="step-n" aria-hidden="true">3</span><h3>Leestoegang tot je mappen</h3><p>Een Nextcloud-account dat alleen mag lezen, of een Google-serviceaccount met een gedeelde map.</p></li>
+        <li><span class="step-n" aria-hidden="true">4</span><h3>Een sleutel bij een modelaanbieder <span class="plan-pill">Nog niet gebouwd</span></h3><p>Scannen met je eigen sleutel komt nog. Nu draait de software met de vaste antwoorden van het voorbeeld: alles behalve het model werkt dan echt.</p></li>
+      </ol>
+      <p class="os-note">De stappen staan in de repository, in <code>docs/how-to/run-locally.md</code>. Bij zelf draaien krijg je van ons geen hulp; een vraag per mail mag altijd.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="liever-niet-zelf" aria-labelledby="h-liever">
+  <div class="wrap grid">
+    <p class="kicker">Liever niet zelf</p>
+    <div class="col">
+      <h2 id="h-liever">Dan draaien wij het.</h2>
+      <p class="lede">Als dienst, met of zonder modelgebruik in de prijs, en desgewenst met uren van de oprichter of een partner.</p>
+      <p class="cta"><a class="btn btn-l" href="{{ROOT}}prijs/">Bekijk de prijzen <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+</section>

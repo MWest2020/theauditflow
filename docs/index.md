@@ -16,7 +16,8 @@ xlsx export read from it.
 - [Brief: site in pages, style variants, pricing](how-to/site-and-pricing-brief.md): the owner's request of 2026-12-23, with a first price proposal.
 - [Run it locally](how-to/run-locally.md) and [deploy to dev](how-to/deploy-dev.md)
 - [Configuration](reference/configuration.md), including where the provisional name lives
-- [Product site](reference/site.md): the static Dutch and English site under `/site/`, behind the login until the owner says it may be public
+- [Product site](reference/site.md): six static pages in Dutch and English under `/site/`, behind the login until the owner says it may be public
+- [Cost per scan and the pricing model](reference/pricing-cost-model.md): model cost per scan from the evaluation, margin at the indicated prices, bring-your-own-key design note
 - [Model provider port](reference/llm-provider.md) and the `claude -p` worker
 - [Source connectors](reference/connectors.md): read-only Drive, Nextcloud and folder, allow-list, preflight
 - [API](reference/api.md): endpoints, scans, append-only decisions, writes from a browser

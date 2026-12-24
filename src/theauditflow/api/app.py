@@ -885,32 +885,49 @@ def _reachable(url: str) -> bool:
         return False
 
 
-SITE_PAGES = {"": "index.html", "en/": "en/index.html"}
+def site_pages(site: Path) -> dict[str, Path]:
+    """Every page of the site: `index.html` in the root and in each folder, keyed by its path ("", "prijs/")."""
+    return {
+        ("" if f.parent == site else f.parent.relative_to(site).as_posix() + "/"): f
+        for f in sorted(site.rglob("index.html"))
+    }
+
+
 # The only asset types the site serves: its stylesheet, icons, self-hosted fonts and app screenshots.
 SITE_MEDIA = {".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".webp": "image/webp"}
 
 
 def _mount_site(app: FastAPI, settings: Settings) -> None:
-    """The product site: two static pages and their assets under /site/. No cookies, no scripts. In the
-    cluster the login proxy sits in front of every path, so the site is not public until it moves."""
+    """The product site: static pages (Dutch, and English under en/) and their assets under /site/. No
+    cookies, no scripts. In the cluster the login proxy sits in front of every path, so the site is not
+    public until it moves. The pages are built from site-src/ by scripts/build_site.py."""
     site: Path = settings.site_dir
     if not (site / "index.html").exists():
         return
-    name = html.escape(settings.display_name)
-    pages = {k: (site / v).read_text(encoding="utf-8").replace("{{DISPLAY_NAME}}", name) for k, v in SITE_PAGES.items()}
+    fill = {
+        "{{DISPLAY_NAME}}": html.escape(settings.display_name),
+        "{{CONTACT_EMAIL}}": html.escape(settings.site_contact_email),
+        "{{SOURCE_REPO}}": html.escape(settings.site_source_repo),
+    }
+
+    def filled(f: Path) -> str:
+        text = f.read_text(encoding="utf-8")
+        for key, value in fill.items():
+            text = text.replace(key, value)
+        return text
+
+    pages = {k: filled(f) for k, f in site_pages(site).items()}
 
     @app.get("/site", include_in_schema=False)
     def site_root() -> RedirectResponse:
         return RedirectResponse("/site/", status_code=308)
 
-    @app.get("/site/en", include_in_schema=False)
-    def site_en() -> RedirectResponse:
-        return RedirectResponse("/site/en/", status_code=308)
-
     @app.get("/site/{page:path}", include_in_schema=False, response_class=HTMLResponse)
     def site_page(page: str) -> Response:
         if page in pages:
             return HTMLResponse(pages[page], headers={"Cache-Control": "no-cache"})
+        if page + "/" in pages:  # /site/prijs -> /site/prijs/, so relative links resolve
+            return RedirectResponse(f"/site/{page}/", status_code=308)
         target = (site / page).resolve()
         media = SITE_MEDIA.get(target.suffix)
         if media and target.is_file() and target.is_relative_to(site.resolve()):

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Open source: the code and running it yourself · {{DISPLAY_NAME}}</title>
+<meta name="description" content="The source code is under the EUPL-1.2. What you need to run it yourself, and what is not possible yet.">
+<link rel="preload" href="../../fonts/newsreader/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/ibm-plex-sans/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/newsreader/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/ibm-plex-sans/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<link rel="alternate" hreflang="nl" href="../../open-source/">
+</head>
+<body class="pg-open">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../en/" aria-label="{{DISPLAY_NAME}}, to the home page">
+      <span class="mark" aria-hidden="true"></span><span class="name">{{DISPLAY_NAME}}</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../../en/proof/">The proof</a>
+      <a href="../../en/what-you-get/">What you get</a>
+      <a href="../../en/pricing/">Pricing</a>
+      <a href="../../en/trust/">Trust</a>
+      <a href="../../en/open-source/" aria-current="page">Open source</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <nav class="menu-panel" aria-label="Menu">
+        <a href="../../en/">Home</a>
+        <a href="../../en/proof/">The proof</a>
+        <a href="../../en/what-you-get/">What you get</a>
+        <a href="../../en/pricing/">Pricing</a>
+        <a href="../../en/trust/">Trust</a>
+        <a href="../../en/open-source/" aria-current="page">Open source</a>
+      </nav>
+    </details>
+    <a class="lang" href="../../open-source/" lang="nl" hreflang="nl" aria-label="Nederlandse versie">NL</a>
+    <a class="btn btn-s" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Book a demo</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Open source</p>
+    <h1>The source code is open. <em>Read the code, or run it yourself.</em></h1>
+    <p class="lede">A product that reads your documents should be one you can check. Everything {{DISPLAY_NAME}} does is in the source code, including the questions per requirement and the rules code applies to the model’s answers.</p>
+  </div>
+</section>
+
+<section class="sec" id="licence" aria-labelledby="h-licence">
+  <div class="wrap grid">
+    <p class="kicker">Licence and code</p>
+    <div class="col">
+      <h2 id="h-licence">EUPL-1.2, the open licence of the European Union.</h2>
+      <dl class="facts">
+        <div><dt>Licence</dt><dd>EUPL-1.2. You may use, study, change and distribute the software. Anyone who distributes a modified version, or offers it as a service, must share those changes under the same licence.</dd></div>
+        <div><dt>Repository</dt><dd><code class="repo">{{SOURCE_REPO}}</code> <span class="small">Type or copy the address; this site does not link to third parties.</span></dd></div>
+        <div><dt>What is in it</dt><dd>The connections to Nextcloud and Google Drive, reading and quoting, the check of every quote, the rules for the outcomes, the web app, the evaluation on the made-up example, and this site.</dd></div>
+        <div><dt>What is not in it</dt><dd>The text of the standards. The standard packs hold clause numbers and our own questions in our own words.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tint" id="run-it" aria-labelledby="h-run">
+  <div class="wrap grid">
+    <p class="kicker">Running it yourself</p>
+    <div class="col">
+      <h2 id="h-run">What you need.</h2>
+      <ol class="steps steps-tight">
+        <li><span class="step-n" aria-hidden="true">1</span><h3>A server</h3><p>Linux with Python 3.12 and Node.js 20, or an environment that runs containers.</p></li>
+        <li><span class="step-n" aria-hidden="true">2</span><h3>PostgreSQL 16 or later</h3><p>For users, workspaces, decisions and the audit log. Each workspace is fenced off in the database.</p></li>
+        <li><span class="step-n" aria-hidden="true">3</span><h3>Read access to your folders</h3><p>A Nextcloud account that can only read, or a Google service account with a shared folder.</p></li>
+        <li><span class="step-n" aria-hidden="true">4</span><h3>An API key from a model provider <span class="plan-pill">Not built yet</span></h3><p>Scanning with your own key is still to come. For now, the software runs with the fixed answers from the example; everything except the language model works as it would for real.</p></li>
+      </ol>
+      <p class="os-note">The steps are in the repository, in <code>docs/how-to/run-locally.md</code>. When you run it yourself, you get no help from us; a question by email is always fine.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rather-not" aria-labelledby="h-rather">
+  <div class="wrap grid">
+    <p class="kicker">Rather not run it yourself?</p>
+    <div class="col">
+      <h2 id="h-rather">We can run it for you.</h2>
+      <p class="lede">As a service, with or without model use in the price, and with hours from the founder or a partner if you want.</p>
+      <p class="cta"><a class="btn btn-l" href="../../en/pricing/">See pricing <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand"><span class="mark" aria-hidden="true"></span><span class="name">{{DISPLAY_NAME}}</span></span>
+      <p>Audit-ready, not a certificate.</p>
+    </div>
+    <ul class="foot-facts">
+      <li>A finding aid, not certification</li>
+      <li>No tracking, no cookies</li>
+      <li>Source code under EUPL-1.2</li>
+    </ul>
+    <ul class="foot-links">
+      <li><a href="../../en/proof/">The proof</a></li>
+      <li><a href="../../en/what-you-get/">What you get</a></li>
+      <li><a href="../../en/pricing/">Pricing</a></li>
+      <li><a href="../../en/trust/">Trust</a></li>
+      <li><a href="../../en/open-source/">Open source</a></li>
+      <li><a href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">{{CONTACT_EMAIL}}</a></li>
+      <li><a href="../../open-source/" lang="nl" hreflang="nl">Nederlandse versie</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

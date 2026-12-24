@@ -278,6 +278,11 @@ class Settings(SourceSettings):
     web_dir: Path = REPO_ROOT / "web" / "dist"
     # The product site (static, Dutch and English). Served at /site/ behind the same login as the app.
     site_dir: Path = REPO_ROOT / "site"
+    # The site's contact address: every mailto link and the visible address. One value, so moving to
+    # another mailbox is one line here or one environment variable in the deployment.
+    site_contact_email: str = Field("mark@westerweel.work", pattern=r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
+    # Where the source code lives, shown as text on the open-source page (the site links nowhere else).
+    site_source_repo: str = Field("github.com/MWest2020/theauditflow", min_length=3, max_length=120)
 
     @model_validator(mode="after")
     def _check(self) -> Settings:

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Open source: de broncode en zelf draaien · {{DISPLAY_NAME}}</title>
+<meta name="description" content="De broncode staat onder de EUPL-1.2. Wat je nodig hebt om het zelf te draaien, en wat nog niet kan.">
+<link rel="preload" href="../fonts/newsreader/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/newsreader/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<link rel="alternate" hreflang="en" href="../en/open-source/">
+</head>
+<body class="pg-open">
+<a class="skip" href="#main">Naar de inhoud</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../" aria-label="{{DISPLAY_NAME}}, naar de startpagina">
+      <span class="mark" aria-hidden="true"></span><span class="name">{{DISPLAY_NAME}}</span>
+    </a>
+    <nav class="nav" aria-label="Hoofdnavigatie">
+      <a href="../bewijs/">Het bewijs</a>
+      <a href="../wat-je-krijgt/">Wat je krijgt</a>
+      <a href="../prijs/">Prijs</a>
+      <a href="../vertrouwen/">Vertrouwen</a>
+      <a href="../open-source/" aria-current="page">Open source</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <nav class="menu-panel" aria-label="Menu">
+        <a href="../">Home</a>
+        <a href="../bewijs/">Het bewijs</a>
+        <a href="../wat-je-krijgt/">Wat je krijgt</a>
+        <a href="../prijs/">Prijs</a>
+        <a href="../vertrouwen/">Vertrouwen</a>
+        <a href="../open-source/" aria-current="page">Open source</a>
+      </nav>
+    </details>
+    <a class="lang" href="../en/open-source/" lang="en" hreflang="en" aria-label="English version">EN</a>
+    <a class="btn btn-s" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Plan een demo</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Open source</p>
+    <h1>De broncode is open. <em>Lees mee, of draai het zelf.</em></h1>
+    <p class="lede">Een product dat je documenten leest, moet je kunnen nalezen. Alles wat {{DISPLAY_NAME}} doet, staat in de broncode, ook de vragen per eis en de regels die code op de antwoorden van het model toepast.</p>
+  </div>
+</section>
+
+<section class="sec" id="licentie" aria-labelledby="h-licentie">
+  <div class="wrap grid">
+    <p class="kicker">Licentie en code</p>
+    <div class="col">
+      <h2 id="h-licentie">EUPL-1.2, de open licentie van de Europese Unie.</h2>
+      <dl class="facts">
+        <div><dt>Licentie</dt><dd>EUPL-1.2. Je mag de software gebruiken, bestuderen, aanpassen en verspreiden. Wie een aangepaste versie verspreidt of als dienst aanbiedt, moet die aanpassingen onder dezelfde licentie delen.</dd></div>
+        <div><dt>Repository</dt><dd><code class="repo">{{SOURCE_REPO}}</code> <span class="small">Typ of kopieer het adres; deze site linkt niet naar andere partijen.</span></dd></div>
+        <div><dt>Wat erin staat</dt><dd>De koppelingen met Nextcloud en Google Drive, het lezen en citeren, de controle van elk citaat, de regels voor de uitkomsten, de webapp, de evaluatie op het verzonnen voorbeeld en deze site.</dd></div>
+        <div><dt>Wat er niet in staat</dt><dd>De tekst van de normen. De normpakketten bevatten clausulenummers en eigen vragen in eigen woorden.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tint" id="zelf-draaien" aria-labelledby="h-zelf">
+  <div class="wrap grid">
+    <p class="kicker">Zelf draaien</p>
+    <div class="col">
+      <h2 id="h-zelf">Wat je nodig hebt.</h2>
+      <ol class="steps steps-tight">
+        <li><span class="step-n" aria-hidden="true">1</span><h3>Een server</h3><p>Linux met Python 3.12 en Node.js 20, of een omgeving die containers draait.</p></li>
+        <li><span class="step-n" aria-hidden="true">2</span><h3>PostgreSQL 16 of nieuwer</h3><p>Voor gebruikers, werkruimtes, besluiten en het auditlog. Elke werkruimte is in de database afgeschermd.</p></li>
+        <li><span class="step-n" aria-hidden="true">3</span><h3>Leestoegang tot je mappen</h3><p>Een Nextcloud-account dat alleen mag lezen, of een Google-serviceaccount met een gedeelde map.</p></li>
+        <li><span class="step-n" aria-hidden="true">4</span><h3>Een sleutel bij een modelaanbieder <span class="plan-pill">Nog niet gebouwd</span></h3><p>Scannen met je eigen sleutel komt nog. Nu draait de software met de vaste antwoorden van het voorbeeld: alles behalve het model werkt dan echt.</p></li>
+      </ol>
+      <p class="os-note">De stappen staan in de repository, in <code>docs/how-to/run-locally.md</code>. Bij zelf draaien krijg je van ons geen hulp; een vraag per mail mag altijd.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="liever-niet-zelf" aria-labelledby="h-liever">
+  <div class="wrap grid">
+    <p class="kicker">Liever niet zelf</p>
+    <div class="col">
+      <h2 id="h-liever">Dan draaien wij het.</h2>
+      <p class="lede">Als dienst, met of zonder modelgebruik in de prijs, en desgewenst met uren van de oprichter of een partner.</p>
+      <p class="cta"><a class="btn btn-l" href="../prijs/">Bekijk de prijzen <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand"><span class="mark" aria-hidden="true"></span><span class="name">{{DISPLAY_NAME}}</span></span>
+      <p>Klaar voor de audit, geen certificaat.</p>
+    </div>
+    <ul class="foot-facts">
+      <li>Hulpmiddel, geen certificering</li>
+      <li>Geen tracking, geen cookies</li>
+      <li>Broncode onder EUPL-1.2</li>
+    </ul>
+    <ul class="foot-links">
+      <li><a href="../bewijs/">Het bewijs</a></li>
+      <li><a href="../wat-je-krijgt/">Wat je krijgt</a></li>
+      <li><a href="../prijs/">Prijs</a></li>
+      <li><a href="../vertrouwen/">Vertrouwen</a></li>
+      <li><a href="../open-source/">Open source</a></li>
+      <li><a href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">{{CONTACT_EMAIL}}</a></li>
+      <li><a href="../en/open-source/" lang="en" hreflang="en">English version</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

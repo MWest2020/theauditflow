@@ -14,9 +14,10 @@
 <link rel="preload" href="../fonts/ibm-plex-sans/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css">
+<link rel="alternate" hreflang="nl" href="../">
 </head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
+<body class="pg-home">
+<a class="skip" href="#main">Skip to content</a>
 
 <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
   <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></symbol>
@@ -27,36 +28,49 @@
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#top" aria-label="{{DISPLAY_NAME}}, back to top">
+    <a class="brand" href="../en/" aria-label="{{DISPLAY_NAME}}, to the home page">
       <span class="mark" aria-hidden="true"></span><span class="name">{{DISPLAY_NAME}}</span>
     </a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#proof">The proof</a>
-      <a href="#how">How it works</a>
-      <a href="#package">What you get</a>
-      <a href="#for-whom">Who it is for</a>
-      <a href="#price">Price</a>
+      <a href="../en/proof/">The proof</a>
+      <a href="../en/what-you-get/">What you get</a>
+      <a href="../en/pricing/">Pricing</a>
+      <a href="../en/trust/">Trust</a>
+      <a href="../en/open-source/">Open source</a>
     </nav>
     <details class="menu">
       <summary aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
-      <nav class="menu-panel" aria-label="On this page">
-        <a href="#problem">The problem</a>
-        <a href="#proof">The proof</a>
-        <a href="#how">How it works</a>
-        <a href="#package">What you get</a>
-        <a href="#for-whom">Who it is for</a>
-        <a href="#honest">What it is not</a>
-        <a href="#price">Price and questions</a>
+      <nav class="menu-panel" aria-label="Menu">
+        <a href="../en/" aria-current="page">Home</a>
+        <a href="../en/proof/">The proof</a>
+        <a href="../en/what-you-get/">What you get</a>
+        <a href="../en/pricing/">Pricing</a>
+        <a href="../en/trust/">Trust</a>
+        <a href="../en/open-source/">Open source</a>
       </nav>
     </details>
     <a class="lang" href="../" lang="nl" hreflang="nl" aria-label="Nederlandse versie">NL</a>
-    <a class="btn btn-s" href="mailto:mark@westerweel.work?subject=Audit-prep%20scan%20demo">Book a demo</a>
+    <a class="btn btn-s" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Book a demo</a>
   </div>
 </header>
 
-<main id="content">
+<main id="main">
+<!-- Old links into the single page (/site/en/#price and so on) land here. Each note shows only when it
+     is the target, and says where the section moved: a redirect without a script. -->
+<div class="moved wrap" role="status">
+  <p class="moved-n" id="problem">The problem and the files are now under <a href="proof/">The proof <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="proof">The proof now has its own page: <a href="proof/">Go to The proof <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="how">How it works, with the example where you decide: <a href="proof/#decide">Go to Decide yourself <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="package">What you get now has its own page: <a href="what-you-get/">Go to What you get <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="b-02">Appendix B-02 is now under <a href="what-you-get/#b-02">What you get <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="c-01">Appendix C-01 is now under <a href="what-you-get/#c-01">What you get <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="honest">What it is not is now under <a href="trust/">Trust <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="privacy">Privacy is now under <a href="trust/#privacy">Trust <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="price">The price now has its own page: <a href="pricing/">Go to Pricing <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="questions">The questions are now under <a href="pricing/#questions">Pricing <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <p class="moved-n" id="contact">Contact is now under <a href="pricing/#contact">Pricing <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+</div>
 
-<!-- ================= HERO ================= -->
 <section class="hero" id="top">
   <div class="wrap hero-in">
     <div class="hero-copy">
@@ -64,9 +78,9 @@
       <h1>Are we ready? <em>Let your own documents answer.</em></h1>
       <p class="lede">{{DISPLAY_NAME}} reads your policies and procedures where they already live, <span class="nb">read-only</span>. For each requirement, you see what is documented, what is missing and who needs to do what, always alongside the <mark class="mk">exact sentence</mark> from your own document.</p>
       <div class="cta">
-        <a class="btn btn-l" href="mailto:mark@westerweel.work?subject=Audit-prep%20scan%20demo">Request an audit-prep scan
+        <a class="btn btn-l" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Book a demo
           <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost btn-l" href="#proof">See the proof</a>
+        <a class="btn btn-ghost btn-l" href="proof/">See the proof</a>
       </div>
       <p class="cta-note">One email is enough. No form, and you will not be added to a mailing list.</p>
     </div>
@@ -111,558 +125,66 @@
   </div>
 
   <div class="wrap">
-    <ul class="pledges">
-      <li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span><b>Read-only.</b> No file is ever changed.</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>No migration.</b> Your documents stay in Nextcloud or Google Drive.</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>No quote, no “covered”.</b> Without one, it reads “not demonstrated”.</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>The auditor decides.</b> No certificate, no text of the standards.</span></li>
-    </ul>
+    <ol class="line" aria-label="How it works, in three steps">
+      <li><span class="line-n" aria-hidden="true">1</span><span><b>Connect your folders</b>, read-only, in Nextcloud or Google Drive.</span></li>
+      <li><span class="line-n" aria-hidden="true">2</span><span><b>Read and quote.</b> Code checks every quote word for word.</span></li>
+      <li><span class="line-n" aria-hidden="true">3</span><span><b>People decide.</b> The owner decides, the auditor confirms.</span></li>
+    </ol>
+    <p class="line-more"><a href="proof/#decide">Try step 3 yourself <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
-<!-- ================= 01 PROBLEM ================= -->
-<section class="sec" id="problem" aria-labelledby="h-problem">
-  <div class="wrap grid">
-    <p class="kicker"><span class="num">01</span> The problem</p>
-    <div class="col">
-      <h2 id="h-problem">The audit is in the diary. Nobody knows exactly what is on paper.</h2>
-      <div class="prob">
-        <div class="prob-copy">
-          <p class="big">The policy is in Drive; the procedures are in Nextcloud. An old version is still in circulation. Nobody has put them all side by side this year.</p>
-          <p>The auditor will. What the auditor then uncovers becomes an audit finding. Six weeks earlier it would have been an action point.</p>
-          <ul class="worries">
-            <li><b>Are we ready?</b> One of four outcomes per requirement, both standards in one view.</li>
-            <li><b>What still needs to be done?</b> The major gaps and the contradictions at the top. Highest priority first.</li>
-            <li><b>Who does what?</b> Questions by role, for example for the IT manager or HR.</li>
-          </ul>
-        </div>
-
-        <figure class="pile" aria-labelledby="pile-cap">
-          <div class="pile-col">
-            <p class="pile-src"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Nextcloud</p>
-            <ul lang="nl">
-              <li>Informatiebeveiligingsbeleid v3.0.docx <span class="note n-warn" lang="en"><span>old version, still in circulation</span></span></li>
-              <li>Procedure toegangsbeheer v2.0.docx</li>
-              <li>Back-upprocedure.pdf <span class="note" lang="en"><span>appears twice</span></span></li>
-              <li>Incidentprocedure v1.0.docx</li>
-              <li>Directiebeoordeling 2025.md</li>
-              <li>Getekende verklaring.pdf <span class="note n-warn" lang="en"><span>scan without text: cannot be read</span></span></li>
-              <li>Procedure klachtenafhandeling v1.2.docx</li>
-            </ul>
-          </div>
-          <div class="pile-col">
-            <p class="pile-src"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Google Drive</p>
-            <ul lang="nl">
-              <li>Informatiebeveiligingsbeleid v3.1 <span class="note n-warn" lang="en"><span>at least 12 characters, v3.0 says 8</span></span></li>
-              <li>Risicoregister</li>
-              <li>Personeelshandboek.pdf</li>
-              <li>Back-upprocedure.pdf <span class="note" lang="en"><span>the same file</span></span></li>
-              <li>Kwaliteitshandboek v2.0</li>
-              <li>Klanttevredenheidsonderzoek 2025.pdf</li>
-            </ul>
-          </div>
-          <figcaption id="pile-cap">Thirteen of Noordwal Demo B.V.’s 18 files (fictitious, in Dutch). Fifteen were read, two skipped and one could not be read. The overview shows that too.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 02 PROOF ================= -->
-<section class="sec sec-tint" id="proof" aria-labelledby="h-proof">
-  <div class="wrap grid">
-    <p class="kicker"><span class="num">02</span> The proof</p>
-    <div class="col">
-      <h2 id="h-proof">Proof instead of promises.</h2>
-      <p class="lede">Three findings from the example. Every sentence in quotation marks appears verbatim in a document from Noordwal Demo B.V., a fictitious Dutch company. That is why the quotes are in Dutch.</p>
-
-      <div class="proof">
-        <fieldset class="tabs">
-          <legend>Choose a finding</legend>
-          <input type="radio" name="proof" id="pr-1" class="vh" checked>
-          <label for="pr-1"><span class="dot s-covered" aria-hidden="true"></span>Demonstrated</label>
-          <input type="radio" name="proof" id="pr-2" class="vh">
-          <label for="pr-2"><span class="dot s-major" aria-hidden="true"></span>Contradiction</label>
-          <input type="radio" name="proof" id="pr-3" class="vh">
-          <label for="pr-3"><span class="dot s-ask" aria-hidden="true"></span>Not demonstrated</label>
-        </fieldset>
-
-        <div class="sheet proof-sheet">
-          <div class="sheet-head">
-            <span class="sheet-org">Noordwal Demo B.V.</span>
-            <span class="tag">Fictitious example</span>
-          </div>
-
-          <article class="panel p-1" aria-labelledby="p1-h">
-            <div class="req">
-              <span class="clause">27001 · 5.2</span>
-              <span class="chip c-covered">Covered</span>
-              <h3 class="req-title" id="p1-h">Security policy set by top management</h3>
-            </div>
-            <div class="panel-grid">
-              <div>
-                <div class="quote">
-                  <blockquote lang="nl">“Vastgesteld door de directie op 14 maart 2025.”</blockquote>
-                  <p class="gloss">Approved by management on 14 March 2025.</p>
-                  <p class="src">Google Drive · Informatiebeveiligingsbeleid v3.1 · heading Informatiebeveiligingsbeleid</p>
-                  <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Checked word for word</p>
-                </div>
-                <div class="quote">
-                  <blockquote lang="nl">“Dit beleid is bekendgemaakt aan alle medewerkers via het intranet”</blockquote>
-                  <p class="gloss">This policy has been communicated to all staff via the intranet.</p>
-                  <p class="src">Google Drive · Informatiebeveiligingsbeleid v3.1 · heading 7 Bekendmaking en herziening</p>
-                  <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Checked word for word</p>
-                </div>
-              </div>
-              <div class="expl">
-                <p class="note-h">What you see here</p>
-                <p>The requirement, the proposed outcome and the sentences that outcome rests on. Each sentence has a location. You can look it up yourself, and so can the auditor.</p>
-                <p>The tick means one thing: code has checked the quote character by character against the source text, and it matches.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="panel p-2" aria-labelledby="p2-h">
-            <div class="req">
-              <span class="clause">27001 · A.8.13</span>
-              <span class="chip c-major">Contradiction</span>
-              <h3 class="req-title" id="p2-h">Backups: how long do we keep them?</h3>
-            </div>
-            <div class="versus wide">
-              <div class="quote q-a">
-                <p class="q-label">The policy</p>
-                <blockquote lang="nl">“Back-ups worden <mark class="mk">30 dagen</mark> bewaard.”</blockquote>
-                <p class="gloss">Backups are kept for 30 days.</p>
-                <p class="src">Google Drive · Informatiebeveiligingsbeleid v3.1 · heading 6 Back-ups</p>
-                <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Checked word for word</p>
-              </div>
-              <p class="vs"><span aria-hidden="true">≠</span><span class="vs-t">contradicts</span></p>
-              <div class="quote q-b">
-                <p class="q-label">The procedure</p>
-                <blockquote lang="nl">“Back-ups worden <mark class="mk">14 dagen</mark> bewaard op een aparte locatie.”</blockquote>
-                <p class="gloss">Backups are kept for 14 days at a separate location.</p>
-                <p class="src">Nextcloud · Back-upprocedure.pdf · page 2</p>
-                <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Checked word for word</p>
-              </div>
-            </div>
-            <div class="expl expl-row">
-              <p class="note-h">What you see here</p>
-              <p>Two documents that contradict each other, side by side. The product does not pick a winner. The owner decides which period applies. This example has five such contradictions.</p>
-            </div>
-          </article>
-
-          <article class="panel p-3" aria-labelledby="p3-h">
-            <div class="req">
-              <span class="clause">27001 · A.5.30</span>
-              <span class="chip c-ask">Unclear: ask</span>
-              <h3 class="req-title" id="p3-h">ICT continuity</h3>
-            </div>
-            <div class="panel-grid">
-              <div>
-                <div class="absent">
-                  <p class="absent-h">Not demonstrated</p>
-                  <p>None of the documents read says how critical ICT services continue or recover after a disruption. There is no quote, so it does not say “conforms”.</p>
-                </div>
-                <div class="ask">
-                  <p class="ask-h">Question for the IT manager</p>
-                  <p>If the transport planning system is down for a day, what happens, and has that been tested?</p>
-                </div>
-              </div>
-              <div class="expl">
-                <p class="note-h">What you see here</p>
-                <p>Honesty about what is not there. Perhaps it is already in place and just not written down. A document cannot know that, so you get the question to ask, and whom to ask.</p>
-                <p>A language model that invents something plausible cannot get past this check: without an exact quote, it does not count.</p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-
-    <figure class="shot" aria-labelledby="shot1-cap">
-      <div class="shot-frame">
-        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="shot-crop crop-contra">
-          <picture>
-            <source srcset="../img/app-contradiction-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
-            <img src="../img/app-contradiction-light.webp" width="1920" height="960" loading="lazy" decoding="async" alt="Screenshot of the app: contradiction C1 on reviewing access rights. On the left, the sentence from Informatiebeveiligingsbeleid v3.1 on Google Drive; on the right, the sentence from Procedure toegangsbeheer v2.0 on Nextcloud, with a not-equal sign between them. Next to it a panel where the owner confirms or dismisses the contradiction.">
-          </picture>
-        </div>
-      </div>
-      <figcaption id="shot1-cap"><b>This is what it looks like in the app.</b> The same contradiction as at the top of this page, with the decision next to it. The documents are Dutch. Noordwal Demo B.V. is fictitious.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ================= 03 HOW ================= -->
-<section class="sec" id="how" aria-labelledby="h-how">
-  <div class="wrap grid">
-    <p class="kicker"><span class="num">03</span> How it works</p>
-    <div class="col">
-      <h2 id="h-how">Three steps. Your documents never leave their folder.</h2>
-      <ol class="steps">
-        <li>
-          <span class="step-n" aria-hidden="true">1</span>
-          <h3>Connect your sources, <span class="nb">read-only</span></h3>
-          <p>You give read access to the folders in Nextcloud or Google Drive. No import, no new document system. Files are never changed.</p>
-        </li>
-        <li>
-          <span class="step-n" aria-hidden="true">2</span>
-          <h3>Read, quote, check</h3>
-          <p>A language model reads and proposes. Code compares every quote word for word with the source text. If it is not there verbatim, it does not count.</p>
-        </li>
-        <li>
-          <span class="step-n" aria-hidden="true">3</span>
-          <h3>People decide</h3>
-          <p>Each requirement gets a proposed outcome and a priority. The owner decides, the auditor confirms or disputes. Everything goes in the audit log.</p>
-        </li>
-      </ol>
-
-      <div class="dec" role="group" aria-labelledby="dec-h">
-        <div class="dec-ev">
-          <p class="dec-k">Try step 3 yourself</p>
-          <h3 class="dec-h" id="dec-h">The scan proposes. You decide.</h3>
-          <div class="req">
-            <span class="clause">9001 · 8.2.1</span>
-            <span class="chip c-covered">Proposal: covered</span>
-            <p class="req-title">Communicating with customers</p>
-          </div>
-          <p class="dec-why">Complaints are logged and answered on the same day. But two documents disagree on the deadline:</p>
-          <div class="versus">
-            <div class="quote q-a">
-              <blockquote lang="nl">“Klachten worden binnen <mark class="mk">5 werkdagen</mark> inhoudelijk beantwoord.”</blockquote>
-              <p class="gloss">The handbook: a reply within 5 working days.</p>
-              <p class="src">Google Drive · Kwaliteitshandboek v2.0 · heading 3 Klachten</p>
-            </div>
-            <p class="vs"><span aria-hidden="true">≠</span><span class="vs-t">contradicts</span></p>
-            <div class="quote q-b">
-              <blockquote lang="nl">“De kwaliteitscoördinator stuurt binnen <mark class="mk">10 werkdagen</mark> een inhoudelijke reactie aan de klant.”</blockquote>
-              <p class="gloss">The procedure: a reply within 10 working days.</p>
-              <p class="src">Nextcloud · Procedure klachtenafhandeling v1.2.docx · heading 2 Behandeling</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="dec-side">
-          <fieldset class="choice own">
-            <legend><span class="who">Owner</span> What do you decide for 8.2.1?</legend>
-            <label><input type="radio" name="dec" id="d-none" checked><span>Not decided yet</span></label>
-            <label><input type="radio" name="dec" id="d-cov"><span><i class="dot s-covered" aria-hidden="true"></i>Covered <small>as proposed</small></span></label>
-            <label><input type="radio" name="dec" id="d-min"><span><i class="dot s-minor" aria-hidden="true"></i>Minor gap</span></label>
-            <label><input type="radio" name="dec" id="d-maj"><span><i class="dot s-major" aria-hidden="true"></i>Major gap</span></label>
-            <label><input type="radio" name="dec" id="d-ask"><span><i class="dot s-ask" aria-hidden="true"></i>Unclear: ask</span></label>
-          </fieldset>
-
-          <fieldset class="choice aud">
-            <legend><span class="who who-aud">Auditor</span> Confirm or dispute?</legend>
-            <label><input type="radio" name="aud" id="a-wait" checked><span>Not reviewed yet</span></label>
-            <label><input type="radio" name="aud" id="a-ok"><span>Confirm</span></label>
-            <label><input type="radio" name="aud" id="a-no"><span>Dispute <small>with a reason</small></span></label>
-          </fieldset>
-          <p class="aud-wait">The auditor comes in once the owner has decided.</p>
-
-          <div class="log" role="group" aria-labelledby="log-h">
-            <p class="log-h" id="log-h">Audit log of this requirement</p>
-            <ol>
-              <li class="lg-scan"><b>Scan</b> proposes: covered. One quote, compared with the source text by code.</li>
-              <li class="lg-own lg-none"><b>Owner</b> has not decided yet.</li>
-              <li class="lg-own lg-cov"><b>Owner</b> decides: covered. Same as the proposal.</li>
-              <li class="lg-own lg-min"><b>Owner</b> decides: minor gap. <em>Differs from the proposal.</em> The proposal stays visible in the log.</li>
-              <li class="lg-own lg-maj"><b>Owner</b> decides: major gap. <em>Differs from the proposal.</em> The proposal stays visible in the log.</li>
-              <li class="lg-own lg-ask"><b>Owner</b> decides: unclear, ask. <em>Differs from the proposal.</em> The proposal stays visible in the log.</li>
-              <li class="lg-aud lg-wait"><b>Auditor</b> has not reviewed the decision yet.</li>
-              <li class="lg-aud lg-ok"><b>Auditor</b> confirms the decision.</li>
-              <li class="lg-aud lg-no"><b>Auditor</b> disputes the decision, with a reason.</li>
-            </ol>
-          </div>
-          <p class="dec-foot">An interactive mock-up on the sample data, not the app itself.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 04 PACKAGE ================= -->
-<section class="sec sec-tint" id="package" aria-labelledby="h-package">
-  <div class="wrap grid">
-    <p class="kicker"><span class="num">04</span> What you get</p>
-    <div class="col">
-      <h2 id="h-package">Four pages on your desk. <em>Every finding with its quote.</em></h2>
-      <p class="lede">A summary of no more than four pages for the management meeting. Every finding points with an arrow to its evidence in the appendices.</p>
-
-      <div class="pack">
-        <figure class="desk" aria-labelledby="desk-cap">
-          <div class="stack">
-            <div class="paper page1">
-              <p class="p-run"><span>Noordwal Demo B.V. · fictitious example</span><span class="stamp">Draft</span></p>
-              <p class="p-title">Audit readiness summary</p>
-              <dl class="p-meta">
-                <div><dt>Standards</dt><dd>ISO 9001:2015<br>ISO/IEC 27001:2022</dd></div>
-                <div><dt>Scope</dt><dd>27 requirements<br>12 + 15</dd></div>
-                <div><dt>Documents</dt><dd>18 files,<br>15 read <span class="ref">→&nbsp;A</span></dd></div>
-              </dl>
-
-              <p class="p-h">Where do we stand?</p>
-              <p class="p-body">The documents cover <b>13 of the 27 requirements</b>. Both major gaps are about the same thing: no internal audit was carried out this year for either standard. For the five contradictions, someone needs to decide which text applies. Five requirements call for a conversation.</p>
-
-              <div class="p-strips">
-                <p class="p-strip"><span class="p-strip-name">ISO 9001</span><span class="cells" aria-hidden="true"><i class="s-major"></i><i class="s-minor"></i><i class="s-minor"></i><i class="s-minor"></i><i class="s-minor"></i><i class="s-ask"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i></span><span class="p-strip-n">6 of 12 covered</span></p>
-                <p class="p-strip"><span class="p-strip-name">ISO/IEC 27001</span><span class="cells" aria-hidden="true"><i class="s-major"></i><i class="s-minor"></i><i class="s-minor"></i><i class="s-minor"></i><i class="s-ask"></i><i class="s-ask"></i><i class="s-ask"></i><i class="s-ask"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i><i class="s-covered"></i></span><span class="p-strip-n">7 of 15 covered</span></p>
-              </div>
-
-              <p class="p-h"><span class="dot s-major" aria-hidden="true"></span>2 major gaps</p>
-              <ul class="p-list">
-                <li><span class="p-cl">9001 · 9.2</span><span class="p-tx">Internal audits. The handbook plans them yearly, but no audit programme or report was found.</span><span class="ref">→&nbsp;B-01</span></li>
-                <li><span class="p-cl">27001 · 9.2</span><span class="p-tx">Internal audits. The management review itself states there were no audit results this year.</span><a class="ref" href="#b-02" aria-label="To appendix B-02 below">→&nbsp;B-02</a></li>
-              </ul>
-
-              <p class="p-h"><span class="neq" aria-hidden="true">≠</span>5 contradictions between documents</p>
-              <ul class="p-list p-contra">
-                <li><span class="p-tx">Reviewing access rights: every year or every two years.</span><a class="ref" href="#c-01" aria-label="To appendix C-01 below">→&nbsp;C-01</a></li>
-                <li><span class="p-tx">Keeping backups: 30 days or 14 days.</span><span class="ref">→&nbsp;C-02</span></li>
-                <li><span class="p-tx">Reporting an incident: within 72 hours or within 24 hours.</span><span class="ref">→&nbsp;C-03</span></li>
-                <li><span class="p-tx">Answering a complaint: within 5 or within 10 working days.</span><span class="ref">→&nbsp;C-04</span></li>
-                <li><span class="p-tx">Evaluating suppliers: every year or every two years.</span><span class="ref">→&nbsp;C-05</span></li>
-              </ul>
-
-              <p class="p-foot"><span>Readiness check, not certification. No text of the standards. The auditor decides.</span><span>Page 1 of 4</span></p>
-            </div>
-          </div>
-          <figcaption id="desk-cap">Page 1 of the summary, recreated with sample data. You can follow the two underlined arrows, B-02 and C-01: those appendices are below.</figcaption>
-        </figure>
-
-        <div class="toc">
-          <p class="toc-h">The summary</p>
-          <p class="toc-lede">Where we stand, the major gaps, contradictions, findings per standard, actions and interviews.</p>
-          <p class="toc-h">The appendices</p>
-          <ol class="toc-list">
-            <li><span class="toc-l">A</span><span class="toc-t"><b>Scope and sources</b> What was looked at, and which files were read.</span></li>
-            <li><span class="toc-l">B</span><span class="toc-t"><b>Evidence per requirement</b> Requirement, quote, document. In that order.</span></li>
-            <li><span class="toc-l">C</span><span class="toc-t"><b>Contradictions</b> Side by side, with both locations.</span></li>
-            <li><span class="toc-l">D</span><span class="toc-t"><b>Interview questions per role</b> What to ask, and whom.</span></li>
-            <li><span class="toc-l">E</span><span class="toc-t"><b>Decisions and audit log</b> Who decided what.</span></li>
-            <li><span class="toc-l">F</span><span class="toc-t"><b>Workbook (xlsx)</b> Everything in list form, ready to work from.</span></li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="trail">
-        <p class="trail-h"><span aria-hidden="true">→</span> Follow the arrow. This is what the evidence looks like.</p>
-        <div class="trail-grid">
-          <article class="paper leaf" id="b-02" tabindex="-1" aria-labelledby="b-02-h">
-            <p class="p-run"><span>Appendix B · Evidence per requirement</span><span class="ref-tag">B-02</span></p>
-            <p class="leaf-cl">ISO/IEC 27001 · 9.2</p>
-            <h3 class="leaf-t" id="b-02-h">Internal audits of the organisation’s own system</h3>
-            <p class="leaf-st"><span class="chip c-major">Major gap</span> based on missing evidence</p>
-            <div class="quote">
-              <blockquote lang="nl">“Resultaten van audits: geen dit jaar.”</blockquote>
-              <p class="gloss">Audit results: none this year.</p>
-              <p class="src">Nextcloud · Directiebeoordeling 2025.md · heading Inbreng</p>
-              <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Checked word for word</p>
-            </div>
-            <dl class="leaf-dl">
-              <div><dt>Not found</dt><dd>An audit programme or an audit report.</dd></div>
-              <div><dt>Action</dt><dd>Plan an internal audit programme and carry out at least one internal audit before the certification audit. Report the results to management.</dd></div>
-              <div><dt>Question for management</dt><dd>When was the last internal audit, and who carried it out?</dd></div>
-            </dl>
-          </article>
-
-          <article class="paper leaf" id="c-01" tabindex="-1" aria-labelledby="c-01-h">
-            <p class="p-run"><span>Appendix C · Contradictions</span><span class="ref-tag">C-01</span></p>
-            <p class="leaf-cl">Affects ISO/IEC 27001 · A.5.18</p>
-            <h3 class="leaf-t" id="c-01-h">Access rights: every year or every two years?</h3>
-            <div class="versus">
-              <div class="quote q-a">
-                <blockquote lang="nl">“Toegangsrechten worden elk jaar beoordeeld door de eigenaar van het systeem.”</blockquote>
-                <p class="src">Google Drive · Informatiebeveiligingsbeleid v3.1 · heading 4 Toegang</p>
-                <p class="gloss">The policy: access rights are reviewed every year.</p>
-              </div>
-              <p class="vs"><span aria-hidden="true">≠</span><span class="vs-t">contradicts</span></p>
-              <div class="quote q-b">
-                <blockquote lang="nl">“De toegangsrechten worden elke twee jaar herbeoordeeld door de systeemeigenaar.”</blockquote>
-                <p class="src">Nextcloud · Procedure toegangsbeheer v2.0.docx · heading 2 Herbeoordeling</p>
-                <p class="gloss">The procedure: access rights are reviewed every two years.</p>
-              </div>
-            </div>
-            <dl class="leaf-dl">
-              <div><dt>Decision needed</dt><dd>Which interval applies? Then bring policy and procedure into line.</dd></div>
-            </dl>
-          </article>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 05 FOR WHOM ================= -->
 <section class="sec" id="for-whom" aria-labelledby="h-who">
   <div class="wrap grid">
-    <p class="kicker"><span class="num">05</span> Who it is for</p>
+    <p class="kicker">Who it is for</p>
     <div class="col">
       <h2 id="h-who">Four readers, the same data.</h2>
-      <div class="readers">
-        <article class="who-card who-main">
-          <p class="who-role">Director</p>
-          <h3>“Are we ready, and what still has to happen?”</h3>
-          <p>The state of play in no more than four pages: the major gaps, the decisions waiting for you and who owns each action.</p>
-        </article>
-        <article class="who-card who-main">
-          <p class="who-role">Consultant</p>
-          <h3>“I prepare multiple clients for audits. Where do I start with this one?”</h3>
-          <p>After the scan, you know what is already in place without your client having to move everything first. Your time goes into the gaps and the conversations.</p>
-        </article>
-        <article class="who-card">
-          <p class="who-role">Quality manager or ISO coordinator</p>
-          <h3>“What do I tackle first, and who do I ask about what?”</h3>
-          <p>All relevant passages grouped by topic, actions ranked by priority and questions by role.</p>
-        </article>
-        <article class="who-card">
-          <p class="who-role">Auditor</p>
-          <h3>“Show me.”</h3>
-          <p>Requirement, quote, document. Every quote can be looked up where it was found. You confirm or dispute.</p>
-        </article>
-      </div>
-
-      <h3 class="cmp-h">And different from what you are used to</h3>
-      <table class="cmp">
-        <thead><tr><th scope="col">Typical</th><th scope="col">With {{DISPLAY_NAME}}</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>A platform</b> in which you rebuild your management system.</td>
-            <td><b>Your documents stay where they are.</b> Read-only, no import, both standards at once.</td>
-          </tr>
-          <tr>
-            <td><b>Upload and chat.</b> A fluent answer, and you work out yourself whether it is right.</td>
-            <td><b>The exact quote and its location for each requirement.</b> Code checks every quote.</td>
-          </tr>
-          <tr>
-            <td><b>Templates.</b> More new documents, while nobody knows what the existing ones say.</td>
-            <td><b>Read what is already there first.</b> Including the contradictions and the topics nothing is written about.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 06 HONEST ================= -->
-<section class="sec band" id="honest" aria-labelledby="h-not">
-  <div class="wrap grid">
-    <p class="kicker"><span class="num">06</span> What it is not</p>
-    <div class="col">
-      <h2 id="h-not">Readiness. <em>Not certification.</em></h2>
-      <p class="lede">It is an aid for finding what is there. The judgement stays with people.</p>
-      <ul class="nots">
-        <li>
-          <h3>Not certification</h3>
-          <p>{{DISPLAY_NAME}} issues no certificate and offers no guarantee that you will pass. Only an accredited certification body can grant certification.</p>
-        </li>
-        <li>
-          <h3>Not a replacement for the auditor</h3>
-          <p>The auditor decides. You see what your documents say. Whether practice matches is established through interviews and on-site observation.</p>
-        </li>
-        <li>
-          <h3>No text of the standards</h3>
-          <p>The text of the standards is not in the product. We refer to clause numbers and use our own questions. You buy the standard itself from the publisher.</p>
-        </li>
+      <ul class="who-line">
+        <li><p class="who-role">Director</p><p>“Are we ready, and what still has to happen?” The state of play in at most four pages.</p></li>
+        <li><p class="who-role">Consultant</p><p>“I prepare several clients. Where do I start with this one?” Your hours go to the gaps, not to searching.</p></li>
+        <li><p class="who-role">Quality manager</p><p>“What do I tackle first, and whom do I ask what?” Actions by priority, questions by role.</p></li>
+        <li><p class="who-role">Auditor</p><p>“Show me.” Requirement, quote, document. You confirm or dispute.</p></li>
       </ul>
-
-      <h3 class="np-h" id="privacy">Privacy: what is true today, and what is still a plan</h3>
-      <div class="now-plan">
-        <div class="np np-now">
-          <p class="np-tag"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>How it works today</p>
-          <ul>
-            <li><b>Read-only.</b> The connection can read your documents, not change or delete them.</li>
-            <li><b>No migration.</b> Your documents stay where they are.</li>
-            <li><b>This site collects no analytics.</b> No cookies, no tracking, no third-party requests.</li>
-          </ul>
-        </div>
-        <div class="np np-plan">
-          <p class="np-tag">Plan, not yet a commitment</p>
-          <ul>
-            <li><b>Hosting and processing in the EU.</b> That is our aim for the production version.</li>
-            <li><b>No training on your documents.</b> Our aim is that client documents are not used to train AI models.</li>
-          </ul>
-          <p class="np-small">We would rather say an honest “not promised yet” than make a promise we cannot keep. Ask in the demo where this stands.</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 07 PRICE + QUESTIONS ================= -->
-<section class="sec" id="price" aria-labelledby="h-price">
+<section class="sec sec-tint" aria-labelledby="h-more">
   <div class="wrap grid">
-    <p class="kicker"><span class="num">07</span> Price and questions</p>
+    <p class="kicker">Read on</p>
     <div class="col">
-      <div class="offer">
-        <div class="offer-main">
-          <p class="offer-tag">One offer</p>
-          <h2 id="h-price">Audit-prep scan</h2>
-          <p class="offer-lede">A one-off scan of your documents before an audit. You get the summary of no more than four pages and appendices A to F, including the workbook.</p>
-          <ul class="offer-when">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Before a stage 1 or stage 2 audit</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Before a surveillance audit</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Before a transition audit to a new version of a standard</li>
-          </ul>
-        </div>
-        <div class="offer-side" id="contact">
-          <p class="price">On request</p>
-          <p>Email us your situation: which standard, which audit and when. We will tell you what the scan costs for your organisation and arrange a demo on the example.</p>
-          <a class="btn btn-l btn-block" href="mailto:mark@westerweel.work?subject=Audit-prep%20scan%20demo">Request the scan
-            <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost btn-block" href="mailto:mark@westerweel.work?subject=Audit-prep%20scan%20for%20multiple%20clients">I am a consultant</a>
-          <p class="small">One email is enough. No form.<br><a class="mail" href="mailto:mark@westerweel.work?subject=Audit-prep%20scan%20demo">mark@westerweel.work</a></p>
-        </div>
-      </div>
-
-      <h3 class="faq-h" id="questions">What you want to know before you say yes</h3>
-      <div class="faq">
-        <details>
-          <summary>What happens to our documents?</summary>
-          <div class="a"><p>They stay in your own Nextcloud or Google Drive. The connection is read-only: nothing is moved, changed or deleted. For the overview, the extracted text and the quotes are stored.</p></div>
-        </details>
-        <details>
-          <summary>Does everything stay in the EU, and is AI trained on it?</summary>
-          <div class="a"><p><span class="plan-pill">Plan, not yet a commitment</span> Our aim for the production version is to host and process data in the EU, and not to use client documents to train AI models. Until that is a commitment, we say so plainly.</p></div>
-        </details>
-        <details>
-          <summary>What exactly does the AI do, and how do I know a quote is right?</summary>
-          <div class="a"><p>A language model reads and proposes: which passages matter and which status fits. Then code compares every quote word for word with the source text. If it is not there verbatim, it does not count. If there is no quote, it reads “not demonstrated”, never “conforms” just because an answer sounds plausible.</p></div>
-        </details>
-        <details>
-          <summary>Why is the text of the standard not included?</summary>
-          <div class="a"><p>The standards are protected by copyright. The product refers to clause numbers and uses its own questions in its own words. You buy the standard itself from the publisher.</p></div>
-        </details>
-        <details>
-          <summary>Which sources can it read?</summary>
-          <div class="a"><p>Nextcloud and Google Drive. No other sources are supported at present. A file that cannot be read, such as a scan without a text layer, is listed as “unreadable” in the source list. It does not quietly disappear.</p></div>
-        </details>
-        <details>
-          <summary>Can we inspect the software?</summary>
-          <div class="a"><p>The source code is licensed under EUPL-1.2, the open-source licence published by the European Commission. Ask about it in the demo.</p></div>
-        </details>
-      </div>
+      <h2 id="h-more" class="vh">Read on</h2>
+      <ul class="cards">
+        <li><a class="card" href="proof/"><span class="card-h">The proof</span><span class="card-t">Three findings with their quotes, and an example where you decide.</span></a></li>
+        <li><a class="card" href="what-you-get/"><span class="card-h">What you get</span><span class="card-t">Four pages for the management meeting, the evidence in the appendices.</span></a></li>
+        <li><a class="card" href="pricing/"><span class="card-h">Pricing</span><span class="card-t">Run it yourself or as a service, and the questions to ask before you say yes.</span></a></li>
+        <li><a class="card" href="trust/"><span class="card-h">Trust</span><span class="card-t">What is already true, what is still a plan, and what it is not.</span></a></li>
+        <li><a class="card" href="open-source/"><span class="card-h">Open source</span><span class="card-t">The source code under the EUPL-1.2, and running it yourself.</span></a></li>
+      </ul>
     </div>
   </div>
 </section>
-
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand">
       <span class="brand"><span class="mark" aria-hidden="true"></span><span class="name">{{DISPLAY_NAME}}</span></span>
-      <p>Readiness, not certification.</p>
+      <p>Audit-ready, not a certificate.</p>
     </div>
     <ul class="foot-facts">
-      <li>An aid, not certification</li>
+      <li>A finding aid, not certification</li>
       <li>No tracking, no cookies</li>
       <li>Source code under EUPL-1.2</li>
     </ul>
     <ul class="foot-links">
-      <li><a href="mailto:mark@westerweel.work?subject=Audit-prep%20scan%20demo">mark@westerweel.work</a></li>
-      <li><a href="../" lang="nl" hreflang="nl">Nederlands</a></li>
+      <li><a href="../en/proof/">The proof</a></li>
+      <li><a href="../en/what-you-get/">What you get</a></li>
+      <li><a href="../en/pricing/">Pricing</a></li>
+      <li><a href="../en/trust/">Trust</a></li>
+      <li><a href="../en/open-source/">Open source</a></li>
+      <li><a href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">{{CONTACT_EMAIL}}</a></li>
+      <li><a href="../" lang="nl" hreflang="nl">Nederlandse versie</a></li>
     </ul>
   </div>
 </footer>
