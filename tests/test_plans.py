@@ -160,7 +160,7 @@ def test_a_real_size_scan_estimate_fits_its_plan(tmp_path: Path) -> None:
         passages = tuple(pl.PassageRef(f.name, "v1", i, p.label, p.text, False) for i, p in enumerate(ex.passages))
         docs.append(pl.DocInput(id=f.name, name=f.name, media_type="text/markdown", passages=passages))
     packs = load_packs(REPO_ROOT / "normpacks")
-    iso = {pid: p for pid, p in packs.items() if pid.startswith("iso")}
+    iso = {pid: p for pid, p in packs.items() if pid in ("iso27001-2022", "iso9001-2015")}
     full = scope_items(iso, {pid: [r.clause for r in p.requirements] for pid, p in iso.items()})
     assert len(full) == 173
     estimate = estimate_tokens(

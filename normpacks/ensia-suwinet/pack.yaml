@@ -1,0 +1,97 @@
+# Norm pack for a selection of the Suwinet norms in ENSIA: the BIO 1.04 measures selected in the Suwinet
+# accountability guideline GeVS 2025, by BIO 1.04 measure number, in our own words. No text of the BIO,
+# of the guideline or of the ISO/IEC standards is included.
+id: ensia-suwinet
+version: "1.0.0"
+standard: "Suwinet accountability guideline GeVS 2025: BIO 1.04 measures selected for Suwinet (14 of 26)"
+short_name: "ENSIA Suwinet"
+licence: "EUPL-1.2 (our wording only; the text of the BIO, the GeVS guideline and the ISO/IEC standards is not included)"
+reviewer:
+  name: "pending"
+  checked_against_licensed_copy: false
+  note: "Numbering checked against the table of 26 BIO 1.04 measures for Suwinet in the VNG 'Notitie verantwoordingsstelsel ENSIA 2025' (appendix 2); the full GeVS guideline (BKWI/VNG) was not read. BIO text includes ISO/NEN text used with NEN's permission, which does not extend to us; government text falls under Auteurswet art. 15b; VNG content may be reused with attribution, commercially only with VNG's permission: numbers only, our own words. Suwinet asks basic security level 2 where the BIO distinguishes levels. Not yet checked by a reviewer."
+requirements:
+  - clause: "5.1.1.1"
+    theme: "Policy"
+    label: "Adopted security policy with the expected contents"
+    question: "Has management adopted a security policy that sets out the principles, the organisation of the security function and line responsibilities, and does it reach the social domain that uses Suwinet?"
+    documented_information_required: true
+    search_terms: [informatiebeveiligingsbeleid, vastgesteld, college, uitgangspunten, verantwoordelijkheden]
+  - clause: "5.1.2.1"
+    theme: "Policy"
+    label: "Policy reviewed on schedule and after big changes"
+    question: "Is the security policy reviewed at least every three years and after major changes such as a reorganisation, and is the last review recorded?"
+    documented_information_required: false
+    search_terms: [beleid, herzien, beoordeeld, reorganisatie, evaluatie]
+  - clause: "6.1.1.1"
+    theme: "Organisation of security"
+    label: "Security roles and responsibilities recorded by management"
+    question: "Has management recorded who has which role and responsibility for information security, including for the Suwinet chain?"
+    documented_information_required: true
+    search_terms: [rollen, verantwoordelijkheden, CISO, proceseigenaar, Werk en Inkomen]
+  - clause: "6.1.1.4"
+    theme: "Organisation of security"
+    label: "CISO appointed under an adopted function profile"
+    question: "Is a CISO appointed, and is there an adopted function profile that describes the CISO's role and authority?"
+    documented_information_required: true
+    search_terms: [CISO, functieprofiel, aangesteld, vastgesteld, rol]
+  - clause: "7.2.2.2"
+    theme: "People"
+    label: "Awareness training within three months for Suwinet users"
+    question: "Do all staff and contractors who use the information systems, including Suwinet users, complete an awareness training within three months of starting?"
+    documented_information_required: false
+    search_terms: [bewustwording, training, nieuwe medewerkers, drie maanden, e-learning]
+  - clause: "9.2.1.1"
+    theme: "Access"
+    label: "Closed procedure for registering and removing users"
+    question: "Is there a formal procedure for registering and deregistering Suwinet users that leaves no account without a recorded request and end date?"
+    documented_information_required: false
+    search_terms: [Suwinet, account, aanvraag, afmelden, gebruikersbeheer, uitdiensttreding]
+  - clause: "9.2.2.1"
+    theme: "Access"
+    label: "Access only after approval by an authorised person"
+    question: "Is access to Suwinet granted only after approval by someone who is authorised to approve it, and is that approval recorded?"
+    documented_information_required: false
+    search_terms: [autorisatie, goedkeuring, teamleider, Suwinet, aanvraagformulier]
+  - clause: "9.2.2.3"
+    theme: "Access"
+    label: "Register of who may grant access rights"
+    question: "Is there a current mandate register or set of function profiles that shows who may grant access rights?"
+    documented_information_required: true
+    search_terms: [mandaatregister, functieprofielen, autorisatiematrix, bevoegd, rollen]
+  - clause: "9.2.5.3"
+    theme: "Access"
+    label: "Suwinet rights reviewed at least every half year"
+    question: "Are all granted Suwinet access rights reviewed at least every six months, and is the outcome of each review kept?"
+    documented_information_required: false
+    search_terms: [autorisaties, herbeoordeling, halfjaar, kwartaal, Suwinet, controle]
+  - clause: "9.2.6.1"
+    theme: "Access"
+    label: "Rights adjusted when someone changes job"
+    question: "Is there a procedure, set by line management, for job changes that covers withdrawing access rights and returning assets no longer needed?"
+    documented_information_required: false
+    search_terms: [functiewijziging, intrekken, rechten, overplaatsing, uitdiensttreding]
+  - clause: "12.4.1.1"
+    theme: "Logging"
+    label: "Log entries traceable to a person"
+    question: "Do Suwinet log entries record the event, enough to trace it to a person, the device used, the result and the date and time?"
+    documented_information_required: false
+    search_terms: [logging, logregel, gebruiker, tijdstip, Suwinet-Inkijk, raadpleging]
+  - clause: "12.4.2.2"
+    theme: "Logging"
+    label: "Log retention set by risk and logs kept available"
+    question: "Is the retention period for logs set by an explicit risk consideration, are logs available throughout that period, and do the documents agree on it?"
+    documented_information_required: false
+    search_terms: [logbestanden, bewaartermijn, bewaard, maanden, Suwinet, logging]
+  - clause: "12.4.2.3"
+    theme: "Logging"
+    label: "Half-yearly check that logs are unchanged"
+    question: "Is there an internal, preferably independent, check at least every six months that the log files still exist unaltered?"
+    documented_information_required: false
+    search_terms: [integriteit, logbestanden, ongewijzigd, controle, halfjaarlijks]
+  - clause: "18.1.4.1"
+    theme: "Privacy"
+    label: "Data protection officer with enough mandate"
+    question: "Is there a data protection officer (FG) with enough mandate to do the job, and is the FG involved in the use of Suwinet?"
+    documented_information_required: false
+    search_terms: [functionaris gegevensbescherming, FG, privacy, AVG, mandaat]

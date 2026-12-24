@@ -1,0 +1,245 @@
+# Gold answers for the ENSIA framework set, written by hand, not by an AI call.
+# Gemeente Ravenzijl is a fictional Dutch municipality (no municipality of that name exists); every document
+# is our own text and contains no text of the BIO, the DigiD norm or the Suwinet guideline. Every quote below
+# occurs literally in its file (tests/test_framework_sets.py).
+# Scope: 13 BIO2 government measures, 6 DigiD norms and 6 Suwinet (BIO 1.04) measures. Gold states are
+# conform where the documents show the measure clearly and nothing in the set contradicts it; a topic the
+# documents do not touch is unclear_interview.
+workspace: "Gemeente Ravenzijl"
+audit_id: "3e5f58aa-1228-4c0e-a05c-82fae6f859f4"
+documents:
+  - {id: G1, source: gemeente, name: "Informatiebeveiligingsbeleid 2025-2028.md", media_type: markdown, modified: "2025-02-11", author: "CISO"}
+  - {id: G2, source: gemeente, name: "ISMS en risicomanagement 2025.md", media_type: markdown, modified: "2025-05-30", author: "CISO"}
+  - {id: G3, source: gemeente, name: "Back-up- en herstelprocedure.md", media_type: markdown, modified: "2025-04-02", author: "Team ICT-beheer"}
+  - {id: G4, source: gemeente, name: "Incidentprocedure informatiebeveiliging.md", media_type: markdown, modified: "2025-05-06", author: "CISO"}
+  - {id: G5, source: gemeente, name: "Procedure toegangsbeheer.md", media_type: markdown, modified: "2024-11-12", author: "Team ICT-beheer"}
+  - {id: G6, source: gemeente, name: "DigiD-aansluiting en assessment 2025.md", media_type: markdown, modified: "2025-10-08", author: "Publiekszaken"}
+  - {id: G7, source: gemeente, name: "Suwinet-gebruik en autorisaties.md", media_type: markdown, modified: "2025-07-01", author: "Werk en Inkomen"}
+  - {id: G8, source: gemeente, name: "Leveranciersmanagement en verwerkersovereenkomsten.md", media_type: markdown, modified: "2025-03-20", author: "Inkoop"}
+  - {id: G9, source: gemeente, name: "Verslag interne controle informatiebeveiliging 2025.md", media_type: markdown, modified: "2026-04-24", author: "Concerncontroller"}
+landscape: []
+contradictions:
+  - id: X1
+    topic: access_review
+    explanation: "The security policy has access rights reviewed every year; the access procedure every two years."
+    requirements: ["ensia-bio2:5.18.02"]
+    a: {doc: G1, anchor: "Heading: 4 Toegang", text: "Toegangsrechten worden ieder jaar herbeoordeeld door de eigenaar van het systeem."}
+    b: {doc: G5, anchor: "Heading: 7 Herbeoordeling", text: "De systeemeigenaar beoordeelt eens per twee jaar of de toegekende rechten nog nodig zijn."}
+  - id: X2
+    topic: logging
+    explanation: "The ISMS document keeps all logs of central systems, Suwinet included, for twelve months; the Suwinet document keeps the Suwinet logs for six months and then deletes them."
+    requirements: ["ensia-bio2:8.15.04", "ensia-suwinet:12.4.2.2"]
+    a: {doc: G2, anchor: "Heading: 6 Logging", text: "Alle logbestanden van centrale systemen, ook die van Suwinet-Inkijk, worden twaalf maanden bewaard."}
+    b: {doc: G7, anchor: "Heading: 5 Logging en controle op gebruik", text: "De logbestanden van Suwinet-Inkijk worden zes maanden bewaard en daarna verwijderd."}
+standards:
+- pack: ensia-bio2
+  requirements:
+    "5.01.01":
+      state: conform
+      basis: quote
+      rationale: "The policy was adopted by the college with a date and covers principles, organisation, line responsibilities, the norms that apply, evaluation and awareness."
+      quotes:
+        - {doc: G1, anchor: "Heading: Informatiebeveiligingsbeleid gemeente Ravenzijl 2025-2028", text: "Het college van burgemeester en wethouders van Ravenzijl heeft dit beleid vastgesteld op 11 februari 2025."}
+        - {doc: G1, anchor: "Heading: 1 Waarom dit beleid", text: "Dit beleid beschrijft de uitgangspunten voor informatiebeveiliging, de organisatie van de beveiligingsfunctie, de verantwoordelijkheden van de lijn, de normen die gelden en de manier waarop de gemeente het beveiligingsbewustzijn bevordert."}
+    "5.01.02":
+      state: conform
+      basis: quote
+      rationale: "The policy is reviewed every year alongside the budget cycle, and the control report shows the college reviewed it in September 2025."
+      quotes:
+        - {doc: G1, anchor: "Heading: 8 Evaluatie en bijstelling", text: "Het college beoordeelt dit beleid ieder jaar in september, bij de voorbereiding van de begroting, en stelt het zo nodig bij."}
+        - {doc: G9, anchor: "Heading: 3.1 Beleid", text: "Het college heeft het informatiebeveiligingsbeleid op 16 september 2025 beoordeeld en ongewijzigd gelaten."}
+    "5.02.02":
+      state: conform
+      basis: quote
+      rationale: "A CISO is appointed, reports directly to the municipal secretary and may advise and report to the college without going through the line."
+      quotes:
+        - {doc: G2, anchor: "Heading: 3 Rollen", text: "De CISO heeft het recht om zelfstandig en zonder tussenkomst van de lijn het college te adviseren en aan het college te rapporteren."}
+    "5.08.01":
+      state: minor
+      basis: quote
+      rationale: "An agreed risk method exists and is required for new systems, but in 2025 only two of five new systems had a risk analysis before going live."
+      quotes:
+        - {doc: G2, anchor: "Heading: 5 Nieuwe systemen en grote wijzigingen", text: "In 2025 zijn vijf nieuwe informatiesystemen in gebruik genomen; voor twee daarvan is vooraf een risicoanalyse uitgevoerd."}
+      action: "Carry out and record the missing risk analyses for the three new systems, and make a risk analysis a condition for taking a system into use."
+      questions:
+        - {role: security_officer, text: "Which three new systems went live without a prior risk analysis, and what stopped the analysis being done beforehand?"}
+        - {role: process_owner, text: "Who decides that a new system may go live, and is a completed risk analysis checked at that moment?"}
+    "5.18.02":
+      state: minor
+      basis: quote
+      rationale: "Access rights are reviewed, but the policy says every year and the access procedure every two years, which is less often than once a year."
+      quotes:
+        - {doc: G5, anchor: "Heading: 7 Herbeoordeling", text: "De systeemeigenaar beoordeelt eens per twee jaar of de toegekende rechten nog nodig zijn."}
+      action: "Bring the access procedure in line with the policy (at least yearly) and keep a record of the last review per system."
+      questions:
+        - {role: it, text: "When was the last review of access rights per system, and which interval do system owners actually follow?"}
+    "5.20.03":
+      state: major
+      basis: quote
+      rationale: "Contracts set the BIO as the minimum, but the municipality does not ask suppliers for a yearly independent assurance report; only the DigiD hosting party delivers one."
+      quotes:
+        - {doc: G8, anchor: "Heading: 4 Bewijs van de leverancier", text: "De gemeente vraagt leveranciers op dit moment niet om jaarlijks een onafhankelijk assurancerapport over de geleverde dienst te overleggen."}
+      action: "Add a yearly independent assurance report covering the contracted service to the contracts of critical suppliers, starting with the case system and the social domain application."
+      questions:
+        - {role: supplier_manager, text: "Which suppliers process sensitive data, and which of them could deliver an independent assurance report this year?"}
+        - {role: management, text: "Is there a decision and a timeline for requiring yearly assurance reports in running contracts?"}
+    "5.24.07":
+      state: conform
+      basis: quote
+      rationale: "The incident procedure arranges an early warning to the CSIRT within 24 hours and a full report within 72, handling of CSIRT warnings, and informing affected people within the legal term."
+      quotes:
+        - {doc: G4, anchor: "Heading: 4 Wettelijke meldingen", text: "De CISO meldt een significant incident binnen 24 uur na ontdekking als vroegtijdige waarschuwing bij het CSIRT, en binnen 72 uur volgt een volledige melding."}
+        - {doc: G4, anchor: "Heading: 4 Wettelijke meldingen", text: "Als een incident gevolgen heeft voor inwoners of andere betrokkenen, informeert de gemeente hen zonder onnodige vertraging en binnen de termijn die de wet stelt."}
+        - {doc: G4, anchor: "Heading: 5 Waarschuwingen van buiten", text: "Waarschuwingen en adviezen die de gemeente van de IBD ontvangt, beoordeelt de CISO binnen één werkdag en neemt hij op in de risicobehandeling."}
+    "5.30.01":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document describes continuity plans or a test of them; the backup procedure says explicitly that it is not a continuity plan."
+      quotes: []
+      action: "Ask whether continuity plans exist for the critical processes, who owns them, and when they were last tested."
+      questions:
+        - {role: process_owner, text: "If the case system is unavailable for three days, which plan do you follow, and when was it last tested?"}
+        - {role: security_officer, text: "Is there an overview of continuity plans and their yearly tests?"}
+    "5.36.01":
+      state: conform
+      basis: quote
+      rationale: "The college reports on all of information security every year in the annual report, coordinated by the CISO, and adopted the DigiD and Suwinet statement for 2025."
+      quotes:
+        - {doc: G9, anchor: "Heading: 3.3 DigiD en Suwinet", text: "Over de hele informatiebeveiliging legt het college ieder jaar verantwoording af in de paragraaf bedrijfsvoering van het jaarverslag, op basis van de ENSIA-zelfevaluatie en de kwartaalrapportages van de CISO."}
+        - {doc: G9, anchor: "Heading: 3.3 DigiD en Suwinet", text: "Het college heeft op 14 april 2026 de collegeverklaring over DigiD en Suwinet vastgesteld en in de jaarrekening 2025 een paragraaf over informatiebeveiliging opgenomen."}
+    "7.10.02":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document addresses wiping or destroying media that leave the organisation, or a record of that check."
+      quotes: []
+      action: "Ask how disks, laptops and phones are wiped or destroyed when they leave the municipality, and whether that is recorded."
+      questions:
+        - {role: it, text: "What happens to the disks of old laptops and servers, and do you keep a certificate or record of their destruction?"}
+    "8.13.04":
+      state: conform
+      basis: quote
+      rationale: "A full restore is tested every six months and after major changes, with a test report; the 2025 tests are dated and passed."
+      quotes:
+        - {doc: G3, anchor: "Heading: 4 Hersteltesten", text: "Iedere zes maanden zet het team ICT-beheer een volledige omgeving terug uit de back-up en legt de uitkomst vast in een testverslag."}
+        - {doc: G3, anchor: "Heading: 4 Hersteltesten", text: "De laatste hersteltesten zijn uitgevoerd op 18 maart 2025 en 23 september 2025; beide zijn geslaagd."}
+    "8.15.04":
+      state: minor
+      basis: quote
+      rationale: "A retention period for logs is set, but the documents disagree on the Suwinet logs (twelve against six months) and no risk basis for the period is given."
+      quotes:
+        - {doc: G2, anchor: "Heading: 6 Logging", text: "Alle logbestanden van centrale systemen, ook die van Suwinet-Inkijk, worden twaalf maanden bewaard."}
+        - {doc: G7, anchor: "Heading: 5 Logging en controle op gebruik", text: "De logbestanden van Suwinet-Inkijk worden zes maanden bewaard en daarna verwijderd."}
+      action: "Set the log retention per system on the basis of a written risk consideration and align the ISMS and Suwinet documents."
+      questions:
+        - {role: it, text: "How long are the Suwinet logs actually kept on the log server, and who decided that period?"}
+    "8.24.01":
+      state: unclear_interview
+      basis: absence
+      rationale: "No cryptography policy or rules on encryption and key management were found."
+      quotes: []
+      action: "Ask whether a cryptography policy exists and where encryption and key management are arranged."
+      questions:
+        - {role: security_officer, text: "Is there a cryptography policy, and who manages the keys and certificates of the municipality?"}
+        - {role: it, text: "Where do you use encryption (laptops, backups, connections to suppliers), and how is that registered?"}
+- pack: ensia-digid
+  requirements:
+    "B.01":
+      state: minor
+      basis: quote
+      rationale: "There is an adopted security policy, but it has no section on web applications such as the DigiD connection."
+      quotes:
+        - {doc: G6, anchor: "Heading: 2 Verdeling van verantwoordelijkheden", text: "Het informatiebeveiligingsbeleid van de gemeente bevat nog geen afzonderlijke paragraaf over webapplicaties zoals de DigiD-aansluiting."}
+      action: "Add a section on web applications (classification, access, vulnerability management) to the security policy and have the college adopt it."
+      questions:
+        - {role: security_officer, text: "When is the policy revision with the web application section planned, and who adopts it?"}
+    "B.05":
+      state: conform
+      basis: quote
+      rationale: "The hosting contract for the DigiD portal holds the security requirements for the connection and a split of tasks, and was signed by the municipal secretary."
+      quotes:
+        - {doc: G6, anchor: "Heading: 2 Verdeling van verantwoordelijkheden", text: "In de overeenkomst met Fictief Webhosting B.V. zijn de beveiligingseisen voor de DigiD-aansluiting opgenomen; de gemeentesecretaris heeft de overeenkomst op 3 juni 2024 ondertekend."}
+        - {doc: G8, anchor: "Heading: 3 Eisen bij inkoop", text: "Voor de hosting van het inwonersportaal bevat de overeenkomst met Fictief Webhosting B.V. ook de beveiligingseisen voor de DigiD-aansluiting en een verdeling van taken tussen gemeente en leverancier."}
+    "C.04":
+      state: conform
+      basis: quote
+      rationale: "An independent firm penetration-tests the web application and its infrastructure every year from a test plan; the 2025 findings were resolved and retested."
+      quotes:
+        - {doc: G6, anchor: "Heading: 4 Penetratietesten", text: "Een onafhankelijk securitybedrijf voert ieder jaar een penetratietest uit op de webapplicatie en de onderliggende infrastructuur."}
+        - {doc: G6, anchor: "Heading: 4 Penetratietesten", text: "De laatste test was op 14 mei 2025; de twee bevindingen met een gemiddeld risico zijn opgelost en op 30 juni 2025 met een hertest gecontroleerd."}
+    "C.07":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document describes monitoring of logs or alerts in the web environment of the portal, by the municipality or the hosting party."
+      quotes: []
+      action: "Ask who monitors the logs and alerts of the portal's web environment and how findings reach the municipality."
+      questions:
+        - {role: it, text: "Does the hosting party monitor the logs of the portal, and do you receive reports of what they find?"}
+        - {role: supplier_manager, text: "Is monitoring of the web environment part of the hosting contract, and is it covered by the auditor's statement?"}
+    "C.09":
+      state: minor
+      basis: quote
+      rationale: "A patch term of fourteen days is agreed, but two critical patches on the portal's web server were installed after 31 and 45 days."
+      quotes:
+        - {doc: G6, anchor: "Heading: 5 Patches", text: "De hostingpartij installeert kritieke beveiligingspatches binnen veertien dagen en overige patches binnen de maandelijkse onderhoudsronde."}
+        - {doc: G9, anchor: "Heading: 3.5 Patches op het inwonersportaal", text: "Bij de controle bleek dat twee kritieke patches op de webserver van het inwonersportaal pas na 31 en 45 dagen waren geïnstalleerd, terwijl de afspraak veertien dagen is."}
+      action: "Review the monthly patch overviews in the monthly meeting with the hosting party and record late patches with a reason."
+      questions:
+        - {role: supplier_manager, text: "Why were the two critical patches late, and has the hosting party met the fourteen-day term since then?"}
+    "U/NW.03":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document describes the network zones or a DMZ around the portal; the hosting party manages the network."
+      quotes: []
+      action: "Ask the hosting party for the network design of the portal and whether it is part of the auditor's statement."
+      questions:
+        - {role: it, text: "Is the portal's web server in a DMZ separate from the database servers and from the hosting party's internal network?"}
+- pack: ensia-suwinet
+  requirements:
+    "5.1.1.1":
+      state: conform
+      basis: quote
+      rationale: "The college adopted a dated security policy that sets out principles, organisation and line responsibilities and names Suwinet."
+      quotes:
+        - {doc: G1, anchor: "Heading: Informatiebeveiligingsbeleid gemeente Ravenzijl 2025-2028", text: "Het college van burgemeester en wethouders van Ravenzijl heeft dit beleid vastgesteld op 11 februari 2025."}
+        - {doc: G1, anchor: "Heading: 2 Uitgangspunten", text: "Voor DigiD en Suwinet gelden daarnaast de eisen van de toezichthouders Logius en BKWI."}
+    "6.1.1.4":
+      state: minor
+      basis: quote
+      rationale: "A CISO is appointed, but the CISO function profile is still a draft that has not been adopted."
+      quotes:
+        - {doc: G2, anchor: "Heading: 3 Rollen", text: "Het functieprofiel van de CISO is in 2024 opgesteld, maar is nog niet door de gemeentesecretaris vastgesteld."}
+      action: "Have the municipal secretary adopt the CISO function profile."
+      questions:
+        - {role: management, text: "When will the CISO function profile be adopted, and does the appointment refer to it?"}
+    "7.2.2.2":
+      state: unclear_interview
+      basis: absence
+      rationale: "The policy mentions a yearly awareness campaign, but no document says that new staff or Suwinet users complete an awareness training within three months."
+      quotes: []
+      action: "Ask whether new staff, including Suwinet users, take an awareness training within three months and how completion is recorded."
+      questions:
+        - {role: hr, text: "Do new employees complete an information security training in their first three months, and where is that recorded?"}
+    "9.2.5.3":
+      state: conform
+      basis: quote
+      rationale: "All Suwinet authorisations are checked every quarter with the team leaders and recorded, more often than every six months; the 2025 checks are listed."
+      quotes:
+        - {doc: G7, anchor: "Heading: 4 Controle van autorisaties", text: "Ieder kwartaal controleert de applicatiebeheerder samen met de teamleiders alle Suwinet-autorisaties en legt de uitkomst vast in een controleverslag."}
+    "12.4.2.2":
+      state: minor
+      basis: quote
+      rationale: "A retention period for Suwinet logs exists, but the ISMS document says twelve months and the Suwinet document six, and no risk basis is given."
+      quotes:
+        - {doc: G7, anchor: "Heading: 5 Logging en controle op gebruik", text: "De logbestanden van Suwinet-Inkijk worden zes maanden bewaard en daarna verwijderd."}
+        - {doc: G2, anchor: "Heading: 6 Logging", text: "Alle logbestanden van centrale systemen, ook die van Suwinet-Inkijk, worden twaalf maanden bewaard."}
+      action: "Decide the Suwinet log retention on the basis of a written risk consideration and correct the document that is wrong."
+      questions:
+        - {role: it, text: "Which retention period is configured for the Suwinet logs, six or twelve months?"}
+    "12.4.2.3":
+      state: unclear_interview
+      basis: absence
+      rationale: "The documents describe a monthly sample of Suwinet queries, but no check that the log files still exist unaltered."
+      quotes: []
+      action: "Ask whether anyone independent checks, at least every six months, that the Suwinet logs are complete and unchanged."
+      questions:
+        - {role: security_officer, text: "Is there a half-yearly check that the Suwinet log files are complete and unaltered, and who carries it out?"}

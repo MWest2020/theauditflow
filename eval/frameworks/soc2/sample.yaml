@@ -1,0 +1,187 @@
+# Gold answers for the SOC 2 framework set, written by hand, not by an AI call.
+# Brakvelde Analytics B.V. is a fictional Dutch SaaS company that writes its policies in English; every
+# document is our own text. Every quote below occurs literally in its file (tests/test_framework_sets.py).
+# SOC 2 type II looks at operation over a period: documents show how a control is designed and, in the
+# minutes, some of what happened. Gold states are conform where the design is clear and nothing in the set
+# contradicts it; operating evidence (logs, tickets, samples) is for the interview and the auditor.
+workspace: "Brakvelde Analytics B.V."
+audit_id: "714faddb-cbc0-475b-bef6-84d95a57717e"
+documents:
+  - {id: B1, source: drive, name: "Information Security Policy v2.3.md", media_type: markdown, modified: "2026-02-09", author: "Security Officer"}
+  - {id: B2, source: drive, name: "Access Control Procedure v1.4.md", media_type: markdown, modified: "2025-06-03", author: "CTO"}
+  - {id: B3, source: drive, name: "Change Management Procedure v1.1.md", media_type: markdown, modified: "2026-01-20", author: "CTO"}
+  - {id: B4, source: drive, name: "Incident Response Plan v1.0.md", media_type: markdown, modified: "2025-09-02", author: "Security Officer"}
+  - {id: B5, source: drive, name: "Business Continuity and Disaster Recovery Plan v1.2.md", media_type: markdown, modified: "2026-03-17", author: "CTO"}
+  - {id: B6, source: drive, name: "Data Classification and Handling Standard v1.0.md", media_type: markdown, modified: "2025-05-05", author: "Security Officer"}
+  - {id: B7, source: drive, name: "Privacy Notice and Retention Schedule.md", media_type: markdown, modified: "2026-02-12", author: "Privacy Officer"}
+  - {id: B8, source: drive, name: "Risk Assessment Summary 2026.md", media_type: markdown, modified: "2026-09-22", author: "Security Officer"}
+  - {id: B9, source: drive, name: "Board Meeting Minutes 2026-10-14.md", media_type: markdown, modified: "2026-10-14", author: "People Lead"}
+landscape: []
+contradictions:
+  - id: X1
+    topic: access_review
+    explanation: "The security policy has access rights reviewed every six months; the access control procedure every quarter."
+    requirements: ["soc2-tsc-2017:CC6.3"]
+    a: {doc: B1, anchor: "Heading: 5 Access", text: "User access rights are reviewed every six months by the system owner."}
+    b: {doc: B2, anchor: "Heading: 7 Periodic review", text: "System owners review all user access rights every quarter and record the outcome in the access review log."}
+  - id: X2
+    topic: continuity
+    explanation: "The security policy promises recovery within 4 hours after a major outage; the continuity plan sets the recovery time objective at 24 hours."
+    requirements: ["soc2-tsc-2017:A1.3"]
+    a: {doc: B1, anchor: "Heading: 8 Availability commitment", text: "After a major outage, Brakvelde Insight is restored within 4 hours."}
+    b: {doc: B5, anchor: "Heading: 2 Availability targets", text: "The recovery time objective (RTO) for Brakvelde Insight is 24 hours."}
+standards:
+- pack: soc2-tsc-2017
+  requirements:
+    "CC1.1":
+      state: conform
+      basis: quote
+      rationale: "Staff sign a code of conduct before starting and confirm it every year; suspected breaches are investigated and can lead to disciplinary measures. The minutes show new staff signing it."
+      quotes:
+        - {doc: B1, anchor: "Heading: 4 Code of conduct", text: "Every employee and contractor signs the Brakvelde Code of Conduct before their first working day and confirms it again every year in the HR system."}
+        - {doc: B1, anchor: "Heading: 4 Code of conduct", text: "Suspected breaches of the Code of Conduct are investigated by the People Lead and can lead to disciplinary measures, up to dismissal."}
+    "CC3.2":
+      state: conform
+      basis: quote
+      rationale: "A yearly risk assessment with a stated scoring method, owners per risk, treatment plans for high risks and acceptance rules; the board approved the 2026 summary."
+      quotes:
+        - {doc: B8, anchor: "Heading: 1 Method", text: "Each risk is scored for likelihood and impact on a scale of 1 to 5, and the product of the two is its risk score."}
+        - {doc: B8, anchor: "Heading: 1 Method", text: "Every risk with a score of 15 or higher needs a treatment plan with an owner and a due date, approved by the Managing Director."}
+    "CC3.3":
+      state: unclear_interview
+      basis: absence
+      rationale: "The risk assessment covers attacks, outages, supplier breaches and errors, but nothing in the set looks at fraud, misuse by insiders or management overriding controls."
+      quotes: []
+      action: "Ask whether fraud and the override of controls were considered in the risk assessment; if not, add them to the next assessment."
+      questions:
+        - {role: security_officer, text: "Did the 2026 risk assessment consider fraud or deliberate misuse by staff, for example someone changing customer data or invoices?"}
+        - {role: management, text: "Who could override a control, such as an emergency change or the break-glass account, and how would you notice misuse?"}
+    "CC4.1":
+      state: major
+      basis: quote
+      rationale: "The minutes record that no internal audit or other independent check of controls took place in 2026. The quarterly sample of deployments and the access review check are ongoing checks on paper, but there is no evidence they were done."
+      quotes:
+        - {doc: B9, anchor: "Heading: 3 Preparing for SOC 2", text: "No internal audit or other independent check of controls was carried out in 2026; the board moves it to the first quarter of 2027."}
+      action: "Carry out an internal audit or readiness assessment of the controls before the observation period, and keep the evidence of the ongoing checks (deployment samples, access review checks)."
+      questions:
+        - {role: security_officer, text: "Which control checks were actually carried out in 2026, and where are their results?"}
+        - {role: management, text: "Who will carry out the independent check of controls in early 2027, and how is the result reported to the board?"}
+    "CC6.3":
+      state: minor
+      basis: quote
+      rationale: "Access is role-based with least privilege and leavers lose access within a business day, but the policy (every six months) and the procedure (every quarter) disagree on the review interval, and no review log was in the set."
+      quotes:
+        - {doc: B2, anchor: "Heading: 7 Periodic review", text: "System owners review all user access rights every quarter and record the outcome in the access review log."}
+        - {doc: B1, anchor: "Heading: 5 Access", text: "User access rights are reviewed every six months by the system owner."}
+      action: "Align the policy and the procedure on one review interval, and show the access review log for each quarter of the period."
+      questions:
+        - {role: it, text: "How often were access rights actually reviewed in 2026, and can you show the access review log?"}
+    "CC6.4":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document addresses physical access to the office or to the hosting provider's facilities; the platform is hosted by a supplier, so the answer may rest on the supplier's report."
+      quotes: []
+      action: "Ask how access to the office is controlled, and whether the hosting provider's report covers physical security of its data centres (carved out or included)."
+      questions:
+        - {role: management, text: "Who can enter the Utrecht office and how is that controlled, for example with keys or badges?"}
+        - {role: supplier_manager, text: "Does the hosting provider's SOC 2 report cover physical access to its data centres, and has anyone read that section?"}
+    "CC7.2":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document describes logging or monitoring for unusual activity; the incident plan says incidents come to light through reports by people."
+      quotes: []
+      action: "Ask which systems log security events, who looks at alerts, and how long logs are kept."
+      questions:
+        - {role: it, text: "Which logs are collected from the platform and the hosting console, and who is alerted on unusual sign-ins or changes?"}
+    "CC7.4":
+      state: conform
+      basis: quote
+      rationale: "The incident plan sets roles, severity levels, response steps, customer and regulator communication and a post-incident review. Whether it ran in practice is for the incident register."
+      quotes:
+        - {doc: B4, anchor: "Heading: 3 Reporting", text: "Anyone who notices a possible security incident reports it within one hour to the Security Officer via the #security-incident channel or by phone."}
+        - {doc: B4, anchor: "Heading: 8 After the incident", text: "For every High or Critical incident the incident lead holds a post-incident review within ten business days."}
+    "CC8.1":
+      state: conform
+      basis: quote
+      rationale: "Every change goes through a pull request with an independent approval and automated tests, is deployed by the pipeline, and emergency changes are reviewed afterwards."
+      quotes:
+        - {doc: B3, anchor: "Heading: 4 Review and testing", text: "A pull request can only be merged after at least one other engineer has approved it and all automated tests in the pipeline have passed."}
+        - {doc: B3, anchor: "Heading: 6 Emergency changes", text: "Emergency changes may be deployed with the approval of the CTO alone, and are reviewed by a second engineer within two business days."}
+    "CC9.2":
+      state: minor
+      basis: quote
+      rationale: "The policy asks for an assessment before contracting, but no periodic review interval is set, the support tool supplier has no assessment on file and the hosting report was last reviewed in 2024."
+      quotes:
+        - {doc: B1, anchor: "Heading: 7 Suppliers", text: "Before a contract is signed with a supplier that will handle customer data, the Security Officer assesses the supplier's security, using its SOC 2 or ISO 27001 report where one exists."}
+        - {doc: B8, anchor: "Heading: 3 Critical suppliers", text: "Example Support Desk Ltd (customer support tool, holds customer contact data): no security assessment on file."}
+      action: "Set a review interval for critical suppliers, assess the support tool supplier, and review the current hosting provider's SOC 2 report."
+      questions:
+        - {role: supplier_manager, text: "Have the three critical suppliers been assessed since the board meeting in October, and where are the results?"}
+    "A1.2":
+      state: conform
+      basis: quote
+      rationale: "The platform runs in two zones with a standby database, and hourly encrypted backups are copied to a second region and kept for 35 days."
+      quotes:
+        - {doc: B5, anchor: "Heading: 4 Backups", text: "Production databases are backed up every hour, and each backup is encrypted and copied to a second region of the hosting provider in another EU country."}
+        - {doc: B5, anchor: "Heading: 3 How the platform is built for availability", text: "The platform runs in two availability zones, so that the loss of one zone does not stop the service."}
+    "A1.3":
+      state: major
+      basis: quote
+      rationale: "A yearly full recovery test is planned, but the 2026 test did not take place and the last one was in November 2024; the recovery target itself differs between the policy (4 hours) and the plan (24 hours)."
+      quotes:
+        - {doc: B9, anchor: "Heading: 3 Preparing for SOC 2", text: "The disaster recovery test planned for 2026 did not take place; the last full test was in November 2024."}
+        - {doc: B5, anchor: "Heading: 6 Testing", text: "The disaster recovery plan is tested once a year by restoring the full platform in the second region."}
+      action: "Carry out the full recovery test, record the measured recovery time, and set one recovery time objective in the policy, the plan and the customer contracts."
+      questions:
+        - {role: it, text: "How long did the November 2024 recovery test take, and would it meet a 4-hour target?"}
+        - {role: management, text: "Which recovery time have you promised customers in their contracts: 4 hours or 24 hours?"}
+    "C1.1":
+      state: conform
+      basis: quote
+      rationale: "Four classes are defined, customer data is Confidential, and Confidential data is encrypted and limited to staff whose role needs it."
+      quotes:
+        - {doc: B6, anchor: "Heading: 2 Classes", text: "All data that customers upload to Brakvelde Insight is classified as Confidential."}
+        - {doc: B6, anchor: "Heading: 4 Handling", text: "Confidential data is encrypted at rest and in transit, and is accessible only to staff whose role requires it."}
+    "C1.2":
+      state: minor
+      basis: quote
+      rationale: "Customer data is deleted within 30 days after the contract ends and backups expire after 35 days, but no record is kept of the laptops that were wiped."
+      quotes:
+        - {doc: B6, anchor: "Heading: 5 Customer data at the end of a contract", text: "When a customer contract ends, the customer's data is deleted from the production platform within 30 days."}
+        - {doc: B6, anchor: "Heading: 6 Equipment and paper", text: "Laptops that leave service are handed to the IT supplier for wiping; Brakvelde does not keep a record of which devices were wiped."}
+      action: "Ask the IT supplier for a wipe certificate per device and keep a list of disposed laptops; keep the deletion confirmations for ended contracts."
+      questions:
+        - {role: it, text: "Which laptops left service in 2026, and can the IT supplier show that each one was wiped?"}
+    "PI1.2":
+      state: conform
+      basis: quote
+      rationale: "Uploads are validated against a published schema; failed rows are not loaded and are reported to the customer with the reason."
+      quotes:
+        - {doc: B1, anchor: "Heading: 9 Data processing quality", text: "Every file a customer uploads is validated against the published import schema before any row is loaded."}
+        - {doc: B1, anchor: "Heading: 9 Data processing quality", text: "Rows that fail validation are not loaded and are listed, with the reason, in the import log that the customer sees in the application."}
+    "PI1.4":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document addresses how reports and exports are checked for completeness and accuracy, or how they reach only the intended customer."
+      quotes: []
+      action: "Ask how report calculations are checked and how the platform makes sure each customer gets only its own reports."
+      questions:
+        - {role: process_owner, text: "How do you check that the dashboards and reports are complete and correct after a change to the calculations?"}
+        - {role: it, text: "How is it ensured that a scheduled report or export goes only to the customer it belongs to?"}
+    "P1.1":
+      state: conform
+      basis: quote
+      rationale: "A dated privacy notice states what personal data is collected and why, the legal basis, recipients, retention, rights and a contact address."
+      quotes:
+        - {doc: B7, anchor: "Heading: Part A: Privacy notice", text: "Last updated: 12 February 2026."}
+        - {doc: B7, anchor: "Heading: Contact and complaints", text: "Our Privacy Officer can be reached at privacy@brakvelde.example."}
+    "P4.2":
+      state: minor
+      basis: quote
+      rationale: "A retention schedule lists periods per kind of personal data, but it has not been reviewed since March 2023 and the period for support tickets is still open."
+      quotes:
+        - {doc: B7, anchor: "Heading: Part B: Retention schedule", text: "Last reviewed: March 2023; next review planned for March 2024."}
+        - {doc: B7, anchor: "Heading: Part B: Retention schedule", text: "Support tickets: retention period to be determined."}
+      action: "Review the retention schedule, set a period for support tickets, and keep the yearly confirmations from system owners."
+      questions:
+        - {role: process_owner, text: "How long are support tickets kept today, and are old tickets ever deleted?"}

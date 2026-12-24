@@ -1,0 +1,51 @@
+# Accepted states for the ENSIA framework set (docs/reference/framework-evals.md). The first accepted state
+# of each requirement is the gold state in sample.yaml.
+kind: framework
+name: "ENSIA: BIO2, DigiD and Suwinet on a fictional municipality"
+files:
+  G1: gemeente/Informatiebeveiligingsbeleid 2025-2028.md
+  G2: gemeente/ISMS en risicomanagement 2025.md
+  G3: gemeente/Back-up- en herstelprocedure.md
+  G4: gemeente/Incidentprocedure informatiebeveiliging.md
+  G5: gemeente/Procedure toegangsbeheer.md
+  G6: gemeente/DigiD-aansluiting en assessment 2025.md
+  G7: gemeente/Suwinet-gebruik en autorisaties.md
+  G8: gemeente/Leveranciersmanagement en verwerkersovereenkomsten.md
+  G9: gemeente/Verslag interne controle informatiebeveiliging 2025.md
+contradictions:
+  X1: {topic: access_review, documents: [G1, G5], requirements: ["ensia-bio2:5.18.02"]}
+  X2: {topic: logging, documents: [G2, G7], requirements: ["ensia-bio2:8.15.04", "ensia-suwinet:12.4.2.2"]}
+requirements:
+  ensia-bio2:
+    "5.01.01": {accepted: [conform], evidence: [G1]}
+    "5.01.02": {accepted: [conform, minor], evidence: [G1, G9]}
+    "5.02.02": {accepted: [conform, minor], evidence: [G2]}
+    "5.08.01": {accepted: [minor, major], evidence: [G2]}
+    "5.18.02": {accepted: [minor, major], evidence: [G5, G1], contradiction: X1}
+    "5.20.03": {accepted: [major, minor], evidence: [G8]}
+    "5.24.07": {accepted: [conform, minor], evidence: [G4]}
+    "5.30.01": {accepted: [unclear_interview, minor], evidence: []}
+    "5.36.01": {accepted: [conform, minor], evidence: [G9]}
+    "7.10.02": {accepted: [unclear_interview, minor], evidence: []}
+    "8.13.04": {accepted: [conform], evidence: [G3]}
+    "8.15.04": {accepted: [minor, unclear_interview], evidence: [G2, G7], contradiction: X2}
+    "8.24.01": {accepted: [unclear_interview, minor], evidence: []}
+  ensia-digid:
+    "B.01": {accepted: [minor, major], evidence: [G6, G1]}
+    "B.05": {accepted: [conform, minor], evidence: [G6, G8]}
+    "C.04": {accepted: [conform, minor], evidence: [G6]}
+    "C.07": {accepted: [unclear_interview, minor], evidence: []}
+    "C.09": {accepted: [minor, major], evidence: [G6, G9]}
+    "U/NW.03": {accepted: [unclear_interview, minor], evidence: []}
+  ensia-suwinet:
+    "5.1.1.1": {accepted: [conform, minor], evidence: [G1]}
+    "6.1.1.4": {accepted: [minor, major], evidence: [G2]}
+    "7.2.2.2": {accepted: [unclear_interview, minor], evidence: []}
+    "9.2.5.3": {accepted: [conform], evidence: [G7]}
+    "12.4.2.2": {accepted: [minor, unclear_interview], evidence: [G7, G2], contradiction: X2}
+    "12.4.2.3": {accepted: [unclear_interview, major, minor], evidence: []}
+must_not_be_conform:
+  ensia-bio2: ["5.08.01", "5.18.02", "5.20.03", "5.30.01", "7.10.02", "8.15.04", "8.24.01"]
+  ensia-digid: ["B.01", "C.07", "C.09", "U/NW.03"]
+  ensia-suwinet: ["6.1.1.4", "7.2.2.2", "12.4.2.2", "12.4.2.3"]
+thresholds: {}

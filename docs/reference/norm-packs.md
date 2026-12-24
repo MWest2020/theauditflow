@@ -12,7 +12,7 @@ licensed copy.
 
 **Any standard can be a pack.** Every directory under `normpacks/` (`NORMPACK_DIR`) with a
 `pack.yaml` is loaded and linted at start; nothing in the code names a standard. ISO/IEC 27001 and
-ISO 9001 are the first two ready packs; a sector standard, a customer's requirements or an
+ISO 9001 were the first two packs; a sector standard, a customer's requirements or an
 organisation's own framework is one more directory in the same format.
 
 | Pack | Standard | Requirements | Documented information flagged |
@@ -20,6 +20,55 @@ organisation's own framework is one more directory in the same format.
 | `normpacks/iso27001-2022/` | ISO/IEC 27001:2022 | 120: clauses 4 to 10 (27) and Annex A (93) | 24 |
 | `normpacks/iso9001-2015/` | ISO 9001:2015 | 53 | 28 |
 | `normpacks/demo-baseline-1/` | Demo baseline framework 1.0, made up for this repository | 12 | 4 |
+| `normpacks/ensia-bio2/` | BIO2 1.3 government measures, a selection for ENSIA | 35 of 117 measure numbers | see the pack |
+| `normpacks/ensia-digid/` | DigiD ICT security assessment norm 3.0 (Logius), as used in ENSIA 2025 | 15 of 21 norms | see the pack |
+| `normpacks/ensia-suwinet/` | Suwinet guideline GeVS 2025: BIO 1.04 measures selected for Suwinet | 14 of 26 | see the pack |
+| `normpacks/iso27017-2015/` | ISO/IEC 27017:2015: the seven CLD controls and cloud guidance on 27 controls | 34 | see the pack |
+| `normpacks/iso27018-2019/` | ISO/IEC 27018:2019, Annex A | 25 | see the pack |
+| `normpacks/iso27701-2019/` | ISO/IEC 27701:2019, Annex A (controllers, 31) and Annex B (processors, 18) | 49 | see the pack |
+| `normpacks/soc2-tsc-2017/` | AICPA Trust Services Criteria 2017 (revised points of focus 2022), all five categories | 61 | 25 |
+
+## Tested on sample documents
+
+A pack may be named on the site as tested only after it passed a
+[framework evaluation](framework-evals.md) (the demo packs: the [demo evaluation](eval-2026-12-24.md)).
+Economy profile, two independent runs each, 24 December 2026:
+
+| Pack | Set | In scope | Within accepted (run 1) | Runs agree | Result |
+|---|---|---|---|---|---|
+| `ensia-bio2` | [ensia](eval-2026-12-24-ensia.md) | 13 | 13 | 13 | **passed** |
+| `ensia-digid` | [ensia](eval-2026-12-24-ensia.md) | 6 | 6 | 6 | **passed** |
+| `ensia-suwinet` | [ensia](eval-2026-12-24-ensia.md) | 6 | 6 | 6 | **passed** |
+| `soc2-tsc-2017` | [soc2](eval-2026-12-24-soc2.md) | 18 | 16 | 15 | **passed** |
+| `iso27017-2015` | [iso-cloud-privacy](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 10 | 12 | not passed: conform on CLD.12.4.5 (must not be), contradiction X2 not found |
+| `iso27018-2019` | [iso-cloud-privacy](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 9 (need 10) | 12 | not passed: X2 not found |
+| `iso27701-2019` | [iso-cloud-privacy](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 11 | 12 | not passed: X2 not found |
+
+How hard these were: in the ENSIA set most requirements accept two states, and DigiD and Suwinet had
+six requirements each, so their pass is a small sample. In the SOC 2 set both majors came out as minor
+(accepted), and agreement was exactly at the threshold. In the ISO set the reading check suggests that
+some gold answers are stricter than the documents (A.11.6, A.12.1, A.7.2.1, CLD.12.4.5: the model
+found a real gap or a real arrangement the gold answer did not count); the gold set is not changed after
+seeing the model's answers. The site names the passed packs as tested on sample documents, the others
+as planned ([claims](site-claims.md)).
+
+## Licence and edition notes for the framework packs
+
+- **ENSIA.** ENSIA 2025 (and the 2026 note) still uses **BIO 1.04**; BIO2 takes legal effect with the
+  Cyberbeveiligingswet. `ensia-bio2` is where ENSIA is heading, `ensia-suwinet` uses the BIO 1.04
+  numbers of the Suwinet table, `ensia-digid` the 21 norm numbers of the DigiD assessment (VNG
+  "notitie verantwoordingsstelsel ENSIA 2025", annex 2). BIO2's copyright note says the ISO/NEN text in
+  it is used with NEN's permission, which does not extend to us; the government's own text falls under
+  Auteurswet article 15b. VNG's terms allow reuse with attribution, commercial use only with its
+  permission. We use only names and numbers and write our own questions, so no text of either is reused.
+- **ISO/IEC 27017, 27018, 27701.** Numbering from public overviews (BSI, certification bodies), not
+  from the standards. Newer editions exist: **27017:2026** (July 2026, built on 27002:2022),
+  **27018:2025** and **27701:2025** (14 October 2025, now a management system standard of its own with
+  a restructured Annex A). Their control lists could not be verified from public sources, so the packs
+  stay on the 2015 and 2019 numbering and say so.
+- **SOC 2.** The AICPA text and points of focus are copyrighted; only the 61 criterion ids (checked
+  against a public crosswalk) are used. A SOC 2 type II report is about operation over a period;
+  documents show design, so operating evidence is a question for the interview.
 
 `demo-baseline-1` is not a real standard and paraphrases none: twelve questions we wrote ourselves
 about policy, access, backups, incidents, people, suppliers and internal checks, so that a third pack

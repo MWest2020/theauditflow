@@ -1,0 +1,118 @@
+---
+status: current
+last_reviewed: 2026-12-24
+---
+
+# Claims on the site, and their evidence
+
+The owner's standing rule (mail of 24 December 2026): **nothing on the site that we have not proven.**
+Every claim on every page of the [product site](site.md), Dutch and English, live style and the three
+style previews (they share the markup), has a row here with its evidence in the repository, or is
+marked on the page itself as planned (`Gepland`, `Planned`, `Nog niet gebouwd`, `Plan`), an estimate
+(`naar schatting`, `by our estimate`) or part of the price proposal (`Prijsvoorstel, nog niet
+vastgesteld`).
+
+The claim sentences themselves are listed per row in `site-claims.yaml`; `scripts/site_claims.py`
+finds every sentence on the built pages that looks like a claim (four words or more with a number or
+a claim word: capabilities, numbers, durations, standards, security and privacy, what an offer
+includes). `tests/test_site.py` fails when such a sentence has no entry, when an entry names a row that
+is not in this table, and when an entry is no longer on any page. A new claim therefore needs a row
+with evidence, or an existing row, before the site can carry it.
+
+```
+uv run python scripts/site_claims.py      # which claim sentences lack an entry
+```
+
+## Status
+
+| Status | Meaning |
+|---|---|
+| proven | a test or the code shows it; the test is named |
+| measured | a measurement or evaluation report in `docs/reference/` |
+| estimate | computed or extrapolated from a measurement; the page says so |
+| sample | about the fictional sample (Noordwal Demo B.V.); the page says so; the data is the gold set |
+| proposal | a price or offer term from the price proposal, which the page labels as not yet decided |
+| planned | not built; the page labels it as planned or not built |
+| owner | a statement by the owner about himself or how he works; not something code can show |
+| none | not a claim: navigation, a question heading, a narrative line |
+
+## Claims
+
+| Id | Claim | Status | Evidence |
+|---|---|---|---|
+| C01 | Sources are read read-only; files are never changed, moved or deleted; code refuses every write request, also when the account could write | proven | `tests/test_connectors_allowlist.py` (`test_write_verb_is_refused_before_sending`, `test_connectors_have_no_write_operation`), `tests/test_connector_nextcloud.py::test_account_could_write_warns_and_scan_continues`, `tests/test_connector_drive.py::test_requested_scope_is_exactly_drive_readonly_and_signed` |
+| C02 | No import or migration: documents stay in Nextcloud or Google Drive | proven | the connectors read in place (`src/theauditflow/connectors/`); `tests/test_scan.py::test_no_file_bytes_are_stored` |
+| C03 | Every quote is checked by code word for word against the source text (after evening out spaces, quote marks and hyphenation); a quote that is not there is dropped; the model reads and proposes | proven | `src/theauditflow/analysis/quotes.py`, `tests/test_quotes.py`, `tests/test_pipeline.py::test_quote_not_in_the_passage_is_dropped`, `tests/test_scan.py::test_every_stored_quote_is_a_slice_of_its_passage` |
+| C04 | Without a verified quote a requirement is never covered | proven | `src/theauditflow/analysis/pipeline.py` (`needs_quote`: conform without a verified quote becomes not assessed), `tests/test_pipeline.py::test_one_of_two_quotes_verified_keeps_the_proposal` |
+| C06 | People decide: the owner decides, the auditor confirms or disputes, the proposal stays visible, everything is in the audit log | proven | `src/theauditflow/decisions.py`, `tests/test_decisions.py`, `tests/test_access.py::test_auditor_confirms_and_a_later_decision_outdates_it`, `tests/test_scan.py::test_decisions_and_events_are_append_only` |
+| C07 | Code sets priority and order, not the model | proven | `src/theauditflow/analysis/priority.py`, `tests/test_priority.py` |
+| C08 | A sentence addressed to an AI is not accepted as evidence when code recognises it | proven | `tests/test_pipeline.py::test_obeying_the_planted_injection_gives_no_finding`, `::test_claims_keep_only_verified_quotes_and_never_the_injection` |
+| C09 | The model gets extracted text in passages with the question per requirement; not the files, not the folder structure, not credentials | proven | `tests/test_pack.py::test_only_our_own_fields_reach_a_model`, `tests/test_connector_settings.py::test_no_request_schema_carries_a_source_host_url_or_credential` |
+| C10 | Kept: extracted text, quotes with location, proposals, decisions, audit log, tokens per call; never the files; the audit log holds who did what, not document content | proven | `tests/test_scan.py::test_no_file_bytes_are_stored`, `src/theauditflow/db/migrations/0001_init.sql` (`llm_call` with token counts), `src/theauditflow/decisions.py` |
+| C11 | Every organisation has its own workspace; the database shows no rows of another workspace | proven | `tests/test_access.py` (`test_second_workspace_is_isolated`, `test_row_level_security_without_and_across_context`, `test_catalog_every_tenant_table_has_forced_rls_and_the_policy`) |
+| C12 | Deletion on request of a whole workspace in one go (text, quotes, proposals, decisions, model answers); the audit log follows after its own retention of at least a year | proven | `tests/test_rescan_and_scope.py::test_a_workspace_is_deleted_on_request_and_only_that_one`, `tests/test_access.py::test_retention_removes_only_old_events_and_the_floor_holds`, `EVENT_RETENTION_DAYS` (default 400, floor 365) |
+| C13 | Results are kept while a subscription runs, and at least two years after a one-off scan | proposal | an offer term; nothing in the code deletes results ([pricing](pricing-cost-model.md)) |
+| C14 | The site measures nothing: no cookies, no tracking, no scripts or forms, no requests to other parties | proven | `tests/test_site.py::test_site_has_no_scripts_forms_or_outside_requests`, `::test_site_pages_carry_the_display_name_and_set_no_cookie` |
+| C15 | Claude Haiku 5.5 reads, summarises, compares and selects; Claude Sonnet 5.6 judges; chosen after evaluations of two independent runs against the same thresholds | measured | `models/profiles.yaml`, [model choice](model-choice.md), [evaluation 2026-12-24](eval-2026-12-24.md) |
+| C16 | During development the model runs on the founder's own subscription, on synthetic documents only; that route is never used for clients | proven | [model provider](llm-provider.md), `tests/test_config.py::test_direct_providers_need_synthetic`, `tests/test_llm.py::test_claude_cli_refuses_in_image` |
+| C17 | For customer documents: the same models through an EU region without provider-side retention; not built | planned | the start refuses customer data without it: `tests/test_config.py::test_customer_needs_bedrock_in_eu_without_retention` |
+| C18 | Settled: no real customer documents are scanned before EU processing and no training are in a processing agreement; until then everything runs on the made-up sample | proven | the same start check (`DATA_CLASS=customer` needs an EU model entry without retention); `DATA_CLASS=synthetic` is the default |
+| C19 | Hosting and processing in the EU, backups included, and no training on customer documents | planned | labelled "Plan, nog geen toezegging" on the page; [hosting](hosting.md) |
+| C20 | Any standard or framework can be a norm pack (number, short name, the auditor's question in our own words); a pack is checked when it is loaded; several standards in one scan, a document read once | proven | `src/theauditflow/packs/loader.py`, `tests/test_pack.py`, `tests/test_rescan_and_scope.py::test_every_pack_on_disk_is_found_and_linted`, `::test_a_third_standard_is_scanned_end_to_end`, [norm packs](norm-packs.md) |
+| C21 | No text of a standard in the product; clause numbers and our own questions | proven | `tests/test_pack.py::test_every_pack_names_a_reviewer_and_has_no_text_field`, `::test_field_for_standard_text_is_refused`, [norm packs](norm-packs.md) |
+| C22 | Tested on sample documents: ISO/IEC 27001 and ISO 9001 (every requirement in the pack; 15 and 12 tested in the evaluation); the wording is not yet checked against a licensed copy | measured | [evaluation 2026-12-24](eval-2026-12-24.md), reviewer `pending` in both packs |
+| C23 | Tested on sample documents: ENSIA (`ensia-bio2`, 35 of 117 BIO2 measure numbers; `ensia-digid`, 15 of 21 norms; `ensia-suwinet`, 14 of 26 measures; 25 tested) and SOC 2 (`soc2-tsc-2017`, 61 criteria; 18 tested); every threshold met; ENSIA 2025 still uses BIO 1.04 | measured | [ENSIA evaluation](eval-2026-12-24-ensia.md), [SOC 2 evaluation](eval-2026-12-24-soc2.md), [framework evaluations](framework-evals.md), [norm packs](norm-packs.md) (edition notes) |
+| C24 | ISO/IEC 27017, 27018 and 27701: packs on disk that did not pass their evaluation; named only as planned | planned | [ISO cloud and privacy evaluation](eval-2026-12-24-iso-cloud-privacy.md): not passed |
+| C25 | A finding aid, not certification; no certificate and no guarantee; the auditor decides; only an accredited body certifies | proven | the app states it next to every verdict: `openspec/changes/add-overview-and-style/specs/at-a-glance/spec.md`, `tests/test_glance.py` |
+| C26 | A rescan reads only what changed; measured: 13 % of a full scan with 3 of 60 documents changed | measured | `tests/test_rescan_and_scope.py::test_a_rescan_reads_only_the_changed_document_again`, `::test_a_rescan_without_changes_pays_for_nothing`, scans `2548344a` and `fcca9c98` in [pricing](pricing-cost-model.md) |
+| C27 | An exact copy of a document is not read or counted again | proven | `tests/test_extract.py::test_exact_copy_on_the_later_source_is_the_copy` |
+| C28 | Offers are capped on tokens: scan as often as you like within the allowance; when it runs out the scan stops cleanly and shows what is open; the next scan reuses what was read; monthly roll-over two months; tokens back after a failed scan; no bill afterwards | proven | `src/theauditflow/allowance.py`, `tests/test_rescan_and_scope.py` (`test_a_scan_stops_when_the_allowance_runs_out_and_starts_none_without_it`, `test_a_subscription_gets_its_month_once`, `test_usage_comes_off_the_grant_that_expires_first`); a refund is a grant of kind `refund` |
+| C29 | The app shows the tokens used per scan | proven | `web/src/view-scan.ts` (usage line), `scan_status` usage |
+| C30 | Tokens and durations per scan at 250 and 1,000 documents, what a rescan costs, five times cheaper than one large model for every role, a smaller framework costs less | estimate | [pricing and cost model](pricing-cost-model.md), `scripts/cost_model.py`; computed from measured scans of 60 documents; the page says "naar schatting" / "by our estimate" |
+| C31 | Prices, allowances, validity, hours online, advice days, what an offer includes and excludes, who an offer is for | proposal | [pricing and cost model](pricing-cost-model.md), `tests/test_site.py::test_prices_are_concrete`; the page labels it a price proposal |
+| C32 | Outcome within one working day after read access; walkthrough in the same week | planned | there is no service yet; labelled `Gepland` / `Planned` |
+| C33 | Today: the overview per standard on one screen, the printable report in the app, the xlsx workbook, actions per open gap with the highest priority first, questions per role, a proposed state and priority per requirement, the topics nothing is written about | proven | `web/src/view-overview.ts`, `web/src/view-report.ts`, `src/theauditflow/export/xlsx.py`, `tests/test_export.py`, `tests/test_glance.py`, `tests/test_sample.py::test_preparation` |
+| C34 | A summary of at most four pages with appendices A to F and arrows from finding to evidence | planned | a design ([story redesign](../plans/story-redesign.md)); not built; the page shows it as a design and labels it `Gepland` / `Planned` |
+| C35 | Source code under the EUPL-1.2, public; contains the connectors, reading and quoting, the quote check, the rules, the web app, the evaluation and the site | proven | `LICENSE`, the public repository, the tree itself |
+| C36 | Running it yourself: Linux with Python 3.12 and Node.js 20 or containers, PostgreSQL 16 or later, a read-only account or a service account with a shared folder; steps in the repository | proven | `pyproject.toml` (`requires-python`), [run locally](../how-to/run-locally.md), `Dockerfile` |
+| C37 | Scanning with your own model key is not built; the own-key subscription is not available | planned | [model provider](llm-provider.md) (`anthropic`, `bedrock`: to do) |
+| C38 | Without a model the software runs on the fixed sample answers; everything except the model is real | proven | `src/theauditflow/llm/gold.py`, `tests/test_scan.py::test_states_priorities_actions_match_the_gold_set` |
+| C39 | Sources: Nextcloud and Google Drive; a file that cannot be read is listed as unreadable, not dropped | proven | `tests/test_extract.py::test_scanned_pdf_is_unreadable_not_empty`, `tests/test_sample.py::test_counts_per_source` |
+| C40 | Made by one person in the Netherlands; you email the founder; no help desk or agreed response time; no help when you run it yourself | owner | the owner's statements in the [site and pricing brief](../how-to/site-and-pricing-brief.md) |
+| C41 | Deletion from backups, an export before deletion, and backups with a tested restore | planned | labelled `Nog niet gebouwd` / `Gepland` on the page; roadmap phase 5 |
+| S01 | The sample: Noordwal Demo B.V., its files, counts, findings, contradictions, quotes and screenshots | sample | `eval/demo/sample.yaml`, `eval/demo/expected.yaml`, `tests/test_sample.py`; every quoted sentence on the site occurs in `eval/demo/documents/text/` (`tests/test_site.py::test_every_quoted_document_sentence_on_the_site_is_in_the_synthetic_set`) |
+| N01 | Navigation, question headings, narrative lines | none | |
+
+## What the audit of 24 December changed
+
+Removed or reworded because there was no evidence:
+
+- **"Ready: ISO/IEC 27001 and ISO 9001"** became "tested on sample documents", with what was tested (15
+  and 12 requirements) and that the wording is not yet checked against a licensed copy.
+- **The four-page summary with appendices A to F** is not built (the app has a printable report and the
+  xlsx workbook). The page "What you get", the offers and the home page now say what exists and show
+  the summary as a planned design.
+- **"Measured" token table**: the 250 and 1,000 document rows are computed from measured scans of 60
+  documents; the page now says "estimated".
+- **Durations** (about an hour, a few hours) are marked as estimates; **"a rescan within the hour"** is
+  gone (never measured); **"outcome within one working day"** is marked planned (there is no service
+  yet).
+- **"A rescan costs next to nothing"** became the measured 13 % (3 of 60 documents changed).
+- **"Many times cheaper"** became "by our estimate more than five times cheaper".
+- **"Updates and backups"** in the offers: backups with a tested restore are planned, so they are
+  named as planned.
+- **"The summary follows the layout of audits the founder did"**: removed (nothing to show it, and the
+  summary is not built).
+- **"Character by character"** became "word for word" (code evens out spaces and quote marks first).
+- **"Without a quote it says not demonstrated"** became "without a verified quote a requirement is
+  never covered" (it can also end as not assessed or as a question for the interview).
+- **"Your documents never leave their folder"** became "the files stay in their folder" (extracted
+  text does go to the model).
+- **"Always with the literal sentence"** became "with the literal sentence, or the note that nothing
+  was found".
+- **"Your hours go to the gaps"** (no measurement) became "you start at the gaps".
+- **"Storage is cheap; we throw nothing away"**: removed.
+- **Audit log retention "of a year"** became "of at least a year" (default 400 days, floor 365).
+
+Added on 24 December after the framework evaluations: ENSIA and SOC 2 as tested on sample
+documents (both passed every threshold), ISO/IEC 27017, 27018 and 27701 as planned (not passed).

@@ -51,5 +51,8 @@ done_means:
   - {item: "Any standard as a norm pack: packs found on disk, pack check and scope commands, a made-up third framework scanned end to end", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/docs/reference/norm-packs.md"}
   - {item: "Offers capped on tokens, not scans: token allowance ledger (one-off, monthly with two months roll-over, top-up, refund), scan budget cut to what is left; results kept for the subscription or at least two years; whole-workspace deletion on request", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/docs/reference/pricing-cost-model.md"}
   - {item: "Three finished style previews of the site behind the login for the owner to choose (/site/preview/a|b|c/)", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/docs/reference/site.md"}
+  - {item: "Proven-only site: every claim on every page mapped to evidence or labelled planned, estimate or price proposal; a test fails on a claim sentence without an entry", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/docs/reference/site-claims.md"}
+  - {item: "Framework packs tested end to end on synthetic sets (economy profile, two runs): ENSIA (BIO2 selection, DigiD, Suwinet) and SOC 2 passed", status: done, evidence: "https://github.com/MWest2020/theauditflow/blob/main/docs/reference/norm-packs.md"}
+  - {item: "ISO/IEC 27017, 27018 and 27701 packs pass their framework evaluation", status: open, evidence: ""}
   - {item: "Owner picks a site style and confirms the token-capped offer", status: open, evidence: ""}
   - {item: "Findings per chapter in the app as soon as that chapter is triaged, during the scan", status: open, evidence: ""}

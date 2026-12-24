@@ -1,0 +1,95 @@
+---
+status: current
+last_reviewed: 2026-12-24
+---
+
+# Framework evaluations
+
+A norm pack for a new standard or framework is named on the site as tested only after it passed a
+**framework evaluation**: the real pipeline (economy profile) on a small synthetic document set that
+both meets and misses some of the pack's questions, compared with hand-written gold answers. The demo
+set (`eval/demo/`) keeps its own thresholds from the demo-evaluation spec; a framework set is
+recognised by `kind: framework` in its `expected.yaml` and evaluated by
+`src/theauditflow/framework_eval.py`.
+
+| Set | Packs in scope | Report |
+|---|---|---|
+| `eval/frameworks/ensia/` | `ensia-bio2`, `ensia-digid`, `ensia-suwinet` | [2026-12-24](eval-2026-12-24-ensia.md): all three passed |
+| `eval/frameworks/iso-cloud-privacy/` | `iso27017-2015`, `iso27018-2019`, `iso27701-2019` | [2026-12-24](eval-2026-12-24-iso-cloud-privacy.md): none passed |
+| `eval/frameworks/soc2/` | `soc2-tsc-2017` | [2026-12-24](eval-2026-12-24-soc2.md): passed |
+
+The latest result per pack, with a link to its report, is in the table of [norm packs](norm-packs.md).
+
+## A set
+
+```
+eval/frameworks/<set>/
+  documents/files/<folder>/<file>.md|.txt   # synthetic documents, our own sentences, fictional organisation
+  sample.yaml                               # the gold answers, written by hand
+  expected.yaml                             # accepted states, must-not-be-conform, contradictions, thresholds
+```
+
+`sample.yaml` uses the demo set's format, reduced to what a scan needs: `workspace`, `audit_id`, the
+`documents` (`id`, `source` = folder name, `name` = file name), `landscape` (may be empty),
+`contradictions` (as in the demo: `id`, `topic`, `explanation`, `requirements`, quotes `a` and `b`) and
+`standards`: per pack the requirements in scope with `state`, `basis`, `rationale`, `quotes`
+(`doc`, `anchor`, `text`), and for open ones `action` and `questions`. The scope of the eval is
+exactly the clauses listed there. Every quote must occur literally in its file
+(`tests/test_framework_sets.py`).
+
+`expected.yaml`:
+
+```yaml
+kind: framework
+name: "ENSIA: BIO2, DigiD and Suwinet on a fictional municipality"
+files: {G1: gemeente/Informatiebeveiligingsbeleid 2025.md, ...}   # id -> folder/file
+contradictions:
+  X1: {topic: backup_retention, documents: [G1, G4], requirements: ["ensia-bio2:8.13.01"]}
+requirements:
+  ensia-bio2:
+    "5.01.01": {accepted: [conform], evidence: [G1]}
+    "8.13.01": {accepted: [minor, unclear_interview], evidence: [G4]}
+must_not_be_conform:
+  ensia-bio2: ["8.13.01"]
+thresholds: {}     # defaults below; a set may only make them stricter
+```
+
+## Thresholds, per pack
+
+| Threshold | Default | Demo spec it follows |
+|---|---|---|
+| Proposals within the accepted states | at least 80 % of the pack's requirements in scope | 12 of 15 |
+| Conform on a must-not-be-conform requirement | zero | zero of seven |
+| Every conform proposal quotes one of its gold evidence documents | all | 5.2 and A.5.1 from D1 |
+| Proposals not_assessed | at most 10 % | at most 2 of 15 |
+| An interview question for each requirement only an interview can settle | all | A.5.30, A.8.15, A.8.24, A.8.28 |
+| The planted contradictions that touch the pack found | all | C1 and C2 |
+| The two runs agree on the state | at least 80 % | 13 of 15 |
+
+Per set: at most two contradictions the gold set does not list, and every run within its token
+budget. A pack **passes** when every threshold of the pack and of its set is met.
+
+## How to run
+
+One fresh local database per set (the scope comes from the set's `sample.yaml`), then:
+
+```
+uv run theauditflow migrate
+LLM_PROVIDER=claude_cli LLM_MODEL_PROFILE=economy DATABASE_URL=<database> DATA_MODE=scan \
+  SAMPLE_DIR=eval/frameworks/<set> FOLDER_SOURCE_ENABLED=1 \
+  FOLDER_SOURCE_PATH=eval/frameworks/<set>/documents/files/<folder> \
+  uv run theauditflow eval --runs 2 --out docs/reference/eval-<date>-<set>.md
+```
+
+The command prints PASS or FAIL per threshold and pack and writes the report.
+
+## Rules for the packs and sets
+
+- **No text of a standard.** Clause numbers, the framework's public structure and our own questions,
+  as for every [norm pack](norm-packs.md). The questions say what an auditor checks, not what the
+  clause says.
+- **Synthetic documents only**: our own sentences about a fictional organisation, in the language
+  such documents are usually written in (Dutch for the municipality and the cloud provider, English for
+  the SOC 2 set).
+- A pack that covers only part of a framework says so in its `standard` field and in the table of
+  norm packs.

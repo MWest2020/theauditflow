@@ -101,9 +101,9 @@ NL = Lang(
             "wat-je-krijgt/",
             "package",
             "Wat je krijgt",
-            "Wat je krijgt: vier pagina\u2019s en de bijlagen · {{DISPLAY_NAME}}",
-            "Een samenvatting van hooguit vier pagina\u2019s voor het managementoverleg, met elke bevinding "
-            "herleidbaar naar haar citaat in de bijlagen.",
+            "Wat je krijgt: het rapport, het werkboek en de geplande samenvatting · {{DISPLAY_NAME}}",
+            "Een rapport voor het managementoverleg en een werkboek (xlsx), elke bevinding met haar citaat; "
+            "een samenvatting van hooguit vier pagina\u2019s is gepland.",
         ),
         Page(
             "price",
@@ -180,9 +180,9 @@ EN = Lang(
             "en/what-you-get/",
             "package",
             "What you get",
-            "What you get: four pages and the appendices · {{DISPLAY_NAME}}",
-            "A summary of at most four pages for the management meeting, every finding traceable to its "
-            "quote in the appendices.",
+            "What you get: the report, the workbook and the planned summary · {{DISPLAY_NAME}}",
+            "A report for the management meeting and a workbook (xlsx), every finding with its quote; "
+            "a summary of at most four pages is planned.",
         ),
         Page(
             "price",

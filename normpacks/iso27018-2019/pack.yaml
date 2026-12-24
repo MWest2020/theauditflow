@@ -1,0 +1,164 @@
+# Norm pack for ISO/IEC 27018:2019 by clause number, in our own words; no text of the standard is included.
+# Covers the additional controls in Annex A for public-cloud providers that process PII on behalf of
+# customers. The guidance this edition adds to ISO/IEC 27002 controls is not in this pack.
+# Use with your own licensed copy.
+id: iso27018-2019
+version: "1.0.0"
+standard: "ISO/IEC 27018:2019, the Annex A additional controls for public-cloud PII processors"
+short_name: "ISO 27018"
+licence: "EUPL-1.2 (our wording only; the standard itself is not included)"
+reviewer:
+  name: "pending"
+  checked_against_licensed_copy: false
+  note: "Annex A numbering follows the 2019 edition, which is one higher in the first digit than the 2014 edition (A.2.1 in 2019 was A.1.1 in 2014; A.12.x was A.11.x). Checked against one public overview of the 2019 edition (25 controls, A.2.1 to A.12.2), not against a licensed copy. The guidance on ISO/IEC 27002 controls is left out. ISO/IEC 27018:2025 (third edition, aligned with ISO/IEC 27002:2022) has replaced the 2019 edition; this pack stays on 2019. Every label and question is the pack author's reading of the subject, not the clause text."
+requirements:
+  - clause: "A.2.1"
+    theme: "Rights of the people in the data"
+    label: "Helping customers answer requests from data subjects"
+    question: "Does the provider give customers the means or the help to handle access, correction and deletion requests from the people in their data?"
+    documented_information_required: false
+    search_terms: [rechten betrokkenen, inzage, correctie, verwijdering, verzoek, ondersteuning]
+  - clause: "A.3.1"
+    theme: "Purpose of the processing"
+    label: "Personal data processed only on the customer's instructions"
+    question: "Is it stated that the provider processes customer personal data only as the customer instructs, and not for its own purposes?"
+    documented_information_required: false
+    search_terms: [instructies, opdracht, doel, verwerkersovereenkomst, eigen doeleinden]
+  - clause: "A.3.2"
+    theme: "Purpose of the processing"
+    label: "No marketing use of customer personal data"
+    question: "Is it stated that customer personal data is not used for marketing or advertising without the express consent required?"
+    documented_information_required: false
+    search_terms: [marketing, advertentie, reclame, toestemming, commercieel gebruik]
+  - clause: "A.5.1"
+    theme: "Keeping data to a minimum"
+    label: "Temporary copies cleaned up on a schedule"
+    question: "Are temporary files and copies that hold personal data removed within a set period, and is that checked?"
+    documented_information_required: false
+    search_terms: [tijdelijke bestanden, tijdelijke kopieën, opschonen, verwijderd, cache]
+  - clause: "A.6.1"
+    theme: "Disclosure to others"
+    label: "Customer told of binding requests for its data"
+    question: "Does the provider tell the customer when an authority legally requires access to its personal data, unless the law forbids telling?"
+    documented_information_required: false
+    search_terms: [verzoek overheid, justitie, verstrekking, wettelijk verplicht, informeren]
+  - clause: "A.6.2"
+    theme: "Disclosure to others"
+    label: "A record of every disclosure to third parties"
+    question: "Does the provider keep a record of each disclosure of customer personal data to a third party, with what, to whom and when?"
+    documented_information_required: true
+    search_terms: [register verstrekkingen, vastlegging, derden, verstrekt, logboek]
+  - clause: "A.8.1"
+    theme: "Openness about subcontracting"
+    label: "Customers know every subprocessor before it is used"
+    question: "Are customers told which subprocessors are used and where, before they process data, and is that list current?"
+    documented_information_required: false
+    search_terms: [sub-verwerker, subverwerkers, lijst, vooraf informeren, leveranciers]
+  - clause: "A.10.1"
+    theme: "Accountability"
+    label: "Customers told promptly about a breach of their data"
+    question: "Does the provider notify the customer without delay of a breach involving its personal data, within one stated time in all documents?"
+    documented_information_required: false
+    search_terms: [datalek, melden, binnen uur, klant informeren, inbreuk]
+  - clause: "A.10.2"
+    theme: "Accountability"
+    label: "Old security policies and procedures kept for a period"
+    question: "Are superseded security policies and procedures kept for a set period after they are replaced?"
+    documented_information_required: true
+    search_terms: [archief, vervallen versies, bewaartermijn, beleid, procedures]
+  - clause: "A.10.3"
+    theme: "Accountability"
+    label: "Return, transfer and deletion of data at the end"
+    question: "Is there a written way to return, transfer or delete customer personal data, with one period, when the contract ends?"
+    documented_information_required: true
+    search_terms: [einde overeenkomst, verwijdering, teruggave, export, termijn, klantdata]
+  - clause: "A.11.1"
+    theme: "Security measures for personal data"
+    label: "Staff with access bound to confidentiality"
+    question: "Do all people with access to customer personal data sign a confidentiality commitment that lasts after they leave?"
+    documented_information_required: false
+    search_terms: [geheimhouding, geheimhoudingsverklaring, medewerkers, vertrouwelijkheid]
+  - clause: "A.11.2"
+    theme: "Security measures for personal data"
+    label: "Paper copies of personal data kept to a minimum"
+    question: "Is printing or otherwise making paper copies of customer personal data limited?"
+    documented_information_required: false
+    search_terms: [afdrukken, papier, printen, kopieën]
+  - clause: "A.11.3"
+    theme: "Security measures for personal data"
+    label: "Restores of data logged"
+    question: "Is each restore of customer data recorded, with who did it, what was restored and why?"
+    documented_information_required: false
+    search_terms: [herstel, terugzetten, vastgelegd, logboek, herstelactie]
+  - clause: "A.11.4"
+    theme: "Security measures for personal data"
+    label: "Media with personal data leaving the site protected"
+    question: "Is personal data on media that leave the premises protected, for example with encryption and authorisation?"
+    documented_information_required: false
+    search_terms: [opslagmedia, transport, versleuteld, verwijderbare media]
+  - clause: "A.11.5"
+    theme: "Security measures for personal data"
+    label: "No unencrypted portable storage"
+    question: "Is the use of portable storage and devices without encryption for customer personal data forbidden or controlled?"
+    documented_information_required: false
+    search_terms: [usb, draagbare media, versleuteling, laptop]
+  - clause: "A.11.6"
+    theme: "Security measures for personal data"
+    label: "Personal data encrypted over public networks"
+    question: "Is customer personal data encrypted whenever it travels over public networks?"
+    documented_information_required: false
+    search_terms: [TLS, versleuteling, transport, internet, verbinding]
+  - clause: "A.11.7"
+    theme: "Security measures for personal data"
+    label: "Paper with personal data destroyed securely"
+    question: "Is paper that holds customer personal data destroyed securely, for example by shredding?"
+    documented_information_required: false
+    search_terms: [vernietigen, papier, shredder, afvoer]
+  - clause: "A.11.8"
+    theme: "Security measures for personal data"
+    label: "One user ID per person"
+    question: "Does each person with access to customer personal data have their own user ID, with no shared accounts?"
+    documented_information_required: false
+    search_terms: [persoonlijk account, gedeelde accounts, gebruikers-ID, inloggen]
+  - clause: "A.11.9"
+    theme: "Security measures for personal data"
+    label: "An up-to-date list of authorised users"
+    question: "Is there a current record of the users and profiles that may access the systems holding customer personal data?"
+    documented_information_required: true
+    search_terms: [overzicht gebruikers, autorisaties, toegangsrechten, profielen]
+  - clause: "A.11.10"
+    theme: "Security measures for personal data"
+    label: "Deactivated user IDs not handed out again"
+    question: "Are user IDs that were deactivated or expired kept from being given to someone else?"
+    documented_information_required: false
+    search_terms: [gebruikers-ID, hergebruik, gedeactiveerd, accounts]
+  - clause: "A.11.11"
+    theme: "Security measures for personal data"
+    label: "Security measures named in the customer contract"
+    question: "Does the contract with the customer state the security measures that protect its personal data?"
+    documented_information_required: true
+    search_terms: [verwerkersovereenkomst, beveiligingsmaatregelen, bijlage, contract]
+  - clause: "A.11.12"
+    theme: "Security measures for personal data"
+    label: "Subprocessor contracts carry the same measures"
+    question: "Do contracts with subprocessors carry the same security and privacy duties the provider owes its customers?"
+    documented_information_required: false
+    search_terms: [sub-verwerker, overeenkomst, doorleggen, verplichtingen]
+  - clause: "A.11.13"
+    theme: "Security measures for personal data"
+    label: "Reused storage space wiped before another customer gets it"
+    question: "Is storage space that held one customer's data cleared before it is assigned to another customer?"
+    documented_information_required: false
+    search_terms: [opslagruimte, hergebruik, wissen, overschrijven, toewijzing]
+  - clause: "A.12.1"
+    theme: "Where the data is"
+    label: "Countries where personal data may be stored"
+    question: "Does the provider tell customers in which countries their personal data may be stored or processed, including by subprocessors?"
+    documented_information_required: false
+    search_terms: [locatie, land, datacenter, opslag, Nederland, Duitsland]
+  - clause: "A.12.2"
+    theme: "Where the data is"
+    label: "Data sent over networks reaches the right place"
+    question: "Are measures in place so that personal data sent over networks arrives at its intended destination?"
+    documented_information_required: false
+    search_terms: [verzending, bestemming, routering, overdracht]

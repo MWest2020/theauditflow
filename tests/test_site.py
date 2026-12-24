@@ -7,6 +7,7 @@ import re
 import sys
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 from urllib.parse import urljoin
 
 from tests.conftest import WsClient
@@ -211,3 +212,36 @@ def test_prices_are_concrete(client: WsClient) -> None:
         assert html.lower().count(note) == 1, path
         for price in ("750", "2.150" if "prijs" in path else "2,150", "99", "199", "49"):
             assert price in html, (path, price)
+
+
+def _site_claims() -> Any:
+    spec = importlib.util.spec_from_file_location("site_claims", REPO / "scripts" / "site_claims.py")
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["site_claims"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_every_claim_on_the_site_has_an_entry_in_the_claims_table() -> None:
+    """Proven-only rule: a claim sentence on any built page (live and previews, both languages) is listed in
+    docs/reference/site-claims.yaml under a row of the claims table, which names its evidence or marks it
+    planned. A new claim without an entry fails here; so does an entry no page carries any more."""
+    missing, unknown, stale = _site_claims().problems()
+    assert not missing, "claim sentences without an entry in docs/reference/site-claims.yaml:\n" + "\n".join(missing)
+    assert not unknown, "entries whose id is not a row of docs/reference/site-claims.md:\n" + "\n".join(unknown)
+    assert not stale, "entries no page carries any more:\n" + "\n".join(stale)
+
+
+def test_every_quoted_document_sentence_on_the_site_is_in_the_synthetic_set() -> None:
+    """A sentence on the site in quotation marks that the claims table files as sample data occurs word for
+    word in a document of the synthetic set."""
+    from theauditflow.analysis.quotes import verify_quote
+
+    sc = _site_claims()
+    texts = [p.read_text(encoding="utf-8") for p in (REPO / "eval" / "demo" / "documents" / "text").iterdir()]
+    sample = [s for s, cid in sc.allowlist().items() if cid == "S01"]
+    quoted = [s.strip("“”") for s in sample if s.startswith("“") and s.endswith("”")]
+    assert len(quoted) >= 5
+    for q in quoted:
+        assert any(verify_quote(t, q) for t in texts), f"not in the synthetic set: {q}"

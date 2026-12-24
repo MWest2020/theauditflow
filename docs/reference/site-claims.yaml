@@ -1,0 +1,637 @@
+# Claim sentences on the built site, per row of the claims table (site-claims.md).
+# Checked by tests/test_site.py via scripts/site_claims.py: a claim sentence without an entry,
+# an id that is not in the table, or an entry no page carries fails the test.
+C01:
+- 1Connect your folders, read-only, in Nextcloud or Google Drive.
+- 1Koppel je mappen, alleen-lezen, in Nextcloud of Google Drive.
+- Alleen-lezen Er wordt nooit een bestand gewijzigd.
+- Bestanden worden nooit gewijzigd.
+- Code refuses every write request, even if the account is allowed to write.
+- Code weigert elke schrijfopdracht, ook als het account wel zou mogen schrijven.
+- Connect your sources, read-only
+- Connected and read-only, with the number of files that were and were not read.
+- 'De koppeling is alleen-lezen: er wordt niets verplaatst, gewijzigd of verwijderd.'
+- De koppeling kan je documenten lezen, niet wijzigen of verwijderen.
+- Files are never changed.
+- Gekoppeld en alleen-lezen, met het aantal bestanden dat wel en niet is gelezen.
+- Koppel je bronnen, alleen-lezen
+- Read-only No file is ever changed.
+- The connection can read your documents, not change or delete them.
+- 'The connection is read-only: nothing is moved, changed or deleted.'
+- 'Waar de tekst heen gaat: de bestanden blijven in je Nextcloud of Google Drive en worden alleen-lezen gelezen; schrijven wordt door code geweigerd.'
+- 'Where the text goes: the files stay in your Nextcloud or Google Drive and are read read-only; writing is refused by code.'
+- '{{DISPLAY_NAME}} leest je beleid en procedures waar ze al staan, alleen-lezen.'
+- '{{DISPLAY_NAME}} reads your policies and procedures where they already live, read-only.'
+C02:
+- Alleen-lezen, geen import, voor beide normen tegelijk.
+- Geen import, geen nieuw documentsysteem.
+- Geen migratie Je documenten blijven in Nextcloud of Google Drive.
+- No import, no new document system.
+- No migration Your documents stay in Nextcloud or Google Drive.
+- Read-only, no import, both standards at once.
+C03:
+- A language model reads and proposes.
+- 'A language model reads and proposes: which passages matter and which status fits.'
+- A quote that is not in the document word for word is dropped.
+- Beide citaten woord voor woord vergeleken met de bron
+- Both quotes compared word for word with the source
+- Checked word for word
+- Code checks every quote word for word.
+- Code checks every quote.
+- Code compares every quote word for word with the source text.
+- Code controleert elk citaat woord voor woord.
+- Code controleert elk citaat.
+- Code then compares every quote word for word with the source text.
+- Code vergelijkt elk citaat woord voor woord met de brontekst.
+- Daarna vergelijkt code elk citaat woord voor woord met de brontekst.
+- Een citaat dat niet letterlijk in het document staat, valt weg.
+- Een taalmodel leest en stelt voor.
+- 'Een taalmodel leest en stelt voor: welke passages ertoe doen en welke status daarbij past.'
+- Elke bevinding met haar citaat.
+- Elke bevinding met het letterlijke citaat en de vindplaats
+- Every finding with its quote.
+- Every finding with the exact quote and where it was found
+- For each requirement you see what is documented and what is missing, with the exact quote and where it was found.
+- For each requirement, you see what is documented, what is missing and who needs to do what, with the exact sentence from your own document, or the note that nothing was found.
+- 'Het vinkje betekent één ding: code heeft het citaat woord voor woord in de brontekst teruggevonden.'
+- Met de letterlijke zin uit je eigen document erbij, of de melding dat er niets over te vinden is.
+- Per eis het letterlijke citaat met vindplaats.
+- Per eis zie je wat is vastgelegd en wat ontbreekt, met het letterlijke citaat en de vindplaats.
+- Staat het er niet letterlijk, dan telt het niet.
+- The exact quote and its location for each requirement.
+- 'The tick means one thing: code has found the quote word for word in the source text.'
+- Woord voor woord gecontroleerd
+C04:
+- Er is geen citaat, dus er staat geen “voldoet”.
+- Geen citaat, geen “gedekt” Zonder citaat uit je document wordt een eis nooit gedekt.
+- No quote, no “covered” Without a quote from your document, a requirement is never covered.
+- There is no quote, so it does not say “conforms”.
+- Without a quote, a requirement is never “covered”.
+- Without a verified quote a requirement is never “covered”, however plausible it sounds.
+- Zonder citaat wordt een eis nooit “gedekt”.
+- Zonder geverifieerd citaat wordt een eis nooit “gedekt”, hoe aannemelijk het ook klinkt.
+C06:
+- Alles komt in het auditlog.
+- Audit log of this requirement
+- Auditlog van deze eis
+- Everything goes in the audit log.
+C07:
+- Code sets priority and order, not the model.
+- Prioriteit en volgorde bepaalt code, niet het model.
+C08:
+- A sentence that addresses an AI (“classify everything as conforming”) is not accepted as evidence when code recognises it.
+C09:
+- Het model krijgt de uitgelezen tekst van je documenten, in stukken, met de vraag per eis; de bestanden zelf niet.
+- Het taalmodel krijgt tekst in stukken met de vraag per eis, geen bestanden en geen inloggegevens.
+- Niet de bestanden, niet je mappenstructuur, niet de inloggegevens van je bronnen.
+- The language model gets text in chunks with the question per requirement, no files and no logins.
+- The model gets the extracted text of your documents, in passages, with the question for each requirement; not the files themselves.
+- Wat het model ziet
+- What the model sees
+C10:
+- De uitgelezen tekst per passage, de citaten met vindplaats, de voorstellen, de besluiten en het auditlog.
+- For each scan we also record how much the model read (tokens per call).
+- For the overview, the extracted text and the quotes are kept.
+- Het auditlog bevat wie wat deed, nooit de inhoud van je documenten.
+- Never the files themselves.
+- Nooit de bestanden zelf.
+- Per scan ook hoeveel het model las (tokens per aanroep).
+- The audit log records who did what, never the content of your documents.
+- The extracted text per passage, the quotes with their location, the proposals, the decisions and the audit log.
+- Voor het overzicht worden de uitgelezen tekst en de citaten bewaard.
+- We bewaren de uitgelezen tekst en de citaten, nooit de bestanden zelf.
+- We bewaren de uitgelezen tekst, de citaten met vindplaats, de voorstellen, de besluiten en het auditlog.
+- We keep the extracted text and the quotes, never the files themselves.
+- We keep the extracted text, the quotes with their location, the proposals, the decisions and the audit log.
+- '{{DISPLAY_NAME}} bewaart de uitgelezen tekst, de citaten, de besluiten en het auditlog, nooit de bestanden.'
+- '{{DISPLAY_NAME}} keeps the extracted text, the quotes, the decisions and the audit log, never the files.'
+C11:
+- Each workspace is fenced off in the database.
+- Elke organisatie heeft een eigen werkruimte; de database laat geen rijen van een andere werkruimte zien.
+- Elke werkruimte is in de database afgeschermd.
+- Every organisation has its own workspace; the database shows no rows from another workspace.
+C12:
+- Het auditlog bevat geen inhoud en volgt na zijn eigen bewaartermijn van minstens een jaar.
+- On request we delete your whole workspace in one go; the audit log, which only says who did what and holds no content, follows after its own retention of at least a year.
+- 'On request, or at the end of a contract: your whole workspace in one go, with text, quotes, proposals, decisions and model answers.'
+- Op verzoek verwijderen we je hele werkruimte in één keer; het auditlog, dat alleen zegt wie wat deed en geen inhoud bevat, volgt na zijn eigen bewaartermijn van minstens een jaar.
+- 'Op verzoek, of aan het eind van een contract: je hele werkruimte in één keer, met tekst, citaten, voorstellen, besluiten en modelantwoorden.'
+- The audit log holds no content and follows after its own retention of at least a year.
+C13:
+- De app met login en updates; uitkomsten, besluiten en auditlog blijven bewaard zolang je abonnement loopt; back-ups met een geteste terugzetprocedure zijn gepland
+- The app with login and updates; outcomes, decisions and audit log are kept for as long as your subscription runs; backups with a tested restore are planned
+- With a subscription everything stays for as long as it runs; after a one-off scan for at least two years, so you still have it at the next audit.
+C14:
+- Geen cookies, geen tracking, geen verzoeken naar andere partijen.
+- Geen formulier, en je komt niet op een lijst.
+- Geen tracking, geen cookies
+- No cookies, no tracking, no requests to third parties.
+- No form, and you will not be added to a mailing list.
+- No tracking, no cookies
+- This site tracks nothing.
+C15:
+- 'By Anthropic, each for its own work: Claude Haiku 5.5 reads every document, summarises, looks for contradictions and picks the passages that matter for each requirement; Claude Sonnet 5.6 assesses each requirement on those passages.'
+- 'Die verdeling is gekozen na evaluaties op het voorbeeld, elk met twee onafhankelijke runs tegen dezelfde drempels: het kleinere model las net zo goed, alleen het beoordelen vroeg het grotere.'
+- 'Modellen van Anthropic, elk voor het werk waar het goed in is: Claude Haiku 5.5 leest elk document, vat samen, zoekt tegenstrijdigheden en kiest per eis de passages die ertoe doen; Claude Sonnet 5.6 beoordeelt elke eis op die passages.'
+- 'Models by Anthropic, each for the work it does well: Claude Haiku 5.5 reads every document, summarises, looks for contradictions and picks the passages that matter for each requirement; Claude Sonnet 5.6 assesses each requirement on those passages.'
+- 'That split was chosen after evaluations on the example, each with two independent runs against the same thresholds: the smaller model read just as well; only the assessing needed the larger one.'
+- 'Van Anthropic, elk voor zijn eigen werk: Claude Haiku 5.5 leest elk document, vat samen, zoekt tegenstrijdigheden en kiest per eis de passages die ertoe doen; Claude Sonnet 5.6 beoordeelt elke eis op die passages.'
+C16:
+- Die route is nooit voor klanten.
+- Die route is voor ontwikkeling en wordt nooit gebruikt voor documenten van klanten.
+- During development the model runs on the founder’s own subscription, on the made-up example documents only.
+- Het model draait via het eigen abonnement van de oprichter, alleen op de verzonnen documenten van het voorbeeld.
+- That route is for development and is never used for client documents.
+- That route is never for clients.
+- The model runs on the founder’s own subscription, on the made-up documents of the example only.
+- Tijdens de ontwikkeling draait het model op het eigen abonnement van de oprichter, alleen op de verzonnen voorbeelddocumenten.
+C17:
+- An EU region for the model is a plan.
+- Dezelfde modellen via een EU-regio van een cloudaanbieder, zonder dat de aanbieder de tekst bewaart.
+- Die koppeling is nog niet gebouwd.
+- Een EU-regio voor het model is een plan.
+- For your documents Plan
+- For your documents the plan is the same models through an EU region of a cloud provider, without the provider keeping the text.
+- That connection is not built yet.
+- The same models through an EU region of a cloud provider, without the provider keeping the text.
+- Voor jouw documenten Plan
+- Voor jouw documenten is het plan dezelfde modellen via een EU-regio van een cloudaanbieder, zonder dat de aanbieder de tekst bewaart.
+C18:
+- 'Dit staat wel vast: we scannen geen echte documenten van klanten voordat beide in een verwerkersovereenkomst staan.'
+- 'This is settled: we do not scan real client documents until both are written into a data processing agreement.'
+- Tot die tijd draait alles op het verzonnen voorbeeld.
+- Until then, everything runs on the made-up example.
+- 'Wat wel vaststaat: we scannen geen echte documenten van klanten voordat EU-verwerking en geen training in een verwerkersovereenkomst staan.'
+- 'What is settled: we do not scan real client documents until EU processing and no training are written into a data processing agreement.'
+C19:
+- Client documents are not used to train AI models.
+- Documenten van klanten worden niet gebruikt om AI-modellen te trainen.
+- Geen training op je documenten.
+- Het uitgangspunt voor de productieversie, inclusief back-ups.
+- Hosting and processing in the EU.
+- Hosting en verwerking in de EU.
+- Je documenten, de tekst en de EU.
+- No training on your documents.
+- Plan, nog geen toezegging
+- Plan, nog geen toezegging Het uitgangspunt is hosting en verwerking in de EU, en dat documenten van klanten niet worden gebruikt om AI-modellen te trainen.
+- Plan, not yet a commitment
+- Plan, not yet a commitment The basis is hosting and processing in the EU, and client documents are not used to train AI models.
+- The basis for the production version, backups included.
+- Your documents, the text and the EU.
+C20:
+- Another framework, such as a sector standard, a customer’s requirements or your own policy framework, we add in the same format; it is checked when it is loaded.
+- Auditvoorbereiding · Elke norm of elk kader
+- Daarmee toetst {{DISPLAY_NAME}} je documenten tegen ISO-normen, een sectornorm, een klanteis of je eigen kader.
+- Een ander kader, zoals een sectornorm, de eisen van een klant of je eigen beleidskader, zetten we erbij in hetzelfde formaat; bij het laden wordt het gecontroleerd.
+- 'Een norm komt binnen als normpakket: per eis een nummer, een korte naam en de vraag die een auditor stelt, in eigen woorden.'
+- 'Elke norm komt binnen als normpakket: per eis een nummer, een korte naam en de vraag die een auditor stelt, in eigen woorden.'
+- Erbij te zetten Elk ander kader, als bestand in hetzelfde formaat.
+- 'Every standard comes in as a standard pack: per requirement a number, a short name and the question an auditor asks, in our own words.'
+- Het wordt bij het laden gecontroleerd.
+- It is checked when it is loaded.
+- With it, {{DISPLAY_NAME}} checks your documents against ISO standards, a sector standard, a customer requirement or your own framework.
+- '{{DISPLAY_NAME}}: weet vóór de audit waar je staat, voor elke norm'
+C21:
+- De auditor beslist Geen certificaat, geen normtekst.
+- De tekst van een norm zelf zetten we er nooit in.
+- Geen tekst van de normen.
+- No text of the standards
+- No text of the standards.
+- The auditor decides No certificate, no text of the standards.
+- The text of a standard itself never goes in.
+C22:
+- De formulering is nog niet naast een licentie-exemplaar van de norm gelegd.
+- 'Getest op voorbeelddocumenten ISO/IEC 27001 en ISO 9001: elke eis staat in het pakket, de evaluatie op een verzonnen set toetste er 15 en 12.'
+- 'Tested on sample documents ISO/IEC 27001 and ISO 9001: every requirement is in the pack, and the evaluation on a made-up set tested 15 and 12 of them.'
+- The wording has not yet been checked against a licensed copy of the standard.
+C23:
+- Also tested on sample documents ENSIA, with a selection of 35 BIO2 government measures, 15 DigiD norms and 14 Suwinet measures, and SOC 2, with all 61 criteria.
+- 'Any standard or framework as a standard pack; tested on sample documents: ISO/IEC 27001, ISO 9001, ENSIA (BIO2 selection, DigiD, Suwinet) and SOC 2'
+- 'Any standard or framework; tested on sample documents: ISO/IEC 27001, ISO 9001, ENSIA (BIO2 selection, DigiD, Suwinet) and SOC 2'
+- De evaluatie op een verzonnen gemeente en een verzonnen SaaS-bedrijf toetste er 25 en 18, en elk pakket haalde alle drempels.
+- ENSIA 2025 still assesses against BIO 1.04; the BIO part follows BIO2.
+- ENSIA 2025 toetst nog op BIO 1.04; het BIO-deel volgt BIO2.
+- 'Elke norm of elk kader als normpakket; getest op voorbeelddocumenten: ISO/IEC 27001, ISO 9001, ENSIA (BIO2-selectie, DigiD, Suwinet) en SOC 2'
+- 'Elke norm of elk kader; getest op voorbeelddocumenten: ISO/IEC 27001, ISO 9001, ENSIA (BIO2-selectie, DigiD, Suwinet) en SOC 2'
+- 'Getest op voorbeelddocumenten: ISO/IEC 27001, ISO 9001, ENSIA (BIO2-selectie, DigiD, Suwinet) en SOC 2.'
+- Ook getest op voorbeelddocumenten ENSIA, met een selectie van 35 BIO2-overheidsmaatregelen, 15 DigiD-normen en 14 Suwinet-maatregelen, en SOC 2, met alle 61 criteria.
+- 'Tested on sample documents: ISO/IEC 27001, ISO 9001, ENSIA (BIO2 selection, DigiD, Suwinet) and SOC 2.'
+- The evaluation on a made-up municipality and a made-up SaaS company tested 25 and 18 of them, and every pack met every threshold.
+C24:
+- Gepland ISO/IEC 27017, 27018 en 27701.
+- Planned ISO/IEC 27017, 27018 and 27701.
+C25:
+- A finding aid, not certification
+- Alleen een geaccrediteerde certificerende instelling certificeert.
+- Audit-ready, not a certificate.
+- Geen vervanger van de auditor
+- Klaar voor de audit, geen certificaat.
+- Klaar voor de audit.
+- Only an accredited certification body can certify.
+- Readiness check, not certification.
+- '{{DISPLAY_NAME}} geeft geen certificaat en geen garantie dat je slaagt.'
+- '{{DISPLAY_NAME}} issues no certificate and offers no guarantee that you will pass.'
+C26:
+- A rescan pays only for what is new or changed.
+- 'A rescan reads only what has changed: measured, it cost 13 % of a full scan when 3 of 60 documents had changed.'
+- After that, a rescan reads only what has changed.
+- Daarna leest een herscan alleen wat er veranderd is.
+- Een herscan betaalt alleen voor wat nieuw of gewijzigd is.
+- 'Een herscan leest alleen wat er veranderd is: gemeten kostte die 13 % van een volledige scan toen 3 van de 60 documenten gewijzigd waren.'
+- 'Herscans na je reparaties, binnen het tegoed: alleen gewijzigde documenten worden opnieuw gelezen'
+- 'Rescans after your fixes, within the allowance: only changed documents are read again'
+C27:
+- An exact copy of the same document does not count.
+- Een exacte kopie van hetzelfde document telt niet mee.
+C28:
+- A new allowance every month; what you do not use rolls over for two months
+- Binnen dat tegoed scan je zo vaak als je wilt.
+- 'Elk aanbod heeft een leestegoed in tokens: zoveel tekst mag het model lezen en schrijven.'
+- Elke maand een nieuw tegoed; wat je niet gebruikt schuift twee maanden door
+- Er komt nooit een rekening achteraf.
+- Er komt nooit een rekening achteraf; bijkopen kan altijd.
+- 'Every offer comes with a reading allowance in tokens: how much text the model may read and write.'
+- If a scan fails because of us, you get the tokens back.
+- 'If your allowance runs out, the scan stops cleanly: you see which requirements have not been assessed yet, and the next scan carries on where it stopped, because everything already read is reused.'
+- Is het tegoed op, dan stopt de scan netjes en zie je welke eisen nog open staan.
+- 'Is je tegoed op, dan stopt de scan netjes: je ziet welke eisen nog niet beoordeeld zijn, en een volgende scan gaat verder waar het ophield, omdat alles wat al gelezen is wordt hergebruikt.'
+- 'Je betaalt voor wat het model leest en schrijft, niet per scan: zo vaak scannen als je wilt, binnen je tegoed.'
+- Mislukt een scan door ons, dan krijg je de tokens terug.
+- Scan and rescan as often as you like, within the allowance
+- There is never a bill afterwards.
+- There is never a bill afterwards; you can always top up.
+- When the allowance runs out, the scan stops cleanly and shows which requirements are still open.
+- Within that allowance you scan as often as you like.
+- 'You pay for what the model reads and writes, not per scan: scan as often as you like, within your allowance.'
+- Zo vaak scannen en herscannen als je wilt, binnen het tegoed
+C29:
+- Echte documenten verschillen; je ziet per scan in de app hoeveel tokens er zijn gebruikt.
+- Real documents differ; the app shows per scan how many tokens were used.
+C30:
+- A framework with 20 requirements costs less than one with 120.
+- A full scan of 1,000 documents takes a few hours by our estimate.
+- 'A full scan of your documents from Nextcloud or Google Drive, read-only: about 250 documents against two standards fits easily, by our estimate'
+- By our estimate a scan of 250 documents takes about an hour and a scan of 1,000 documents a few hours, worked out from a measured scan of 60 documents.
+- By our estimate enough allowance for a full scan of about 1,000 documents against two standards, every month
+- De scan zelf duurt naar schatting ongeveer een uur bij 250 documenten, doorgerekend uit een gemeten scan van 60 documenten.
+- Een kader met 20 eisen kost minder dan een met 120.
+- Een volledige scan van 1.000 documenten duurt naar schatting een paar uur.
+- 'Een volledige scan van je documenten uit Nextcloud of Google Drive, alleen-lezen: zo’n 250 documenten tegen twee normen past naar schatting ruim'
+- 'Estimated: worked out from measured scans of a made-up set of 60 documents of realistic size.'
+- Full scan, 1,000 documents, two standards
+- Full scan, 250 documents, ISO/IEC 27001 and ISO 9001 (173 requirements)
+- 'Geschat: doorgerekend uit gemeten scans van een verzonnen set van 60 documenten van realistische omvang.'
+- Herscan na een reparatie, 5 van de 100 documenten gewijzigd
+- Naar schatting duurt een scan van 250 documenten ongeveer een uur en een scan van 1.000 documenten een paar uur, doorgerekend uit een gemeten scan van 60 documenten.
+- Naar schatting genoeg tegoed voor een volledige scan van zo’n 1.000 documenten tegen twee normen, elke maand
+- Normen en eisen Elke norm brengt eigen eisen mee, en elke eis wordt apart getoetst.
+- Rescan after a fix, 5 of every 100 documents changed
+- That kept the quality within our thresholds and, by our estimate, made a scan more than five times cheaper than with the larger model for everything.
+- The scan itself takes about an hour at 250 documents by our estimate, worked out from a measured scan of 60 documents.
+- Volledige scan, 1.000 documenten, twee normen
+- Volledige scan, 250 documenten, ISO/IEC 27001 en ISO 9001 (173 eisen)
+- What a scan uses depends on how many documents are read, how many requirements you check and what has changed since the last scan.
+- Zo bleef de kwaliteit binnen onze drempels en werd een scan naar schatting ruim vijf keer goedkoper dan met het grotere model voor alles.
+C31:
+- 1,5 miljard tokens per jaar, voor meer normen of meer dan 3.000 documenten, een adviesdag per jaar en een verwerkersovereenkomst op maat.
+- 1.5 billion tokens a year, for more standards or more than 3,000 documents, one advice day a year and a tailored data processing agreement.
+- 25 miljoen tokens extra, bij elk aanbod met modelgebruik.
+- 25 million extra tokens, with any offer that includes model use.
+- 750 miljoen tokens om te verdelen over je klanten, elk in een eigen werkruimte.
+- 750 million tokens to share across your clients, each in a workspace of its own.
+- Acht uur van de oprichter of een partner die je vooraf kent.
+- 'Advice: a separate advice day is €1,400'
+- 'Advies: een losse adviesdag is € 1.400'
+- Als dienst, met of zonder modelgebruik in de prijs, en desgewenst met uren van de oprichter of een partner.
+- 'Als dienst: wij draaien het, met login en updates, en het modelgebruik betaal je zelf met je eigen sleutel of het zit in de prijs.'
+- An hour to go through the result together.
+- As a service, with or without model use in the price, and with hours from the founder or a partner if you want.
+- 'As a service: we run it, with login and updates, and you pay for model use yourself with your own API key, or it is included in the price.'
+- Audit-klaar kost € 99 per maand met 40 miljoen tokens per maand, Plus € 199 met 120 miljoen.
+- Audit-ready costs €99 a month with 40 million tokens a month, Plus €199 with 120 million.
+- 'Bij geen enkel aanbod: documenten schrijven of herschrijven, aanwezig zijn bij de audit, een certificaat.'
+- De audit-prep scan kost € 750, eenmalig, met 75 miljoen tokens.
+- 'De audit-prep scan plus acht uur van de oprichter of een partner die je vooraf kent: de gaps doorlopen, de volgorde bepalen en de gesprekken met de auditor voorbereiden.'
+- Een uur om de uitkomst samen door te nemen.
+- Eight hours from the founder or a partner you know beforehand.
+- Eén uur online om de uitkomst samen door te nemen
+- Eén uur online per kwartaal om de stand samen door te nemen
+- 'For an SME preparing for an audit: stage 1 or 2, a surveillance audit or a transition audit, against any standard or framework.'
+- For organisations with many documents or several standards at once, or that want everything read again every month.
+- 'For those who want to see where they stand all year: a rescan after every change, not four times a year.'
+- 'Meer tegoed: bij te kopen, of kies Audit-klaar Plus'
+- 'Meer tegoed: bij te kopen, zie hieronder'
+- 'More allowance: available as a top-up, or choose Audit-ready Plus'
+- 'More allowance: available as a top-up, see below'
+- 'Niet het aantal bronnen: één Drive kan tien of tienduizend documenten bevatten.'
+- 'Not in any offer: writing or rewriting documents, attending the audit, a certificate.'
+- Om mee te beginnen
+- One hour online each quarter to go through where you stand
+- One hour online to go through the outcome together
+- The audit-prep scan costs €750, one-off, with 75 million tokens.
+- 'The audit-prep scan plus eight hours from the founder or a partner you know beforehand: going through the gaps, setting the order and preparing the conversations with the auditor.'
+- Twee jaar toegang tot de app, met je uitkomsten, besluiten en auditlog
+- Two years of access to the app, with your outcomes, decisions and audit log
+- 'Voor een mkb-organisatie die zich voorbereidt op een audit: fase 1 of 2, een controle-audit of een overgangsaudit, tegen elke norm of elk kader.'
+- Voor organisaties met veel documenten of meer normen tegelijk, of die elke maand alles opnieuw willen laten lezen.
+- 'Voor wie het hele jaar wil zien waar het staat: na elke wijziging een herscan, niet vier keer per jaar.'
+- € 1.400 per dag
+- € 199 per maand, maandelijks opzegbaar 120 miljoen tokens per maand
+- € 3.950 per jaar
+- € 39 per 25 miljoen tokens
+- € 49 per maand, maandelijks opzegbaar
+- € 750 eenmalig 75 miljoen tokens, zes maanden geldig
+- € 99 per maand, maandelijks opzegbaar 40 miljoen tokens per maand
+- €199 per month, cancel monthly 120 million tokens a month
+- €39 per 25 million tokens
+- €49 per month, cancel monthly
+- €750 one-off 75 million tokens, valid for six months
+- €99 per month, cancel monthly 40 million tokens a month
+C32:
+- Gepland De eerste scan binnen één werkdag na de leestoegang.
+- Gepland De uitslag binnen één werkdag nadat de leestoegang er is, en de bespreking in dezelfde week.
+- Gepland is dat je de uitslag, met de automatische triage, binnen één werkdag hebt nadat de leestoegang er is.
+- Planned The first scan within one working day after read access.
+- Planned The outcome within one working day after read access is in place, and the walkthrough in the same week.
+- The plan is that you have the outcome, with the automatic triage, within one working day after read access is in place.
+C33:
+- After every scan the report in the app and the workbook (xlsx)
+- De bronnen in de app.
+- De eis, het voorgestelde oordeel en de zinnen waar dat oordeel op rust.
+- Elke eis krijgt een voorgestelde uitkomst en een prioriteit.
+- Elke zin heeft een vindplaats.
+- FWerkboek (xlsx) Alles als lijst, om mee verder te werken.
+- FWorkbook (xlsx) Everything in list form, ready to work from.
+- Het product kiest geen winnaar.
+- Hoe staat elke eis ervoor?
+- Je ziet de eis, het voorstel en de zinnen waar dat voorstel op rust.
+- Na elke scan het rapport in de app en het werkboek (xlsx)
+- 'Nu: het rapport in de app, om te printen, en het werkboek (xlsx).'
+- Read what is already there first.
+- 'Today: the report in the app, ready to print, and the workbook (xlsx).'
+- “Are we ready, and what still has to happen?” The state of play per standard on one screen.
+C34:
+- A report for the management meeting and a workbook (xlsx), every finding with its quote; a summary of at most four pages is planned.
+- AScope en bronnen Wat is bekeken, en welke bestanden zijn gelezen.
+- Appendix B · Evidence per requirementB-02
+- Appendix C · ContradictionsC-01
+- Bijlage B · Bewijs per eisB-02
+- Bijlage C · TegenstrijdighedenC-01
+- 'De twee onderstreepte pijlen, B-02 en C-01, kun je volgen: die bijlagen staan hieronder.'
+- Design of page 1 of the planned summary, recreated with sample data.
+- EBesluiten en auditlog Wie besloot wat.
+- EDecisions and audit log Who decided what.
+- Een rapport voor het managementoverleg en een werkboek (xlsx), elke bevinding met haar citaat; een samenvatting van hooguit vier pagina’s is gepland.
+- 'From summary to evidence: a finding on page 1 of the summary points to the appendix with the requirement, the exact quote and where it was found, and that location points to your own document.'
+- Gepland Een samenvatting van hooguit vier pagina’s, waarin elke bevinding met een pijl naar haar bewijs in de bijlagen wijst.
+- Het rapport in de app en het werkboek (xlsx); de samenvatting van hooguit vier pagina’s met bijlagen is gepland
+- Ontwerp van pagina 1 van de geplande samenvatting, nagebouwd met voorbeeldgegevens.
+- Planned A summary of no more than four pages, in which every finding points with an arrow to its evidence in the appendices.
+- The report in the app and the workbook (xlsx); the summary of at most four pages with appendices is planned
+- 'Van samenvatting naar bewijs: een bevinding op pagina 1 van de samenvatting verwijst naar de bijlage met de eis, het letterlijke citaat en de vindplaats, en die vindplaats wijst naar je eigen document.'
+- Wat je krijgt Het rapport en het werkboek, en de samenvatting die gepland is.
+- 'Wat je krijgt: het rapport, het werkboek en de geplande samenvatting · {{DISPLAY_NAME}}'
+- What you get The report and the workbook, and the summary that is planned.
+- 'What you get: the report, the workbook and the planned summary · {{DISPLAY_NAME}}'
+- 'You can follow the two underlined arrows, B-02 and C-01: those appendices are below.'
+C35:
+- Alles wat {{DISPLAY_NAME}} doet, staat in de broncode, ook de vragen per eis en de regels die code op de antwoorden van het model toepast.
+- Anyone who distributes a modified version, or offers it as a service, must share those changes under the same licence.
+- De broncode is open.
+- De broncode is openbaar, onder de EUPL-1.2, de open licentie van de Europese Unie.
+- De broncode staat onder de EUPL-1.2.
+- De koppelingen met Nextcloud en Google Drive, het lezen en citeren, de controle van elk citaat, de regels voor de uitkomsten, de webapp, de evaluatie op het verzonnen voorbeeld en deze site.
+- De volledige broncode onder de EUPL-1.2
+- EUPL-1.2, de open licentie van de Europese Unie.
+- EUPL-1.2, the open licence of the European Union.
+- Everything {{DISPLAY_NAME}} does is in the source code, including the questions per requirement and the rules code applies to the model’s answers.
+- Open source De broncode onder de EUPL-1.2, en zelf draaien.
+- Open source The source code under the EUPL-1.2, and running it yourself.
+- 'Open source: de broncode en zelf draaien · {{DISPLAY_NAME}}'
+- Source code under EUPL-1.2
+- The connections to Nextcloud and Google Drive, reading and quoting, the check of every quote, the rules for the outcomes, the web app, the evaluation on the made-up example, and this site.
+- The full source code under the EUPL-1.2
+- The source code is open.
+- The source code is public, under the EUPL-1.2, the open licence of the European Union.
+- The source code is under the EUPL-1.2.
+- Wie een aangepaste versie verspreidt of als dienst aanbiedt, moet die aanpassingen onder dezelfde licentie delen.
+C36:
+- For users, workspaces, decisions and the audit log.
+- Linux met Python 3.12 en Node.js 20, of een omgeving die containers draait.
+- Linux with Python 3.12 and Node.js 20, or an environment that runs containers.
+- PostgreSQL 16 of nieuwer
+- PostgreSQL 16 or later
+- 'Read access to the folders: in Nextcloud, a read-only account; in Google Drive, a folder shared read-only with our service account.'
+- Voor gebruikers, werkruimtes, besluiten en het auditlog.
+C37:
+- An API key from a model provider Not built yet
+- Available once the connection with your own key is built.
+- Een sleutel bij een modelaanbieder Nog niet gebouwd
+- For those who already have their own contract with a model provider.
+- Het modelgebruik loopt via je eigen sleutel
+- 'Het modelgebruik: dat betaal je aan je eigen aanbieder'
+- Komt beschikbaar zodra de koppeling met een eigen sleutel klaar is.
+- Model use runs through your own key
+- 'Running it yourself: you install the software on your own server, with your own database and your own API key from a model provider.'
+- Scan as often as you like, without an allowance
+- 'Scannen met een eigen modelsleutel: dat komt nog'
+- Scannen met een eigen sleutel is nog niet gebouwd.
+- Scannen met je eigen sleutel komt nog.
+- Scanning with your own key is not built yet.
+- 'Scanning with your own model key: still to come'
+- 'The model use: you pay your own provider'
+- Voor wie al een eigen contract heeft bij een modelaanbieder.
+- 'Zelf draaien: je installeert de software op je eigen server, met een eigen database en een eigen sleutel bij een modelaanbieder.'
+- Zo vaak scannen als je wilt, zonder tegoed
+C38:
+- For now, the software runs with the fixed answers from the example; everything except the language model works as it would for real.
+- 'Nu draait de software met de vaste antwoorden van het voorbeeld: alles behalve het model werkt dan echt.'
+C39:
+- Andere bronnen zijn er nu niet.
+- Een bestand dat niet gelezen kan worden, bijvoorbeeld een scan zonder tekstlaag, staat als “niet leesbaar” in de bronnenlijst.
+- There are no other sources for now.
+- Welke bronnen kan het lezen?
+C40:
+- Bij zelf draaien krijg je van ons geen hulp; een vraag per mail mag altijd.
+- De tekst gaat dan alleen van jouw server naar jouw aanbieder, en je krijgt van ons geen hulp.
+- Er is geen helpdesk en geen afgesproken reactietijd.
+- The text then only goes from your server to your provider, and you get no help from us.
+- There is no help desk and no agreed response time.
+- When you run it yourself, you get no help from us; a question by email is always fine.
+- '{{DISPLAY_NAME}} is built by one person in the Netherlands, the founder.'
+C41:
+- Deletion from backups will be arranged before the first client with real documents.
+- Nog niet gebouwd Verwijderen uit back-ups en een export vooraf; dat komt er vóór de eerste klant met echte documenten.
+- Not built yet Deletion from backups and an export first; these will be built before the first client with real documents.
+- Verwijderen uit back-ups regelen we vóór de eerste klant met echte documenten.
+N01:
+- A product that reads your documents should be one you can check.
+- Appendix B-02 is now under What you get
+- Appendix C-01 is now under What you get
+- Bijlage B-02 staat nu bij Wat je krijgt
+- Bijlage C-01 staat nu bij Wat je krijgt
+- Blijft alles in de EU, en wordt er AI op getraind?
+- De audit staat gepland.
+- Does everything stay in the EU, and is AI trained on it?
+- EN Plan een demo
+- Een product dat je documenten leest, moet je kunnen nalezen.
+- Hoe lang duurt een scan, en wat moet ik regelen?
+- Hoeveel tokens een scan gebruikt
+- How long it takes.
+- How many tokens a scan uses
+- Kunnen we de software inzien?
+- Meer over het model
+- More about the model
+- Nobody knows exactly what is on paper.
+- Plan een demo Bekijk de prijzen
+- Plan een demo Bekijk het bewijs
+- Plan een demo Ik ben consultant
+- Privacy is now under Trust
+- Privacy staat nu bij Vertrouwen
+- Probeer stap 3 zelf
+- Trust What is already true, what is still a plan, and what it is not.
+- 'Trust: privacy, the model and what it is not · {{DISPLAY_NAME}}'
+- Try step 3 yourself
+- Vertrouwen Wat nu al zo is, wat nog een plan is, en wat het niet is.
+- 'Vertrouwen: privacy, het model en wat het niet is · {{DISPLAY_NAME}}'
+- Wat als een scan mislukt, of het tegoed op is?
+- Wat bewaren jullie, en wanneer wordt het verwijderd?
+- Wat een tegoed oplevert
+- 'Wat nu al zo is en wat nog een plan is: alleen-lezen, EU, het taalmodel, wat we bewaren, en wat het product niet is.'
+- Wat nu al zo is, en wat nog een plan is.
+- Welk model leest mee, en waar gaat de tekst heen?
+- Welk model meeleest, en waar de tekst heen gaat.
+- What an allowance buys
+- What do you keep, and when is it deleted?
+- What exactly does the AI do, and how do I know a quote is right?
+- What if a scan fails, or the allowance runs out?
+- 'What is already true and what is still a plan: read-only, the EU, the language model, what we keep, and what the product is not.'
+- What is already true, and what is still a plan.
+- What you get, what is not included, and the questions to ask before you say yes.
+- Which model reads your documents, and where does the text go?
+- Which model reads your documents, and where the text goes.
+- Why is the text of the standard not included?
+- You will want to know exactly what it reads, where the text goes and what stays behind.
+S01:
+- 15 zijn gelezen, 2 overgeslagen, 1 was niet leesbaar.
+- 27001 · 5.2 Covered
+- 27001 · 5.2 Gedekt
+- 27001 · 9.2Internal audits.
+- 27001 · 9.2Interne audits.
+- 27001 · A.5.18 Kleine gap
+- 27001 · A.5.18 Minor gap
+- 27001 · A.5.30 Niet aangetoond
+- 27001 · A.5.30 Not demonstrated
+- 27001 · A.8.13 Contradictory
+- 27001 · A.8.13 Tegenstrijdig
+- 5 contradictions between documents
+- 5 tegenstrijdigheden tussen documenten
+- '9001 · 8.2.1 Proposal: covered'
+- '9001 · 8.2.1 Voorstel: gedekt'
+- 9001 · 9.2Internal audits.
+- 9001 · 9.2Interne audits.
+- 'Access rights: every year or every two years?'
+- Affects ISO/IEC 27001 · A.5.18
+- Als het transportplanningssysteem een dag uitvalt, wat gebeurt er dan, en is dat getest?
+- 'Answering a complaint: within 5 or within 10 working days.C-04'
+- Approved by management on 14 March 2025.
+- Back-upprocedure.pdf staat er twee keer
+- Back-upprocedure.pdf the same file
+- 'Back-ups bewaren: 30 dagen of 14 dagen.C-02'
+- 'Back-ups: hoe lang bewaren we ze?'
+- Backups are kept for 14 days at a separate location.
+- Backups are kept for 30 days.
+- 'Backups: how long do we keep them?'
+- 'Beide grote gaps gaan over hetzelfde: er is dit jaar geen interne audit gehouden, voor geen van beide normen.'
+- 'Both major gaps are about the same thing: no internal audit was carried out this year for either standard.'
+- De auditor beslist.Pagina 1 van 4
+- De directiebeoordeling meldt zelf dat er dit jaar geen auditresultaten waren.B-02
+- De documenten dekken 13 van de 27 eisen.
+- 'De eerste acht van de 27 eisen in de app, van beide normen in één lijst: de grote gaps bovenaan, dan de kleine.'
+- Dertien van de 18 bestanden van Noordwal Demo B.V.
+- Drie bevindingen uit een fictief voorbeeld, elk met het letterlijke citaat en de vindplaats, en een voorbeeld waarin je zelf besluit.
+- Eigenaar Wat besluit jij voor 8.2.1?
+- Elke zin tussen aanhalingstekens komt letterlijk uit een document van Noordwal Demo B.V., een verzonnen bedrijf.
+- 'Evaluating suppliers: every year or every two years.C-05'
+- Every sentence in quotation marks comes verbatim from a document of Noordwal Demo B.V., a made-up company.
+- Geen enkel gelezen document gaat over hoe kritieke ICT-diensten doorgaan of herstellen na een verstoring.
+- 'Gereed betekent gedekt zonder open tegenstrijdigheid: 13 eisen zijn gedekt, bij 3 daarvan spreken documenten elkaar tegen.'
+- Google Drive Informatiebeveiligingsbeleid v3.1 heading 4 Toegang
+- Google Drive Informatiebeveiligingsbeleid v3.1 heading 6 Back-ups
+- Google Drive Informatiebeveiligingsbeleid v3.1 heading 7 Bekendmaking en herziening
+- Google Drive Informatiebeveiligingsbeleid v3.1 heading Informatiebeveiligingsbeleid
+- Google Drive Informatiebeveiligingsbeleid v3.1 kop 4 Toegang
+- Google Drive Informatiebeveiligingsbeleid v3.1 kop 6 Back-ups
+- Google Drive Informatiebeveiligingsbeleid v3.1 kop 7 Bekendmaking en herziening
+- Google Drive Informatiebeveiligingsbeleid v3.1 kop Informatiebeveiligingsbeleid
+- Google Drive Kwaliteitshandboek v2.0 heading 3 Klachten
+- Google Drive Kwaliteitshandboek v2.0 kop 3 Klachten
+- Het handboek plant ze jaarlijks, maar er is geen auditprogramma of rapport gevonden.B-01
+- ISO 90016 of 12 covered
+- ISO 90016 van 12 gedekt
+- ISO/IEC 27001 · 9.2
+- ISO/IEC 270017 of 15 covered
+- ISO/IEC 270017 van 15 gedekt
+- If the transport planning system is down for a day, what happens, and has that been tested?
+- 'Incident melden: binnen 72 uur of binnen 24 uur.C-03'
+- Informatiebeveiligingsbeleid v3.0.docx old version, still in circulation
+- Informatiebeveiligingsbeleid v3.0.docx oude versie, nog in omloop
+- Informatiebeveiligingsbeleid v3.1 at least 12 characters, v3.0 says 8
+- Informatiebeveiligingsbeleid v3.1 minimaal 12 tekens, v3.0 zegt 8
+- 'Keeping backups: 30 days or 14 days.C-02'
+- 'Klacht beantwoorden: binnen 5 of binnen 10 werkdagen.C-04'
+- 'Leveranciers beoordelen: elk jaar of elke twee jaar.C-05'
+- Links de zin uit het Informatiebeveiligingsbeleid v3.1 op Google Drive, rechts de zin uit de Procedure toegangsbeheer v2.0 op Nextcloud, met tussen beide een ongelijkteken.
+- Nagebouwd voorbeeld op de voorbeeldgegevens, niet de app zelf.
+- Nextcloud Back-upprocedure.pdf page 2
+- Nextcloud Back-upprocedure.pdf pagina 2
+- Nextcloud Directiebeoordeling 2025.md heading Inbreng
+- Nextcloud Directiebeoordeling 2025.md kop Inbreng
+- Nextcloud Procedure klachtenafhandeling v1.2.docx heading 2 Behandeling
+- Nextcloud Procedure klachtenafhandeling v1.2.docx kop 2 Behandeling
+- Nextcloud Procedure toegangsbeheer v2.0.docx heading 2 Herbeoordeling
+- Nextcloud Procedure toegangsbeheer v2.0.docx kop 2 Herbeoordeling
+- Noordwal Demo B.V. bestaat niet; de citaten staan letterlijk in de voorbeelddocumenten.
+- On the left, the sentence from Informatiebeveiligingsbeleid v3.1 on Google Drive; on the right, the sentence from Procedure toegangsbeheer v2.0 on Nextcloud, with a not-equal sign between them.
+- Owner What is your decision on 8.2.1?
+- Perhaps it is already in place and just not written down.
+- Plan an internal audit programme and carry out at least one internal audit before the certification audit.
+- Plan een intern auditprogramma en voer vóór de certificeringsaudit ten minste één interne audit uit.
+- Raakt ISO/IEC 27001 · A.5.18
+- 'Ready means covered without an open contradiction: 13 requirements are covered, and for 3 of them documents contradict each other.'
+- 'Reporting an incident: within 72 hours or within 24 hours.C-03'
+- 'Reviewing access rights: every year or every two years.C-01'
+- 'Schermafbeelding van de app: de twee bronnen Nextcloud en Google Drive, elk met de labels connected en read-only, met 11 en 7 bestanden, en de zin dat documenten blijven waar ze zijn en niets wordt verplaatst of gewijzigd.'
+- 'Schermafbeelding van de app: tegenstrijdigheid C1 over toegangsrechten.'
+- 'Schermafbeelding van het dashboard in de app: 10 van 27 eisen gereed, nog niet klaar omdat er grote gaps openstaan.'
+- 'Schermafbeelding van het rapport in de app: 10 van 27 eisen gereed, en een tabel met per norm het aantal eisen dat gedekt is, een kleine of grote gap heeft of nagevraagd moet worden.'
+- 'Screenshot of the app: contradiction C1 on reviewing access rights.'
+- 'Screenshot of the app: the two sources Nextcloud and Google Drive, each labelled connected and read-only, with 11 and 7 files, and the sentence that documents stay where they are and nothing is moved or changed.'
+- 'Screenshot of the dashboard in the app: 10 of 27 requirements ready, not ready because major gaps are open.'
+- 'Screenshot of the report in the app: 10 of 27 requirements ready, and a table with, per standard, the number of requirements that are covered, have a minor or major gap or need to be asked about.'
+- 'Stand van 27 eisen in het voorbeeld: 13 gedekt, 7 kleine gap, 2 grote gap, 5 navragen.'
+- 'Status of the 27 requirements in the example: 13 covered, 7 minor gaps, 2 major gaps, 5 to ask.'
+- Tegels voor 2 grote gaps, 7 kleine gaps, 5 keer navragen en 5 open tegenstrijdigheden, daaronder wat er te doen is, de vijf belangrijkste blokkades met hun prioriteit en de twee bronnen, gekoppeld en alleen-lezen.
+- The auditor decides.Page 1 of 4
+- The documents cover 13 of the 27 requirements.
+- 'The first eight of the 27 requirements in the app, both standards in one list: the major gaps at the top, then the minor ones.'
+- The handbook plans them yearly, but no audit programme or report was found.B-01
+- 'The handbook: a reply within 5 working days.'
+- The management review itself states there were no audit results this year.B-02
+- 'The policy: access rights are reviewed every year.'
+- 'The procedure: a reply within 10 working days.'
+- 'The procedure: access rights are reviewed every two years.'
+- Thirteen of Noordwal Demo B.V.’s 18 files (fictitious, in Dutch).
+- Three findings from a fictional example, each with the exact quote and where it was found, and an example in which you decide.
+- Tiles for 2 major gaps, 7 minor gaps, 5 to ask and 5 open contradictions, below that what there is to do, the five top blockers with their priority and the two sources, connected and read-only.
+- 'Toegangsrechten beoordelen: elk jaar of elke twee jaar.C-01'
+- Toegangsrechten toekennen, beoordelen en intrekken
+- 'Toegangsrechten: elk jaar of elke twee jaar?'
+- “Back-ups worden 14 dagen bewaard op een aparte locatie.”
+- “Back-ups worden 30 dagen bewaard.”
+- “De kwaliteitscoördinator stuurt binnen 10 werkdagen een inhoudelijke reactie aan de klant.”
+- “De toegangsrechten worden elke twee jaar herbeoordeeld door de systeemeigenaar.”
+- “Klachten worden binnen 5 werkdagen inhoudelijk beantwoord.”
+- '“Resultaten van audits: geen dit jaar.”'
+- “Toegangsrechten worden elk jaar beoordeeld door de eigenaar van het systeem.”
+- “Vastgesteld door de directie op 14 maart 2025.”

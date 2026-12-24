@@ -67,10 +67,12 @@ class Run:
 
 def _gold_ids(o: s.Overview, files: dict[str, str]) -> dict[str, str]:
     by_path = {rel: gid for gid, rel in files.items()}
+    names = [rel.rsplit("/", 1)[-1] for rel in files.values()]
+    by_name = {rel.rsplit("/", 1)[-1]: gid for gid, rel in files.items() if names.count(rel.rsplit("/", 1)[-1]) == 1}
     out = {}
     for d in o.documents:
         folder = d.source_id.removeprefix("folder-")
-        gid = by_path.get(f"{folder}/{d.name}")
+        gid = by_path.get(f"{folder}/{d.name}") or by_name.get(d.name)  # one folder source has the id "folder"
         if gid:
             out[d.id] = gid
     return out
@@ -413,9 +415,11 @@ def main(settings: Settings, runs_n: int, out: Path | None) -> int:
         print(f"eval: run {i} of {runs_n}", flush=True)
         runs.append(run_once(db, run_settings, f"{salt}-{i}"))
         print(f"eval: run {i} {runs[-1].state}, {runs[-1].calls} calls", flush=True)
-    checks, stats = evaluate(runs, gold, expected)
     provider = "fake (gold answers)" if settings.llm_provider is LlmProviderKind.FAKE else str(settings.llm_provider)
     day = datetime.now(UTC).date().isoformat()
+    if expected.get("kind") == "framework":
+        return _framework(settings, runs, gold, expected, provider, day, out)
+    checks, stats = evaluate(runs, gold, expected)
     text = report(runs, checks, stats, gold, expected, provider, day)
     target = out or REPO_ROOT / "docs" / "reference" / f"eval-{day}.md"
     target.write_text(text, encoding="utf-8")
@@ -423,3 +427,33 @@ def main(settings: Settings, runs_n: int, out: Path | None) -> int:
         print(f"eval: {'PASS' if c.passed else ('FAIL' if c.passed is False else 'info')} {c.name}: {c.value}")
     print(f"eval: report written to {target}")
     return 0 if all(c.passed is not False for c in checks) else 1
+
+
+def _framework(
+    settings: Settings,
+    runs: list[Run],
+    gold: dict[str, Any],
+    expected: dict[str, Any],
+    provider: str,
+    day: str,
+    out: Path | None,
+) -> int:
+    """A framework set (`kind: framework` in its expected.yaml): thresholds per pack, its own report."""
+    from theauditflow import framework_eval as fe
+
+    checks, verdict = fe.evaluate(runs, expected)
+    try:
+        set_dir = str(settings.sample_dir.resolve().relative_to(REPO_ROOT))
+    except ValueError:
+        set_dir = str(settings.sample_dir)
+    profile = settings.llm_model_profile or "default"
+    text = fe.report(runs, checks, verdict, gold, expected, provider, day, set_dir, versions(), profile)
+    target = out or REPO_ROOT / "docs" / "reference" / f"eval-{day}-{settings.sample_dir.name}.md"
+    target.write_text(text, encoding="utf-8")
+    for c in checks:
+        res = "PASS" if c.passed else ("FAIL" if c.passed is False else "info")
+        print(f"eval: {res} [{c.pack}] {c.name}: {c.value}")
+    for pack, ok in verdict.items():
+        print(f"eval: pack {pack}: {'passed' if ok else 'not passed'}")
+    print(f"eval: report written to {target}")
+    return 0 if all(verdict.values()) else 1

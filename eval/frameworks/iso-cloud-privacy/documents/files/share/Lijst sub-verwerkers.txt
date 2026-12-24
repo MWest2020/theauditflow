@@ -1,0 +1,60 @@
+LIJST SUB-VERWERKERS WOLKENVELD HR
+
+Wolkenveld Diensten B.V. (fictieve organisatie)
+Laatst bijgewerkt: 14 maart 2023. Eigenaar: FG.
+
+Deze lijst noemt de partijen die in opdracht van Wolkenveld persoonsgegevens van klanten verwerken voor de dienst Wolkenveld HR.
+De lijst staat in het klantportaal en hoort bij de verwerkersovereenkomst.
+Leveranciers die alleen gegevens verwerken waarvoor Wolkenveld zelf verantwoordelijk is, zoals de nieuwsbriefdienst, staan niet op deze lijst.
+
+
+1. Fictief Datacenter Noord B.V.
+
+Dienst: hosting van de productieomgeving van Wolkenveld HR (servers, databases en bestandsopslag).
+Locatie van de gegevens: Amsterdam, Nederland.
+Gegevens: alle klantdata.
+Betrokkenen: medewerkers, sollicitanten en oud-medewerkers van klanten.
+Zekerheid: het datacenter heeft een certificaat voor informatiebeveiliging en stuurt jaarlijks een auditrapport.
+Overeenkomst: sub-verwerkersovereenkomst getekend op 1 februari 2022.
+
+
+2. Fictief Uitwijkcentrum GmbH
+
+Dienst: opslag van de externe kopie van de back-ups.
+Locatie van de gegevens: Frankfurt, Duitsland.
+Gegevens: alle klantdata, als back-up.
+Betrokkenen: medewerkers, sollicitanten en oud-medewerkers van klanten.
+Zekerheid: de leverancier heeft een certificaat voor informatiebeveiliging.
+Overeenkomst: sub-verwerkersovereenkomst getekend op 10 januari 2023.
+
+
+3. Fictief Maildienst B.V.
+
+Dienst: verzending van systeemmails, zoals uitnodigingen voor nieuwe gebruikers en meldingen over verlofaanvragen.
+Locatie van de gegevens: Eindhoven, Nederland.
+Gegevens: naam en e-mailadres van gebruikers, onderwerp van de melding.
+Betrokkenen: gebruikers van klanten.
+Zekerheid: ingevulde beveiligingsvragenlijst uit 2023.
+Overeenkomst: sub-verwerkersovereenkomst getekend op 3 maart 2023.
+
+
+NOG TOE TE VOEGEN
+
+Leverancier van de supportsoftware (in gebruik sinds januari 2025); de gegevens over dienst, locatie en overeenkomst worden nog aangevuld.
+
+
+BEOORDELING
+
+De FG en de CISO beoordelen bij de keuze van een nieuwe sub-verwerker of deze voldoende waarborgen biedt voor beveiliging en privacy.
+Dat gebeurt met een vaste vragenlijst, het opvragen van certificaten of auditrapporten en een controle van de sub-verwerkersovereenkomst.
+Bestaande sub-verwerkers worden elk jaar opnieuw beoordeeld op basis van hun nieuwste certificaat of auditrapport.
+
+
+WIJZIGINGEN
+
+Klanten worden vooraf geïnformeerd over een nieuwe of vervangen sub-verwerker, zoals afgesproken in de verwerkersovereenkomst.
+
+
+VRAGEN
+
+Vragen over deze lijst kunnen klanten stellen aan de FG via privacy@wolkenveld.example.

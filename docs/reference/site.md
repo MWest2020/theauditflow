@@ -12,7 +12,7 @@ favicon, three self-hosted font families in `site/fonts/` and app screenshots in
 |---|---|---|
 | `/site/` | `/site/en/` | The promise, one real contradiction from the sample as proof, the three steps in one line, the demo button, the dashboard of the app, any standard as a pack (`#normen`, `#standards`), who it is for, links to the other pages |
 | `bewijs/` | `en/proof/` | Where it starts (the file pile), three findings to switch between, an app screenshot of the list and of a contradiction, how it works (the three steps as one flow) with the decision demo (`#zelf-beslissen`, `#decide`) |
-| `wat-je-krijgt/` | `en/what-you-get/` | Page 1 of the summary with arrows into appendices B and C, the list of appendices, how it differs from typical tools |
+| `wat-je-krijgt/` | `en/what-you-get/` | What exists today (the printable report in the app and the xlsx workbook), then the planned four-page summary as a design: page 1 with arrows into appendices B and C, the list of appendices, how it differs from typical tools |
 | `prijs/` | `en/pricing/` | One price per offer, labelled once as a price proposal that is not yet decided, every offer capped on tokens, not scans: three cards with the same anatomy (the audit-prep scan `#scan`, the subscriptions Audit-klaar `#maand` / `#monthly` and Plus `#plus`) and one line with what no offer includes, a table of what an allowance buys, two compact do-it-yourself options (open source, subscription with an own key, not available yet) and five smaller items (top-up, scan with an advice day, consultants, large, advice day); per offer what you get, what is not included and how long it takes; what the price depends on; fourteen buyer questions (`#vragen`, `#questions`); contact is the closing band (`#contact`). No price ranges anywhere on the site |
 | `vertrouwen/` | `en/trust/` | The four pledges, privacy now and plan (`#privacy`), the language model and where the text goes (`#model`), what we keep and deletion (`#bewaren`, `#kept`), what it is not |
 | `open-source/` | `en/open-source/` | Licence, repository (as text), what you need to run it yourself, what is not built yet |
@@ -87,6 +87,10 @@ the designers checked text contrast numerically (WCAG AA in both themes).
 
 ## Rules the pages keep
 
+- **Proven only.** Every claim has a row in the [claims table](site-claims.md) with its evidence, or the
+  page labels it planned, estimated or part of the price proposal; a standard is named as tested only
+  after its pack passed a [framework evaluation](framework-evals.md). `tests/test_site.py` fails on a
+  claim sentence without an entry.
 - **No product name in the files.** Every place the name appears holds `{{DISPLAY_NAME}}`; the API
   fills it in from `DISPLAY_NAME` when it serves the page, like the app's `index.html`.
 - **No inline styles.** The API's content security policy (`style-src 'self'`) refuses `style="…"`

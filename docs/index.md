@@ -27,7 +27,9 @@ xlsx export read from it.
 - [Evaluation 2026-12-24](reference/eval-2026-12-24.md): the default model profile (Haiku reads and selects, Sonnet judges) against the gold set, every threshold met
 - [Evaluation 2026-12-22](reference/eval-2026-12-22.md): the pipeline with a real model (Sonnet for every role) against the gold set, every threshold met
 - [Dependencies](reference/dependencies.md): libraries and their licences
-- [Norm packs](reference/norm-packs.md): the two standards in our own words, and why there is no standard text
+- [Norm packs](reference/norm-packs.md): every standard and framework in our own words, which are tested on sample documents, and why there is no standard text
+- [Framework evaluations](reference/framework-evals.md): how a new pack is tested end to end on a synthetic set before the site may name it
+- [Claims on the site](reference/site-claims.md): every claim on the product site with its evidence, or marked planned; a test keeps it that way
 - [Dashboard design](explanation/dashboard-design.md): information architecture, roles, visual system
 - [What we miss for a full SaaS](reference/saas-gap-2026-12.md): ranked gaps with effort, December 2026
 - [Requirements](reference/requirements.md): the owner's functional and non-functional requirements.

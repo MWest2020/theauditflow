@@ -1,0 +1,103 @@
+# Norm pack for a selection of the DigiD ICT security assessment norm (Logius, version 3.0) as used in
+# ENSIA, by norm number, in our own words. No text of the norm, of the underlying NCSC guidelines for web
+# applications or of the ENSIA documents is included.
+id: ensia-digid
+version: "1.0.0"
+standard: "DigiD ICT security assessment norm 3.0 (Logius), as used in ENSIA 2025 (15 of 21 norms)"
+short_name: "ENSIA DigiD"
+licence: "EUPL-1.2 (our wording only; the text of the DigiD norm and of the NCSC guidelines is not included)"
+reviewer:
+  name: "pending"
+  checked_against_licensed_copy: false
+  note: "Numbering checked against the list of 21 DigiD norms in the VNG 'Notitie verantwoordingsstelsel ENSIA 2025' (appendix 2) and the 2026 edition; the norms are a selection from the NCSC web application guidelines (2015). Government text (Auteurswet art. 15b) and VNG content (reuse with attribution, commercial use only with VNG's permission): we cite numbers only and paraphrase every label and question. The norm applies per DigiD connection, partly to the municipality and partly to its supplier. Not yet checked by a reviewer."
+requirements:
+  - clause: "B.01"
+    theme: "Policy"
+    label: "Security policy that covers web applications"
+    question: "Does the security policy address topics specific to web applications such as the DigiD connection, for example data classification, access and vulnerability management?"
+    documented_information_required: true
+    search_terms: [informatiebeveiligingsbeleid, webapplicatie, DigiD, kwetsbaarhedenbeheer, dataclassificatie]
+  - clause: "B.05"
+    theme: "Policy"
+    label: "Security terms in the contract for the outsourced web application"
+    question: "When delivery or management of the web application is outsourced, does the contract hold the security requirements, and were they agreed at the right level in the organisation?"
+    documented_information_required: true
+    search_terms: [contract, leverancier, hosting, beveiligingseisen, DigiD, ondertekend]
+  - clause: "U/TV.01"
+    theme: "Identity and access"
+    label: "Reliable identity and access means for the web environment"
+    question: "Are users of the web environment identified reliably, are their rights assigned and recorded, and can the use of those means be checked afterwards?"
+    documented_information_required: false
+    search_terms: [identiteit, toegangsmiddelen, autorisatie, beheerders, gebruikers, DigiD]
+  - clause: "U/WA.02"
+    theme: "Web application"
+    label: "Web application managed by authorised admins with profiles"
+    question: "Is management of the web application organised as a process in which only authorised administrators work, based on role or function profiles?"
+    documented_information_required: false
+    search_terms: [applicatiebeheer, beheerders, functieprofiel, webapplicatie, procedure]
+  - clause: "U/WA.03"
+    theme: "Web application"
+    label: "Input checked before it is processed"
+    question: "Does the web application normalise and validate all input before processing it, so that manipulation such as injection is limited?"
+    documented_information_required: false
+    search_terms: [invoervalidatie, input, injectie, webapplicatie, OWASP]
+  - clause: "U/WA.05"
+    theme: "Web application"
+    label: "Privacy and cryptographic protection of information"
+    question: "Does the web application protect the reliability and confidentiality of information with privacy-enhancing and cryptographic techniques, such as current TLS settings?"
+    documented_information_required: false
+    search_terms: [TLS, versleuteling, certificaat, cookies, privacy, webapplicatie]
+  - clause: "U/PW.03"
+    theme: "Platform and web server"
+    label: "Web server set up from a configuration baseline"
+    question: "Is the web server configured according to a written baseline, and can deviations from it be seen?"
+    documented_information_required: false
+    search_terms: [webserver, configuratie, baseline, standaardinstellingen, hardening]
+  - clause: "U/PW.07"
+    theme: "Platform and web server"
+    label: "Hardening guideline for platforms"
+    question: "Is there a hardening guideline for configuring the platforms behind the web application, and is it applied?"
+    documented_information_required: false
+    search_terms: [hardening, hardeningsrichtlijn, platform, server, configuratie]
+  - clause: "U/NW.03"
+    theme: "Network"
+    label: "Network zones with a DMZ in front of the web application"
+    question: "Is the network split into physical and logical zones, with a DMZ between the internal network and the internet for the web application?"
+    documented_information_required: false
+    search_terms: [netwerksegmentatie, DMZ, zones, firewall, netwerk]
+  - clause: "U/NW.05"
+    theme: "Network"
+    label: "Admin traffic kept apart from production traffic"
+    question: "Within the production environment, is management traffic separated from production traffic?"
+    documented_information_required: false
+    search_terms: [beheernetwerk, beheerverkeer, scheiding, productie, VPN]
+  - clause: "C.03"
+    theme: "Control and testing"
+    label: "Vulnerability scans run as a planned process"
+    question: "Are vulnerability scans of the web application's components carried out on a schedule and by procedure, and are the results followed up?"
+    documented_information_required: false
+    search_terms: [kwetsbaarheidsscan, security scan, vulnerability, scan, opvolging]
+  - clause: "C.04"
+    theme: "Control and testing"
+    label: "Penetration tests of the web application"
+    question: "Is the web application's infrastructure penetration-tested on a schedule, following guidelines, and are the findings resolved and retested?"
+    documented_information_required: false
+    search_terms: [penetratietest, pentest, bevindingen, hertest, onafhankelijk]
+  - clause: "C.06"
+    theme: "Control and testing"
+    label: "Logging and detection active in the web environment"
+    question: "Are recording and detection functions switched on in the web application environment, and are they set up effectively and protected?"
+    documented_information_required: false
+    search_terms: [logging, detectie, registratie, webapplicatie, IDS]
+  - clause: "C.07"
+    theme: "Control and testing"
+    label: "Logs and alerts monitored and reported"
+    question: "Are the log and detection data and the security state of the web environment monitored regularly, with findings reported to someone who acts on them?"
+    documented_information_required: false
+    search_terms: [monitoring, logbestanden, alarmering, rapportage, SOC]
+  - clause: "C.09"
+    theme: "Control and testing"
+    label: "Security patches installed on time"
+    question: "Is patch management a defined process with guidelines, and are the latest security patches installed on the web application's components within the agreed time?"
+    documented_information_required: false
+    search_terms: [patch, patchmanagement, beveiligingsupdate, termijn, webserver]

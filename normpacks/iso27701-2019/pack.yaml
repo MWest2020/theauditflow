@@ -1,0 +1,310 @@
+# Norm pack for ISO/IEC 27701:2019 by clause number, in our own words; no text of the standard is included.
+# Covers Annex A (additional controls for PII controllers, A.7.x) and Annex B (additional controls for PII
+# processors, B.8.x). The extensions to ISO/IEC 27001 and 27002 in clauses 5 to 8 are not in this pack.
+# Use with your own licensed copy.
+id: iso27701-2019
+version: "1.0.0"
+standard: "ISO/IEC 27701:2019, Annex A (PII controllers) and Annex B (PII processors)"
+short_name: "ISO 27701"
+licence: "EUPL-1.2 (our wording only; the standard itself is not included)"
+reviewer:
+  name: "pending"
+  checked_against_licensed_copy: false
+  note: "Numbering follows the 2019 edition (A.7.2 to A.7.5, B.8.2 to B.8.5), from public overviews, not a licensed copy. ISO/IEC 27701:2025 (published October 2025) is a standalone management system standard with clauses 4 to 10 and a restructured Annex A aligned with ISO/IEC 27002:2022, plus an annex mapping to the 2019 edition; its control numbers were not verified, so this pack stays on 2019. Clauses 5 to 8 of the 2019 edition are left out. Every label and question is the pack author's reading of the subject, not the clause text."
+requirements:
+  # --- Annex A: organisations that decide on the processing (controllers) ----
+  - clause: "A.7.2.1"
+    theme: "Controller: grounds for collecting and processing"
+    label: "A written purpose for each processing"
+    question: "Is the purpose of every processing of personal data written down?"
+    documented_information_required: true
+    search_terms: [doel, verwerkingsdoel, verwerkingsregister, verwerking]
+  - clause: "A.7.2.2"
+    theme: "Controller: grounds for collecting and processing"
+    label: "A legal ground chosen for each processing"
+    question: "Is a lawful basis recorded for every processing, with the reasoning where the basis is legitimate interest?"
+    documented_information_required: true
+    search_terms: [grondslag, gerechtvaardigd belang, toestemming, overeenkomst, wettelijke plicht]
+  - clause: "A.7.2.3"
+    theme: "Controller: grounds for collecting and processing"
+    label: "When and how consent is asked"
+    question: "Has the organisation decided for which processing consent is needed and how it asks for it?"
+    documented_information_required: true
+    search_terms: [toestemming, opt-in, aanmelden, vragen]
+  - clause: "A.7.2.4"
+    theme: "Controller: grounds for collecting and processing"
+    label: "Proof of consent kept"
+    question: "Can the organisation show, per person, when and for what consent was given?"
+    documented_information_required: true
+    search_terms: [toestemming, vastleggen, bewijs, registratie]
+  - clause: "A.7.2.5"
+    theme: "Controller: grounds for collecting and processing"
+    label: "Privacy risks assessed before risky processing"
+    question: "Is a privacy impact assessment done before new or changed processing that may carry high risk for the people concerned?"
+    documented_information_required: true
+    search_terms: [DPIA, gegevensbeschermingseffectbeoordeling, privacyrisico, PIA, risicoanalyse]
+  - clause: "A.7.2.6"
+    theme: "Controller: grounds for collecting and processing"
+    label: "Contracts with processors"
+    question: "Is there a contract with every processor that handles personal data for the organisation, with the required safeguards?"
+    documented_information_required: true
+    search_terms: [verwerkersovereenkomst, verwerker, leverancier, contract]
+  - clause: "A.7.2.7"
+    theme: "Controller: grounds for collecting and processing"
+    label: "Arrangements with joint controllers"
+    question: "Where the organisation decides on processing together with another party, are the roles agreed in writing?"
+    documented_information_required: true
+    search_terms: [gezamenlijke verwerkingsverantwoordelijke, afspraken, rollen]
+  - clause: "A.7.2.8"
+    theme: "Controller: grounds for collecting and processing"
+    label: "A record of processing activities kept up"
+    question: "Is there a current record of the processing activities, with purposes, categories of data and people, recipients and retention?"
+    documented_information_required: true
+    search_terms: [verwerkingsregister, register, verwerkingen, categorieën, ontvangers]
+  - clause: "A.7.3.1"
+    theme: "Controller: duties towards the people concerned"
+    label: "Duties towards data subjects worked out"
+    question: "Has the organisation worked out its duties towards the people whose data it processes, and how it meets them?"
+    documented_information_required: true
+    search_terms: [rechten betrokkenen, verplichtingen, privacy, betrokkene]
+  - clause: "A.7.3.2"
+    theme: "Controller: duties towards the people concerned"
+    label: "What people are told is decided"
+    question: "Has the organisation decided what information people get about the processing of their data, and when?"
+    documented_information_required: true
+    search_terms: [privacyverklaring, informatie, betrokkenen, informeren]
+  - clause: "A.7.3.3"
+    theme: "Controller: duties towards the people concerned"
+    label: "Clear privacy information given to people"
+    question: "Do people get clear, easy-to-find information on purposes, legal ground, retention, their rights and whom to contact?"
+    documented_information_required: true
+    search_terms: [privacyverklaring, contact, rechten, bewaartermijn, functionaris gegevensbescherming]
+  - clause: "A.7.3.4"
+    theme: "Controller: duties towards the people concerned"
+    label: "Consent can be changed or withdrawn"
+    question: "Can people change or withdraw their consent as easily as they gave it?"
+    documented_information_required: false
+    search_terms: [intrekken, afmelden, toestemming, uitschrijven]
+  - clause: "A.7.3.5"
+    theme: "Controller: duties towards the people concerned"
+    label: "People can object to the processing"
+    question: "Can people object to processing of their data, and is it said how an objection is handled?"
+    documented_information_required: false
+    search_terms: [bezwaar, verzet, verzoek, betrokkene]
+  - clause: "A.7.3.6"
+    theme: "Controller: duties towards the people concerned"
+    label: "Access, correction and deletion on request"
+    question: "Is there a way for people to see, correct or delete their data, with a deadline for answering?"
+    documented_information_required: false
+    search_terms: [inzage, correctie, verwijdering, verzoek, termijn]
+  - clause: "A.7.3.7"
+    theme: "Controller: duties towards the people concerned"
+    label: "Recipients told of corrections and deletions"
+    question: "Are third parties that received the data told when it is corrected, deleted or restricted?"
+    documented_information_required: false
+    search_terms: [ontvangers, derden, informeren, correctie]
+  - clause: "A.7.3.8"
+    theme: "Controller: duties towards the people concerned"
+    label: "A copy of their data for people who ask"
+    question: "Can people get a copy of their personal data, in a usable format where needed?"
+    documented_information_required: false
+    search_terms: [kopie, dataportabiliteit, export, inzage]
+  - clause: "A.7.3.9"
+    theme: "Controller: duties towards the people concerned"
+    label: "Requests from people handled and recorded"
+    question: "Are requests from people about their data handled by a set procedure, and recorded?"
+    documented_information_required: true
+    search_terms: [verzoeken, procedure, registratie, privacyverzoek]
+  - clause: "A.7.3.10"
+    theme: "Controller: duties towards the people concerned"
+    label: "Decisions made by machines alone"
+    question: "Where decisions about people are made only by automated means, are people told and can they ask for human review?"
+    documented_information_required: false
+    search_terms: [geautomatiseerde besluitvorming, profilering, algoritme, menselijke tussenkomst]
+  - clause: "A.7.4.1"
+    theme: "Controller: privacy by design and by default"
+    label: "Only the data needed is collected"
+    question: "Is the collection of personal data limited to what each purpose needs?"
+    documented_information_required: false
+    search_terms: [dataminimalisatie, noodzakelijk, verzamelen, minimaal]
+  - clause: "A.7.4.2"
+    theme: "Controller: privacy by design and by default"
+    label: "Processing kept to what the purpose needs"
+    question: "Is the processing itself, including who sees the data, limited to what the purpose needs?"
+    documented_information_required: false
+    search_terms: [beperken, toegang, doelbinding, noodzakelijk]
+  - clause: "A.7.4.3"
+    theme: "Controller: privacy by design and by default"
+    label: "Data kept accurate and up to date"
+    question: "Are there steps to keep personal data correct, complete and current?"
+    documented_information_required: false
+    search_terms: [juistheid, actueel, correctie, kwaliteit]
+  - clause: "A.7.4.4"
+    theme: "Controller: privacy by design and by default"
+    label: "Goals for keeping data to a minimum"
+    question: "Has the organisation set and documented goals for minimising data, such as pseudonymising where it can?"
+    documented_information_required: true
+    search_terms: [minimalisatie, pseudonimisering, doelstellingen, anonimiseren]
+  - clause: "A.7.4.5"
+    theme: "Controller: privacy by design and by default"
+    label: "Data anonymised or deleted after use"
+    question: "Is personal data deleted or made anonymous once the purpose has been met?"
+    documented_information_required: false
+    search_terms: [anonimiseren, verwijderen, einde doel, opschonen]
+  - clause: "A.7.4.6"
+    theme: "Controller: privacy by design and by default"
+    label: "Temporary files with personal data cleaned up"
+    question: "Are temporary files that contain personal data removed within a set time?"
+    documented_information_required: false
+    search_terms: [tijdelijke bestanden, opschonen, verwijderd]
+  - clause: "A.7.4.7"
+    theme: "Controller: privacy by design and by default"
+    label: "A retention period for each kind of data"
+    question: "Is a retention period set for every category of personal data, and is data not kept longer?"
+    documented_information_required: true
+    search_terms: [bewaartermijn, bewaren, verwijderen, termijn]
+  - clause: "A.7.4.8"
+    theme: "Controller: privacy by design and by default"
+    label: "Secure disposal of personal data"
+    question: "Is there a written way to dispose of personal data securely, on every medium?"
+    documented_information_required: true
+    search_terms: [vernietigen, verwijderen, afvoer, wissen]
+  - clause: "A.7.4.9"
+    theme: "Controller: privacy by design and by default"
+    label: "Safeguards when sending personal data"
+    question: "Is personal data sent over networks protected so that it reaches only the intended recipient?"
+    documented_information_required: false
+    search_terms: [versleuteling, verzenden, TLS, overdracht]
+  - clause: "A.7.5.1"
+    theme: "Controller: sharing and transfers"
+    label: "Grounds for sending data to other countries"
+    question: "For each transfer of personal data outside its own jurisdiction, has the organisation recorded the legal ground it relies on?"
+    documented_information_required: true
+    search_terms: [doorgifte, derde land, standaardcontractbepalingen, buiten EER, adequaatheid]
+  - clause: "A.7.5.2"
+    theme: "Controller: sharing and transfers"
+    label: "Countries where data may go"
+    question: "Is it written down to which countries and international organisations personal data may be transferred, and are people told?"
+    documented_information_required: true
+    search_terms: [landen, doorgifte, locatie, buiten EER]
+  - clause: "A.7.5.3"
+    theme: "Controller: sharing and transfers"
+    label: "A record of transfers to other countries"
+    question: "Is each transfer of personal data to another country or organisation recorded?"
+    documented_information_required: true
+    search_terms: [doorgifte, register, vastlegging, derde land]
+  - clause: "A.7.5.4"
+    theme: "Controller: sharing and transfers"
+    label: "A record of disclosures to third parties"
+    question: "Is each disclosure of personal data to a third party recorded, with what, to whom and when?"
+    documented_information_required: true
+    search_terms: [verstrekking, derden, register, vastlegging]
+  # --- Annex B: organisations that process on behalf of others (processors) --
+  - clause: "B.8.2.1"
+    theme: "Processor: grounds for processing"
+    label: "A contract with each customer on the processing"
+    question: "Does a contract with each customer set out what the processor does with the data and how it helps the customer meet its duties?"
+    documented_information_required: true
+    search_terms: [verwerkersovereenkomst, opdracht, model, klant, bijstand]
+  - clause: "B.8.2.2"
+    theme: "Processor: grounds for processing"
+    label: "Data used only for the customer's purposes"
+    question: "Is customer personal data processed only for the purposes the customer gave?"
+    documented_information_required: false
+    search_terms: [instructies, doel, opdracht, eigen doeleinden]
+  - clause: "B.8.2.3"
+    theme: "Processor: grounds for processing"
+    label: "No marketing with customer data without consent"
+    question: "Is customer personal data kept out of marketing and advertising unless proper consent was obtained?"
+    documented_information_required: false
+    search_terms: [marketing, advertentie, toestemming, reclame]
+  - clause: "B.8.2.4"
+    theme: "Processor: grounds for processing"
+    label: "Warning the customer about an unlawful instruction"
+    question: "Is it agreed that the processor tells the customer when it believes an instruction from the customer breaks privacy law?"
+    documented_information_required: false
+    search_terms: [instructie, onrechtmatig, inbreuk, waarschuwen, in strijd met AVG]
+  - clause: "B.8.2.5"
+    theme: "Processor: grounds for processing"
+    label: "Helping the customer show it meets its duties"
+    question: "Does the processor give the customer the information it needs to show it meets its own privacy duties?"
+    documented_information_required: false
+    search_terms: [informatie, audit, bijstand, aantonen, rapportage]
+  - clause: "B.8.2.6"
+    theme: "Processor: grounds for processing"
+    label: "A record of processing done for customers"
+    question: "Does the processor keep a record of the processing it carries out on behalf of each customer?"
+    documented_information_required: true
+    search_terms: [register, verwerkingen in opdracht, verwerkingsregister, verwerker]
+  - clause: "B.8.3.1"
+    theme: "Processor: duties towards the people concerned"
+    label: "Helping the customer answer data subjects"
+    question: "Does the processor give the customer the means to meet its duties towards the people in the data, such as access and deletion?"
+    documented_information_required: false
+    search_terms: [rechten betrokkenen, verzoek, bijstand, export, verwijdering]
+  - clause: "B.8.4.1"
+    theme: "Processor: privacy by design and by default"
+    label: "Temporary files cleaned up by the processor"
+    question: "Are temporary files with customer personal data removed within a set time?"
+    documented_information_required: false
+    search_terms: [tijdelijke bestanden, opschonen, verwijderd]
+  - clause: "B.8.4.2"
+    theme: "Processor: privacy by design and by default"
+    label: "Data returned or deleted when the work ends"
+    question: "Is it stated how and within what period customer personal data is returned, transferred or deleted at the end, and do the documents agree?"
+    documented_information_required: true
+    search_terms: [einde overeenkomst, verwijdering, teruggave, termijn, export]
+  - clause: "B.8.4.3"
+    theme: "Processor: privacy by design and by default"
+    label: "Safeguards when the processor sends data"
+    question: "Is customer personal data protected when the processor sends it over networks?"
+    documented_information_required: false
+    search_terms: [versleuteling, TLS, verzenden, overdracht]
+  - clause: "B.8.5.1"
+    theme: "Processor: sharing and transfers"
+    label: "Customer told of transfers between countries"
+    question: "Does the processor tell the customer the legal ground for transfers of its data between countries, and of changes?"
+    documented_information_required: false
+    search_terms: [doorgifte, derde land, informeren, standaardcontractbepalingen]
+  - clause: "B.8.5.2"
+    theme: "Processor: sharing and transfers"
+    label: "Countries the customer's data may go to"
+    question: "Does the processor tell the customer to which countries its personal data may be transferred?"
+    documented_information_required: false
+    search_terms: [landen, locatie, doorgifte, datacenter]
+  - clause: "B.8.5.3"
+    theme: "Processor: sharing and transfers"
+    label: "Disclosures to third parties recorded"
+    question: "Does the processor record each disclosure of customer personal data to a third party?"
+    documented_information_required: true
+    search_terms: [verstrekking, derden, register, vastlegging]
+  - clause: "B.8.5.4"
+    theme: "Processor: sharing and transfers"
+    label: "Customer told of requests for disclosure"
+    question: "Does the processor tell the customer about requests from authorities for its data, unless that is forbidden?"
+    documented_information_required: false
+    search_terms: [verzoek overheid, justitie, verstrekking, informeren]
+  - clause: "B.8.5.5"
+    theme: "Processor: sharing and transfers"
+    label: "Only legally binding requests answered"
+    question: "Does the processor refuse disclosure requests that are not legally binding, and consult the customer first?"
+    documented_information_required: false
+    search_terms: [wettelijk verplicht, vordering, weigeren, verstrekking]
+  - clause: "B.8.5.6"
+    theme: "Processor: sharing and transfers"
+    label: "Customers know which subprocessors are used"
+    question: "Does the processor tell customers which subprocessors it uses before they process data?"
+    documented_information_required: false
+    search_terms: [sub-verwerker, lijst, informeren, vooraf]
+  - clause: "B.8.5.7"
+    theme: "Processor: sharing and transfers"
+    label: "A new subprocessor only under the contract"
+    question: "Is a new subprocessor engaged only as the customer contract allows, with the same duties passed on?"
+    documented_information_required: false
+    search_terms: [sub-verwerker, toestemming, inschakelen, overeenkomst]
+  - clause: "B.8.5.8"
+    theme: "Processor: sharing and transfers"
+    label: "Customers can object to a change of subprocessor"
+    question: "Are customers told of an added or replaced subprocessor in time to object?"
+    documented_information_required: false
+    search_terms: [wijziging sub-verwerker, bezwaar, vooraf, termijn, informeren]

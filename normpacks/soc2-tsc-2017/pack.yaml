@@ -1,0 +1,384 @@
+# Norm pack for the AICPA Trust Services Criteria used in SOC 2 examinations, by criterion number, in our
+# own words. No text of the criteria or of their points of focus is included; each question says what an
+# auditor would look for, not what the criterion says. Use it next to your own copy of the AICPA document.
+id: soc2-tsc-2017
+version: "1.0.0"
+standard: "AICPA Trust Services Criteria (2017, with revised points of focus 2022), for SOC 2: all five categories"
+short_name: "SOC 2"
+licence: "EUPL-1.2 (our wording only; the AICPA criteria and points of focus are not included)"
+reviewer:
+  name: "pending"
+  checked_against_licensed_copy: false
+  note: "Our own questions per criterion number; the AICPA text is not included. Criterion numbers and the general subject were checked against public crosswalks; wording and documented-information flags are the pack author's reading, to be checked against the AICPA document before use outside the demo. SOC 2 asks for evidence of operation broadly; the flag marks where a written policy or procedure is the usual evidence."
+requirements:
+  # --- Common criteria (security) ------------------------------------------
+  - clause: "CC1.1"
+    theme: "Culture, oversight and people"
+    label: "Integrity and ethics are set out and upheld"
+    question: "Is there a code of conduct or similar set of values that staff accept, and is it clear how breaches are found and dealt with?"
+    documented_information_required: true
+    search_terms: [code of conduct, ethics, integrity, values, acknowledge, disciplinary]
+  - clause: "CC1.2"
+    theme: "Culture, oversight and people"
+    label: "An independent board watches over controls"
+    question: "Does a board or supervisory body that is independent of day-to-day management look at how controls are designed and work, and is that recorded?"
+    documented_information_required: false
+    search_terms: [board, supervisory, oversight, minutes, independent, directors]
+  - clause: "CC1.3"
+    theme: "Culture, oversight and people"
+    label: "Structure, reporting lines and authority"
+    question: "Has management set out the organisation's structure, who reports to whom, and which roles may decide what, including for security?"
+    documented_information_required: true
+    search_terms: [organisation chart, reporting lines, roles, responsibilities, authority]
+  - clause: "CC1.4"
+    theme: "Culture, oversight and people"
+    label: "Hiring, training and keeping competent people"
+    question: "Does the organisation check that the people it hires and keeps have the skills their role needs, through screening, training and evaluation?"
+    documented_information_required: false
+    search_terms: [screening, background check, training, competence, onboarding, performance]
+  - clause: "CC1.5"
+    theme: "Culture, oversight and people"
+    label: "People are held to account for their control tasks"
+    question: "Are people held to account for the control tasks given to them, for example through objectives, reviews or consequences?"
+    documented_information_required: false
+    search_terms: [accountability, responsibilities, performance review, objectives, consequences]
+  - clause: "CC2.1"
+    theme: "Information and communication"
+    label: "Reliable information to run controls"
+    question: "Does the organisation gather or produce information of enough quality to run its controls, and does it know where that information comes from?"
+    documented_information_required: false
+    search_terms: [information, data quality, reports, inventory, sources]
+  - clause: "CC2.2"
+    theme: "Information and communication"
+    label: "Telling staff about duties and policies"
+    question: "Are staff told about the policies, their own control duties and how to raise concerns, such as a whistleblowing route?"
+    documented_information_required: true
+    search_terms: [communicate, policies, intranet, awareness, whistleblowing, responsibilities]
+  - clause: "CC2.3"
+    theme: "Information and communication"
+    label: "Telling customers and outsiders what they need"
+    question: "Are customers, suppliers and other outside parties told what they need to know about the service, its commitments and how to report problems?"
+    documented_information_required: false
+    search_terms: [customers, external, commitments, service description, contact, report]
+  - clause: "CC3.1"
+    theme: "Assessing risk"
+    label: "Objectives clear enough to assess risk against"
+    question: "Has the organisation stated its objectives, including its commitments to customers, clearly enough that risks to them can be identified?"
+    documented_information_required: false
+    search_terms: [objectives, commitments, service levels, requirements, risk]
+  - clause: "CC3.2"
+    theme: "Assessing risk"
+    label: "Risks are identified, analysed and given a response"
+    question: "Is there a repeatable way to find and rate risks to the system's objectives, with an owner and a decision on how each risk is handled?"
+    documented_information_required: true
+    search_terms: [risk assessment, likelihood, impact, risk register, risk owner, treatment]
+  - clause: "CC3.3"
+    theme: "Assessing risk"
+    label: "Fraud is part of the risk assessment"
+    question: "Does the risk assessment look at how fraud or misuse could happen, including incentives, pressure and ways to override controls?"
+    documented_information_required: false
+    search_terms: [fraud, misuse, override, incentives, misappropriation]
+  - clause: "CC3.4"
+    theme: "Assessing risk"
+    label: "Significant changes trigger a new look at risk"
+    question: "Does the organisation notice changes in its business, technology, suppliers or leadership that could affect its controls, and assess them?"
+    documented_information_required: false
+    search_terms: [changes, reassess, new technology, acquisition, leadership, risk]
+  - clause: "CC4.1"
+    theme: "Checking that controls work"
+    label: "Controls are evaluated on an ongoing or separate basis"
+    question: "Are controls checked to see that they exist and work, through ongoing monitoring, internal audits or independent reviews, and is there evidence this year?"
+    documented_information_required: false
+    search_terms: [internal audit, control testing, evaluation, independent review, monitoring]
+  - clause: "CC4.2"
+    theme: "Checking that controls work"
+    label: "Control weaknesses reach people who can fix them"
+    question: "Are weaknesses found in controls reported in time to the people who must act on them, including management and the board, and are they followed up?"
+    documented_information_required: false
+    search_terms: [deficiencies, findings, follow-up, remediation, report, board]
+  - clause: "CC5.1"
+    theme: "Choosing and deploying controls"
+    label: "Controls are chosen to bring risks down"
+    question: "Are the controls chosen in response to the risks found, with a mix of preventive and detective controls and separation of duties where needed?"
+    documented_information_required: false
+    search_terms: [controls, mitigation, segregation of duties, preventive, detective]
+  - clause: "CC5.2"
+    theme: "Choosing and deploying controls"
+    label: "General IT controls behind the system"
+    question: "Has the organisation chosen general controls over its technology, such as for infrastructure, security and acquiring or building software?"
+    documented_information_required: false
+    search_terms: [it general controls, infrastructure, technology, security controls]
+  - clause: "CC5.3"
+    theme: "Choosing and deploying controls"
+    label: "Policies and procedures that put controls in place"
+    question: "Are controls written down in policies and procedures with an owner, carried out as described, and reviewed from time to time?"
+    documented_information_required: true
+    search_terms: [policy, procedure, owner, review, approved, version]
+  - clause: "CC6.1"
+    theme: "Access to systems and premises"
+    label: "Logical access protection for systems and data"
+    question: "Is logical access to systems and data protected, for example with an asset inventory, authentication, restricted admin access and encryption of stored data?"
+    documented_information_required: true
+    search_terms: [logical access, authentication, mfa, encryption, asset inventory, privileged]
+  - clause: "CC6.2"
+    theme: "Access to systems and premises"
+    label: "New users are approved before they get an account"
+    question: "Is a new internal or external user registered and approved before an account is created, and is the account removed when it is no longer needed?"
+    documented_information_required: true
+    search_terms: [access request, approval, new user, account, provisioning, deprovisioning]
+  - clause: "CC6.3"
+    theme: "Access to systems and premises"
+    label: "Access rights by role, changed, removed and reviewed"
+    question: "Are access rights granted by role with least privilege, changed or removed on time, and reviewed at an interval that all documents agree on?"
+    documented_information_required: true
+    search_terms: [access review, least privilege, role, leaver, revoke, recertification]
+  - clause: "CC6.4"
+    theme: "Access to systems and premises"
+    label: "Physical access to premises and equipment"
+    question: "Is physical access to offices, server rooms or data centres limited to authorised people, and is that arranged for the facilities a provider runs too?"
+    documented_information_required: false
+    search_terms: [physical access, office, badge, data centre, visitors, keys]
+  - clause: "CC6.5"
+    theme: "Access to systems and premises"
+    label: "Data is removed before equipment is disposed of"
+    question: "When equipment or media leave service, is data on them made unrecoverable first, and is that recorded?"
+    documented_information_required: false
+    search_terms: [disposal, wipe, decommission, devices, media, destruction]
+  - clause: "CC6.6"
+    theme: "Access to systems and premises"
+    label: "Protection at the edges of the system"
+    question: "Is the system protected against threats from outside its boundaries, for example with firewalls, secured remote access and encrypted connections?"
+    documented_information_required: false
+    search_terms: [firewall, network, remote access, vpn, tls, boundary]
+  - clause: "CC6.7"
+    theme: "Access to systems and premises"
+    label: "Data in transit and on the move is protected"
+    question: "Is it limited who may send, move or take data out of the system, and is data protected while in transit or on portable devices?"
+    documented_information_required: false
+    search_terms: [transmission, encryption in transit, removable media, laptops, data transfer]
+  - clause: "CC6.8"
+    theme: "Access to systems and premises"
+    label: "Malware and unauthorised software are kept out"
+    question: "Are there measures to prevent or detect malicious or unauthorised software, such as endpoint protection and limits on installing software?"
+    documented_information_required: false
+    search_terms: [malware, antivirus, endpoint, unauthorised software, installation]
+  - clause: "CC7.1"
+    theme: "Running and watching the systems"
+    label: "Vulnerabilities and configuration drift are found"
+    question: "Does the organisation look for vulnerabilities and unexpected configuration changes, for example with scans and hardening baselines, and act on what it finds?"
+    documented_information_required: false
+    search_terms: [vulnerability scan, configuration, baseline, patching, penetration test]
+  - clause: "CC7.2"
+    theme: "Running and watching the systems"
+    label: "Systems are watched for unusual activity"
+    question: "Are systems and logs monitored for unusual activity that could point to an attack or an error, and who looks at the alerts?"
+    documented_information_required: false
+    search_terms: [logging, monitoring, alerts, siem, anomalies, log review]
+  - clause: "CC7.3"
+    theme: "Running and watching the systems"
+    label: "Security events are assessed to spot incidents"
+    question: "Is there a way to decide whether a security event is an incident, and to record that decision?"
+    documented_information_required: false
+    search_terms: [security event, triage, classify, severity, incident]
+  - clause: "CC7.4"
+    theme: "Running and watching the systems"
+    label: "A plan for responding to security incidents"
+    question: "Is there an incident response plan with roles, steps to contain and fix an incident, communication and a review afterwards?"
+    documented_information_required: true
+    search_terms: [incident response, containment, severity, post-incident review, notification]
+  - clause: "CC7.5"
+    theme: "Running and watching the systems"
+    label: "Recovery after an incident and lessons learned"
+    question: "After an incident, are the affected systems restored and the lessons used to improve controls, and is that recorded?"
+    documented_information_required: false
+    search_terms: [recovery, restore, lessons learned, root cause, improvement]
+  - clause: "CC8.1"
+    theme: "Changing systems"
+    label: "Changes are approved, tested and tracked"
+    question: "Are changes to infrastructure, software and data requested, tested, approved and recorded before they go live, including emergency changes?"
+    documented_information_required: true
+    search_terms: [change management, pull request, code review, testing, approval, emergency change]
+  - clause: "CC9.1"
+    theme: "Disruption and supplier risk"
+    label: "Business disruption risks are planned for"
+    question: "Has the organisation identified risks of business disruption and chosen how to deal with them, for example through continuity plans or insurance?"
+    documented_information_required: true
+    search_terms: [business continuity, disruption, insurance, continuity plan, risk]
+  - clause: "CC9.2"
+    theme: "Disruption and supplier risk"
+    label: "Suppliers and partners are assessed and followed"
+    question: "Are suppliers and partners that matter for the service assessed before they are chosen and reviewed again at an interval, with security terms in the contract?"
+    documented_information_required: true
+    search_terms: [vendor, supplier, due diligence, soc report, review, contract]
+  # --- Availability --------------------------------------------------------
+  - clause: "A1.1"
+    theme: "Availability"
+    label: "Capacity is watched and planned"
+    question: "Is the use of capacity (compute, storage, network) measured and planned so that the service can meet its availability commitments?"
+    documented_information_required: false
+    search_terms: [capacity, utilisation, scaling, performance, availability]
+  - clause: "A1.2"
+    theme: "Availability"
+    label: "Backups and recovery infrastructure"
+    question: "Are backups, redundancy and protections against environmental threats in place so that the service can be recovered?"
+    documented_information_required: true
+    search_terms: [backup, redundancy, replication, recovery, second region, restore]
+  - clause: "A1.3"
+    theme: "Availability"
+    label: "The recovery plan is tested"
+    question: "Is the recovery plan tested at a set interval against agreed recovery targets, and do all documents state the same targets?"
+    documented_information_required: false
+    search_terms: [disaster recovery test, rto, rpo, recovery time, restore test]
+  # --- Confidentiality -----------------------------------------------------
+  - clause: "C1.1"
+    theme: "Confidentiality"
+    label: "Confidential information is identified and protected"
+    question: "Does the organisation know which information is confidential, label or classify it, and protect it for as long as it is kept?"
+    documented_information_required: true
+    search_terms: [confidential, classification, label, nda, protect, customer data]
+  - clause: "C1.2"
+    theme: "Confidentiality"
+    label: "Confidential information is disposed of properly"
+    question: "When confidential information is no longer needed or a contract ends, is it destroyed on time and is there a record of that?"
+    documented_information_required: true
+    search_terms: [deletion, disposal, contract end, destroy, wipe, certificate]
+  # --- Processing integrity ------------------------------------------------
+  - clause: "PI1.1"
+    theme: "Processing integrity"
+    label: "What correct processing means is defined"
+    question: "Has the organisation defined its data, what processing must achieve and what complete and accurate results look like, and shared that with users?"
+    documented_information_required: false
+    search_terms: [specification, data definitions, processing, accuracy, completeness]
+  - clause: "PI1.2"
+    theme: "Processing integrity"
+    label: "Inputs are checked for completeness and accuracy"
+    question: "Are inputs to the system checked so that they are complete and accurate, and are rejected inputs reported?"
+    documented_information_required: true
+    search_terms: [input validation, import, schema, rejected, upload, completeness]
+  - clause: "PI1.3"
+    theme: "Processing integrity"
+    label: "Processing runs completely and accurately"
+    question: "Are there checks that processing runs completely, accurately and on time, and that errors are found and corrected?"
+    documented_information_required: true
+    search_terms: [processing, batch, reconciliation, errors, job monitoring]
+  - clause: "PI1.4"
+    theme: "Processing integrity"
+    label: "Outputs are complete, accurate and go to the right party"
+    question: "Are outputs such as reports or exports checked for completeness and accuracy, and delivered only to the intended recipients on time?"
+    documented_information_required: true
+    search_terms: [output, reports, exports, delivery, recipients, accuracy]
+  - clause: "PI1.5"
+    theme: "Processing integrity"
+    label: "Stored inputs and outputs stay complete and accurate"
+    question: "Are stored inputs, data in process and outputs kept complete, accurate and protected against unauthorised change for as long as needed?"
+    documented_information_required: true
+    search_terms: [storage, integrity, records, retention, unauthorised change]
+  # --- Privacy -------------------------------------------------------------
+  - clause: "P1.1"
+    theme: "Privacy"
+    label: "A privacy notice that tells people what happens"
+    question: "Is there an up-to-date privacy notice that tells people what personal data is collected, why, how long it is kept and how to contact the organisation?"
+    documented_information_required: true
+    search_terms: [privacy notice, personal data, purposes, contact, data protection]
+  - clause: "P2.1"
+    theme: "Privacy"
+    label: "Choice and consent are offered and recorded"
+    question: "Are people offered the choices they have about their personal data, and is their consent obtained and recorded where it is needed?"
+    documented_information_required: false
+    search_terms: [consent, opt-in, opt-out, choice, preferences]
+  - clause: "P3.1"
+    theme: "Privacy"
+    label: "Only the personal data needed is collected"
+    question: "Is personal data collected only for the stated purposes, from fair and lawful sources, and limited to what is needed?"
+    documented_information_required: false
+    search_terms: [collection, data minimisation, purpose, lawful, sources]
+  - clause: "P3.2"
+    theme: "Privacy"
+    label: "Explicit consent where the law asks for it"
+    question: "Where explicit consent is needed, for example for sensitive data, is it asked for clearly and recorded?"
+    documented_information_required: false
+    search_terms: [explicit consent, sensitive data, special categories, record]
+  - clause: "P4.1"
+    theme: "Privacy"
+    label: "Personal data is used only for its purposes"
+    question: "Is personal data used only for the purposes people were told about, and how is other use prevented?"
+    documented_information_required: false
+    search_terms: [purpose limitation, use, personal data, processing purposes]
+  - clause: "P4.2"
+    theme: "Privacy"
+    label: "Retention periods for personal data"
+    question: "Is there a current retention schedule with a period for each kind of personal data, and is it kept to?"
+    documented_information_required: true
+    search_terms: [retention, retention schedule, retention period, keep, months, years]
+  - clause: "P4.3"
+    theme: "Privacy"
+    label: "Personal data is destroyed when its time is up"
+    question: "Is personal data deleted or anonymised securely at the end of its retention period, and can that be shown?"
+    documented_information_required: true
+    search_terms: [deletion, anonymise, erase, disposal, retention period]
+  - clause: "P5.1"
+    theme: "Privacy"
+    label: "People can see the data held about them"
+    question: "Can people ask to see their personal data, is their identity checked, and is the request answered within a set time?"
+    documented_information_required: false
+    search_terms: [access request, data subject, identity, respond, days]
+  - clause: "P5.2"
+    theme: "Privacy"
+    label: "People can have their data corrected"
+    question: "Can people have wrong or incomplete personal data corrected, and are those it was shared with told where needed?"
+    documented_information_required: false
+    search_terms: [correction, rectification, update, data subject, request]
+  - clause: "P6.1"
+    theme: "Privacy"
+    label: "Sharing personal data with third parties"
+    question: "Is personal data shared with third parties only for stated purposes and with the consent or legal basis needed?"
+    documented_information_required: false
+    search_terms: [third parties, sharing, disclosure, processors, legal basis]
+  - clause: "P6.2"
+    theme: "Privacy"
+    label: "A record of authorised disclosures"
+    question: "Is a record kept of the personal data disclosed to others, to whom and when?"
+    documented_information_required: false
+    search_terms: [disclosure record, log, shared with, recipients]
+  - clause: "P6.3"
+    theme: "Privacy"
+    label: "A record of unauthorised disclosures"
+    question: "Is a record kept of personal data breaches and other unauthorised disclosures, with what happened and what was done?"
+    documented_information_required: false
+    search_terms: [breach register, data breach, unauthorised disclosure, record]
+  - clause: "P6.4"
+    theme: "Privacy"
+    label: "Processors commit to privacy terms"
+    question: "Do suppliers that handle personal data commit in writing to privacy terms, and is it checked that they keep them?"
+    documented_information_required: true
+    search_terms: [data processing agreement, processor, sub-processor, privacy terms]
+  - clause: "P6.5"
+    theme: "Privacy"
+    label: "Processors report breaches to the organisation"
+    question: "Are suppliers that handle personal data required to report breaches or unauthorised disclosures to the organisation, and within what time?"
+    documented_information_required: false
+    search_terms: [processor, breach notification, report, hours, sub-processor]
+  - clause: "P6.6"
+    theme: "Privacy"
+    label: "Affected people and regulators are told of breaches"
+    question: "Is there a procedure to tell affected people, customers and regulators about a personal data breach within the required time?"
+    documented_information_required: true
+    search_terms: [breach notification, regulator, data protection authority, 72 hours, affected]
+  - clause: "P6.7"
+    theme: "Privacy"
+    label: "An account of data held and shared, on request"
+    question: "Can the organisation tell a person on request what personal data it holds about them and with whom it was shared?"
+    documented_information_required: false
+    search_terms: [account, disclosures, data subject, request, shared with]
+  - clause: "P7.1"
+    theme: "Privacy"
+    label: "Personal data is kept accurate and complete"
+    question: "Is personal data kept accurate, complete and relevant for its purposes, and how are errors found?"
+    documented_information_required: false
+    search_terms: [accuracy, data quality, personal data, update, complete]
+  - clause: "P8.1"
+    theme: "Privacy"
+    label: "Privacy questions and complaints are handled"
+    question: "Is there a way to ask questions or complain about privacy, are complaints handled and recorded, and is privacy compliance checked from time to time?"
+    documented_information_required: true
+    search_terms: [privacy complaint, enquiry, dispute, data protection officer, compliance]

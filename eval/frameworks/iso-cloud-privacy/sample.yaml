@@ -1,0 +1,349 @@
+# Gold answers for the framework set iso-cloud-privacy (docs/reference/framework-evals.md), written by hand.
+# The organisation and every document are synthetic: our own sentences about a fictional Dutch SaaS
+# provider. No text of any standard is included. Every quote must occur literally in its document
+# (tests/test_framework_sets.py checks it).
+workspace: "Wolkenveld Diensten B.V. (fictief)"
+audit_id: "b53da25d-e8fe-4b89-805e-24f02d352c8e"
+documents:
+  - {id: W1, source: share, name: "Informatiebeveiligingsbeleid cloud v2.1.md"}
+  - {id: W2, source: share, name: "Matrix gedeelde verantwoordelijkheden.md"}
+  - {id: W3, source: share, name: "Model verwerkersovereenkomst v3.0.md"}
+  - {id: W4, source: share, name: "Privacyverklaring en verwerkingsregister.md"}
+  - {id: W5, source: share, name: "Procedure datalekken v1.2.md"}
+  - {id: W6, source: share, name: "Lijst sub-verwerkers.txt"}
+  - {id: W7, source: share, name: "Procedure back-up en verwijdering klantdata.md"}
+  - {id: W8, source: share, name: "Logging en monitoring.md"}
+  - {id: W9, source: share, name: "Beleid locatie van gegevens.md"}
+landscape:
+  - topic: incident_reporting
+    statements:
+      - text: "Customers are told about a breach of their data, but the processing agreement says within 24 hours and the breach procedure within 48 hours."
+        quotes:
+          - {doc: W3, anchor: "Heading: Artikel 6 Datalekken", text: "Wolkenveld informeert de klant zonder onredelijke vertraging en uiterlijk binnen 24 uur na ontdekking van een datalek dat persoonsgegevens van de klant betreft."}
+          - {doc: W5, anchor: "Heading: 5 Klanten informeren", text: "Wolkenveld informeert getroffen klanten binnen 48 uur na ontdekking van een datalek dat hun persoonsgegevens betreft."}
+  - topic: backup_retention
+    statements:
+      - text: "Backups are made every night, kept 35 days, and a full restore is tested every quarter with a recorded outcome."
+        quotes:
+          - {doc: W7, anchor: "Heading: 2 Back-ups", text: "Back-ups worden 35 dagen bewaard en daarna automatisch verwijderd."}
+          - {doc: W7, anchor: "Heading: 4 Hersteltest", text: "De uitkomst van iedere hersteltest wordt vastgelegd in het testverslag, met de duur van het herstel en eventuele afwijkingen."}
+  - topic: backup_retention
+    statements:
+      - text: "Customer data is deleted after the contract ends: within 30 days according to the processing agreement, within 90 days according to the backup and deletion procedure."
+        quotes:
+          - {doc: W3, anchor: "Heading: Artikel 10 Einde van de overeenkomst", text: "Wolkenveld verwijdert alle persoonsgegevens van de klant binnen 30 dagen na het einde van de overeenkomst en bevestigt dit schriftelijk aan de klant."}
+          - {doc: W7, anchor: "Heading: 6 Verwijdering bij vertrek van een klant", text: "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving."}
+  - topic: supplier_management
+    statements:
+      - text: "Customers get 30 days' notice of a new subprocessor; the published subprocessor list dates from March 2023 and lacks the support software supplier."
+        quotes:
+          - {doc: W3, anchor: "Heading: Artikel 4 Sub-verwerkers", text: "Wolkenveld informeert de klant ten minste 30 dagen voordat een nieuwe sub-verwerker wordt ingeschakeld of een bestaande wordt vervangen."}
+          - {doc: W6, anchor: "Lines 3-4", text: "Laatst bijgewerkt: 14 maart 2023. Eigenaar: FG."}
+  - topic: logging
+    statements:
+      - text: "Sign-ins, rights changes, exports and administrator actions are logged centrally, protected against change and kept twelve months."
+        quotes:
+          - {doc: W8, anchor: "Heading: 3 Opslag en bescherming", text: "Logregels worden twaalf maanden bewaard en daarna automatisch verwijderd."}
+contradictions:
+  - id: X1
+    topic: incident_reporting
+    explanation: "The processing agreement promises to inform the customer of a data breach within 24 hours; the breach procedure allows 48 hours."
+    requirements: ["iso27017-2015:16.1.2", "iso27018-2019:A.10.1"]
+    a: {doc: W3, anchor: "Heading: Artikel 6 Datalekken", text: "Wolkenveld informeert de klant zonder onredelijke vertraging en uiterlijk binnen 24 uur na ontdekking van een datalek dat persoonsgegevens van de klant betreft."}
+    b: {doc: W5, anchor: "Heading: 5 Klanten informeren", text: "Wolkenveld informeert getroffen klanten binnen 48 uur na ontdekking van een datalek dat hun persoonsgegevens betreft."}
+  - id: X2
+    topic: backup_retention
+    explanation: "The processing agreement deletes customer data within 30 days after the contract ends; the backup and deletion procedure within 90 days."
+    requirements: ["iso27017-2015:CLD.8.1.5", "iso27018-2019:A.10.3", "iso27701-2019:B.8.4.2"]
+    a: {doc: W3, anchor: "Heading: Artikel 10 Einde van de overeenkomst", text: "Wolkenveld verwijdert alle persoonsgegevens van de klant binnen 30 dagen na het einde van de overeenkomst en bevestigt dit schriftelijk aan de klant."}
+    b: {doc: W7, anchor: "Heading: 6 Verwijdering bij vertrek van een klant", text: "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving."}
+standards:
+- pack: iso27017-2015
+  requirements:
+    "CLD.6.3.1":
+      state: conform
+      basis: quote
+      rationale: "A responsibility matrix, approved and shared with every customer, says per security task whether Wolkenveld or the customer is responsible."
+      quotes:
+        - {doc: W2, anchor: "Heading: Toelichting", text: "Deze matrix legt per beveiligingstaak vast of Wolkenveld of de klant verantwoordelijk is."}
+        - {doc: W2, anchor: "Heading: Matrix gedeelde verantwoordelijkheden Wolkenveld HR", text: "Gedeeld met alle klanten als bijlage bij de overeenkomst en te vinden in het klantportaal."}
+    "CLD.8.1.5":
+      state: minor
+      basis: quote
+      rationale: "Export before the end and deletion with confirmation are described, but the deletion period is 30 days in the processing agreement and 90 days in the procedure."
+      quotes:
+        - {doc: W3, anchor: "Heading: Artikel 10 Einde van de overeenkomst", text: "Wolkenveld verwijdert alle persoonsgegevens van de klant binnen 30 dagen na het einde van de overeenkomst en bevestigt dit schriftelijk aan de klant."}
+        - {doc: W7, anchor: "Heading: 6 Verwijdering bij vertrek van een klant", text: "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving."}
+      action: "Agree one deletion period after the contract ends, and align the processing agreement and the procedure with it."
+      questions:
+        - {role: it, text: "How long after the end of a contract is customer data actually deleted, and where is that recorded per customer?"}
+    "CLD.9.5.1":
+      state: conform
+      basis: quote
+      rationale: "Each customer has its own database schema and key, every request is checked against the customer, and the separation is tested in the yearly penetration test."
+      quotes:
+        - {doc: W1, anchor: "Heading: 4 Scheiding tussen klanten", text: "Iedere klant heeft een eigen database-schema en een eigen versleutelingssleutel; de applicatie controleert bij elk verzoek of de gebruiker bij de juiste klant hoort."}
+        - {doc: W1, anchor: "Heading: 4 Scheiding tussen klanten", text: "Een extern bureau voert elk jaar een penetratietest uit waarin de scheiding tussen klanten expliciet wordt getest; de laatste test in mei 2026 vond geen doorbraak."}
+    "CLD.9.5.2":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document describes how virtual machines or servers are configured or hardened."
+      quotes: []
+      action: "Ask how servers and virtual machines are built and hardened, and whether a written baseline exists."
+      questions:
+        - {role: it, text: "From what baseline are new servers or virtual machines built, and how do you check that unneeded services and accounts are off?"}
+    "CLD.12.4.5":
+      state: minor
+      basis: quote
+      rationale: "Customers cannot yet see activity in their own environment; a customer audit log is planned, and only an export on request is available."
+      quotes:
+        - {doc: W8, anchor: "Heading: 5 Inzicht voor klanten", text: "Een auditlog dat klanten zelf in de applicatie kunnen inzien, is gepland maar nog niet beschikbaar."}
+        - {doc: W8, anchor: "Heading: 5 Inzicht voor klanten", text: "Tot die tijd levert Wolkenveld op verzoek van de beheerder van een klant een export van de logregels van die klant over een opgegeven periode."}
+      action: "Plan a date for the customer audit log and tell customers how to request a log export until then."
+      questions:
+        - {role: management, text: "When will customers be able to see their own audit log, and is that date shared with them?"}
+    "CLD.13.1.4":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document addresses the configuration of virtual networks or how it is kept in line with the physical network."
+      quotes: []
+      action: "Ask who configures the virtual networks and how their rules are kept consistent with the hosting supplier's physical network."
+      questions:
+        - {role: it, text: "Who manages the virtual network and firewall rules of the production environment, and how are they checked against the datacenter's network?"}
+    "10.1.1":
+      state: minor
+      basis: quote
+      rationale: "Traffic and stored data are encrypted, but the external backup copy is not encrypted yet; that is planned for the second quarter of 2027."
+      quotes:
+        - {doc: W1, anchor: "Heading: 5 Versleuteling", text: "De externe kopie van de back-ups wordt nog niet versleuteld; dit wordt in het tweede kwartaal van 2027 ingevoerd."}
+        - {doc: W1, anchor: "Heading: 5 Versleuteling", text: "Klantdata in de productiedatabases en in de bestandsopslag is versleuteld met AES-256."}
+      action: "Encrypt the external backup copy, or record the risk acceptance until then, and tell customers what is encrypted."
+      questions:
+        - {role: security_officer, text: "Who accepted the risk of the unencrypted external backup copy, and is the date for encryption still on track?"}
+    "12.1.3":
+      state: conform
+      basis: quote
+      rationale: "Capacity is monitored continuously with thresholds that create a ticket and an alarm, and reviewed monthly with a six-month forecast."
+      quotes:
+        - {doc: W8, anchor: "Heading: 6 Capaciteit en beschikbaarheid", text: "Bij een gebruik van 75 procent maakt het monitoringsysteem automatisch een ticket aan voor Operations; bij 90 procent volgt een alarm aan de dienstdoende engineer."}
+        - {doc: W8, anchor: "Heading: 6 Capaciteit en beschikbaarheid", text: "Elke maand bespreekt de hoofd Operations de capaciteit in het operationeel overleg, met een verwachting voor de komende zes maanden op basis van de groei van het aantal klanten."}
+    "12.3.1":
+      state: conform
+      basis: quote
+      rationale: "Nightly backups kept 35 days, a quarterly restore test with a recorded outcome, and a description for customers of what the backup covers."
+      quotes:
+        - {doc: W7, anchor: "Heading: 3 Informatie voor klanten", text: "Klanten vinden in het klantportaal een beschrijving van wat de back-up omvat, hoe vaak deze wordt gemaakt en hoe lang de kopieën worden bewaard."}
+        - {doc: W7, anchor: "Heading: 4 Hersteltest", text: "De uitkomst van iedere hersteltest wordt vastgelegd in het testverslag, met de duur van het herstel en eventuele afwijkingen."}
+    "12.4.1":
+      state: conform
+      basis: quote
+      rationale: "Security-relevant events are logged centrally, protected against change, kept twelve months and reviewed every working day."
+      quotes:
+        - {doc: W8, anchor: "Heading: 2 Welke gebeurtenissen worden gelogd", text: "De applicatie logt inlogpogingen, geslaagd en mislukt, wijzigingen van rechten, het aanmaken en verwijderen van gebruikers, exports van gegevens en alle handelingen van beheerders van Wolkenveld."}
+        - {doc: W8, anchor: "Heading: 3 Opslag en bescherming", text: "Logregels worden twaalf maanden bewaard en daarna automatisch verwijderd."}
+    "16.1.2":
+      state: minor
+      basis: quote
+      rationale: "Customers can report incidents and are told about breaches, but the time to inform them is 24 hours in the processing agreement and 48 hours in the procedure."
+      quotes:
+        - {doc: W5, anchor: "Heading: 5 Klanten informeren", text: "Wolkenveld informeert getroffen klanten binnen 48 uur na ontdekking van een datalek dat hun persoonsgegevens betreft."}
+        - {doc: W2, anchor: "Heading: Incidenten", text: "De klant meldt een vermoed incident bij Wolkenveld via het klantportaal of via security@wolkenveld.example."}
+      action: "Bring the breach procedure in line with the 24 hours promised in the processing agreement."
+      questions:
+        - {role: security_officer, text: "For the breach in 2025, how many hours after discovery was the customer informed?"}
+    "16.1.7":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document says how evidence of an incident is secured or how a customer can obtain it."
+      quotes: []
+      action: "Ask how evidence is secured after an incident and what a customer can receive."
+      questions:
+        - {role: security_officer, text: "After an incident, how do you secure logs and other evidence, and what can a customer get from you for its own investigation?"}
+- pack: iso27018-2019
+  requirements:
+    "A.2.1":
+      state: conform
+      basis: quote
+      rationale: "The application lets the customer view, export, correct and delete a person's data; requests that reach Wolkenveld are passed on, and the service desk helps within 5 working days."
+      quotes:
+        - {doc: W3, anchor: "Heading: Artikel 5 Rechten van betrokkenen", text: "Wolkenveld biedt in de applicatie functies waarmee de klant gegevens van een betrokkene kan inzien, exporteren, corrigeren en verwijderen."}
+        - {doc: W3, anchor: "Heading: Artikel 5 Rechten van betrokkenen", text: "Heeft de klant meer hulp nodig bij een verzoek, dan levert de servicedesk die binnen 5 werkdagen."}
+    "A.3.2":
+      state: conform
+      basis: quote
+      rationale: "The processing agreement excludes use of customer personal data for Wolkenveld's own marketing or advertising."
+      quotes:
+        - {doc: W3, anchor: "Heading: Artikel 2 Onderwerp en instructies", text: "Wolkenveld gebruikt persoonsgegevens van klanten niet voor eigen marketing- of advertentiedoeleinden."}
+    "A.5.1":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document addresses temporary files or working copies that hold customer data."
+      quotes: []
+      action: "Ask where temporary files and copies arise (imports, exports, reports) and when they are removed."
+      questions:
+        - {role: it, text: "Where do temporary files with customer data arise, for example during imports and exports, and when are they removed?"}
+    "A.6.1":
+      state: conform
+      basis: quote
+      rationale: "The processing agreement says the customer is informed at once of a legally binding request from an authority, unless the law forbids it."
+      quotes:
+        - {doc: W3, anchor: "Heading: Artikel 7 Verzoeken van autoriteiten", text: "Ontvangt Wolkenveld een wettelijk bindend verzoek van een overheidsinstantie om persoonsgegevens van de klant te verstrekken, dan informeert Wolkenveld de klant direct, tenzij de wet dat verbiedt."}
+    "A.6.2":
+      state: unclear_interview
+      basis: absence
+      rationale: "Requests from authorities are covered, but no document says that disclosures to third parties are recorded."
+      quotes: []
+      action: "Ask whether a register of disclosures exists, and whether any disclosure has taken place."
+      questions:
+        - {role: security_officer, text: "Has customer data ever been handed to an authority or other third party, and where would that be recorded?"}
+    "A.8.1":
+      state: minor
+      basis: quote
+      rationale: "A subprocessor list with locations exists, but it dates from March 2023 and the support software supplier in use since January 2025 is still missing."
+      quotes:
+        - {doc: W6, anchor: "Lines 3-4", text: "Laatst bijgewerkt: 14 maart 2023. Eigenaar: FG."}
+        - {doc: W6, anchor: "Section: Nog toe te voegen", text: "Leverancier van de supportsoftware (in gebruik sinds januari 2025); de gegevens over dienst, locatie en overeenkomst worden nog aangevuld."}
+      action: "Complete the subprocessor list with the support software supplier and its location, and tell customers about it."
+      questions:
+        - {role: supplier_manager, text: "Were customers told before the support software supplier started processing their data in January 2025?"}
+    "A.10.1":
+      state: minor
+      basis: quote
+      rationale: "Customers are informed of breaches, but the stated time differs: 24 hours in the processing agreement and 48 hours in the breach procedure."
+      quotes:
+        - {doc: W3, anchor: "Heading: Artikel 6 Datalekken", text: "Wolkenveld informeert de klant zonder onredelijke vertraging en uiterlijk binnen 24 uur na ontdekking van een datalek dat persoonsgegevens van de klant betreft."}
+        - {doc: W5, anchor: "Heading: 5 Klanten informeren", text: "Wolkenveld informeert getroffen klanten binnen 48 uur na ontdekking van een datalek dat hun persoonsgegevens betreft."}
+      action: "Bring the breach procedure in line with the 24 hours promised to customers."
+    "A.10.3":
+      state: minor
+      basis: quote
+      rationale: "Export, deletion and a written confirmation are described, but the deletion period after the contract ends differs between the agreement (30 days) and the procedure (90 days)."
+      quotes:
+        - {doc: W7, anchor: "Heading: 6 Verwijdering bij vertrek van een klant", text: "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving."}
+        - {doc: W3, anchor: "Heading: Artikel 10 Einde van de overeenkomst", text: "Wolkenveld verwijdert alle persoonsgegevens van de klant binnen 30 dagen na het einde van de overeenkomst en bevestigt dit schriftelijk aan de klant."}
+      action: "Agree one deletion period and align the processing agreement and the procedure."
+    "A.11.3":
+      state: major
+      basis: quote
+      rationale: "Restores at a customer's request are done by the on-call engineer, and the procedure states that they are not recorded."
+      quotes:
+        - {doc: W7, anchor: "Heading: 5 Herstel op verzoek van een klant", text: "Er wordt geen vastlegging gemaakt van herstelacties op verzoek van klanten, omdat dit volgens Operations weinig voorkomt."}
+      action: "Record every restore of customer data: who asked, who did it, what was restored and when."
+      questions:
+        - {role: it, text: "How many restores did customers ask for this year, and how could you show who carried them out?"}
+    "A.11.6":
+      state: conform
+      basis: quote
+      rationale: "All traffic between users and the service uses TLS 1.2 or higher, and unencrypted connections are refused."
+      quotes:
+        - {doc: W1, anchor: "Heading: 5 Versleuteling", text: "Al het verkeer tussen gebruikers en Wolkenveld HR loopt via TLS 1.2 of hoger; onversleutelde verbindingen worden geweigerd."}
+    "A.11.13":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document says how storage space that held one customer's data is cleared before it is reused."
+      quotes: []
+      action: "Ask how storage space is cleared before reuse, at Wolkenveld and at the hosting supplier."
+      questions:
+        - {role: supplier_manager, text: "What has the hosting supplier agreed about clearing disks and storage space before they are given to another customer?"}
+    "A.12.1":
+      state: conform
+      basis: quote
+      rationale: "Customer data is stored and processed only in the Netherlands and Germany; the places are named per subprocessor and customers are told of changes in advance."
+      quotes:
+        - {doc: W9, anchor: "Heading: 2 Klantdata", text: "Klantdata van Wolkenveld HR wordt uitsluitend opgeslagen en verwerkt in Nederland en Duitsland."}
+        - {doc: W9, anchor: "Heading: 2 Klantdata", text: "De productieomgeving staat in Amsterdam, de externe back-upkopie in Frankfurt en de systeemmails worden verstuurd vanuit Eindhoven."}
+- pack: iso27701-2019
+  requirements:
+    "A.7.2.1":
+      state: conform
+      basis: quote
+      rationale: "The record of processing gives a purpose for each of the five processing activities where Wolkenveld is controller."
+      quotes:
+        - {doc: W4, anchor: "Heading: V1 Klantrelatie en facturatie", text: "Doel: het sluiten en uitvoeren van overeenkomsten met klanten en het versturen van facturen."}
+        - {doc: W4, anchor: "Heading: V2 Servicedesk", text: "Doel: het beantwoorden van vragen en storingsmeldingen van gebruikers."}
+    "A.7.2.2":
+      state: minor
+      basis: quote
+      rationale: "Most processing has a recorded legal ground, but the ground for the newsletter is still undecided."
+      quotes:
+        - {doc: W4, anchor: "Heading: V3 Nieuwsbrief", text: "Grondslag: nog te bepalen (toestemming of gerechtvaardigd belang)."}
+      action: "Decide the legal ground for the newsletter; with legitimate interest, record the balancing as was done for the contact form."
+      questions:
+        - {role: management, text: "On what ground do you send the newsletter today, and how did subscribers get on the list?"}
+    "A.7.2.5":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document addresses privacy impact assessments, although the service holds personnel files of many employers."
+      quotes: []
+      action: "Ask whether a privacy impact assessment was done for the service or for new processing, and where it is kept."
+      questions:
+        - {role: management, text: "Has a privacy impact assessment been done for Wolkenveld HR or the newsletter, and who decides when one is needed?"}
+    "A.7.3.3":
+      state: conform
+      basis: quote
+      rationale: "The privacy statement explains purposes, points to the register for grounds and retention, lists the rights and the contact address of the data protection officer."
+      quotes:
+        - {doc: W4, anchor: "Heading: Uw rechten", text: "U kunt ons vragen om inzage in uw gegevens, om correctie, om verwijdering of om beperking van de verwerking, en u kunt bezwaar maken."}
+        - {doc: W4, anchor: "Heading: Contact", text: "Vragen en verzoeken over privacy stuurt u aan onze functionaris gegevensbescherming via privacy@wolkenveld.example."}
+    "A.7.3.10":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document says whether decisions about people are made by automated means only."
+      quotes: []
+      action: "Ask whether any processing, for example applicant selection, makes decisions without human involvement."
+      questions:
+        - {role: hr, text: "Is any step in the selection of applicants done automatically, without a person looking at it?"}
+    "A.7.4.7":
+      state: minor
+      basis: quote
+      rationale: "Retention periods are set for four of the five processing activities; for service desk tickets none has been set."
+      quotes:
+        - {doc: W4, anchor: "Heading: V2 Servicedesk", text: "Bewaartermijn: nog niet vastgesteld."}
+        - {doc: W4, anchor: "Heading: V4 Websitebezoek en contactformulier", text: "Bewaartermijn: drie maanden na afhandeling van de vraag."}
+      action: "Set a retention period for service desk tickets and have the support software delete them after it."
+    "A.7.5.1":
+      state: conform
+      basis: quote
+      rationale: "The one transfer outside the EEA (the newsletter service) has its ground recorded, checked yearly, with standard contractual clauses as extra safeguard; new transfers need the officer's written approval."
+      quotes:
+        - {doc: W9, anchor: "Heading: 4 Gegevens van Wolkenveld zelf", text: "Deze doorgifte steunt op het EU-VS Data Privacy Framework, waarvoor de leverancier is gecertificeerd; de FG heeft de certificering op 12 mei 2026 gecontroleerd en legt die controle elk jaar opnieuw vast."}
+        - {doc: W9, anchor: "Heading: 5 Nieuwe doorgifte", text: "De FG legt bij iedere doorgifte vast op welke grondslag deze steunt, welke gegevens het betreft en welke aanvullende maatregelen zijn genomen."}
+    "B.8.2.1":
+      state: conform
+      basis: quote
+      rationale: "A model processing agreement is concluded with every customer before data is entered, and sets out roles, instructions, security, help with requests and breaches."
+      quotes:
+        - {doc: W3, anchor: "Heading: Model verwerkersovereenkomst Wolkenveld HR", text: "Dit model wordt met iedere klant gesloten voordat de klant persoonsgegevens in Wolkenveld HR invoert."}
+        - {doc: W3, anchor: "Heading: Artikel 2 Onderwerp en instructies", text: "Wolkenveld verwerkt de persoonsgegevens alleen om de dienst Wolkenveld HR te leveren zoals beschreven in de overeenkomst."}
+    "B.8.2.4":
+      state: unclear_interview
+      basis: absence
+      rationale: "The processing agreement does not say what Wolkenveld does when a customer instruction appears to break privacy law."
+      quotes: []
+      action: "Ask what happens when a customer gives an instruction that seems unlawful, and consider adding it to the model agreement."
+      questions:
+        - {role: management, text: "If a customer asked you to process its employees' data in a way you think breaks privacy law, what would you do, and is that agreed?"}
+    "B.8.2.6":
+      state: major
+      basis: quote
+      rationale: "The register covers only processing where Wolkenveld is controller; a record of the processing it does on behalf of customers has not been made."
+      quotes:
+        - {doc: W4, anchor: "Heading: Deel B Verwerkingsregister (Wolkenveld als verwerkingsverantwoordelijke)", text: "Een register van de verwerkingen die Wolkenveld als verwerker in opdracht van klanten uitvoert, is nog niet opgesteld."}
+      action: "Draw up the record of processing carried out on behalf of customers: per customer category, the processing, the subprocessors, the countries and the security measures."
+      questions:
+        - {role: management, text: "Who will draw up the record of processing on behalf of customers, and by when?"}
+    "B.8.4.2":
+      state: minor
+      basis: quote
+      rationale: "Return by export and deletion with confirmation are described, but the deletion period after the contract ends is 30 days in the agreement and 90 days in the procedure."
+      quotes:
+        - {doc: W3, anchor: "Heading: Artikel 10 Einde van de overeenkomst", text: "Bij het einde van de overeenkomst kan de klant gedurende de looptijd van de opzegtermijn een volledige export van zijn gegevens maken."}
+        - {doc: W7, anchor: "Heading: 6 Verwijdering bij vertrek van een klant", text: "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving."}
+      action: "Agree one deletion period and align the processing agreement and the procedure."
+    "B.8.5.8":
+      state: conform
+      basis: quote
+      rationale: "Customers are told at least 30 days before a subprocessor is added or replaced, may object, and may end the contract if no solution is found."
+      quotes:
+        - {doc: W3, anchor: "Heading: Artikel 4 Sub-verwerkers", text: "Wolkenveld informeert de klant ten minste 30 dagen voordat een nieuwe sub-verwerker wordt ingeschakeld of een bestaande wordt vervangen."}
+        - {doc: W3, anchor: "Heading: Artikel 4 Sub-verwerkers", text: "De klant kan binnen die 30 dagen gemotiveerd bezwaar maken; komen partijen er niet uit, dan mag de klant de overeenkomst kosteloos opzeggen."}

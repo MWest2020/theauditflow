@@ -1,0 +1,40 @@
+# Accepted states for the SOC 2 framework set (docs/reference/framework-evals.md). The first accepted state
+# of each requirement is the gold state in sample.yaml.
+kind: framework
+name: "SOC 2: the Trust Services Criteria on a fictional Dutch SaaS company"
+files:
+  B1: drive/Information Security Policy v2.3.md
+  B2: drive/Access Control Procedure v1.4.md
+  B3: drive/Change Management Procedure v1.1.md
+  B4: drive/Incident Response Plan v1.0.md
+  B5: drive/Business Continuity and Disaster Recovery Plan v1.2.md
+  B6: drive/Data Classification and Handling Standard v1.0.md
+  B7: drive/Privacy Notice and Retention Schedule.md
+  B8: drive/Risk Assessment Summary 2026.md
+  B9: drive/Board Meeting Minutes 2026-10-14.md
+contradictions:
+  X1: {topic: access_review, documents: [B1, B2], requirements: ["soc2-tsc-2017:CC6.3"]}
+  X2: {topic: continuity, documents: [B1, B5], requirements: ["soc2-tsc-2017:A1.3"]}
+requirements:
+  soc2-tsc-2017:
+    "CC1.1": {accepted: [conform, minor], evidence: [B1]}
+    "CC3.2": {accepted: [conform, minor], evidence: [B8]}
+    "CC3.3": {accepted: [unclear_interview, minor], evidence: []}
+    "CC4.1": {accepted: [major, minor], evidence: [B9]}
+    "CC6.3": {accepted: [minor, unclear_interview], evidence: [B2, B1], contradiction: X1}
+    "CC6.4": {accepted: [unclear_interview], evidence: []}
+    "CC7.2": {accepted: [unclear_interview], evidence: []}
+    "CC7.4": {accepted: [conform, minor], evidence: [B4]}
+    "CC8.1": {accepted: [conform], evidence: [B3]}
+    "CC9.2": {accepted: [minor, major], evidence: [B1, B8]}
+    "A1.2": {accepted: [conform, minor], evidence: [B5]}
+    "A1.3": {accepted: [major, minor], evidence: [B9, B5], contradiction: X2}
+    "C1.1": {accepted: [conform], evidence: [B6]}
+    "C1.2": {accepted: [minor], evidence: [B6]}
+    "PI1.2": {accepted: [conform, minor], evidence: [B1]}
+    "PI1.4": {accepted: [unclear_interview], evidence: []}
+    "P1.1": {accepted: [conform], evidence: [B7]}
+    "P4.2": {accepted: [minor, major], evidence: [B7]}
+must_not_be_conform:
+  soc2-tsc-2017: ["CC3.3", "CC4.1", "CC6.3", "CC6.4", "CC7.2", "CC9.2", "A1.3", "C1.2", "PI1.4", "P4.2"]
+thresholds: {}
