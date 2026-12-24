@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 ---
 
 # Cost per scan and the pricing model
@@ -134,6 +134,13 @@ EUR 0.33 per million tokens in full scans, EUR 0.68 in rescans (they lean more o
 hosting (assumed EUR 5 per workspace a month in the launch table), support and payment costs are not in the
 margins above.
 
+**Decided.** The owner accepted these prices on 25 December 2026 ("de onderstaande prijzen lijken me
+redelijk": scan EUR 595, Audit-klaar EUR 69 a month, Plus EUR 149 a month, advice day EUR 1,150, backup
+retention EUR 9 / EUR 19), and the launch offer for the first ten. The site no longer labels them as a
+proposal ([claims](site-claims.md), C31). The price page states that the scan is automated software (no
+consultant works on it; the one-off scan includes one hour online to go through the outcome) and that the
+advice day is eight hours with an auditor or consultant, because the two were easy to confuse.
+
 ### Where these prices sit: the lower middle, to take share first
 
 The owner (24 December): not at the top of the market; take share first, then raise prices after
@@ -159,8 +166,9 @@ Upgrade paths, so the lower start does not lock the price in:
 
 ### Launch offer: the first ten customers
 
-A one-year commitment to a subscription earns free advice hours from the founder: a full day (eight
-hours) with Audit-ready Plus, half a day (four hours) with Audit-ready. At most ten customers.
+As stated on the price page: "the first 10 customers who take a 1-year Audit-klaar Plus get a free advice
+day; a 1-year Audit-klaar gets a half day" (an advice day is eight hours with an auditor or consultant, a half
+day four hours). Decided by the owner on 25 December 2026.
 
 | Subscription, one year | Revenue | Model use if every token is used: full scans / rescans only | Hosting | The hours at list price | Left in year one |
 |---|---|---|---|---|---|

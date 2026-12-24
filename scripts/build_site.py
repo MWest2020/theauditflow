@@ -216,7 +216,8 @@ EN = Lang(
 LANGS = (NL, EN)
 FONTS = (
     "geist/geist-latin-wght-normal.woff2",
-    "newsreader/newsreader-latin-400-normal.woff2",
+    "newsreader/newsreader-latin-wght-normal.woff2",
+    "newsreader/newsreader-latin-wght-italic.woff2",
     "geist-mono/geist-mono-latin-wght-normal.woff2",
 )
 

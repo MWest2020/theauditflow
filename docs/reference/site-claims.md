@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 ---
 
 # Claims on the site, and their evidence
@@ -9,8 +9,8 @@ The owner's standing rule (mail of 24 December 2026): **nothing on the site that
 Every claim on every page of the [product site](site.md), Dutch and English, live style and the three
 style previews (they share the markup), has a row here with its evidence in the repository, or is
 marked on the page itself as planned (`Gepland`, `Planned`, `Nog niet gebouwd`, `Plan`), an estimate
-(`naar schatting`, `by our estimate`) or part of the price proposal (`Prijsvoorstel, nog niet
-vastgesteld`).
+(`naar schatting`, `by our estimate`). Prices and offer terms are the owner's decision of 25 December
+2026; the page no longer labels them as a proposal.
 
 The claim sentences themselves are listed per row in `site-claims.yaml`; `scripts/site_claims.py`
 finds every sentence on the built pages that looks like a claim (four words or more with a number or
@@ -31,7 +31,7 @@ uv run python scripts/site_claims.py      # which claim sentences lack an entry
 | measured | a measurement or evaluation report in `docs/reference/` |
 | estimate | computed or extrapolated from a measurement; the page says so |
 | sample | about the fictional sample (Noordwal Demo B.V.); the page says so; the data is the gold set |
-| proposal | a price or offer term from the price proposal, which the page labels as not yet decided |
+| decided | a price or offer term the owner decided (mail of 25 December 2026); not something code can show |
 | planned | not built; the page labels it as planned or not built |
 | owner | a statement by the owner about himself or how he works; not something code can show |
 | none | not a claim: navigation, a question heading, a narrative line |
@@ -51,7 +51,7 @@ uv run python scripts/site_claims.py      # which claim sentences lack an entry
 | C10 | Kept: extracted text, quotes with location, proposals, decisions, audit log, tokens per call; never the files; the audit log holds who did what, not document content | proven | `tests/test_scan.py::test_no_file_bytes_are_stored`, `src/theauditflow/db/migrations/0001_init.sql` (`llm_call` with token counts), `src/theauditflow/decisions.py` |
 | C11 | Every organisation has its own workspace; the database shows no rows of another workspace | proven | `tests/test_access.py` (`test_second_workspace_is_isolated`, `test_row_level_security_without_and_across_context`, `test_catalog_every_tenant_table_has_forced_rls_and_the_policy`) |
 | C12 | Deletion on request of a whole workspace in one go (text, quotes, proposals, decisions, model answers); the audit log follows after its own retention of at least a year | proven | `tests/test_rescan_and_scope.py::test_a_workspace_is_deleted_on_request_and_only_that_one`, `tests/test_access.py::test_retention_removes_only_old_events_and_the_floor_holds`, `EVENT_RETENTION_DAYS` (default 400, floor 365) |
-| C13 | Results are kept while a subscription runs, and at least two years after a one-off scan | proposal | an offer term; nothing in the code deletes results ([pricing](pricing-cost-model.md)) |
+| C13 | Results are kept while a subscription runs, and at least two years after a one-off scan | decided | an offer term; nothing in the code deletes results ([pricing](pricing-cost-model.md)) |
 | C14 | The site measures nothing: no cookies, no tracking, no scripts or forms, no requests to other parties | proven | `tests/test_site.py::test_site_has_no_scripts_forms_or_outside_requests`, `::test_site_pages_carry_the_display_name_and_set_no_cookie` |
 | C15 | Claude Haiku 5.5 reads, summarises, compares and selects; Claude Sonnet 5.6 judges; chosen after evaluations of two independent runs against the same thresholds | measured | `models/profiles.yaml`, [model choice](model-choice.md), [evaluation 2026-12-24](eval-2026-12-24.md) |
 | C16 | During development the model runs on the founder's own subscription, on synthetic documents only; that route is never used for clients | proven | [model provider](llm-provider.md), `tests/test_config.py::test_direct_providers_need_synthetic`, `tests/test_llm.py::test_claude_cli_refuses_in_image` |
@@ -69,7 +69,7 @@ uv run python scripts/site_claims.py      # which claim sentences lack an entry
 | C28 | Offers are capped on tokens: scan as often as you like within the allowance; when it runs out the scan stops cleanly and shows what is open; the next scan reuses what was read; monthly roll-over two months; tokens back after a failed scan; no bill afterwards | proven | `src/theauditflow/allowance.py`, `tests/test_rescan_and_scope.py` (`test_a_scan_stops_when_the_allowance_runs_out_and_starts_none_without_it`, `test_a_subscription_gets_its_month_once`, `test_usage_comes_off_the_grant_that_expires_first`); a refund is a grant of kind `refund` |
 | C29 | The app shows the tokens used per scan | proven | `web/src/view-scan.ts` (usage line), `scan_status` usage |
 | C30 | Tokens and durations per scan at 250 and 1,000 documents, what a rescan costs, five times cheaper than one large model for every role, a smaller framework costs less | estimate | [pricing and cost model](pricing-cost-model.md), `scripts/cost_model.py`; computed from measured scans of 60 documents; the page says "naar schatting" / "by our estimate" |
-| C31 | Prices, allowances, validity, hours online, advice days, what an offer includes and excludes, who an offer is for | proposal | [pricing and cost model](pricing-cost-model.md), `tests/test_site.py::test_prices_are_concrete`; the page labels it a price proposal |
+| C31 | Prices, allowances, validity, hours online, advice days, what an offer includes and excludes, who an offer is for; the launch offer (the first 10 customers who take a 1-year Audit-klaar Plus get a free advice day, a 1-year Audit-klaar a half day); the scan is automated software and no consultant works on it, the advice day is eight hours with an auditor or consultant | decided | the owner's mail of 25 December 2026 ("de onderstaande prijzen lijken me redelijk"), [pricing and cost model](pricing-cost-model.md), `tests/test_site.py::test_prices_are_concrete` |
 | C32 | Outcome within one working day after read access; walkthrough in the same week | planned | there is no service yet; labelled `Gepland` / `Planned` |
 | C33 | Today: the overview per standard on one screen, the printable report in the app, the xlsx workbook, actions per open gap with the highest priority first, questions per role, a proposed state and priority per requirement, the topics nothing is written about | proven | `web/src/view-overview.ts`, `web/src/view-report.ts`, `src/theauditflow/export/xlsx.py`, `tests/test_export.py`, `tests/test_glance.py`, `tests/test_sample.py::test_preparation` |
 | C34 | A summary of at most four pages with appendices A to F and arrows from finding to evidence | planned | a design ([story redesign](../plans/story-redesign.md)); not built; the page shows it as a design and labels it `Gepland` / `Planned` |
@@ -117,3 +117,8 @@ Removed or reworded because there was no evidence:
 
 Added on 24 December after the framework evaluations: ENSIA and SOC 2 as tested on sample
 documents (both passed every threshold), ISO/IEC 27017, 27018 and 27701 as planned (not passed).
+
+Changed on 25 December: the owner accepted the prices, so the label "Prijsvoorstel, nog niet vastgesteld" is
+gone and C13 and C31 are `decided`; the price page states the launch offer once under its head, and
+says in two cards and a question that the scan is software and the advice day is eight hours with a
+person.

@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 ---
 
 # Product site
@@ -13,7 +13,7 @@ favicon, three self-hosted font families in `site/fonts/` and app screenshots in
 | `/site/` | `/site/en/` | The promise, one real contradiction from the sample as proof, the three steps in one line, the demo button, the dashboard of the app, any standard as a pack (`#normen`, `#standards`), who it is for, links to the other pages |
 | `bewijs/` | `en/proof/` | Where it starts (the file pile), three findings to switch between, an app screenshot of the list and of a contradiction, how it works (the three steps as one flow) with the decision demo (`#zelf-beslissen`, `#decide`) |
 | `wat-je-krijgt/` | `en/what-you-get/` | What exists today (the printable report in the app and the xlsx workbook), then the planned four-page summary as a design: page 1 with arrows into appendices B and C, the list of appendices, how it differs from typical tools |
-| `prijs/` | `en/pricing/` | One price per offer, labelled once as a price proposal that is not yet decided, every offer capped on tokens, not scans: three cards with the same anatomy (the audit-prep scan `#scan`, the subscriptions Audit-klaar `#maand` / `#monthly` and Plus `#plus`) and one line with what no offer includes, a table of what an allowance buys, two compact do-it-yourself options (open source, subscription with an own key, not available yet) and five smaller items (top-up, scan with an advice day, consultants, large, advice day); per offer what you get, what is not included and how long it takes; what the price depends on; fourteen buyer questions (`#vragen`, `#questions`); contact is the closing band (`#contact`). No price ranges anywhere on the site |
+| `prijs/` | `en/pricing/` | One price per offer (decided by the owner on 25 December), the launch offer once under the head, two cards on the difference between the scan (software) and the advice day (eight hours with a person, `#scan-of-adviesdag`, `#scan-or-advice-day`), every offer capped on tokens, not scans: three cards with the same anatomy (the audit-prep scan `#scan`, the subscriptions Audit-klaar `#maand` / `#monthly` and Plus `#plus`) and one line with what no offer includes, a table of what an allowance buys, two compact do-it-yourself options (open source, subscription with an own key, not available yet) and five smaller items (top-up, scan with an advice day, consultants, large, advice day); per offer what you get, what is not included and how long it takes; what the price depends on; fifteen buyer questions (the second: is the scan an advice day?) (`#vragen`, `#questions`); contact is the closing band (`#contact`). No price ranges anywhere on the site |
 | `vertrouwen/` | `en/trust/` | The four pledges, privacy now and plan (`#privacy`), the language model and where the text goes (`#model`), what we keep and deletion (`#bewaren`, `#kept`), what it is not |
 | `open-source/` | `en/open-source/` | Licence, repository (as text), what you need to run it yourself, what is not built yet |
 
@@ -49,18 +49,19 @@ image were still loading and could stop short. Smooth scrolling is gone, pages a
 sticky header is cleared with `scroll-padding-top`. Checked on 24 Dec in Chromium and WebKit at 390
 and 1280 px with a slowed network: every anchor tested lands just under the header.
 
-### The December 2026 design
+### The live style (25 December 2026)
 
-The first style (22 December, chosen by a judge panel) and three style previews
-(`design/site-styles-2026-12/`) were rejected by the owner on 24 December as unfinished. The style was
-redone that day as one new style: white and cool grey with the app's deep teal as the only accent, Geist
-for our own words, Newsreader only for text quoted from a document, Geist Mono for where a quote was
-found; real screenshots of the app in sample mode (light and dark, 2x, cropped at whole cards and rows,
-with the app's font mapped to Geist at capture time), two diagrams as inline SVG, one
-stroke icon set in the sprite in `scripts/build_site.py`, and a dark mode that is finished like the light
-one. Boxes are kept for real artefacts (the evidence sheet, app frames, the printed summary, price
-cards); other rows are open columns under a hairline. Motion is one short entrance on the page head plus hover states, and is off under
-`prefers-reduced-motion`.
+The owner chose on 25 December: "Stijl c met font van stijl A". `site/site.css` is preview C (warm and
+human: sand and clay neutrals, a deep bottle green with terracotta as a sparing second colour, rounded
+cards with layered warm shadows, inset tinted panels, the evidence sheet and the app screenshots on a clay
+stage, a warm dark mode) set in preview A's typography: Newsreader (variable, roman and italic) for
+headings, decks and every sentence quoted from a document, with the italic for the second line of a
+heading; Geist for running text; Geist Mono for small labels and for where a quote was found; A's type
+scale. It was made by transplanting, per selector, A's type declarations onto C's rules, then checked on
+every page at 390 and 1280 px in light and dark. Fonts loaded by the live site: Geist, Geist Mono and
+Newsreader roman and italic (SIL Open Font License 1.1, licences next to them, latin subset). The real
+screenshots of the app, the two inline SVG diagrams and the icon sprite are unchanged from the style of
+24 December, which this replaces.
 
 ### Style previews (24 December, for the owner to choose)
 
@@ -69,8 +70,9 @@ markup, are built a second time per style under `site/preview/<key>/` (`/site/pr
 `/site/preview/b/`, `/site/preview/c/`, English under `.../en/`), each with its own stylesheet
 `site/styles/<key>.css` and fonts in `site/fonts/`. A thin bar at the top of a preview page
 (`site/styles/preview-bar.css`) names the style and links to the same page in the other styles and in
-the current one. The live site keeps `site.css` until the owner picks; picking one is copying its
-stylesheet over `site.css` and removing the previews (`STYLES` in `scripts/build_site.py`).
+the current one. The owner picked on 25 December (C with A's type, above). The previews stay at their paths as a
+record and are not linked from the live pages; the live pages carry no preview bar. Removing them is
+deleting `STYLES` in `scripts/build_site.py`, `site/styles/` and `site/preview/`.
 
 | Key | Direction |
 |---|---|
@@ -82,13 +84,13 @@ Each was made by a designer pass and reviewed by two independent reviewers (Gemi
 a separate Claude reviewer), in rounds, on screenshots of every page at 390 and 1280 px in light and
 dark; the last scores are in the owner's mail of 24 December. Fonts the previews add, all SIL Open
 Font License 1.1, latin subset, with their licence next to them: Newsreader variable roman and italic
-(A), Schibsted Grotesk (B), Bricolage Grotesque and Figtree (C). The previews were not run through axe;
+(A, now also the live site), Schibsted Grotesk (B), Bricolage Grotesque and Figtree (C). The previews were not run through axe;
 the designers checked text contrast numerically (WCAG AA in both themes).
 
 ## Rules the pages keep
 
 - **Proven only.** Every claim has a row in the [claims table](site-claims.md) with its evidence, or the
-  page labels it planned, estimated or part of the price proposal; a standard is named as tested only
+  page labels it planned or estimated, or it is a price or offer term the owner decided; a standard is named as tested only
   after its pack passed a [framework evaluation](framework-evals.md). `tests/test_site.py` fails on a
   claim sentence without an entry.
 - **No product name in the files.** Every place the name appears holds `{{DISPLAY_NAME}}`; the API
@@ -99,9 +101,9 @@ the designers checked text contrast numerically (WCAG AA in both themes).
   elsewhere; every link is relative or `mailto:`. Interaction is HTML and CSS only (radio buttons,
   `<details>`, `:target`). `tests/test_site.py` checks this, and that every link, anchor (also into
   another page) and font on every page resolves.
-- **Assets.** The API serves only `.css`, `.svg`, `.woff2` and `.webp` under `/site/`. The fonts are
-  Geist and Geist Mono (variable) and Newsreader 400 (SIL Open Font License 1.1, licence files next to
-  them, latin subset from Fontsource; about 75 kB together). The screenshots are the running app in sample mode, cropped below the app header
+- **Assets.** The API serves only `.css`, `.svg`, `.woff2` and `.webp` under `/site/`. The live fonts are
+  Geist, Geist Mono and Newsreader roman and italic, all variable (SIL Open Font License 1.1, licence files
+  next to them, latin subset from Fontsource; about 175 kB together). The screenshots are the running app in sample mode, cropped below the app header
   so the product name is not baked into the image, each in a light and a dark variant.
 - **Quotes are real.** Every quote from a document on the site occurs word for word in the synthetic
   set (`eval/demo/documents/text/`); Noordwal Demo B.V. is fictitious and the page says so.

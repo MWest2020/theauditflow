@@ -202,15 +202,24 @@ def test_no_inline_styles() -> None:
 
 
 def test_prices_are_concrete(client: WsClient) -> None:
-    """One price per offer: no ranges anywhere, and the proposal note once on each price page (owner, 24 Dec)."""
+    """One price per offer and no ranges anywhere (owner, 24 Dec); the prices are decided, so no proposal label,
+    and the launch offer is stated as the owner put it (25 Dec)."""
     amount = r"€(?:&nbsp;|\s)?[\d.,]+"
     ranges = re.compile(rf"{amount}\s*(?:tot|to|-|\u2013)\s*(?:€(?:&nbsp;|\s)?)?[\d.,]+|\bvanaf\b|\bfrom about\b", re.I)
     for path in ALL_PAGES:
-        assert not ranges.search(client.get(path).text), path
-    for path, note in (("/site/prijs/", "nog niet vastgesteld"), ("/site/en/pricing/", "not yet decided")):
         html = client.get(path).text
-        assert html.lower().count(note) == 1, path
-        for price in ("595", "1.745" if "prijs" in path else "1,745", "69", "149", "39"):
+        assert not ranges.search(html), path
+        assert "nog niet vastgesteld" not in html.lower() and "not yet decided" not in html.lower(), path
+    launch = {
+        "/site/prijs/": "De eerste 10 klanten die een jaar Audit-klaar Plus nemen, krijgen een gratis adviesdag; "
+        "een jaar Audit-klaar geeft een halve dag.",
+        "/site/en/pricing/": "The first 10 customers who take a 1-year Audit-ready Plus get a free advice day; "
+        "a 1-year Audit-ready gets a half day.",
+    }
+    for path, offer in launch.items():
+        html = client.get(path).text
+        assert offer in html, path
+        for price in ("595", "1.745" if "prijs" in path else "1,745", "1.150" if "prijs" in path else "1,150", "69", "149"):
             assert price in html, (path, price)
 
 
