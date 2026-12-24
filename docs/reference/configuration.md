@@ -53,11 +53,49 @@ tokens for scripts are part of `add-platform-foundation` and not built yet.
 | `DATA_CLASS` | `synthetic` | `synthetic` or `customer`; decides which model providers may start |
 | `DATABASE_URL` | none | PostgreSQL, required by the API. Holds users, workspaces, scans, decisions and the audit log (also in sample mode). The role must not be a superuser and must not have `BYPASSRLS`: row-level security is forced on every tenant table. `/readyz` answers 503 while it is unreachable. `theauditflow migrate` creates the tables |
 | `MIGRATION_DATABASE_URL` | none | Only for `theauditflow migrate`: a role that owns the schema. Migrations run as that role; the role in `DATABASE_URL` then gets row access only (select, insert, update, delete), so the running application cannot disable or un-force row-level security, drop a policy or a trigger. Tables, sequences and functions the application role still owns (a deployment from before) move to the migration role first, which needs the migration role to be a member of the application role; the database itself should belong to the migration role (`migrate` warns when it does not). Without it, the role in `DATABASE_URL` owns everything (local use) |
-| `TOKEN_BUDGET` | `3000000` | Tokens per scan. Over the estimate before any call: the scan fails `over_budget`; reached during the scan: the rest is `not_assessed: budget_exhausted` and the scan ends `partial` |
+| `TOKEN_BUDGET` | `3000000` | Tokens per scan for a workspace on the `trial` plan (the demo workspace, and new workspaces until the operator picks a plan). Other plans have their own budget (below). Over the estimate before any call: the scan fails `over_budget`; reached during the scan: the rest is `not_assessed: budget_exhausted` and the scan ends `partial` |
+| `PLAN_TOKEN_BUDGETS` | empty | Tokens per scan per plan, overriding the built-in budgets: `scan_included=40000000,saas_included=70000000`. Plans: `trial`, `open_source`, `own_key`, `consultancy`, `scan_included`, `saas_included`, `enterprise`. An unknown plan or a value below 1 stops the start. See [token budget per plan](#token-budget-per-plan) |
 | `LLM_CONCURRENCY` | `2` | Model calls in flight at once (each `claude -p` call is one process) |
 | `TRIAGE_MAX_PASSAGES` | `200` | Candidate passages per triage call; a cut is recorded with the proposal |
 | `NEAR_DUPLICATE_THRESHOLD` | `0.80` | Jaccard over five-word shingles at or above which two documents form a version group |
 | `LLM_CACHE_SALT` | empty | Part of the cache key of model answers; the evaluation sets it per run |
+
+### Token budget per plan
+
+Every scan gets a token budget when it starts, from the workspace's plan (`src/theauditflow/plans.py`).
+The operator sets the plan; members of the workspace cannot:
+
+```
+uv run theauditflow plan <workspace id>                              # show plan and budget
+uv run theauditflow plan <workspace id> --set scan_included          # pick a plan
+uv run theauditflow plan <workspace id> --token-budget 40000000      # this workspace's own budget
+uv run theauditflow plan <workspace id> --token-budget plan          # back to the plan's budget
+```
+
+First match wins: the workspace's own budget, then `PLAN_TOKEN_BUDGETS` for its plan, then the
+built-in budget of the plan, and for `trial` `TOKEN_BUDGET`.
+
+| Plan | Price page | Built-in budget per scan |
+|---|---|---|
+| `trial` | none: the demo workspace and new workspaces | `TOKEN_BUDGET` (3 million) |
+| `open_source` | Open source, own key | 150 million (guard only) |
+| `own_key` | As a service, own key | 150 million (guard only) |
+| `consultancy` | Scan with a day of consultancy | 36 million |
+| `scan_included` | One scan, up to 250 documents, two standards | 36 million |
+| `saas_included` | Up to 1,000 documents, four scans a year | 62 million |
+| `enterprise` | More documents or standards | 150 million |
+
+The budgets with model use included are the [cost model](pricing-cost-model.md)'s full scan at the
+plan's document limit against both full packs (173 requirements) at the default triage cap, with
+about 25 % margin; a test fails when the cost model outgrows a budget. Own-key plans pay their own
+model use; their budget only guards against a runaway scan.
+
+The estimate before any call (`estimate_tokens` in `worker/scan.py`) counts the text that claims
+and triage will send, with the same candidate selection the triage step uses, at 2.2 characters per
+token, plus per role what the measured scan showed: claims write about three quarters of what
+they read (at most 40 claims per document), summarize and compare read the claims, and every call
+carries its prompt. On the measured scan the estimate was 2.13 million tokens against 2.10 million
+used (see the cost model).
 
 ## Model provider
 

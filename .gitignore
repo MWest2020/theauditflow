@@ -12,3 +12,6 @@ dist/
 # Story previews: the render script rebuilds this
 design/story-2026-12/out/build/
 design/story-2026-12/out/png/
+
+# Real-size synthetic set for cost measurement: scripts/build_realsize_set.py rebuilds it
+eval/realsize/files/

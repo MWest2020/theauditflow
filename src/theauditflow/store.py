@@ -20,6 +20,7 @@ from theauditflow.config import AuthMode, Settings
 from theauditflow.connectors import ConfiguredSource
 from theauditflow.db import Database, Tx, jsonb
 from theauditflow.decisions import CONFIRMATION, PRIMARY, DecisionLog, Row, TargetType
+from theauditflow.plans import Plan, budget_for, get_workspace_plan
 
 # The demo's one workspace and audit (design: one seeded workspace).
 DEMO_WORKSPACE = uuid.UUID("6f1c2b1e-0d3a-4c55-9a51-000000000000")
@@ -220,8 +221,13 @@ def start_scan(
     provider: str,
     actor_id: uuid.UUID | None = None,
 ) -> uuid.UUID:
-    """Insert a scan and one job per source. Raises ActiveScan when one is queued or running."""
+    """Insert a scan and one job per source. Raises ActiveScan when one is queued or running.
+
+    The scan's token budget comes from the workspace's plan (src/theauditflow/plans.py)."""
     scan_id = uuid.uuid4()
+    wp = get_workspace_plan(db, ws)
+    plan = wp.plan if wp else Plan.TRIAL
+    budget = budget_for(plan, wp.token_budget if wp else None, settings.plan_budgets(), settings.token_budget)
     try:
         with db.tx(ws) as tx:
             tx.execute(
@@ -234,7 +240,7 @@ def start_scan(
                     "provider": provider,
                     "dc": str(settings.data_class),
                     "actor": actor,
-                    "budget": settings.token_budget,
+                    "budget": budget,
                 },
             )
             for src in sources:

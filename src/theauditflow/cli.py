@@ -32,6 +32,14 @@ def main(argv: list[str] | None = None) -> int:
     ev = sub.add_parser("eval", help="run the pipeline on the synthetic set and compare with the gold set")
     ev.add_argument("--runs", type=int, default=2)
     ev.add_argument("--out", type=Path, default=None, help="report path (default docs/reference/eval-<date>.md)")
+    pl = sub.add_parser("plan", help="show or set a workspace's plan and token budget per scan (operator)")
+    pl.add_argument("workspace", help="workspace id")
+    pl.add_argument("--set", dest="plan_name", default=None, help="the plan: " + ", ".join(_plan_names()))
+    pl.add_argument(
+        "--token-budget",
+        default=None,
+        help="this workspace's own budget per scan in tokens; 'plan' clears it (the plan's budget applies)",
+    )
     oa = sub.add_parser("openapi", help="write or check openapi/openapi.json")
     oa.add_argument("--check", action="store_true")
     w = sub.add_parser("worker", help="run the scan worker (operator machine for claude_cli)")
@@ -72,6 +80,8 @@ def main(argv: list[str] | None = None) -> int:
             from theauditflow.evaluation import main as evaluate
 
             return evaluate(get_settings(), args.runs, args.out)
+        if args.cmd == "plan":
+            return _plan(args.workspace, args.plan_name, args.token_budget)
         if args.cmd == "openapi":
             text = _openapi_text()
             if args.check:
@@ -97,6 +107,54 @@ def main(argv: list[str] | None = None) -> int:
         print(f"configuration error: {exc}", file=sys.stderr)
         return 2
     return 1
+
+
+def _plan_names() -> list[str]:
+    from theauditflow.plans import Plan
+
+    return [str(p) for p in Plan]
+
+
+def _plan(workspace: str, plan_name: str | None, token_budget: str | None) -> int:
+    import uuid
+
+    from theauditflow.config import get_settings
+    from theauditflow.db import Database
+    from theauditflow.plans import Plan, budget_for, get_workspace_plan, set_workspace_plan
+
+    settings = get_settings()
+    if settings.database_url is None:
+        print("plan: DATABASE_URL is not set", file=sys.stderr)
+        return 2
+    try:
+        ws = uuid.UUID(workspace)
+    except ValueError:
+        print(f"plan: '{workspace}' is not a workspace id", file=sys.stderr)
+        return 2
+    db = Database(settings.database_url.get_secret_value())
+    current = get_workspace_plan(db, ws)
+    if current is None:
+        print(f"plan: no workspace {ws}", file=sys.stderr)
+        return 1
+    if plan_name is not None or token_budget is not None:
+        try:
+            plan = Plan(plan_name) if plan_name is not None else current.plan
+            if token_budget is None:
+                own = current.token_budget
+            elif token_budget == "plan":  # noqa: S105 - a keyword, not a secret
+                own = None
+            else:
+                own = int(token_budget.replace("_", ""))
+            set_workspace_plan(db, ws, plan, own)
+        except ValueError as exc:
+            print(f"plan: {exc}", file=sys.stderr)
+            return 2
+        current = get_workspace_plan(db, ws)
+        assert current is not None
+    effective = budget_for(current.plan, current.token_budget, settings.plan_budgets(), settings.token_budget)
+    source = "workspace" if current.token_budget is not None else "plan"
+    print(f"plan: workspace {ws}: plan {current.plan}, token budget per scan {effective:,} (from the {source})")
+    return 0
 
 
 def _migrate() -> int:

@@ -351,6 +351,35 @@ def scope_items(packs: dict[str, Pack], scope: dict[str, list[str]]) -> list[pl.
     return out
 
 
+# Budget estimate (design: token budget), per role. Calibrated on the real-size synthetic set on
+# 2026-12-24 (docs/reference/pricing-cost-model.md): 60 documents, 27 requirements, within 3 % of the
+# measured scan. Dutch document text with its passage markup runs at about 2.2 characters per token.
+EST_CHARS_PER_TOKEN = 2.2
+EST_CLAIMS_PROMPT = 2_300  # per document: prompt, schema and wrapper
+EST_CLAIMS_OUT_SHARE = 0.75  # claims written, as a share of the document read
+EST_CLAIMS_OUT_MAX = 4_500  # at most 40 claims per document
+EST_LANDSCAPE = 2.3  # summarize and compare read the claims and write about a tenth of that
+EST_TRIAGE_CALL = 2_900  # per requirement: prompt, schema, wrapper and the answer
+EST_PREPARE_CALL = 2_300
+
+
+def estimate_tokens(primaries: Sequence[pl.DocInput], scope: Sequence[pl.ScopeItem], max_passages: int) -> int:
+    """Tokens one scan will use, before any call: claims read every document once, summarize and
+    compare read the claims, triage sends the candidate passages of each requirement (the same
+    selection the triage step makes), preparation one call per requirement at most."""
+    claims_out = 0.0
+    doc_tokens = 0.0
+    for d in primaries:
+        t = sum(len(p.text) for p in d.passages) / EST_CHARS_PER_TOKEN
+        doc_tokens += t
+        claims_out += min(t * EST_CLAIMS_OUT_SHARE, EST_CLAIMS_OUT_MAX)
+    claims = doc_tokens + EST_CLAIMS_PROMPT * len(primaries) + claims_out
+    landscape = EST_LANDSCAPE * claims_out
+    sent = sum(sum(len(p.text) for p in pl.candidates(item, primaries, max_passages)[0]) for item in scope)
+    triage = sent / EST_CHARS_PER_TOKEN + EST_TRIAGE_CALL * len(scope)
+    return int(claims + landscape + triage + EST_PREPARE_CALL * len(scope))
+
+
 def run_analyse(
     db: Database, ws: uuid.UUID, scan_id: uuid.UUID, settings: Settings, provider: LlmProvider, packs: dict[str, Pack]
 ) -> str:
@@ -466,11 +495,7 @@ def run_analyse(
     call = DbCaller(db, ws, scan_id, provider, settings, int(scan["token_budget"]))
     workers = settings.llm_concurrency
 
-    # Budget estimate before any call: claims read every document once, triage sends the corpus per requirement.
-    corpus = sum(len(p.text) for d in primaries for p in d.passages)
-    estimate = (
-        corpus + 3000 * len(primaries) + len(scope) * (min(corpus, 6000 * settings.triage_max_passages) + 3000)
-    ) // 4
+    estimate = estimate_tokens(primaries, scope, settings.triage_max_passages)
     if estimate > call.budget:
         _finish(db, ws, scan_id, "failed", f"over_budget: estimate {estimate} tokens, budget {call.budget}")
         return "failed"

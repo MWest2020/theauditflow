@@ -13,9 +13,11 @@ from __future__ import annotations
 
 import hashlib
 import re
+import sys
 from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import Any, Protocol
 
 from theauditflow.analysis.quotes import verify_quote
@@ -340,15 +342,21 @@ def find_contradictions(
 _WORD = re.compile(r"[a-zà-ÿ0-9]{4,}", re.IGNORECASE)
 
 
+@lru_cache(maxsize=16_384)
+def _words(text: str) -> tuple[str, ...]:
+    """A passage's search words, split once: every requirement scores every passage (real-size sets
+    have thousands of passages, and the budget estimate runs the same selection). Words are interned,
+    so the cache holds pointers: about 8 MB for the 10,000 passages of 1,000 documents."""
+    return tuple(sys.intern(w) for w in _WORD.findall(text.lower()))
+
+
 def candidates(item: ScopeItem, docs: Sequence[DocInput], limit: int) -> tuple[list[PassageRef], int]:
     """All passages when they fit; otherwise the best matches on our search terms and label (recorded)."""
     every = [p for d in docs for p in d.passages]
     if len(every) <= limit:
         return every, len(every)
     terms = {w.lower() for t in [*item.req.search_terms, item.req.label] for w in _WORD.findall(t)}
-    scored = sorted(
-        range(len(every)), key=lambda i: -sum(1 for w in _WORD.findall(every[i].text.lower()) if w in terms)
-    )
+    scored = sorted(range(len(every)), key=lambda i: -sum(1 for w in _words(every[i].text) if w in terms))
     keep = sorted(scored[:limit])
     return [every[i] for i in keep], len(every)
 

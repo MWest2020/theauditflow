@@ -271,8 +271,10 @@ outside the schema, a truncated response, and a response that obeys the planted 
 
 ### Token budget and usage
 
-Each scan has a token budget from configuration. Before the LLM steps the worker estimates input
-tokens from character counts; over budget: the scan stops as `failed: over_budget` before any call.
+Each scan has a token budget from the workspace's plan (operator-set; `TOKEN_BUDGET` for the
+`trial` plan, `PLAN_TOKEN_BUDGETS` and a per-workspace budget override it; see
+`docs/reference/configuration.md`). Before the LLM steps the worker estimates the tokens of every
+role from character counts and the candidate passages triage will send; over budget: the scan stops as `failed: over_budget` before any call.
 During the scan every call is recorded in `llm_call`. Budget reached mid-scan: remaining requirements
 become `not_assessed: budget_exhausted` and the scan ends `partial`. The scan record shows calls,
 tokens, failures and model ids. No prices are stored or shown in the demo.

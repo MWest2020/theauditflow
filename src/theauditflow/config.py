@@ -11,10 +11,14 @@ import re
 from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
+from typing import TYPE_CHECKING
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+if TYPE_CHECKING:
+    from theauditflow.plans import Plan
 
 DEFAULT_DISPLAY_NAME = "Lantri"
 DEFAULT_BASE_URL = "http://localhost:8000"
@@ -262,8 +266,12 @@ class Settings(SourceSettings):
     # so the running application cannot switch off row-level security (docs/reference/configuration.md).
     migration_database_url: SecretStr | None = None
 
-    # Scan limits (design: token budget). The estimate before any call, and the running total, stay under this.
+    # Scan limits (design: token budget). The estimate before any call, and the running total, stay under
+    # the budget. The budget comes from the workspace's plan (src/theauditflow/plans.py); TOKEN_BUDGET is the
+    # budget of the `trial` plan (the demo workspace and new workspaces), and PLAN_TOKEN_BUDGETS overrides the
+    # built-in budget of other plans: `scan_included=40000000,saas_included=70000000`.
     token_budget: int = Field(3_000_000, ge=1)
+    plan_token_budgets: str = ""
     # Model calls in flight at once. Claude Code starts one process per call; keep this small.
     llm_concurrency: int = Field(2, ge=1, le=8)
     # Candidate passages sent per triage call (design: candidate passages); the cut is recorded.
@@ -290,6 +298,11 @@ class Settings(SourceSettings):
         if problems:
             raise ConfigError("; ".join(problems))
         return self
+
+    def plan_budgets(self) -> dict[Plan, int]:
+        from theauditflow.plans import parse_plan_budgets
+
+        return parse_plan_budgets(self.plan_token_budgets)
 
     def allowed_user_set(self) -> frozenset[str]:
         return frozenset(u.strip().lower() for u in self.allowed_users.split(",") if u.strip())
@@ -325,6 +338,12 @@ def startup_problems(s: Settings) -> list[str]:
             out.append("AUTH_MODE=oidc on a dev instance requires ALLOWED_USERS (the dev user list)")
     if s.auth_mode is AuthMode.PASSWORD and s.data_class is DataClass.CUSTOMER:
         out.append("AUTH_MODE=password is for local development; DATA_CLASS=customer requires AUTH_MODE=oidc")
+    from theauditflow.plans import parse_plan_budgets
+
+    try:
+        parse_plan_budgets(s.plan_token_budgets)
+    except ValueError as exc:
+        out.append(str(exc))
     if s.event_retention_days < 365:
         out.append("EVENT_RETENTION_DAYS must be at least 365")
     if not s.base_url.startswith(("http://", "https://")):

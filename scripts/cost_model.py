@@ -1,9 +1,15 @@
-"""Model cost per scan, from the evaluation of 2026-12-22 and the pipeline's own limits.
+"""Model cost and duration per scan, from a measured scan of the real-size synthetic set (2026-12-24).
 
     uv run python scripts/cost_model.py            # the tables in docs/reference/pricing-cost-model.md
 
-Every number that is an assumption is a named constant below, so the bands can be recomputed when an
-assumption changes. Nothing here calls a model or reads a database.
+Measured: one scan with the development route (`claude -p`, alias `sonnet` = claude-sonnet-5-6) of
+60 documents of the real-size synthetic set (`scripts/build_realsize_set.py --docs 60`) against the
+demo scope (27 requirements) at 40 triage passages. Computed exactly, without a model: which passages
+triage would send at 250 and 1,000 documents (the same set builder), for the demo scope and both full
+packs, at 40, 80 and 200 passages, with the pipeline's own candidate selection. Extrapolated (marked
+below): roles that read the claims (summarize, compare) grow with the number of documents; the share
+of requirements that needs preparation; how long a call takes. Every number is a named constant, so
+the tables can be recomputed when one changes. Nothing here calls a model or reads a database.
 """
 
 from __future__ import annotations
@@ -11,82 +17,113 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 # --- Prices (USD per million tokens), Claude API price list, read 2026-12-24 ------------------------
-# https://platform.claude.com/docs/en/about-claude/pricing: Claude Sonnet 5.5 $2 input, $10 output;
-# Batch API 50 % off; regional (EU) endpoints on Bedrock carry a 10 % premium over global endpoints.
+# https://platform.claude.com/docs/en/about-claude/pricing: Claude Sonnet 5.5 and 5.6 both $2 input,
+# $10 output; no long-context premium up to 1M tokens; Batch API 50 % off; regional (EU) endpoints on
+# Bedrock carry a 10 % premium over global endpoints.
 PRICE_IN = 2.00
 PRICE_OUT = 10.00
 REGIONAL_PREMIUM = 1.10
 BATCH_DISCOUNT = 0.50
 USD_TO_EUR = 0.90  # assumption, not a quoted rate
 
-# --- Measured on the synthetic set (eval-2026-12-22, run 1 and 2; request sizes with the gold provider)
-EVAL_INPUT_TOKENS = (401_841 + 405_493) / 2
-EVAL_OUTPUT_TOKENS = (39_528 + 40_047) / 2
-EVAL_CALLS = 91
-# Prompt plus schema per call, in tokens (characters of system prompt and JSON schema / CHARS_PER_TOKEN).
-CHARS_PER_TOKEN = 2.7  # Dutch text and JSON, newer tokenizer; assumption checked against the eval totals
-PROMPT_CHARS = {"claims": 2_224, "summarize": 1_008, "compare": 1_753, "triage": 3_343, "prepare": 1_311}
-API_OVERHEAD = 300  # structured-output tool prompt per call on the API (286 tokens on Sonnet 5.5)
+# --- Measured: scan 9db13d85, 2026-12-24, 60 documents, 27 requirements, 40 passages, concurrency 3 --
+MEASURED_DOCS = 60
+MEASURED_REQS = 27
+MEASURED = {  # role: (calls, input tokens, output tokens); claims without the answer cache
+    "claims": (60, 60 * 7_128, 60 * 3_555),
+    "summarize": (20, 198_236, 20_584),
+    "compare": (20, 223_116, 19_164),
+    "triage": (27, 930_242, 22_034),
+    "prepare": (21, 39_856, 6_446),
+}
+MEASURED_SECONDS = 564 + 23 * 6.6  # wall time, plus the 23 claims answered from the cache at 6.6 s each
 
-# --- Pipeline limits (src/theauditflow/config.py and extract/__init__.py) -----------------------------
-TRIAGE_MAX_PASSAGES = 200  # candidate passages per requirement
-PASSAGE_LIMIT_CHARS = 6_000  # a passage is consecutive blocks up to this size
-TOPICS_WITH_CLAIMS = 20  # of 28 topics; 15 on the small synthetic set
-MAX_OUTPUT = 4_000
+# Fitted on the 27 triage calls (input tokens against the characters of the passages sent, r = 0.997):
+CHARS_PER_TOKEN = 2.184  # Dutch document text with its passage markup, current tokenizer
+TRIAGE_FIXED = 1_952  # tokens per triage call besides the passages: prompt, schema, wrapper
+DOC_CHARS = {60: 10_693, 250: 10_927, 1_000: 10_829}  # average characters of a document in the set
+CLAIMS_FIXED = 7_128 - DOC_CHARS[60] / CHARS_PER_TOKEN  # 2,232 per document
+CLAIMS_OUT_SHARE = 3_555 / (DOC_CHARS[60] / CHARS_PER_TOKEN)  # 0.73 of the document read
+CLAIMS_OUT_MAX = 40 * 111  # at most 40 claims per document, about 111 tokens each
+TRIAGE_OUT = 816
+PREPARE_IN, PREPARE_OUT = 1_898, 307
+# The development route wraps every call in about 1,050 tokens (measured with a minimal call); on the
+# API the structured-output tool prompt is 286 tokens instead.
+CLI_WRAPPER, API_TOOL_PROMPT = 1_053, 286
 
-# --- Assumptions about a real customer's documents -------------------------------------------------
-DOC_TOKENS = 4_000  # an average policy or procedure: about 3,000 words, six pages
-PASSAGE_TOKENS = 0.75 * PASSAGE_LIMIT_CHARS / CHARS_PER_TOKEN  # passages fill about three quarters
-CLAIMS_OUT_SHARE = 0.15  # claims output as a share of the document read
-SUMMARY_OUT_SHARE = 0.20
-COMPARE_OUT_SHARE = 0.05
-PREPARE_SHARE = 0.6  # share of requirements that are not covered and get actions and questions
-PREPARE_IN, PREPARE_OUT = 900, 350
+# Exact, from the pipeline's candidate selection on the set builder's output: average characters sent
+# per triage call, by documents, scope and passage cap.
+SENT_CHARS = {
+    (60, "demo"): {40: 70_978, 80: 117_108, 200: 250_189},
+    (60, "full"): {40: 58_951, 80: 102_238, 200: 246_912},
+    (250, "demo"): {40: 101_494, 80: 167_879, 200: 326_630},
+    (250, "full"): {40: 76_129, 80: 126_362, 200: 287_646},
+    (1_000, "demo"): {40: 151_723, 80: 244_864, 200: 480_305},
+    (1_000, "full"): {40: 103_997, 80: 173_347, 200: 366_597},
+}
+
+# --- Extrapolated ------------------------------------------------------------------------------------
+TOPICS = 20  # summarize and compare: one call per topic with statements (20 of 28 on this set)
+LANDSCAPE_IN_PER_DOC = (198_236 + 223_116) / MEASURED_DOCS  # grows with the claims they read
+LANDSCAPE_OUT_PER_DOC = (20_584 + 19_164) / MEASURED_DOCS
+PREPARE_SHARE = 21 / 27  # requirements not conform, measured on the demo scope
+# Seconds per call at concurrency 3 on the development route (phase duration / calls); triage scales
+# with its input, the landscape with the documents.
+SECONDS = {"claims": 6.6, "landscape_per_doc": (52 + 168) / MEASURED_DOCS, "triage": 2.3, "prepare": 1.3}
+TRIAGE_MAX_PASSAGES = 200  # src/theauditflow/config.py
 
 STANDARDS = {"ISO/IEC 27001 (full pack)": 120, "ISO 9001 (full pack)": 53}
-DEMO_SCOPE = 27  # 15 + 12 requirements, the scope of the synthetic set
+DEMO_SCOPE = 27  # 15 + 12 requirements
 
 
 @dataclass
 class Tokens:
     tin: float = 0.0
     tout: float = 0.0
+    calls: float = 0.0
 
-    def add(self, tin: float, tout: float) -> None:
+    def add(self, tin: float, tout: float, calls: float) -> None:
         self.tin += tin
         self.tout += tout
+        self.calls += calls
 
-    def usd(self, regional: bool = True, batch: bool = False) -> float:
+    def usd(self, regional: bool = True, batch: bool = False, api: bool = True) -> float:
+        """List price; `api` replaces the development route's wrapper by the API's tool prompt."""
+        tin = self.tin + (self.calls * (API_TOOL_PROMPT - CLI_WRAPPER) if api else 0)
         f = (REGIONAL_PREMIUM if regional else 1.0) * (BATCH_DISCOUNT if batch else 1.0)
-        return f * (self.tin * PRICE_IN + self.tout * PRICE_OUT) / 1e6
+        return f * (tin * PRICE_IN + self.tout * PRICE_OUT) / 1e6
 
 
-def prompt(role: str) -> float:
-    return PROMPT_CHARS[role] / CHARS_PER_TOKEN + API_OVERHEAD
-
-
-def scan(
-    docs: int, requirements: int, doc_tokens: float = DOC_TOKENS, max_passages: int = TRIAGE_MAX_PASSAGES
-) -> dict[str, Tokens]:
-    """Tokens per role for one full scan (no cached answers)."""
-    t = {r: Tokens() for r in PROMPT_CHARS}
-    claims_out = min(doc_tokens * CLAIMS_OUT_SHARE, MAX_OUTPUT)
-    t["claims"].add(docs * (doc_tokens + prompt("claims")), docs * claims_out)
-    claim_text = docs * claims_out  # what summarize and compare read: the claims, per topic
-    t["summarize"].add(claim_text + TOPICS_WITH_CLAIMS * prompt("summarize"), claim_text * SUMMARY_OUT_SHARE)
-    t["compare"].add(claim_text + TOPICS_WITH_CLAIMS * prompt("compare"), claim_text * COMPARE_OUT_SHARE)
-    corpus = docs * doc_tokens
-    per_req = min(corpus, max_passages * PASSAGE_TOKENS) + prompt("triage")
-    t["triage"].add(requirements * per_req, requirements * 450)
+def scan(docs: int, requirements: int, max_passages: int = TRIAGE_MAX_PASSAGES) -> dict[str, Tokens]:
+    """Tokens per role for one full scan (no cached answers), as the development route counts them."""
+    scope = "demo" if requirements == DEMO_SCOPE else "full"
+    t = {r: Tokens() for r in ("claims", "landscape", "triage", "prepare")}
+    doc_tokens = DOC_CHARS[docs] / CHARS_PER_TOKEN
+    t["claims"].add(docs * (doc_tokens + CLAIMS_FIXED), docs * min(doc_tokens * CLAIMS_OUT_SHARE, CLAIMS_OUT_MAX), docs)
+    t["landscape"].add(docs * LANDSCAPE_IN_PER_DOC, docs * LANDSCAPE_OUT_PER_DOC, 2 * TOPICS)
+    per_call = SENT_CHARS[(docs, scope)][max_passages] / CHARS_PER_TOKEN + TRIAGE_FIXED
+    t["triage"].add(requirements * per_call, requirements * TRIAGE_OUT, requirements)
     prepared = requirements * PREPARE_SHARE
-    t["prepare"].add(prepared * (PREPARE_IN + prompt("prepare")), prepared * PREPARE_OUT)
+    t["prepare"].add(prepared * PREPARE_IN, prepared * PREPARE_OUT, prepared)
     return t
+
+
+def seconds(docs: int, requirements: int, max_passages: int = TRIAGE_MAX_PASSAGES, concurrency: int = 3) -> float:
+    t = scan(docs, requirements, max_passages)
+    measured_triage_call = MEASURED["triage"][1] / MEASURED["triage"][0]
+    s = (
+        docs * SECONDS["claims"]
+        + docs * SECONDS["landscape_per_doc"]
+        + requirements * SECONDS["triage"] * (t["triage"].tin / requirements) / measured_triage_call
+        + requirements * PREPARE_SHARE * SECONDS["prepare"]
+    )
+    return s * 3 / concurrency
 
 
 def total(t: dict[str, Tokens]) -> Tokens:
     s = Tokens()
     for v in t.values():
-        s.add(v.tin, v.tout)
+        s.add(v.tin, v.tout, v.calls)
     return s
 
 
@@ -94,44 +131,53 @@ def eur(usd: float) -> str:
     return f"EUR {usd * USD_TO_EUR:,.0f}" if usd >= 10 else f"EUR {usd * USD_TO_EUR:,.2f}"
 
 
+def minutes(s: float) -> str:
+    return f"{s / 60:,.0f} min" if s < 5_400 else f"{s / 3_600:,.1f} h"
+
+
 def main() -> None:
     full = sum(STANDARDS.values())
-    m_in = EVAL_INPUT_TOKENS / EVAL_CALLS
-    eval_usd = (EVAL_INPUT_TOKENS * PRICE_IN + EVAL_OUTPUT_TOKENS * PRICE_OUT) / 1e6
-    print("## Measured\n")
-    print(f"Eval scan: {EVAL_INPUT_TOKENS:,.0f} input and {EVAL_OUTPUT_TOKENS:,.0f} output tokens, {EVAL_CALLS} calls,")
-    print(f"{m_in:,.0f} input tokens per call; at list price USD {eval_usd:.2f} ({eur(eval_usd)})")
-    print("for 15 documents and 27 requirements.\n")
+    print("## Measured: 60 documents, 27 requirements, 40 passages\n")
+    print("| Role | Calls | Input tokens | Output tokens | USD (list, global) |")
+    print("|---|---|---|---|---|")
+    tin = tout = calls = 0
+    for role, (c, i, o) in MEASURED.items():
+        tin, tout, calls = tin + i, tout + o, calls + c
+        print(f"| {role} | {c} | {i:,} | {o:,} | {(i * PRICE_IN + o * PRICE_OUT) / 1e6:,.2f} |")
+    m = Tokens(tin, tout, calls)
+    print(
+        f"| **total** | {calls} | {tin:,} | {tout:,} | {m.usd(regional=False, api=False):,.2f} |\n\n"
+        f"Duration {minutes(MEASURED_SECONDS)} at concurrency 3. API, EU endpoint: {eur(m.usd())} per scan, "
+        f"{eur(m.usd() / MEASURED_DOCS)} per document.\n"
+    )
 
-    print("## Per role, one scan of 250 documents, two standards (full packs)\n")
-    print("| Role | Calls | Input tokens | Output tokens | USD (EU, standard) |")
+    print("## Per role, 250 documents, both full packs (173 requirements), 200 passages\n")
+    print("| Role | Calls | Input tokens | Output tokens | USD (API, EU, standard) |")
     print("|---|---|---|---|---|")
     t = scan(250, full)
-    calls = {"claims": 250, "summarize": TOPICS_WITH_CLAIMS, "compare": TOPICS_WITH_CLAIMS, "triage": full,
-             "prepare": round(full * PREPARE_SHARE)}  # fmt: skip
     for role, v in t.items():
-        print(f"| {role} | {calls[role]} | {v.tin:,.0f} | {v.tout:,.0f} | {v.usd():,.2f} |")
+        print(f"| {role} | {v.calls:,.0f} | {v.tin:,.0f} | {v.tout:,.0f} | {v.usd():,.2f} |")
     s = total(t)
-    print(f"| **total** | {sum(calls.values())} | {s.tin:,.0f} | {s.tout:,.0f} | {s.usd():,.2f} |\n")
+    print(f"| **total** | {s.calls:,.0f} | {s.tin:,.0f} | {s.tout:,.0f} | {s.usd():,.2f} |\n")
 
-    print("## Cost per scan\n")
-    print("| Documents | Scope | Triage passages | Standard | Batch API | Per document | Per standard |")
-    print("|---|---|---|---|---|---|---|")
+    print("## Cost and duration per scan (API, EU endpoint, no cached answers)\n")
+    print("| Documents | Scope | Passages | Tokens | Standard | Batch API | Per document | Duration (3 / 8 at once) |")
+    print("|---|---|---|---|---|---|---|---|")
     for docs in (250, 1_000):
-        scopes = (("2 standards, full packs (173 req.)", full, 2), ("2 standards, demo scope (27)", DEMO_SCOPE, 2))
-        for scope_name, reqs, n_std in scopes:
-            for cap in (TRIAGE_MAX_PASSAGES, 40):
-                s = total(scan(docs, reqs, max_passages=cap))
+        for scope_name, reqs in (("both full packs (173)", full), ("demo scope (27)", DEMO_SCOPE)):
+            for cap in (TRIAGE_MAX_PASSAGES, 80, 40):
+                s = total(scan(docs, reqs, cap))
                 std, bat = s.usd(), s.usd(batch=True)
+                dur = f"{minutes(seconds(docs, reqs, cap))} / {minutes(seconds(docs, reqs, cap, 8))}"
                 print(
-                    f"| {docs:,} | {scope_name} | {cap} | {eur(std)} | {eur(bat)} | "
-                    f"{eur(std / docs)} | {eur(std / n_std)} |"
+                    f"| {docs:,} | {scope_name} | {cap} | {(s.tin + s.tout) / 1e6:,.1f} M | {eur(std)} | "
+                    f"{eur(bat)} | {eur(std / docs)} | {dur} |"
                 )
-    print("\n## Sensitivity: average document size (250 documents, full packs, 200 passages)\n")
-    print("| Tokens per document | Cost per scan |")
-    print("|---|---|")
-    for dt in (1_500, 4_000, 10_000):
-        print(f"| {dt:,} | {eur(total(scan(250, full, doc_tokens=dt)).usd())} |")
+
+    print("\n## Token budget per plan (tokens as the provider counts them, development route)\n")
+    for docs in (250, 1_000):
+        s = total(scan(docs, full))
+        print(f"- {docs:,} documents, both full packs, 200 passages: {(s.tin + s.tout) / 1e6:,.1f} M tokens")
 
 
 if __name__ == "__main__":
