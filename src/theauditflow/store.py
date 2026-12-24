@@ -16,6 +16,7 @@ from typing import Any
 import psycopg
 import yaml
 
+from theauditflow.allowance import balance, ensure_monthly
 from theauditflow.config import AuthMode, Settings
 from theauditflow.connectors import ConfiguredSource
 from theauditflow.db import Database, Tx, jsonb
@@ -32,6 +33,10 @@ class ActiveScan(Exception):
     def __init__(self, scan_id: str) -> None:
         super().__init__(scan_id)
         self.scan_id = scan_id
+
+
+class AllowanceExhausted(Exception):
+    """The workspace's token allowance is used up: a top-up or next month's allowance is needed."""
 
 
 @dataclass(frozen=True)
@@ -79,7 +84,7 @@ def prepare_workspace(
         aid = existing["id"] if existing else (audit_id or uuid.uuid4())
         tx.execute(
             "insert into audit (workspace_id, id, name, scope) values (%(ws)s, %(id)s, %(name)s, %(scope)s) "
-            "on conflict (workspace_id, id) do update set scope = excluded.scope",
+            "on conflict (workspace_id, id) do update set scope = excluded.scope where not audit.scope_custom",
             {"id": aid, "name": "Demo audit", "scope": jsonb(scope)},
         )
         for pos, src in enumerate(sources):
@@ -89,7 +94,20 @@ def prepare_workspace(
                 "on conflict (workspace_id, id) do update set label = excluded.label, position = excluded.position",
                 {"id": src.id, "kind": src.kind, "label": src.label, "pos": pos},
             )
-    return Audit(aid, "Demo audit", scope)
+        row = tx.one("select scope from audit where workspace_id = %(ws)s and id = %(id)s", {"id": aid})
+    return Audit(aid, "Demo audit", row["scope"] if row else scope)
+
+
+def set_scope(tx: Tx, scope: dict[str, list[str]] | None, sample_dir: Path) -> Audit:
+    """The operator's scope for the workspace's audit (`theauditflow scope`); None goes back to the demo
+    scope. Validated against the packs by the caller."""
+    audit = get_audit(tx)
+    new = scope if scope is not None else sample_scope(sample_dir)[1]
+    tx.execute(
+        "update audit set scope = %(scope)s, scope_custom = %(custom)s where workspace_id = %(ws)s and id = %(id)s",
+        {"scope": jsonb(new), "custom": scope is not None, "id": audit.id},
+    )
+    return Audit(audit.id, audit.name, new)
 
 
 def get_audit(tx: Tx) -> Audit:
@@ -228,12 +246,22 @@ def start_scan(
     wp = get_workspace_plan(db, ws)
     plan = wp.plan if wp else Plan.TRIAL
     budget = budget_for(plan, wp.token_budget if wp else None, settings.plan_budgets(), settings.token_budget)
+    # Offers are capped on tokens across scans (src/theauditflow/allowance.py): with an allowance, the
+    # scan may use at most what is left of it, and stops cleanly when that runs out.
+    ensure_monthly(db, ws)
+    with db.tx(ws) as tx:
+        allowance = balance(tx)
+    limited = allowance.metered and allowance.remaining < budget
+    if allowance.metered and allowance.remaining <= 0:
+        raise AllowanceExhausted(str(ws))
+    if limited:
+        budget = allowance.remaining
     try:
         with db.tx(ws) as tx:
             tx.execute(
                 "insert into scan (workspace_id, id, audit_id, state, step, provider, data_class, started_by, "
-                "token_budget) values (%(ws)s, %(id)s, %(audit)s, 'queued', 'queued', %(provider)s, %(dc)s, "
-                "%(actor)s, %(budget)s)",
+                "token_budget, allowance_limited) values (%(ws)s, %(id)s, %(audit)s, 'queued', 'queued', "
+                "%(provider)s, %(dc)s, %(actor)s, %(budget)s, %(limited)s)",
                 {
                     "id": scan_id,
                     "audit": audit.id,
@@ -241,6 +269,7 @@ def start_scan(
                     "dc": str(settings.data_class),
                     "actor": actor,
                     "budget": budget,
+                    "limited": limited,
                 },
             )
             for src in sources:
@@ -332,3 +361,61 @@ def progress(tx: Tx, scan_id: uuid.UUID, step: str, done: int, total: int) -> No
         "where workspace_id = %(ws)s and id = %(id)s",
         {"id": scan_id, "step": step, "done": done, "total": total},
     )
+
+
+# Kept when a workspace is deleted: the workspace row itself (renamed; events point at it) and the event
+# log, which holds who did what and never content, and has its own retention floor in the database.
+KEPT_ON_DELETE = frozenset({"workspace", "event"})
+
+
+def _tenant_tables_children_first(tx: Tx) -> list[str]:
+    """Every table with a workspace_id column, ordered so a table comes before the tables it references."""
+    tables = [
+        r["table_name"]
+        for r in tx.all(
+            "select table_name from information_schema.columns where table_schema = current_schema() "
+            "and column_name = 'workspace_id' order by table_name"
+        )
+    ]
+    refs: dict[str, set[str]] = {t: set() for t in tables}
+    for r in tx.all(
+        "select c.conrelid::regclass::text as child, c.confrelid::regclass::text as parent from pg_constraint c "
+        "where c.contype = 'f' and c.connamespace = current_schema()::regnamespace"
+    ):
+        if r["child"] in refs and r["parent"] in refs and r["child"] != r["parent"]:
+            refs[r["child"]].add(r["parent"])
+    ordered: list[str] = []
+    remaining = dict(refs)
+    while remaining:  # repeatedly take the tables no remaining table references
+        free = sorted(t for t in remaining if not any(t in deps for u, deps in remaining.items() if u != t))
+        if not free:
+            raise RuntimeError(f"cyclic references between {sorted(remaining)}")
+        ordered += free
+        for t in free:
+            del remaining[t]
+    return ordered
+
+
+def delete_workspace(db: Database, ws: uuid.UUID, really: bool) -> dict[str, int]:
+    """Delete everything one workspace holds (deletion on request, or at the end of a contract): sources,
+    documents and their text, scans, findings, decisions, model answers, members, style. Returns the rows
+    per table; with `really` false it only counts. The event log stays until its own retention ends."""
+    counts: dict[str, int] = {}
+    with db.tx(ws) as tx:
+        tx.execute("select set_config('app.workspace_delete', %(ws)s::text, true)")
+        for table in _tenant_tables_children_first(tx):
+            if table in KEPT_ON_DELETE or table == "job":
+                continue
+            if really:
+                counts[table] = tx.execute(f"delete from {table} where workspace_id = %(ws)s")  # noqa: S608
+            else:
+                row = tx.one(f"select count(*) as n from {table} where workspace_id = %(ws)s")  # noqa: S608
+                counts[table] = int(row["n"]) if row else 0
+    with db.global_tx() as conn:
+        if really:
+            counts["job"] = conn.execute("delete from job where workspace_id = %s", [ws]).rowcount
+            conn.execute("update workspace set name = 'Deleted workspace' where id = %s", [ws])
+        else:
+            row = conn.execute("select count(*) as n from job where workspace_id = %s", [ws]).fetchone()
+            counts["job"] = int(row["n"]) if row else 0
+    return counts

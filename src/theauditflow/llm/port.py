@@ -18,6 +18,7 @@ class Role(StrEnum):
     COMPARE = "compare"
     TRIAGE = "triage"
     PREPARE = "prepare"
+    SELECT = "select"  # picks the passages triage needs from many candidates (a cheap model reads them)
 
 
 @dataclass(frozen=True)

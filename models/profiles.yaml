@@ -1,0 +1,26 @@
+# Which model reads, summarises, compares and judges: one model id per pipeline role, per profile.
+# Model ids live here and in the environment, never in code. LLM_MODEL_PROFILE picks a profile
+# (default below); LLM_MODEL_<ROLE> overrides one role. Profiles apply to the claude_cli and anthropic
+# providers, which take the same ids; bedrock needs its own ids per deployment (LLM_MODEL_<ROLE>).
+# Measured: docs/reference/model-choice.md. A profile is offered only after it met every threshold
+# of the evaluation (openspec/changes/add-demo/specs/demo-evaluation/spec.md).
+default: economy
+profiles:
+  # Cheapest mix that met the thresholds: Haiku reads every document (claims), summarises topics,
+  # compares claims for contradictions, picks the passages each requirement needs (select) and writes
+  # interview questions; Sonnet judges each requirement on the passages Haiku picked.
+  economy:
+    claims: claude-haiku-5-5
+    summarize: claude-haiku-5-5
+    compare: claude-haiku-5-5
+    select: claude-haiku-5-5
+    triage: claude-sonnet-5-6
+    prepare: claude-haiku-5-5
+  # Sonnet for every role and no selection step (triage reads every candidate): the route of the
+  # evaluation of 22 December (then Sonnet 5.5).
+  quality:
+    claims: claude-sonnet-5-6
+    summarize: claude-sonnet-5-6
+    compare: claude-sonnet-5-6
+    triage: claude-sonnet-5-6
+    prepare: claude-sonnet-5-6

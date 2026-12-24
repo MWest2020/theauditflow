@@ -83,7 +83,7 @@ NL = Lang(
             "",
             "home",
             "Home",
-            "{{DISPLAY_NAME}}: weet vóór de audit waar je staat (ISO 27001 en ISO 9001)",
+            "{{DISPLAY_NAME}}: weet vóór de audit waar je staat, voor elke norm",
             "{{DISPLAY_NAME}} leest je beleid en procedures waar ze al staan, alleen-lezen. Per eis zie je wat "
             "is vastgelegd en wat ontbreekt, met het letterlijke citaat en de vindplaats.",
         ),
@@ -162,7 +162,7 @@ EN = Lang(
             "en/",
             "home",
             "Home",
-            "{{DISPLAY_NAME}}: know where you stand before the audit (ISO 27001 and ISO 9001)",
+            "{{DISPLAY_NAME}}: know where you stand before the audit, for any standard",
             "{{DISPLAY_NAME}} reads your policies and procedures where they already live, read-only. For each "
             "requirement you see what is documented and what is missing, with the exact quote and where it was found.",
         ),
@@ -219,6 +219,29 @@ FONTS = (
     "newsreader/newsreader-latin-400-normal.woff2",
     "geist-mono/geist-mono-latin-wght-normal.woff2",
 )
+
+
+@dataclass(frozen=True)
+class Style:
+    """A style preview: the same pages and markup under site/preview/<key>/, with their own stylesheet
+    (site/styles/<key>.css, which loads its own fonts with @font-face). The live site keeps site.css
+    until the owner picks one. A preview is built only when its stylesheet exists."""
+
+    key: str
+    name: str
+
+
+STYLES = (Style("a", "A"), Style("b", "B"), Style("c", "C"))
+
+
+def styles() -> tuple[Style, ...]:
+    return STYLES
+
+
+PREVIEW_BAR = {
+    "nl": ("Stijlvoorbeeld", "Huidige stijl", "Stijlvoorbeelden"),
+    "en": ("Style preview", "Current style", "Style previews"),
+}
 
 # One icon set: 24 px grid, stroke only (width and caps are set in site.css on .ic), drawn for this site.
 ICONS = {
@@ -433,18 +456,42 @@ def links(lang: Lang, page: Page, root: str, cls: str = "", with_home: bool = Fa
     return "\n".join(out)
 
 
-def render(lang: Lang, page: Page) -> str:
-    root = root_of(page.path)
+def preview_bar(lang: Lang, page: Page, style: Style, root: str) -> str:
+    """A thin bar on preview pages: which style this is, and the same page in the others."""
+    label, current, group = PREVIEW_BAR[lang.code]
+    to_site = root + "../../"  # the preview root is site/preview/<key>/
+    items = [f'<a href="{to_site + page.path if page.path else to_site}">{current}</a>']
+    for st in styles():
+        href = f"{to_site}preview/{st.key}/{page.path}"
+        here = ' aria-current="page"' if st.key == style.key else ""
+        items.append(f'<a href="{href}"{here}>{st.name}</a>')
+    return f'<nav class="pv-bar" aria-label="{group}"><span class="pv-label">{label}</span>' + "".join(items) + "</nav>"
+
+
+def render(lang: Lang, page: Page, style: Style | None = None) -> str:
+    root = root_of(page.path)  # to the root of the pages: the site, or the preview's own tree
+    assets = root + ("../../" if style else "")  # to the site root, where fonts, images and stylesheets live
     other = EN if lang is NL else NL
     twin = next(p for p in other.pages if p.key == page.key)
     twin_href = root + twin.path if twin.path else root
     home_href = root + lang.prefix if lang.prefix else root or "./"
-    body = (SRC / lang.code / f"{page.src}.html").read_text(encoding="utf-8").replace("{{ROOT}}", root)
+    body = (SRC / lang.code / f"{page.src}.html").read_text(encoding="utf-8")
+    body = body.replace("{{ROOT}}img/", assets + "img/").replace("{{ROOT}}fonts/", assets + "fonts/")
+    body = body.replace("{{ROOT}}", root)
     for name in DIAGRAMS:
         body = body.replace(f"{{{{DIAGRAM:{name}}}}}", diagram(name, lang.code))
-    preload = "\n".join(
-        f'<link rel="preload" href="{root}fonts/{f}" as="font" type="font/woff2" crossorigin>' for f in FONTS
+    preload = "\n".join(  # previews load their fonts from their own stylesheet
+        f'<link rel="preload" href="{assets}fonts/{f}" as="font" type="font/woff2" crossorigin>'
+        for f in (() if style else FONTS)
     )
+    sheets = f'<link rel="stylesheet" href="{assets}site.css">'
+    bar = ""
+    if style:
+        sheets = (
+            f'<link rel="stylesheet" href="{assets}styles/{style.key}.css">\n'
+            f'<link rel="stylesheet" href="{assets}styles/preview-bar.css">'
+        )
+        bar = preview_bar(lang, page, style, root) + "\n"
     brand = (
         '<svg class="mark" aria-hidden="true" viewBox="0 0 28 28"><rect class="mark-bg" width="28" height="28" rx="8"/>'
         '<path class="mark-fg" d="M8 14.5l4.2 4.2L20.5 10"/></svg><span class="name">{{DISPLAY_NAME}}</span>'
@@ -477,13 +524,13 @@ def render(lang: Lang, page: Page) -> str:
 <title>{page.title}</title>
 <meta name="description" content="{page.description}">
 {preload}
-<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{root}site.css">
+<link rel="icon" href="{assets}favicon.svg" type="image/svg+xml">
+{sheets}
 <link rel="alternate" hreflang="{other.code}" href="{twin_href}">
 </head>
 <body class="pg-{page.key}">
 <a class="skip" href="#main">{lang.skip}</a>
-
+{bar}
 {SPRITE}
 
 <header class="top">
@@ -549,7 +596,6 @@ def render(lang: Lang, page: Page) -> str:
         <li><a href="{mail}">{{{{CONTACT_EMAIL}}}}</a></li>
         <li><a href="{twin_href}" {switch}>{lang.other_label}</a></li>
       </ul>
-      <p class="foot-note">{lang.foot_note}</p>
     </div>
   </div>
 </footer>
@@ -559,7 +605,13 @@ def render(lang: Lang, page: Page) -> str:
 
 
 def build() -> dict[Path, str]:
-    return {OUT / p.path / "index.html": render(lang, p) for lang in LANGS for p in lang.pages}
+    pages = {OUT / p.path / "index.html": render(lang, p) for lang in LANGS for p in lang.pages}
+    for st in styles():
+        if (OUT / "styles" / f"{st.key}.css").exists():
+            for lang in LANGS:
+                for p in lang.pages:
+                    pages[OUT / "preview" / st.key / p.path / "index.html"] = render(lang, p, st)
+    return pages
 
 
 def main(argv: list[str]) -> int:

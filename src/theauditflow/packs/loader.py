@@ -1,7 +1,9 @@
 """Norm pack loader and lint (ADR 0007): clause numbers and our own words; no field for standard text.
 
-A pack lists every requirement of one standard, in our own words. An audit takes a scope: a subset
-of a pack's clauses. The subset, not the pack, says how much of the standard was looked at.
+A pack lists every requirement of one standard or framework, in our own words. Any standard can be a
+pack: every directory under the pack directory that holds a `pack.yaml` is loaded and linted, so a
+third standard is one more directory, not a code change. An audit takes a scope: a subset of a pack's
+clauses. The subset, not the pack, says how much of the standard was looked at.
 """
 
 from __future__ import annotations
@@ -12,7 +14,8 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
-PACK_IDS = ("iso27001-2022", "iso9001-2015")
+PACK_IDS = ("iso27001-2022", "iso9001-2015")  # the packs the demo scope uses; others are found on disk
+_PACK_ID = re.compile(r"^[a-z0-9][a-z0-9-]{1,47}$")
 
 
 class PackRequirement(BaseModel):
@@ -96,5 +99,36 @@ def phrasing_problems(r: PackRequirement) -> list[str]:
     return out
 
 
-def load_packs(directory: Path, pack_ids: tuple[str, ...] = PACK_IDS) -> dict[str, Pack]:
-    return {p: load_pack(directory, p) for p in pack_ids}
+def discover_pack_ids(directory: Path) -> tuple[str, ...]:
+    """Every pack on disk: a directory with a `pack.yaml`, named like a pack id, in name order."""
+    return tuple(
+        sorted(
+            d.name for d in directory.iterdir() if d.is_dir() and (d / "pack.yaml").is_file() and _PACK_ID.match(d.name)
+        )
+    )
+
+
+def load_packs(directory: Path, pack_ids: tuple[str, ...] | None = None) -> dict[str, Pack]:
+    """The given packs, or every pack on disk. A pack that does not pass the lint stops the load."""
+    return {p: load_pack(directory, p) for p in (pack_ids if pack_ids is not None else discover_pack_ids(directory))}
+
+
+def check_pack_file(path: Path) -> tuple[Pack | None, list[str]]:
+    """Lint one pack file before it is added (`theauditflow pack check`). Returns the pack and problems."""
+    directory = path.parent
+    try:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        return None, [f"cannot read {path}: {exc}"]
+    pack_id = str(raw.get("id", "")) if isinstance(raw, dict) else ""
+    problems = []
+    if not _PACK_ID.match(pack_id):
+        problems.append(f"id {pack_id!r} must be 2-48 lowercase letters, digits and hyphens")
+    if directory.name != pack_id:
+        problems.append(f"the file must live in a directory named after its id: {pack_id}/pack.yaml")
+    if problems:
+        return None, problems
+    try:
+        return load_pack(directory.parent, pack_id), []
+    except PackError as exc:
+        return None, [str(exc)]

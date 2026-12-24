@@ -112,6 +112,12 @@ SCHEMAS: dict[Role, dict[str, Any]] = {
             },
         },
     },
+    Role.SELECT: {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["passage_ids"],
+        "properties": {"passage_ids": {"type": "array", "maxItems": 24, "items": PASSAGE_ID}},
+    },
     Role.PREPARE: {
         "type": "object",
         "additionalProperties": False,

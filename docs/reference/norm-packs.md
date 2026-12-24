@@ -1,18 +1,47 @@
 ---
 status: draft
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 ---
 
 # Norm packs
 
-A norm pack lists every requirement of one standard **in our own words**: a clause number, a theme,
-a short label, the question an auditor checks, and whether the standard asks for documented
-information there. It holds no text of the standard. Use the tool next to your own licensed copy.
+A norm pack lists every requirement of one standard or framework **in our own words**: a clause
+number, a theme, a short label, the question an auditor checks, and whether the standard asks for
+documented information there. It holds no text of the standard. Use the tool next to your own
+licensed copy.
+
+**Any standard can be a pack.** Every directory under `normpacks/` (`NORMPACK_DIR`) with a
+`pack.yaml` is loaded and linted at start; nothing in the code names a standard. ISO/IEC 27001 and
+ISO 9001 are the first two ready packs; a sector standard, a customer's requirements or an
+organisation's own framework is one more directory in the same format.
 
 | Pack | Standard | Requirements | Documented information flagged |
 |---|---|---|---|
 | `normpacks/iso27001-2022/` | ISO/IEC 27001:2022 | 120: clauses 4 to 10 (27) and Annex A (93) | 24 |
 | `normpacks/iso9001-2015/` | ISO 9001:2015 | 53 | 28 |
+| `normpacks/demo-baseline-1/` | Demo baseline framework 1.0, made up for this repository | 12 | 4 |
+
+`demo-baseline-1` is not a real standard and paraphrases none: twelve questions we wrote ourselves
+about policy, access, backups, incidents, people, suppliers and internal checks, so that a third pack
+can be loaded and scanned end to end (`tests/test_rescan_and_scope.py`, and the measured scan in the
+[model choice](model-choice.md)).
+
+## Adding a pack
+
+```
+uv run theauditflow pack normpacks/<id>/pack.yaml     # lint one new pack before it goes live
+uv run theauditflow pack                              # list every pack on disk (fails on a bad one)
+uv run theauditflow scope <workspace id>              # which requirements the workspace's audit covers
+uv run theauditflow scope <workspace id> --set demo-baseline-1 iso9001-2015:9.2,9.3
+uv run theauditflow scope <workspace id> --demo       # back to the demo scope
+```
+
+The id is 2 to 48 lowercase letters, digits and hyphens and equals the directory name. A pack id
+alone in `--set` takes every requirement of that pack; `pack:clause,clause` takes those. A scope set
+this way is kept (`audit.scope_custom`); seeding the demo workspace no longer overwrites it. Packs are
+read at start, so a new pack needs a restart of the API and the worker. Search terms are optional
+but matter on large sets: triage sends the passages that share the most words with the label and the
+search terms (`TRIAGE_MAX_PASSAGES`).
 
 Both packs have reviewer `pending`: the wording and the documented-information flags are the pack
 author's reading and have not been checked against a licensed copy. The screen and the export say

@@ -1,13 +1,13 @@
 ---
 status: current
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-24
 ---
 
 # Model provider port
 
 Every model call goes through one port, `LlmProvider.complete(LlmRequest) -> LlmResponse`
 (`src/theauditflow/llm/port.py`, [ADR 0003](../explanation/adr/0003-llm-provider-port-eu-default.md)).
-A request carries a role (`claims`, `summarize`, `compare`, `triage`, `prepare`), a system prompt,
+A request carries a role (`claims`, `summarize`, `compare`, `select`, `triage`, `prepare`), a system prompt,
 the untrusted document text as user content, and a closed JSON schema. A response carries the parsed
 object, token counts, stop reason and model id. Failures are typed: `truncated`, `schema`,
 `usage_limit`, `provider_error`, `timeout`.
@@ -21,6 +21,24 @@ object, token counts, stop reason and model id. Failures are typed: `truncated`,
 
 Another vendor is one more implementation of the same protocol and must pass the same evaluation
 thresholds before it is offered.
+
+## Which model does what
+
+Each role has its own model, from a profile in `models/profiles.yaml` (`LLM_MODEL_PROFILE`, default
+`economy`; `LLM_MODEL_<ROLE>` overrides one role). Measured and chosen in the [model choice](model-choice.md):
+
+| Role | What it does | `economy` (default) | `quality` |
+|---|---|---|---|
+| `claims` | Reads each document once and lists what it says, with a literal quote | Haiku 5.5 | Sonnet 5.6 |
+| `summarize` | Summarises each topic from the claims | Haiku 5.5 | Sonnet 5.6 |
+| `compare` | Finds contradictions between claims of a topic | Haiku 5.5 | Sonnet 5.6 |
+| `select` | Reads every candidate passage of a requirement and keeps at most 24 (`TRIAGE_SELECT_PASSAGES`) | Haiku 5.5 | not used |
+| `triage` | Judges each requirement on those passages: conform, minor, major or ask in the interview | Sonnet 5.6 | Sonnet 5.6 |
+| `prepare` | Writes the action and the interview questions per open requirement | Haiku 5.5 | Sonnet 5.6 |
+
+Selection reads the candidates in parts of about 120,000 characters, each document always in the same
+part (by a hash of its id), so a prompt stays under Haiku's price step at 100,000 tokens and a changed
+document changes only its own part on a rescan.
 
 ## The `claude_cli` worker
 
@@ -58,8 +76,8 @@ LLM_PROVIDER=claude_cli LLM_MODEL_CLAIMS=<model id> DEMO_PASSWORD=... SESSION_SE
 
 ## Prompts and schemas
 
-The five prompt templates are files in `src/theauditflow/prompts/` (`claims.md`, `summarize.md`,
-`compare.md`, `triage.md`, `prepare.md`); the first line of each names its version
+The six prompt templates are files in `src/theauditflow/prompts/` (`claims.md`, `summarize.md`,
+`compare.md`, `select.md`, `triage.md`, `prepare.md`); the first line of each names its version
 (`claims-1`). Output schemas are in `prompts/__init__.py`, closed (`additionalProperties: false`,
 enums for topics, states, bases and roles). `versions.lock` holds a fingerprint of each template with
 its schema; a test fails when one changes without a new version, because cached answers, scan records
@@ -79,6 +97,9 @@ What code does with an answer, whatever the provider:
 - a cut-off or schema-failing answer is retried once, then counted as failed;
 - accepted answers are cached by a hash of provider, model, prompt version, prompt, schema and
   content, so a retried job or an unchanged document costs nothing; every call is recorded in
-  `llm_call` with tokens and outcome.
+  `llm_call` with tokens and outcome. The content holds the requirement's own wording, so a new pack
+  version is a new request. Claim ids are a hash of the document and the quote's place, not a running
+  number, so a changed document does not change the claims of others: a rescan pays for the changed
+  documents' claims, the topics they touch, and the requirements whose passages changed.
 
 Priority, action types, ordering and readiness are set by code, never by a model.

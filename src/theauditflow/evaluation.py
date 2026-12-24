@@ -389,7 +389,7 @@ def report(
         "## How to run",
         "",
         "```",
-        "LLM_PROVIDER=claude_cli LLM_MODEL_CLAIMS=... (one per role) DATABASE_URL=<local database> \\",
+        "LLM_PROVIDER=claude_cli LLM_MODEL_PROFILE=economy DATABASE_URL=<local database> \\",
         "  FOLDER_SOURCE_ENABLED=1 \\",
         "  FOLDER_SOURCE_PATH=eval/demo/documents/files/nextcloud,eval/demo/documents/files/drive \\",
         "  DATA_MODE=scan uv run theauditflow eval --runs 2",

@@ -20,7 +20,7 @@ the policy to the table owner too; the application's database role must not be a
 not have `BYPASSRLS` (tests run as such a role and check it). `membership` also shows a user their
 own rows (`app.user_id`), so their workspaces can be listed.
 
-Global tables hold no tenant content: `workspace` (id, name, account, creator, plan and the operator's own token budget for it, migration `0004_workspace_plan.sql`), `account`,
+Global tables hold no tenant content: `workspace` (id, name, account, creator, plan and the operator's own token budget for it, migration `0004_workspace_plan.sql`; the tokens a subscription gets each month, `0006_token_allowance.sql`), `account`,
 `app_user` (issuer, subject, e-mail, display name), `job` (ids and counters; the worker claims
 across workspaces) and `schema_migration`. A catalog test fails on any table that is neither in
 that list (`theauditflow.db.GLOBAL_TABLES`) nor carries `workspace_id`, forced RLS and the policy.
@@ -32,20 +32,40 @@ in principle switch RLS off); see the gaps in the platform-foundation change.
 |---|---|
 | `account`, `app_user` | One account per user (made at first sign-in; billing attaches here later); the user by OIDC issuer and subject, or by e-mail until their first sign-in |
 | `workspace`, `membership` | Workspaces, and per workspace each member's role: `owner`, `consultant`, `auditor` or `viewer` |
-| `audit` | Per workspace its audit, with the clauses in scope per standard, and the planned audit: date, auditor, firm, scope note, who changed it and when |
+| `audit` | Per workspace its audit, with the clauses in scope per standard (any pack on disk; `scope_custom` when the operator set it, so seeding leaves it alone), and the planned audit: date, auditor, firm, scope note, who changed it and when |
 | `workspace_style` | Per workspace the organisation's display name, primary colour (light; dark given or derived, both checked for contrast), logo (PNG, JPEG or sanitised SVG, at most 200 KB, the only binary column), who changed it and when |
 | `source` | Configured sources in configuration order (id, kind, label) |
-| `scan`, `scan_source`, `scan_document` | One row per scan (state, step, progress per step, reason, token budget, prompt versions); per source the check result; per document what this scan saw: status, skip reason, error, duplicate group, primary |
+| `scan`, `scan_source`, `scan_document` | One row per scan (state, step, progress per step, reason, token budget, whether the budget was cut to what was left of the allowance, prompt versions); per source the check result; per document what this scan saw: status, skip reason, error, duplicate group, primary |
 | `document` | Source, native id, path, name, media type, size, modified, author, revision |
 | `document_version` | One row per distinct content: bytes and text SHA-256, extractor version, status, the document's own properties. Same bytes and extractor: reused, not read again |
 | `passage` | Text per version with its anchor (page, heading path, sheet and rows, lines) and a flag for text that speaks to an AI |
 | `duplicate_group` | Exact and version groups per scan, primary, differences by anchor |
 | `claim`, `topic_statement`, `contradiction` | What each primary document says per topic (quote as offsets into a passage), the landscape statements with their claim ids, contradictions with both claims and linked requirements |
 | `proposal`, `action_proposal` | Requirement assessment per scan (state, reason code, basis, rationale, verified quotes as offsets, candidate and sent passage counts, dropped quotes, the model's answer when refused); proposed action text and interview questions |
-| `decision` | Decisions, notes and action changes, auditor confirmations (`field = confirmation`) and primary-document choices (`target_type = document`), each with the user and `basis` (what it was made on). Insert-only: a trigger refuses UPDATE and DELETE |
+| `decision` | Decisions, notes and action changes, auditor confirmations (`field = confirmation`) and primary-document choices (`target_type = document`), each with the user and `basis` (what it was made on). Insert-only: a trigger refuses UPDATE and DELETE, except DELETE in the one transaction that deletes the whole workspace on request (`theauditflow delete-workspace`) |
 | `event` | Audit log: actor and actor id, action, object, outcome (`ok`, `denied`, or `refused` for a style or logo the API would not accept), request id; never content. Insert-only by trigger; only the retention job deletes, and never an event younger than 365 days |
 | `job` | Queue: one `source` job per source and one `analyse` job per scan; ids and counters only |
 | `llm_call`, `llm_result` | Every model call (role, provider, model id, prompt version, tokens, outcome, cached); accepted answers by request hash |
+| `token_grant` | The token allowance: per grant its kind (`scan`, `monthly`, `topup`, `refund`, `adjust`), tokens, when given and until when, a note and who gave it. Usage is `llm_call` (not cached), taken from the grant that expires first (`src/theauditflow/allowance.py`) |
+
+## Retention and deletion
+
+Nothing a scan produces is deleted on a timer: text, quotes, proposals, decisions and model answers stay
+for as long as the workspace exists, so a subscription keeps its history and a one-off scan keeps its
+outcome for at least two years (the price page's promise; storage is cheap and the next audit needs it).
+The event log has its own floor in the database (365 days, `EVENT_RETENTION_DAYS`, default 400).
+
+On request, or at the end of a contract, the operator deletes a whole workspace:
+
+```
+uv run theauditflow delete-workspace <workspace id>                        # count only
+uv run theauditflow delete-workspace <workspace id> --confirm <workspace id>
+```
+
+Every tenant table is emptied for that workspace in one transaction, children before parents; its jobs
+go too, and the workspace row stays as "Deleted workspace" because the event log points at it. Events
+hold no content and age out under their own floor. Not built yet: deletion from backups, an export
+before deletion, and a member asking for it in the app (`tests/test_rescan_and_scope.py`).
 
 No column holds file bytes (no `bytea` at all); a test scans every table after a scan of the
 synthetic set for PDF, ZIP and PNG signatures. A new scan adds rows; older scans' proposals and all

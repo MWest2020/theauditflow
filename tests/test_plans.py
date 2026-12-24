@@ -160,8 +160,25 @@ def test_a_real_size_scan_estimate_fits_its_plan(tmp_path: Path) -> None:
         passages = tuple(pl.PassageRef(f.name, "v1", i, p.label, p.text, False) for i, p in enumerate(ex.passages))
         docs.append(pl.DocInput(id=f.name, name=f.name, media_type="text/markdown", passages=passages))
     packs = load_packs(REPO_ROOT / "normpacks")
-    full = scope_items(packs, {pid: [r.clause for r in p.requirements] for pid, p in packs.items()})
+    iso = {pid: p for pid, p in packs.items() if pid.startswith("iso")}
+    full = scope_items(iso, {pid: [r.clause for r in p.requirements] for pid, p in iso.items()})
     assert len(full) == 173
-    estimate = estimate_tokens(docs, full, Settings.model_fields["triage_max_passages"].default)
+    estimate = estimate_tokens(
+        docs,
+        full,
+        Settings.model_fields["triage_max_passages"].default,
+        Settings.model_fields["triage_select_passages"].default,
+    )
     budget = PLANS[Plan.SCAN_INCLUDED].token_budget
     assert budget is not None and 20_000_000 < estimate < budget, estimate
+
+
+def test_the_cost_model_prices_the_models_the_profiles_use() -> None:
+    import yaml
+
+    cm = _script("cost_model")
+    raw = yaml.safe_load((REPO_ROOT / "models/profiles.yaml").read_text(encoding="utf-8"))
+    for name, roles in raw["profiles"].items():
+        families = {role: next(f for f in cm.PRICES if f in model) for role, model in roles.items()}
+        assert families == cm.PROFILES[name], name
+    assert raw["default"] == cm.DEFAULT_PROFILE

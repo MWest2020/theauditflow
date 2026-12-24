@@ -1,0 +1,85 @@
+# A made-up framework, written for this repository to show that any standard or framework can be a pack.
+# It is not a real standard and paraphrases none: every label and question is our own. Use it for demos
+# and tests only.
+id: demo-baseline-1
+version: "1.0.0"
+standard: "Demo baseline framework 1.0 (made up for testing)"
+short_name: "Demo baseline"
+licence: "EUPL-1.2 (our own made-up framework; the text of any real standard is not included)"
+reviewer:
+  name: "not applicable"
+  checked_against_licensed_copy: false
+  note: "A made-up framework for demos and tests. There is no licensed copy to check it against."
+requirements:
+  - clause: "DB-01"
+    theme: "Direction"
+    label: "A security policy that management signed off"
+    question: "Is there a written security policy that management approved, with a date or version?"
+    documented_information_required: true
+    search_terms: [beleid, informatiebeveiligingsbeleid, vastgesteld, directie, versie]
+  - clause: "DB-02"
+    theme: "Direction"
+    label: "The policy is looked at again on a schedule"
+    question: "Does a document say how often the policy is reviewed and by whom?"
+    documented_information_required: false
+    search_terms: [herzien, jaarlijks, beleid, directie, evaluatie]
+  - clause: "DB-03"
+    theme: "Access"
+    label: "Who may get access, and who approves it"
+    question: "Is it written down who requests access to systems and who approves it?"
+    documented_information_required: true
+    search_terms: [toegang, aangevraagd, goedgekeurd, leidinggevende, systeemeigenaar]
+  - clause: "DB-04"
+    theme: "Access"
+    label: "Access is checked again at a set interval"
+    question: "Are access rights checked again at a stated interval, and do all documents give the same interval?"
+    documented_information_required: false
+    search_terms: [toegangsrechten, herbeoordeeld, beoordeeld, controle, accounts]
+  - clause: "DB-05"
+    theme: "Access"
+    label: "Leavers lose access on time"
+    question: "Is it stated when the access of someone who leaves is removed, and by whom?"
+    documented_information_required: false
+    search_terms: [uitdiensttreding, ingetrokken, rechten, laatste werkdag, HR]
+  - clause: "DB-06"
+    theme: "Continuity"
+    label: "Backups with one agreed retention period"
+    question: "Are backups made on a schedule, and do the documents agree on how long they are kept?"
+    documented_information_required: true
+    search_terms: [back-up, bewaard, bewaartermijn, dagelijks, hersteltest]
+  - clause: "DB-07"
+    theme: "Continuity"
+    label: "Restores are tested"
+    question: "Is a restore from backup tested at a stated interval, and is the outcome recorded?"
+    documented_information_required: false
+    search_terms: [hersteltest, herstel, test, back-up, kwartaal]
+  - clause: "DB-08"
+    theme: "Incidents"
+    label: "Incidents are reported and followed up"
+    question: "Is there a way to report incidents, with a deadline for reporting and someone who follows up?"
+    documented_information_required: false
+    search_terms: [incident, melden, gemeld, datalek, opvolging]
+  - clause: "DB-09"
+    theme: "People"
+    label: "Staff learn about security every year"
+    question: "Do staff get security awareness training at a stated interval, and is attendance kept?"
+    documented_information_required: false
+    search_terms: [bewustwording, training, awareness, medewerkers, jaarlijks]
+  - clause: "DB-10"
+    theme: "People"
+    label: "Password rules that people can follow"
+    question: "Are there written rules for passwords or sign-in, such as length or a second factor?"
+    documented_information_required: false
+    search_terms: [wachtwoord, tekens, inloggen, tweestaps, authenticatie]
+  - clause: "DB-11"
+    theme: "Suppliers"
+    label: "Suppliers are assessed before and during the work"
+    question: "Are suppliers assessed before they are chosen and again while they work for the organisation?"
+    documented_information_required: false
+    search_terms: [leverancier, leveranciersbeoordeling, beoordeeld, inkoop, contract]
+  - clause: "DB-12"
+    theme: "Checking"
+    label: "Own checks are planned and carried out"
+    question: "Is there a plan for internal checks or audits, and is there evidence that they took place this year?"
+    documented_information_required: true
+    search_terms: [interne audit, auditprogramma, auditrapport, controle, directiebeoordeling]

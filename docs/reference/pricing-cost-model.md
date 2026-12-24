@@ -5,197 +5,180 @@ last_reviewed: 2026-12-24
 
 # Cost per scan and the pricing model
 
-What one scan costs in model use and how long it takes, so the owner's price bands (250 and 1,000
-documents) and their margin can be checked. The owner's model and the market figures are in the
-[site and pricing brief](../how-to/site-and-pricing-brief.md); the price page shows one price per
-offer, labelled once as a proposal, not yet decided. Recompute every table here with:
+What one scan costs in model use and how long it takes, and the offers built on it: every offer is
+capped on **tokens**, not on a number of scans (owner, 24 December). The owner's earlier model and the
+market figures are in the [site and pricing brief](../how-to/site-and-pricing-brief.md); which model
+does which role is measured in the [model choice](model-choice.md). Recompute every table here with:
 
 ```
 uv run python scripts/cost_model.py
 ```
 
-Every number is a named constant at the top of that script, marked measured, computed or
-extrapolated.
+Every number is a named constant at the top of that script, marked measured, computed or extrapolated;
+a test checks that the script prices the same model per role as `models/profiles.yaml`.
 
 ## Sources
 
-- **A measured scan of a real-size synthetic set** (24 December). `scripts/build_realsize_set.py`
-  writes the documents of Kanaalzicht Demo B.V., a fictional IT service provider: policies,
-  procedures, work instructions, registers, minutes and plans on twenty subjects, in Dutch, built
-  from our own sentences (no copied text, no text of a standard). 60 documents, 2,700 to 9,000 tokens
-  each, 4,900 on average, 594 passages. One scan with the development route (`claude -p`, alias
-  `sonnet`, which now resolves to `claude-sonnet-5-6`), the demo scope (27 requirements),
-  `TRIAGE_MAX_PASSAGES=40`, `LLM_CONCURRENCY=3`, local database. Scan `9db13d85`: succeeded, 148
-  calls, none failed.
-- **Computed without a model**: which passages triage sends at 250 and 1,000 documents of the same
-  set, for the demo scope and both full packs, at 40, 80 and 200 passages, with the pipeline's own
-  candidate selection (`SENT_CHARS` in the script).
+- **Measured scans of a real-size synthetic set** (24 December). `scripts/build_realsize_set.py`
+  writes the documents of Kanaalzicht Demo B.V., a fictional IT service provider, in Dutch, from our own
+  sentences (no copied text, no text of a standard): 60 documents of 2,700 to 9,000 tokens, 594
+  passages. Development route (`claude -p`), demo scope (27 requirements), local database:
+  `9db13d85` (Sonnet for every role, 40 passages), `cf7658cd` (Haiku reads, Sonnet judges, 40
+  passages), `b5e8e55d` (default profile with selection, 200 passages), `2548344a` and `fcca9c98`
+  (rescans with 3 of the 60 documents changed, one passage each; the second with the selection memory).
+- **Computed without a model**: which passages triage would send at 250 and 1,000 documents of the
+  same set, for the demo scope and both full packs, at 40, 80 and 200 passages (`SENT_CHARS`).
 - **Prices**: the Claude API price list,
   [platform.claude.com/docs/en/about-claude/pricing](https://platform.claude.com/docs/en/about-claude/pricing),
-  read 2026-12-24. Claude Sonnet 5.5 and 5.6: USD 2 per million input tokens, USD 10 per million
-  output tokens, the same rate up to the 1M context window; Batch API 50 % off both; on Amazon
-  Bedrock, regional (EU) endpoints cost 10 % more than global ones. Bedrock's own EU price list was
-  not read; the tables assume list price plus 10 %.
+  read 2026-12-24. Claude Sonnet 5.6: USD 2 in, USD 10 out per million tokens at any prompt length.
+  Claude Haiku 5.5: USD 0.10 in, USD 0.50 out for prompts up to 100,000 tokens, USD 0.50 and 2.50
+  above. Batch API 50 % off. On Amazon Bedrock regional (EU) endpoints cost 10 % more than global ones;
+  the tables assume list price plus 10 %.
 - **Exchange rate**: USD 1 = EUR 0.90, an assumption.
 
-## What the scan measured
+## Where the EUR 60 to 65 came from, and what it is now
 
-60 documents, 27 requirements, 40 passages per triage call. Claims for 23 documents came from the
-answer cache of an earlier, stopped run of the same set; their tokens are the cached answers' own.
+The earlier model ran every role on Sonnet, and triage sent up to 200 candidate passages per
+requirement to Sonnet: 173 calls of about 134,000 tokens each at 250 documents, 82 % of the tokens of
+a scan. Reading the documents was never the expensive part. Now Haiku reads, summarises, compares and
+picks the passages each requirement needs (at most 24, `TRIAGE_SELECT_PASSAGES`); Sonnet judges each
+requirement on those passages only.
 
-| Role | Calls | Input tokens | Output tokens | USD (list, global) |
-|---|---|---|---|---|
-| claims | 60 | 427,680 | 213,300 | 2.99 |
-| summarize | 20 | 198,236 | 20,584 | 0.60 |
-| compare | 20 | 223,116 | 19,164 | 0.64 |
-| triage | 27 | 930,242 | 22,034 | 2.08 |
-| prepare | 21 | 39,856 | 6,446 | 0.14 |
-| **total** | 148 | 1,819,130 | 281,528 | 6.45 |
+One scan of 250 documents against both full packs, 200 passages, API, EU endpoint, standard price:
 
-- **Duration**: 9 min 24 s wall time, about 12 minutes without the cached claims (6.6 s per
-  document at three calls at once). Per phase: claims 6.6 s per document, summarize and compare
-  3.7 min together, triage 63 s for 27 calls, preparation 27 s.
-- **Result**: 1,923 claims, 16 contradictions, 27 proposals (6 conform, 12 minor, 1 major,
-  8 unclear), one quote dropped by the quote check. There is no gold set for this set, so this says
-  nothing about quality; quality is the [evaluation](eval-2026-12-22.md)'s job.
-- **On the API, EU endpoint**: EUR 6.16 for this scan, EUR 0.10 per document.
+| Role | Model | Calls | Input tokens | Output tokens | USD |
+|---|---|---|---|---|---|
+| claims | Haiku | 250 | 1,808,786 | 2,044,563 | 1.30 |
+| summarize and compare | Haiku | 40 | 2,001,133 | 687,938 | 0.60 |
+| select | Haiku | 519 | 23,630,269 | 928,056 | 3.07 |
+| triage | Sonnet | 173 | 2,992,067 | 136,971 | 7.80 |
+| prepare | Haiku | 135 | 276,781 | 97,129 | 0.07 |
+| **total, default profile** | | 1,117 | 30,709,036 | 3,894,657 | **12.83** |
+| total, Sonnet for every role (before) | | 598 | 26,942,634 | 1,256,299 | 72.08 |
 
-### What the numbers are made of
+Haiku writes about twice as many claims as Sonnet and reads the candidates in parts of at most
+120,000 characters, so the default profile uses more tokens (34.6 million against 28.2) but costs a
+sixth. Selection keeps every Haiku call under its price step at 100,000 tokens.
 
-- **2.18 characters per token** for this Dutch text with its passage markup (fitted on the 27
-  triage calls: input tokens against the characters sent, r = 0.997). The model before this one
-  assumed 2.7, so it undercounted text by a fifth.
-- **Passages are sections, not 6,000-character blocks.** Markdown and DOCX are cut at every
-  heading; the average passage here is 1,080 characters (about 500 tokens), not the 1,670 tokens
-  the earlier model assumed. Triage at 200 passages sends about 130,000 tokens per call at 250
-  documents, not 335,000.
-- **Claims write a lot**: 3,555 output tokens per document, 73 % of what they read (the earlier
-  model assumed 15 %). The schema caps a document at 40 claims, so this stops at about 4,400.
-  Summarize and compare read those claims: together 7,000 input tokens per document.
-- **Wrapper**: the development route adds about 1,050 tokens to every call (measured with a minimal
-  call); on the API the structured-output tool prompt is 286. The API figures below subtract the
-  difference per call.
+## Cost per scan
 
-## The model
+API, EU endpoint, no cached answers. Tokens as the development route counts them. A rescan is the
+measured rescan with 5 % of the documents changed (one passage each), scaled per role.
 
-At 250 and 1,000 documents: claims, summarize and compare per document as measured; triage per
-requirement from the exact passages it would send; preparation for 78 % of the requirements (21 of
-27 measured). **Extrapolated**: summarize and compare are assumed to grow in line with the
-documents (they read the claims); the share of requirements needing preparation is taken from the
-demo scope; durations scale triage by its input and the rest by documents. The full packs hold 120
-requirements (ISO/IEC 27001) and 53 (ISO 9001), 173 together.
-
-One scan of 250 documents against both full packs, 200 passages (API, EU endpoint, standard price):
-
-| Role | Calls | Input tokens | Output tokens | USD |
-|---|---|---|---|---|
-| claims | 250 | 1,808,786 | 908,199 | 13.55 |
-| summarize and compare | 40 | 1,755,633 | 165,617 | 5.62 |
-| triage | 173 | 23,122,842 | 141,168 | 52.13 |
-| prepare | 135 | 255,386 | 41,309 | 0.79 |
-| **total** | 598 | 26,942,647 | 1,256,292 | 72.08 |
-
-## Cost and duration per scan
-
-API, EU endpoint (list price plus 10 %), no cached answers. Tokens as the development route counts
-them; duration at three and at eight calls at once (`LLM_CONCURRENCY`).
-
-| Documents | Scope | Passages | Tokens | Standard | Batch API | Per document | Duration (3 / 8 at once) |
+| Documents | Scope | Profile | Tokens | Standard | Batch API | Rescan, 5 % changed | Duration (3 / 8 calls at once) |
 |---|---|---|---|---|---|---|---|
-| 250 | both full packs (173) | 200 | 28.2 M | EUR 65 | EUR 32 | EUR 0.26 | 71 min / 27 min |
-| 250 | both full packs (173) | 80 | 15.4 M | EUR 40 | EUR 20 | EUR 0.16 | 57 min / 21 min |
-| 250 | both full packs (173) | 40 | 11.4 M | EUR 32 | EUR 16 | EUR 0.13 | 53 min / 20 min |
-| 250 | demo scope (27) | 200 | 8.8 M | EUR 26 | EUR 13 | EUR 0.10 | 48 min / 18 min |
-| 250 | demo scope (27) | 40 | 6.0 M | EUR 20 | EUR 10 | EUR 0.08 | 45 min / 17 min |
-| 1,000 | both full packs (173) | 200 | 48.3 M | EUR 129 | EUR 64 | EUR 0.13 | 3.4 h / 78 min |
-| 1,000 | both full packs (173) | 80 | 33.0 M | EUR 98 | EUR 49 | EUR 0.10 | 3.2 h / 71 min |
-| 1,000 | both full packs (173) | 40 | 27.5 M | EUR 88 | EUR 44 | EUR 0.09 | 3.1 h / 69 min |
-| 1,000 | demo scope (27) | 200 | 24.5 M | EUR 81 | EUR 40 | EUR 0.08 | 3.0 h / 67 min |
-| 1,000 | demo scope (27) | 40 | 20.5 M | EUR 73 | EUR 36 | EUR 0.07 | 2.9 h / 65 min |
+| 250 | both full packs (173) | economy (default) | 34.6 M | EUR 12 | EUR 5.77 | 3.6 M, EUR 2.41 | 71 min / 27 min |
+| 250 | both full packs (173) | quality | 28.2 M | EUR 65 | EUR 32 | 7.8 M, EUR 17 | 71 min / 27 min |
+| 250 | demo scope (27) | economy | 11.4 M | EUR 3.29 | EUR 1.65 | 2.2 M, EUR 0.71 | 48 min / 18 min |
+| 1,000 | both full packs (173) | economy | 61.0 M | EUR 26 | EUR 13 | 9.5 M, EUR 9 | 3.4 h / 78 min |
+| 1,000 | both full packs (173) | quality | 48.3 M | EUR 129 | EUR 64 | 13.5 M, EUR 32 | 3.4 h / 78 min |
 
-### What this means
+Durations are the Sonnet timings of scan `9db13d85` scaled, so on the safe side: Haiku is faster per
+token, and the API runs more calls at once than the development route.
 
-1. **A full scan costs about half of what the extrapolation said**: EUR 65 instead of 121 at 250
-   documents, EUR 129 instead of 136 at 1,000. Passages are smaller than assumed (triage cheaper),
-   claims write far more than assumed (reading the documents dearer).
-2. **Triage is still the largest part at 250 documents (72 %)**, and it grows with requirements times
-   the passage cap. At 1,000 documents reading the documents (claims, summarize, compare) is the
-   larger part (54 %), and it grows with every document.
-3. **Two levers, neither built**: the Batch API (a scan is not interactive; half price, and the
-   duration above no longer holds) and fewer triage passages (see below; not without a real-size
-   gold set).
-4. **A rescan of unchanged documents costs nearly nothing**: answers are cached per workspace by a
-   hash of provider, model, prompt version and content. When documents change, triage mostly reruns,
-   because its candidate passages change.
-5. **A scan is not quick**: about an hour at 250 documents and three at 1,000 with three calls at
-   once; with eight, under half an hour and a bit over an hour. The price page's "we will measure it
-   in the first scans" still holds for real documents.
+## Rescans: unchanged documents are not read again
+
+Measured on the real-size set: a full scan with the default profile, then 3 of the 60 documents
+changed (one passage each), then a rescan.
+
+| What | Full scan | Rescan without selection memory (`2548344a`) | Rescan with it (`fcca9c98` plus the reading of `2548344a`) |
+|---|---|---|---|
+| claims | 60 documents, 899,515 tokens | 3 documents, 43,473 | 3 documents, 43,473 |
+| summarize and compare | 39 calls, 645,377 | 22 calls, 411,517 | 22 calls, 411,517 |
+| select | 68 calls, 3,325,320 | 40 calls, 2,110,520 | 27 calls, 97,892 |
+| triage | 27 requirements, 487,250 | 24 requirements, 449,324 | 7 requirements, 132,875 |
+| prepare | 21 calls, 59,657 | 20 calls, 58,441 | 5 calls, 13,206 |
+| **total** | 5.42 M | 3.07 M (57 %) | 0.70 M (13 %) |
+
+How it works:
+
+- A document whose bytes and extractor did not change is not extracted again (`document_version` by
+  hash). Its claims come from the cache: model answers are keyed by a hash of provider, model, prompt
+  version, prompt, schema and content, and the content of a document's claims call is its own text.
+- Claim ids are a hash of the document and the quote's place, not a running number, so one changed
+  document no longer renumbers the claims of every later document; summaries and comparisons are paid
+  for again only for the topics a changed document has claims in (11 of 20 here).
+- The selection memory (`selection_memory`) keeps, per requirement, whether each candidate passage (by
+  document and text) was kept. A rescan asks the select role only about passages it has not seen; with
+  nothing new there is no call, and triage gets exactly the passages it got before, so its answer comes
+  from the cache. Without it a model choosing again chose a little differently every time, and 24 of 27
+  requirements went to Sonnet again.
+- Keys include the requirement's own wording and the prompt version, so a new pack version or prompt is
+  a new request, never a stale answer.
+
+A rescan of 250 documents with 5 % changed: about 3.6 million tokens, EUR 2.41. With no changes: nothing
+(`tests/test_rescan_and_scope.py`).
+
+## Offers: capped on tokens
+
+Every offer with model use has a **token allowance** (`src/theauditflow/allowance.py`): what the models
+may read and write, across all its scans. Within it a customer scans and rescans as often as they like.
+A scan's budget is the smaller of its plan's per-scan guard and what is left; when the allowance runs out
+the scan stops cleanly (the rest `not_assessed`), and the next scan reuses everything already read. The
+operator grants tokens with `theauditflow allowance` (see [configuration](configuration.md#token-allowance)).
+
+| Offer | Price (excl. VAT) | Tokens | What that is in scans | Model cost if every token is used: full scans / rescans only | Margin on model use |
+|---|---|---|---|---|---|
+| Audit-prep scan | EUR 750 one-off | 75 M, six months | one full scan of 250 documents against two standards (35 M) and about ten rescans | EUR 25 / 51 | 97 % / 93 % |
+| Audit-ready | EUR 99 a month, cancel monthly | 40 M a month, two months roll-over | a full scan of 250 documents every month, plus rescans | EUR 13 / 27 | 87 % / 73 % |
+| Audit-ready Plus | EUR 199 a month, cancel monthly | 120 M a month, two months roll-over | a full scan of 1,000 documents (61 M) every month, plus rescans; an hour's review each quarter | EUR 40 / 81 | 80 % / 59 % |
+| Top-up | EUR 39 | 25 M, twelve months | seven rescans of 250 documents | EUR 8 / 17 | 79 % / 57 % |
+| Scan with an advice day | EUR 2,150 | as the audit-prep scan | the scan plus EUR 1,400 for the day | as the scan | the day is in the market's EUR 800 to 1,500 |
+| Allowance for consultants | EUR 2,950 one-off | 750 M, two years | about twenty full scans of 250 documents, spread over clients | EUR 250 / 507 | 92 % / 83 % |
+| Large | EUR 3,950 a year | 1,500 M a year | more standards or more than 3,000 documents, an advice day, own processing agreement | EUR 501 / 1,014 | 87 % / 74 % |
+| Own model key (not built) | EUR 49 a month | none: the customer pays the model | unlimited scans | hosting only | n/a |
+| Open source | EUR 0 | n/a | n/a | n/a | n/a |
+
+EUR 0.33 per million tokens in full scans, EUR 0.68 in rescans (they lean more on Sonnet). Model use only;
+hosting, support and payment costs are not in these numbers.
+
+Why these prices:
+
+- **EUR 99 a month** sits at the top of the Dutch ISMS tools' entry range (EUR 49 to 109 a month) and far
+  under the owner's earlier EUR 299, which he called expensive for four scans a year. The month now buys
+  what a subscription is for: a rescan after every change, results kept for as long as it runs.
+- **EUR 750** for the one-off scan is the bottom of the owner's first proposal and under the cheapest
+  fixed-price baselines in the market (EUR 795 to 1,450); it includes rescans after the fixes, so a
+  failed or partial scan does not leave the customer with nothing.
+- **Healthy margin in the worst case modelled**: at least 73 % on every subscription month even if all
+  its tokens went into rescans, 87 % and more when they go into full scans. A customer who uses little
+  costs less.
+- **Tokens, not scans**, per the owner: a token is the same whatever the scan size, so a small company
+  and a large one pay for what is read, and the app shows the tokens per scan.
+- **Turnaround**: the scan takes about an hour at 250 documents; the outcome with the automatic triage
+  within one working day after read access. Findings per chapter as soon as that chapter is done is not
+  built yet (roadmap).
+
+## Retention
+
+Scan results, decisions and app access stay for as long as a subscription runs, and for at least two
+years after a one-off scan; nothing is deleted on a timer. Deletion on request, or at the end of a
+contract, is one operator command for the whole workspace ([data model](data-model.md#retention-and-deletion)).
 
 ## Token budget per scan
 
-The default `TOKEN_BUDGET` (3 million) refused a real scan; it is now the budget of the `trial`
-plan only. Every workspace has a plan, set by the operator, and the plan gives the budget
-([configuration](configuration.md#token-budget-per-plan)): 36 million tokens for up to 250
-documents (one scan, or a scan with consultancy), 62 million for up to 1,000, 150 million for
-enterprise and the own-key plans (guard only). These are the full scans above plus about 25 %.
-The estimate before any call was rebuilt on the measured roles: 2.13 million against 2.10 million
-used on the measured scan; 28.2 million for 250 documents against both full packs, under the 36
-million budget (`tests/test_plans.py`), and 48.5 million for 1,000, under 62 million.
-
-## Triage passage cap
-
-Tried on the evaluation set (eighteen files, 57 candidate passages per requirement) on 24 December.
-
-| Cap | Passages sent | Result |
-|---|---|---|
-| 200 | all 57 | the round-3 evaluation of 22 December: all thresholds met; ISO 9001 10 of 12 within accepted; 21 of 27 equal to gold |
-| 80 | all 57 | the same requests as 200, so the same result; not rerun |
-| 40 | 40 of 57 | two runs: all thresholds met, ISO 27001 15 of 15 within accepted (threshold 12) in both runs, runs agree on 15 of 15; but ISO 9001 drops to 8 of 12 within accepted and 19 of 27 equal to gold: 9001 4.3 and 6.2 go from conform to unclear, 10.2 from conform to minor (the passages that showed them were cut) |
-
-**The default stays 200.** Cap 40 passes the thresholds with margin on ISO 27001, but loses
-evidence on ISO 9001, which has no threshold yet. Two things limit what this shows: the 40 runs ran
-on `claude-sonnet-5-6` (the alias moved) while the 22 December baseline ran on `claude-sonnet-5-5`,
-and was not rerun on 5.6; and on a real corpus the cut is far harsher (40 of 2,521 passages at 250
-documents, against 40 of 57 here). A cap below 200 needs a gold set at real size first.
-
-## Margin at the proposed prices
-
-On 24 December the owner asked for one price per offer instead of ranges. Each price below is a round
-number inside his first proposal; the price page shows them once labelled as a proposal, not yet
-decided ([issue #10](https://github.com/MWest2020/theauditflow/issues/10)). Model use only;
-hosting, support and payment costs are not in these numbers. Both full packs, 200 passages,
-standard price, every scan a full rescan: the worst case modelled.
-
-| Offer | Price (excl. VAT) | First proposal | Model cost | Margin on model use |
-|---|---|---|---|---|
-| Audit-prep scan: up to 250 documents, both standards, model use included | EUR 850 one-off | EUR 750 to 950 | EUR 65 (batch: 32) | 92 % (batch: 96 %) |
-| Scan with one advice day (8 hours) | EUR 2,250 one-off: the scan plus EUR 1,400 for the day | EUR 1,950 to 2,450 | EUR 65 plus the day | 92 % on the scan; the day is in the market's EUR 800 to 1,500 |
-| Subscription with model use: up to 1,000 documents, both standards, four scans a year | EUR 299 a month, annual (EUR 3,588 a year) | EUR 249 to 349 a month | 4 × EUR 129 = EUR 516 a year | 86 % (batch: 93 %) |
-| Subscription with own model key (not built) | EUR 129 a month, annual (EUR 1,548 a year) | EUR 99 to 149 a month | none: the customer pays the model | hosting only |
-| Open source | EUR 0 | free | none | n/a |
-| Large: up to 3,000 documents, both standards, four scans a year, one advice day | EUR 7,500 a year | from about EUR 7,500 | about EUR 266 a scan, 4 × = EUR 1,064 a year (extrapolated: the 1,000-document passages, documents scaled) | 86 % before the advice day |
-| Consultant bundle: ten scans of up to 250 documents, valid two years | EUR 5,950 (ten for the price of seven) | "ten for seven" | 10 × EUR 65 = EUR 650 | 89 % |
-| Separate advice day | EUR 1,400 | n/a | none | n/a |
-
-Durations on the price page follow the table above: about an hour for a scan of 250 documents
-(71 minutes at three calls at once), a few hours for 1,000 (3.4 hours; 78 minutes at eight).
+Each plan still has a budget per scan, a guard against a runaway scan: 45 million tokens for the audit
+scan and the advice-day scan, 80 million for the subscriptions, 150 million for enterprise and the
+own-key plans ([configuration](configuration.md#token-budget-per-plan)). These are the full scans above
+plus about 25 % (`tests/test_plans.py`). The estimate before any call follows the default profile: 5.42
+million tokens against 5.42 million used on scan `b5e8e55d`.
 
 ## Limits of the measurement
 
-- **Synthetic documents**: every sentence of the set states who does what and how often, so it is
-  denser in claims than a real policy with its introductions and background. Real documents
-  probably write fewer claims per token; the claims cost here is on the high side.
-- **Formats**: Markdown and plain text only. PDF and DOCX cut passages differently (pages,
-  headings); a register in plain text is one passage (ten passages over 6,000 characters, at most
-  8,400), where an XLSX sheet is cut by rows.
-- **One run, one model**, the development route: one measured scan, `claude-sonnet-5-6`. Token
-  counts of the API should match up to the wrapper difference; the durations will not (the API runs
-  more calls at once, and the development route's latency is its own).
-- **Extrapolated, not measured**: summarize and compare beyond 60 documents, preparation for the
-  full packs, every duration beyond 60 documents.
-- **The earlier model** (from the 22 December evaluation: 15 documents of about 700 characters)
-  extrapolated per document and is replaced by this page; its eval-set numbers still stand in the
-  [evaluation report](eval-2026-12-22.md).
+- **Synthetic documents**: every sentence states who does what and how often, so the set is denser in
+  claims than real policies; claims cost is on the high side.
+- **Formats**: Markdown and plain text only; PDF and DOCX cut passages differently.
+- **Selection at real size is measured for cost, not quality.** The evaluation set has 57 candidate
+  passages per requirement; on a real corpus selection keeps 24 of 200. A real-size gold set is the next
+  check before a customer depends on it.
+- **Rescan shares are from one rescan of 60 documents** and are applied per role at 250 and 1,000
+  documents; how many topics a change touches grows with the set, so the 1,000-document rescan is a
+  rough figure.
+- **Development route only.** Token counts on the API should match up to the wrapper difference (about
+  1,050 tokens per call here, 286 on the API, corrected in the tables); durations will not.
+- **The token allowance counts every token alike**, Haiku's and Sonnet's. A workload made almost only of
+  Sonnet tokens would cost up to EUR 2.30 per million; no scan shape measured comes close, but a customer
+  with very few documents and many requirements would sit nearer to it.
 
 ## Bring your own key (design note, not built)
 

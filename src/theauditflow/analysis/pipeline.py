@@ -32,6 +32,14 @@ class BudgetExhausted(Exception):
     pass
 
 
+class SelectionMemory(Protocol):
+    """What the select role decided per requirement last time: passage key -> kept (see select_with_memory)."""
+
+    def get(self, key: str) -> dict[str, bool] | None: ...
+
+    def put(self, key: str, seen: dict[str, bool]) -> None: ...
+
+
 class Caller(Protocol):
     """Makes one model call: cache, budget, retry, record. Returns the parsed, schema-valid answer."""
 
@@ -134,10 +142,6 @@ FAILED_TEXT = "The AI call for this requirement failed; decide yourself or scan 
 BUDGET_TEXT = "The scan's token budget ran out before this requirement; scan again with a larger budget."
 
 
-def _ids(prefix: str, n: int) -> str:
-    return f"{prefix}{n}"
-
-
 def passage_block(pid: str, p: PassageRef) -> str:
     return f'<passage id="{pid}" anchor="{_attr(p.label)}">\n{p.text}\n</passage>'
 
@@ -202,14 +206,27 @@ def extract_claims(call: Caller, docs: Sequence[DocInput], counters: Counters, w
     results = run_parallel(docs, lambda d: claims_for_document(call, d, counters), workers)
     claims: list[Claim] = []
     seen: set[tuple[str, int, int, int]] = set()
+    ids_used: set[str] = set()
     for doc, found in zip(docs, results, strict=True):
         for topic, statement, q in found:
             key = (doc.id, q.ordinal, q.start, q.end)
             if key in seen:
                 continue
             seen.add(key)
-            claims.append(Claim(_ids("K", len(claims) + 1), doc.id, topic, statement, q))
+            cid = claim_id(doc.id, q)
+            while cid in ids_used:  # a different quote with the same short hash: lengthen until unique
+                cid = claim_id(doc.id, q, len(cid) + 3)
+            ids_used.add(cid)
+            claims.append(Claim(cid, doc.id, topic, statement, q))
     return claims
+
+
+def claim_id(document_id: str, q: QuoteRef, length: int = 9) -> str:
+    """Stable across scans for the same quote of the same document. Numbering claims in order would shift
+    every later id when one document gains or loses a claim, so every topic's summary and comparison would
+    look new and be paid for again; with these ids only the topics a changed document touches are."""
+    digest = hashlib.sha256(f"{document_id}:{q.ordinal}:{q.start}:{q.end}".encode()).hexdigest()
+    return "K" + digest[: length - 1]
 
 
 # --- landscape ------------------------------------------------------------------------------------
@@ -361,6 +378,113 @@ def candidates(item: ScopeItem, docs: Sequence[DocInput], limit: int) -> tuple[l
     return [every[i] for i in keep], len(every)
 
 
+# Selection reads the candidates in parts of about this many characters, so each call stays well under
+# the price step of the cheaper model (prompts over 100,000 tokens cost five times as much; Dutch text
+# with its markup runs at about 2.2 characters per token).
+SELECT_CHUNK_CHARS = 120_000
+
+
+def _passages_body(ids: dict[str, PassageRef], names: dict[str, str]) -> str:
+    by_doc: dict[str, list[str]] = {}
+    for pid, p in ids.items():
+        by_doc.setdefault(p.document_id, []).append(pid)
+    return "\n".join(
+        f'<document name="{_attr(names[d])}">\n'
+        + "\n".join(passage_block(pid, ids[pid]) for pid in pids)
+        + "\n</document>"
+        for d, pids in by_doc.items()
+    )
+
+
+def _chunks(picked: Sequence[PassageRef], max_chars: int) -> list[list[PassageRef]]:
+    """Split the candidates into parts by document, each document always in the same part: a part is
+    picked by a hash of the document id, so a changed document changes only its own part and every other
+    part is answered from the cache on a rescan. The number of parts follows the total size."""
+    size = sum(len(p.text) for p in picked)
+    n = max(1, -(-size // max_chars))
+    out: list[list[PassageRef]] = [[] for _ in range(n)]
+    for p in picked:
+        out[int(hashlib.sha256(p.document_id.encode()).hexdigest()[:8], 16) % n].append(p)
+    return [part for part in out if part]
+
+
+def select_passages(
+    call: Caller, item: ScopeItem, picked: Sequence[PassageRef], names: dict[str, str], keep: int, counters: Counters
+) -> list[PassageRef]:
+    """The select role reads every candidate and keeps the passages an assessor needs, at most `keep`, so
+    the larger model judges a short list instead of hundreds of passages. Candidates are read in parts
+    (`_chunks`); the parts' picks are merged round-robin, most important first. When a part fails, its
+    first candidates are kept instead, so nothing is lost silently."""
+    pr = prompt(Role.SELECT)
+    r = item.req
+    header = f"Requirement: {item.standard_short} {r.clause}, {r.label}\nQuestion: {r.question}\n"
+    picks: list[list[PassageRef]] = []
+    for part in _chunks(picked, SELECT_CHUNK_CHARS):
+        ids = {f"p{i + 1}": p for i, p in enumerate(part)}
+        meta = {
+            "requirement": item.key,
+            "passages": {pid: {"document": names[p.document_id], "text": p.text} for pid, p in ids.items()},
+        }
+        try:
+            out = call(pr, header + "\n" + _passages_body(ids, names), meta)
+        except BudgetExhausted:
+            raise
+        except LlmError:
+            counters.failed_calls += 1
+            picks.append(list(part)[:keep])
+            continue
+        chosen = [ids[i] for i in dict.fromkeys(out["passage_ids"]) if i in ids]
+        counters.dropped_ids += len(set(out["passage_ids"])) - len(chosen)
+        picks.append(chosen)
+    merged: list[PassageRef] = []
+    for rank in range(max((len(x) for x in picks), default=0)):
+        merged += [x[rank] for x in picks if rank < len(x)]
+    kept = set(map(id, merged[:keep]))
+    return [p for p in picked if id(p) in kept]  # back in document order
+
+
+def passage_key(p: PassageRef) -> str:
+    """A passage by its document and its exact text: the same text in another document is another passage."""
+    return hashlib.sha256(f"{p.document_id}\x00{p.text}".encode()).hexdigest()[:20]
+
+
+def select_with_memory(
+    call: Caller,
+    item: ScopeItem,
+    picked: Sequence[PassageRef],
+    names: dict[str, str],
+    keep: int,
+    counters: Counters,
+    memory: SelectionMemory | None,
+) -> list[PassageRef]:
+    """Selection that remembers. A passage the select role has judged before, with the same text in the
+    same document, keeps that judgement; only new or changed passages are read again. When nothing new
+    is among the candidates there is no call at all, and triage gets exactly the passages it got before,
+    so its answer comes from the cache. A rescan after a fix pays for the changed passages, not for a new
+    look at every requirement (a model choosing again would choose a little differently each time, and
+    every such difference would send the requirement to the larger model again)."""
+    key = (
+        f"{item.key}|{prompt(Role.SELECT).version}|"
+        + hashlib.sha256(repr(sorted(item.req.for_model().items())).encode()).hexdigest()[:12]
+    )
+    seen = memory.get(key) if memory is not None else None
+    chosen: list[PassageRef] | None = None
+    if seen:
+        keys = {id(p): passage_key(p) for p in picked}
+        new = [p for p in picked if keys[id(p)] not in seen]
+        kept = [p for p in picked if seen.get(keys[id(p)])]
+        fresh = select_passages(call, item, new, names, keep, counters) if new else []
+        if len(kept) + len(fresh) <= keep:
+            ids = {id(p) for p in kept + fresh}
+            chosen = [p for p in picked if id(p) in ids]
+    if chosen is None:  # first time, or too many kept together: choose again from every candidate
+        chosen = select_passages(call, item, picked, names, keep, counters)
+    if memory is not None:
+        ids = {id(p) for p in chosen}
+        memory.put(key, {passage_key(p): id(p) in ids for p in picked})
+    return chosen
+
+
 def triage_requirement(
     call: Caller,
     item: ScopeItem,
@@ -370,13 +494,14 @@ def triage_requirement(
     unreadable: int,
     limit: int,
     counters: Counters,
+    select_keep: int = 0,
+    memory: SelectionMemory | None = None,
 ) -> Proposal:
     pr = prompt(Role.TRIAGE)
     picked, total = candidates(item, docs, limit)
+    if select_keep and len(picked) > select_keep:
+        picked = select_with_memory(call, item, picked, names, select_keep, counters, memory)
     ids = {f"p{i + 1}": p for i, p in enumerate(picked)}
-    by_doc: dict[str, list[str]] = {}
-    for pid, p in ids.items():
-        by_doc.setdefault(p.document_id, []).append(pid)
     r = item.req
     header = (
         f"Requirement: {item.standard_short} {r.clause}, {r.label}\n"
@@ -384,12 +509,7 @@ def triage_requirement(
         f"Documented information required by the standard: {'yes' if r.documented_information_required else 'no'}\n"
         f"Documents searched: {searched}; documents that could not be read: {unreadable}\n"
     )
-    body = "\n".join(
-        f'<document name="{_attr(names[d])}">\n'
-        + "\n".join(passage_block(pid, ids[pid]) for pid in pids)
-        + "\n</document>"
-        for d, pids in by_doc.items()
-    )
+    body = _passages_body(ids, names) if ids else "(no passage was selected as relevant)"
     meta = {
         "requirement": item.key,
         "passages": {pid: {"document": names[p.document_id], "text": p.text} for pid, p in ids.items()},

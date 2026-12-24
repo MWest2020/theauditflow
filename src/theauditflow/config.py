@@ -252,12 +252,16 @@ class Settings(SourceSettings):
 
     llm_provider: LlmProviderKind = LlmProviderKind.FAKE
     llm_region: str | None = None
-    # Model id per role. No model id appears in code; these come from the environment only.
+    # Model id per role. No model id appears in code: a profile in LLM_MODELS_FILE gives one per role
+    # (claude_cli and anthropic), and LLM_MODEL_<ROLE> in the environment overrides a role.
+    llm_models_file: Path = REPO_ROOT / "models" / "profiles.yaml"
+    llm_model_profile: str | None = None  # None: the file's default profile
     llm_model_claims: str | None = None
     llm_model_summarize: str | None = None
     llm_model_compare: str | None = None
     llm_model_triage: str | None = None
     llm_model_prepare: str | None = None
+    llm_model_select: str | None = None
     # Bedrock entry marked as having no provider-side retention (required for customer data).
     llm_model_no_retention: bool = False
 
@@ -276,6 +280,9 @@ class Settings(SourceSettings):
     llm_concurrency: int = Field(2, ge=1, le=8)
     # Candidate passages sent per triage call (design: candidate passages); the cut is recorded.
     triage_max_passages: int = Field(200, ge=5)
+    # With more candidates than this, the select role (a cheaper model) first picks at most this many
+    # passages per requirement, and only those go to triage. 0 switches selection off.
+    triage_select_passages: int = Field(24, ge=0, le=24)
     # Part of the cache key for model answers: the evaluation sets it per run, so runs are independent.
     llm_cache_salt: str = ""
     # Near duplicates: Jaccard over five-word shingles at or above this joins a version group.
@@ -312,11 +319,35 @@ class Settings(SourceSettings):
 
     def model_for(self, role: str) -> str | None:
         value = getattr(self, f"llm_model_{role}", None)
-        return value if isinstance(value, str) else None
+        if isinstance(value, str) and value:
+            return value
+        if self.llm_provider in (LlmProviderKind.CLAUDE_CLI, LlmProviderKind.ANTHROPIC):
+            return model_profile(self.llm_models_file, self.llm_model_profile).get(role)
+        return None
+
+
+@lru_cache(maxsize=8)
+def model_profile(path: Path, name: str | None) -> dict[str, str]:
+    """One profile of the model file: role -> model id. An unknown profile is a configuration error."""
+    import yaml
+
+    if not path.is_file():
+        return {}
+    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    profiles = raw.get("profiles") or {}
+    chosen = name or raw.get("default")
+    if chosen not in profiles:
+        raise ConfigError(f"LLM_MODEL_PROFILE: no profile {chosen!r} in {path} (profiles: {', '.join(profiles)})")
+    return {str(k): str(v) for k, v in profiles[chosen].items()}
 
 
 def startup_problems(s: Settings) -> list[str]:
     out: list[str] = []
+    if s.llm_provider in (LlmProviderKind.CLAUDE_CLI, LlmProviderKind.ANTHROPIC):
+        try:
+            model_profile(s.llm_models_file, s.llm_model_profile)
+        except ConfigError as exc:
+            out.append(str(exc))
     if s.auth_mode is AuthMode.PASSWORD:
         if s.demo_password is None or len(s.demo_password.get_secret_value()) < 12:
             out.append("DEMO_PASSWORD must be set (at least 12 characters)")

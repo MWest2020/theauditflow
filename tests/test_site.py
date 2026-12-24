@@ -17,7 +17,10 @@ from theauditflow.config import Settings
 REPO = Path(__file__).resolve().parents[1]
 SITE = REPO / "site"
 MEDIA = {".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".webp": "image/webp"}
-PAGES = ["/site/" + k for k in site_pages(SITE)]
+ALL_PAGES = ["/site/" + k for k in site_pages(SITE)]
+PAGES = [p for p in ALL_PAGES if not p.startswith("/site/preview/")]  # the live site
+# Style previews: the same pages under /site/preview/<key>/, each with its own stylesheet.
+PREVIEWS = tuple(k for k in ("a", "b", "c") if (SITE / "styles" / f"{k}.css").exists())
 DUTCH = ["", "bewijs/", "wat-je-krijgt/", "prijs/", "vertrouwen/", "open-source/"]
 ENGLISH = ["en/", "en/proof/", "en/what-you-get/", "en/pricing/", "en/trust/", "en/open-source/"]
 # Anchors of the single page of 22 December, and where each section lives now.
@@ -57,6 +60,17 @@ def ids(html: str) -> set[str]:
 
 def test_the_site_has_six_pages_in_each_language() -> None:
     assert sorted(PAGES) == sorted("/site/" + p for p in DUTCH + ENGLISH)
+
+
+def test_each_style_preview_has_every_page_with_its_own_stylesheet(client: WsClient) -> None:
+    for key in PREVIEWS:
+        assert sorted(p for p in ALL_PAGES if p.startswith(f"/site/preview/{key}/")) == sorted(
+            f"/site/preview/{key}/" + p for p in DUTCH + ENGLISH
+        )
+        html = client.get(f"/site/preview/{key}/prijs/").text
+        assert f'href="../../../styles/{key}.css"' in html and 'href="../../../site.css"' not in html
+        assert 'class="pv-bar"' in html
+    assert 'class="pv-bar"' not in client.get("/site/prijs/").text  # the live site shows no preview bar
 
 
 def test_pages_are_built_from_their_sources() -> None:
@@ -150,7 +164,7 @@ def test_site_has_no_scripts_forms_or_outside_requests() -> None:
 def test_every_link_on_the_site_resolves(client: WsClient) -> None:
     """Every relative href, src and srcset on every page and every url() in the stylesheet is served, and
     every anchor, on the same page or on another, has its target."""
-    html_of = {p: client.get(p).text for p in PAGES}
+    html_of = {p: client.get(p).text for p in ALL_PAGES}
     refs: set[str] = set()
     for page_path, html in html_of.items():
         for attr, value in re.findall(r'\s(href|src|srcset)="([^"]+)"', html):
@@ -163,18 +177,21 @@ def test_every_link_on_the_site_resolves(client: WsClient) -> None:
                     assert target is not None, f"{page_path}: {ref} is not a page"
                     assert frag in ids(target), f"{page_path}: anchor {ref} has no target"
                 refs.add(url)
-    css = client.get("/site/site.css").text
-    urls = [u.strip("'\"") for u in re.findall(r"url\(([^)]+)\)", css)]
-    refs |= {urljoin("/site/site.css", u) for u in urls if not u.startswith(("data:", "#"))}
+    for sheet in ["/site/site.css", *(f"/site/styles/{k}.css" for k in PREVIEWS)]:
+        css = client.get(sheet).text
+        urls = [u.strip("'\"") for u in re.findall(r"url\(([^)]+)\)", css)]
+        refs |= {urljoin(sheet, u) for u in urls if not u.startswith(("data:", "#"))}
     for ref in sorted(refs):
         assert client.get(ref).status_code == 200, ref
 
 
 def test_every_page_has_one_h1_and_the_same_menu(client: WsClient) -> None:
-    for path in PAGES:
+    for path in ALL_PAGES:
         html = client.get(path).text
         assert html.count("<h1") == 1, path
-        assert html.count('aria-current="page"') == (1 if path in ("/site/", "/site/en/") else 2), path
+        home = path.endswith(("/site/", "/site/en/", "/a/", "/b/", "/c/", "/a/en/", "/b/en/", "/c/en/"))
+        bar = 1 if path.startswith("/site/preview/") else 0  # the preview bar marks the current style
+        assert html.count('aria-current="page"') == (1 if home else 2) + bar, path
 
 
 def test_no_inline_styles() -> None:
@@ -187,10 +204,10 @@ def test_prices_are_concrete(client: WsClient) -> None:
     """One price per offer: no ranges anywhere, and the proposal note once on each price page (owner, 24 Dec)."""
     amount = r"€(?:&nbsp;|\s)?[\d.,]+"
     ranges = re.compile(rf"{amount}\s*(?:tot|to|-|\u2013)\s*(?:€(?:&nbsp;|\s)?)?[\d.,]+|\bvanaf\b|\bfrom about\b", re.I)
-    for path in PAGES:
+    for path in ALL_PAGES:
         assert not ranges.search(client.get(path).text), path
     for path, note in (("/site/prijs/", "nog niet vastgesteld"), ("/site/en/pricing/", "not yet decided")):
         html = client.get(path).text
         assert html.lower().count(note) == 1, path
-        for price in ("850", "2.250" if "prijs" in path else "2,250", "299", "129"):
+        for price in ("750", "2.150" if "prijs" in path else "2,150", "99", "199", "49"):
             assert price in html, (path, price)

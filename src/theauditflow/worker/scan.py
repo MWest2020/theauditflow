@@ -335,6 +335,31 @@ class DbCaller:
         )
 
 
+class DbSelectionMemory:
+    """The select role's earlier decisions, per workspace (table selection_memory). The key carries the
+    provider, the select model and the cache salt, so another model or an evaluation run starts fresh."""
+
+    def __init__(self, db: Database, ws: uuid.UUID, settings: Settings, provider: str) -> None:
+        self.db, self.ws = db, ws
+        self.prefix = f"{provider}|{settings.model_for('select') or ''}|{settings.llm_cache_salt}|"
+
+    def get(self, key: str) -> dict[str, bool] | None:
+        with self.db.tx(self.ws) as tx:
+            row = tx.one(
+                "select seen from selection_memory where workspace_id = %(ws)s and key = %(k)s",
+                {"k": self.prefix + key},
+            )
+        return dict(row["seen"]) if row else None
+
+    def put(self, key: str, seen: dict[str, bool]) -> None:
+        with self.db.tx(self.ws) as tx:
+            tx.execute(
+                "insert into selection_memory (workspace_id, key, seen) values (%(ws)s, %(k)s, %(s)s) "
+                "on conflict (workspace_id, key) do update set seen = excluded.seen, updated_at = now()",
+                {"k": self.prefix + key, "s": jsonb(seen)},
+            )
+
+
 # --- analyse job ----------------------------------------------------------------------------------
 
 DERIVED = ("action_proposal", "proposal", "contradiction", "topic_statement", "claim", "duplicate_group")
@@ -352,21 +377,28 @@ def scope_items(packs: dict[str, Pack], scope: dict[str, list[str]]) -> list[pl.
 
 
 # Budget estimate (design: token budget), per role. Calibrated on the real-size synthetic set on
-# 2026-12-24 (docs/reference/pricing-cost-model.md): 60 documents, 27 requirements, within 3 % of the
-# measured scan. Dutch document text with its passage markup runs at about 2.2 characters per token.
+# 2026-12-24 (docs/reference/pricing-cost-model.md): 60 documents, 27 requirements. Dutch document text
+# with its passage markup runs at about 2.2 characters per token. Claims are taken at what the smaller
+# model writes (about 1.6 times what it reads, up to 40 claims), the larger of the two profiles, so the
+# estimate errs high.
 EST_CHARS_PER_TOKEN = 2.2
 EST_CLAIMS_PROMPT = 2_300  # per document: prompt, schema and wrapper
-EST_CLAIMS_OUT_SHARE = 0.75  # claims written, as a share of the document read
-EST_CLAIMS_OUT_MAX = 4_500  # at most 40 claims per document
-EST_LANDSCAPE = 2.3  # summarize and compare read the claims and write about a tenth of that
+EST_CLAIMS_OUT_SHARE = 1.65  # claims written, as a share of the document read
+EST_CLAIMS_OUT_MAX = 8_500  # at most 40 claims per document
+EST_LANDSCAPE = 1.35  # summarize and compare read the claims and write about a third of that
 EST_TRIAGE_CALL = 2_900  # per requirement: prompt, schema, wrapper and the answer
-EST_PREPARE_CALL = 2_300
+EST_SELECT_CALL = 3_400  # per part read by the select role: prompt, schema, wrapper and the answer
+EST_SELECTED_LONGER = 1.4  # the passages selection keeps are longer than the average candidate
+EST_PREPARE_CALL = 2_800
 
 
-def estimate_tokens(primaries: Sequence[pl.DocInput], scope: Sequence[pl.ScopeItem], max_passages: int) -> int:
+def estimate_tokens(
+    primaries: Sequence[pl.DocInput], scope: Sequence[pl.ScopeItem], max_passages: int, select_keep: int = 0
+) -> int:
     """Tokens one scan will use, before any call: claims read every document once, summarize and
     compare read the claims, triage sends the candidate passages of each requirement (the same
-    selection the triage step makes), preparation one call per requirement at most."""
+    selection the triage step makes; with selection, the select role reads them and triage reads the
+    passages it keeps), preparation one call per requirement at most."""
     claims_out = 0.0
     doc_tokens = 0.0
     for d in primaries:
@@ -375,9 +407,24 @@ def estimate_tokens(primaries: Sequence[pl.DocInput], scope: Sequence[pl.ScopeIt
         claims_out += min(t * EST_CLAIMS_OUT_SHARE, EST_CLAIMS_OUT_MAX)
     claims = doc_tokens + EST_CLAIMS_PROMPT * len(primaries) + claims_out
     landscape = EST_LANDSCAPE * claims_out
-    sent = sum(sum(len(p.text) for p in pl.candidates(item, primaries, max_passages)[0]) for item in scope)
-    triage = sent / EST_CHARS_PER_TOKEN + EST_TRIAGE_CALL * len(scope)
+    triage = 0.0
+    for item in scope:
+        picked = pl.candidates(item, primaries, max_passages)[0]
+        sent = sum(len(p.text) for p in picked)
+        if select_keep and len(picked) > select_keep:
+            parts = max(1, -(-sent // pl.SELECT_CHUNK_CHARS))
+            triage += sent / EST_CHARS_PER_TOKEN + parts * EST_SELECT_CALL
+            sent = int(sent * select_keep / len(picked) * EST_SELECTED_LONGER)
+        triage += sent / EST_CHARS_PER_TOKEN + EST_TRIAGE_CALL
     return int(claims + landscape + triage + EST_PREPARE_CALL * len(scope))
+
+
+def selection_size(settings: Settings, provider_name: str) -> int:
+    """Passages the select role keeps per requirement; 0 when no model is set for it (selection off). The
+    fake provider always selects, so the end-to-end check covers the step."""
+    if settings.model_for("select") or provider_name == "fake":
+        return settings.triage_select_passages
+    return 0
 
 
 def run_analyse(
@@ -495,8 +542,12 @@ def run_analyse(
     call = DbCaller(db, ws, scan_id, provider, settings, int(scan["token_budget"]))
     workers = settings.llm_concurrency
 
-    estimate = estimate_tokens(primaries, scope, settings.triage_max_passages)
-    if estimate > call.budget:
+    keep = selection_size(settings, provider.name)
+    memory = DbSelectionMemory(db, ws, settings, provider.name)
+    estimate = estimate_tokens(primaries, scope, settings.triage_max_passages, keep)
+    # A budget cut by what is left of the allowance does not refuse the scan up front: it runs until the
+    # allowance is used, the rest ends not assessed, and a later scan reuses what was read.
+    if estimate > call.budget and not scan["allowance_limited"]:
         _finish(db, ws, scan_id, "failed", f"over_budget: estimate {estimate} tokens, budget {call.budget}")
         return "failed"
 
@@ -578,7 +629,16 @@ def run_analyse(
             )
         try:
             prop = pl.triage_requirement(
-                call, item, primaries, names, searched, unreadable, settings.triage_max_passages, counters
+                call,
+                item,
+                primaries,
+                names,
+                searched,
+                unreadable,
+                settings.triage_max_passages,
+                counters,
+                keep,
+                memory,
             )
         except pl.BudgetExhausted:
             exhausted.set()

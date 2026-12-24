@@ -49,6 +49,7 @@ class GoldProvider:
             Role.COMPARE: self._compare,
             Role.TRIAGE: self._triage,
             Role.PREPARE: self._prepare,
+            Role.SELECT: self._select,
         }[req.role]
         parsed = handler(req.meta)
         errs = schema_errors(parsed, req.json_schema)
@@ -123,6 +124,18 @@ class GoldProvider:
                     quotes.append({"passage_id": pid, "quote_text": q["text"]})
                     break
         return {"state": a["state"], "basis": a["basis"], "rationale": a["rationale"], "quotes": quotes[:3]}
+
+    # select: the passages that hold a gold quote for this requirement, then the rest in order
+    def _select(self, meta: dict[str, Any]) -> dict[str, Any]:
+        a = self.answers.get(meta["requirement"], {})
+        hits = [
+            pid
+            for pid, p in meta["passages"].items()
+            for q in a.get("quotes", [])
+            if self._doc(p["document"]) == q["doc"] and verify_quote(p["text"], q["text"])
+        ]
+        rest = [pid for pid in meta["passages"] if pid not in hits]
+        return {"passage_ids": list(dict.fromkeys(hits + rest))[:24]}
 
     def _prepare(self, meta: dict[str, Any]) -> dict[str, Any]:
         a = self.answers.get(meta["requirement"], {})

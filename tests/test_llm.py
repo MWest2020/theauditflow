@@ -49,11 +49,15 @@ def test_claude_cli_command_disables_tools(monkeypatch: pytest.MonkeyPatch) -> N
     assert "doc text" not in joined  # document text goes on stdin, never in arguments
 
 
-def test_claude_cli_needs_model_id(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_claude_cli_needs_model_id(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setattr(claude_cli, "in_container_image", lambda: False)
-    p = ClaudeCliProvider(Settings(**OK, llm_provider="claude_cli"), binary="/bin/true")  # type: ignore[arg-type]
+    no_profiles = tmp_path / "none.yaml"  # no model file: no role has a model
+    s = Settings(**OK, llm_provider="claude_cli", llm_models_file=no_profiles)  # type: ignore[arg-type]
+    p = ClaudeCliProvider(s, binary="/bin/true")
     with pytest.raises(ConfigError, match="LLM_MODEL_TRIAGE"):
         p.command(REQ)
+    p = ClaudeCliProvider(Settings(**OK, llm_provider="claude_cli"), binary="/bin/true")  # type: ignore[arg-type]
+    assert p.command(REQ)[3]  # the default profile names a model for every role
 
 
 def test_parse_ok() -> None:

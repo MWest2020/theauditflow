@@ -17,13 +17,15 @@ xlsx export read from it.
 - [Run it locally](how-to/run-locally.md) and [deploy to dev](how-to/deploy-dev.md)
 - [Configuration](reference/configuration.md), including where the provisional name lives
 - [Product site](reference/site.md): six static pages in Dutch and English under `/site/`, behind the login until the owner says it may be public
-- [Cost per scan and the pricing model](reference/pricing-cost-model.md): model cost and duration per scan measured on a real-size synthetic set, token budget per plan, triage passage cap, margin at the proposed prices (one per offer), bring-your-own-key design note
+- [Cost per scan and the pricing model](reference/pricing-cost-model.md): model cost and duration per scan measured on a real-size synthetic set, per model profile; rescans; the offers capped on tokens with their margin; retention; bring-your-own-key design note
+- [Which model for which role](reference/model-choice.md): the model mixes tried against the evaluation thresholds, and why Haiku reads and selects while Sonnet judges
 - [Model provider port](reference/llm-provider.md) and the `claude -p` worker
 - [Source connectors](reference/connectors.md): read-only Drive, Nextcloud and folder, allow-list, preflight
 - [API](reference/api.md): endpoints, scans, append-only decisions, writes from a browser
 - [Readiness rule](reference/glance-rule.md): how the overview decides in control, not yet or unknown per standard
 - [Data model](reference/data-model.md): tables, migrations, job queue
-- [Evaluation 2026-12-22](reference/eval-2026-12-22.md): the pipeline with a real model against the gold set, every threshold met
+- [Evaluation 2026-12-24](reference/eval-2026-12-24.md): the default model profile (Haiku reads and selects, Sonnet judges) against the gold set, every threshold met
+- [Evaluation 2026-12-22](reference/eval-2026-12-22.md): the pipeline with a real model (Sonnet for every role) against the gold set, every threshold met
 - [Dependencies](reference/dependencies.md): libraries and their licences
 - [Norm packs](reference/norm-packs.md): the two standards in our own words, and why there is no standard text
 - [Dashboard design](explanation/dashboard-design.md): information architecture, roles, visual system

@@ -56,7 +56,8 @@ tokens for scripts are part of `add-platform-foundation` and not built yet.
 | `TOKEN_BUDGET` | `3000000` | Tokens per scan for a workspace on the `trial` plan (the demo workspace, and new workspaces until the operator picks a plan). Other plans have their own budget (below). Over the estimate before any call: the scan fails `over_budget`; reached during the scan: the rest is `not_assessed: budget_exhausted` and the scan ends `partial` |
 | `PLAN_TOKEN_BUDGETS` | empty | Tokens per scan per plan, overriding the built-in budgets: `scan_included=40000000,saas_included=70000000`. Plans: `trial`, `open_source`, `own_key`, `consultancy`, `scan_included`, `saas_included`, `enterprise`. An unknown plan or a value below 1 stops the start. See [token budget per plan](#token-budget-per-plan) |
 | `LLM_CONCURRENCY` | `2` | Model calls in flight at once (each `claude -p` call is one process) |
-| `TRIAGE_MAX_PASSAGES` | `200` | Candidate passages per triage call; a cut is recorded with the proposal |
+| `TRIAGE_MAX_PASSAGES` | `200` | Candidate passages per requirement, by search score; a cut is recorded with the proposal |
+| `TRIAGE_SELECT_PASSAGES` | `24` | With more candidates than this and a model for the `select` role, that model reads every candidate and keeps at most this many for triage; `0` switches selection off. See the [model choice](model-choice.md) |
 | `NEAR_DUPLICATE_THRESHOLD` | `0.80` | Jaccard over five-word shingles at or above which two documents form a version group |
 | `LLM_CACHE_SALT` | empty | Part of the cache key of model answers; the evaluation sets it per run |
 
@@ -80,29 +81,59 @@ built-in budget of the plan, and for `trial` `TOKEN_BUDGET`.
 | `trial` | none: the demo workspace and new workspaces | `TOKEN_BUDGET` (3 million) |
 | `open_source` | Open source, own key | 150 million (guard only) |
 | `own_key` | As a service, own key | 150 million (guard only) |
-| `consultancy` | Scan with a day of consultancy | 36 million |
-| `scan_included` | One scan, up to 250 documents, two standards | 36 million |
-| `saas_included` | Up to 1,000 documents, four scans a year | 62 million |
+| `consultancy` | Scan with an advice day | 45 million |
+| `scan_included` | Audit-prep scan (one-off allowance) | 45 million |
+| `saas_included` | Audit-ready, Audit-ready Plus (monthly allowance) | 80 million |
 | `enterprise` | More documents or standards | 150 million |
 
-The budgets with model use included are the [cost model](pricing-cost-model.md)'s full scan at the
-plan's document limit against both full packs (173 requirements) at the default triage cap, with
-about 25 % margin; a test fails when the cost model outgrows a budget. Own-key plans pay their own
+The budgets with model use included are the [cost model](pricing-cost-model.md)'s full scan with the
+default model profile at the plan's document size against both full packs (173 requirements) at the
+default triage cap, with about 25 % margin; they guard one scan, while the
+[token allowance](#token-allowance) caps what an offer uses across scans; a test fails when the cost model outgrows a budget. Own-key plans pay their own
 model use; their budget only guards against a runaway scan.
 
 The estimate before any call (`estimate_tokens` in `worker/scan.py`) counts the text that claims
 and triage will send, with the same candidate selection the triage step uses, at 2.2 characters per
-token, plus per role what the measured scan showed: claims write about three quarters of what
-they read (at most 40 claims per document), summarize and compare read the claims, and every call
-carries its prompt. On the measured scan the estimate was 2.13 million tokens against 2.10 million
-used (see the cost model).
+token, plus per role what the measured scans showed: claims write up to 1.65 times what they read
+(Haiku, at most 40 claims per document), summarize and compare read the claims, with selection the
+select role reads every candidate in parts and triage the passages it keeps, and every call carries
+its prompt. On the measured scan with the default profile (60 documents, 27 requirements, 200
+passages) the estimate was 5.42 million tokens against 5.42 million used (see the cost model).
+
+### Token allowance
+
+Offers are capped on tokens across scans, not on the number of scans (`src/theauditflow/allowance.py`,
+[cost model](pricing-cost-model.md)). The operator grants tokens; a subscription gets its month's tokens
+at its first scan of a calendar month, usable that month and the two after:
+
+```
+uv run theauditflow allowance <workspace id>                                    # what is left, per grant
+uv run theauditflow allowance <workspace id> --grant 75000000 --kind scan --note "invoice 2027-001"
+uv run theauditflow allowance <workspace id> --monthly 40000000                 # a subscription
+uv run theauditflow allowance <workspace id> --grant 25000000 --kind topup      # twelve months
+uv run theauditflow allowance <workspace id> --grant 9000000 --kind refund --note "scan 1a2b failed on our side"
+```
+
+Usage is every model call not answered from the cache, taken from the grant that expires first. A
+workspace without grants is not metered (trial, own key, open source): only its plan's budget per scan
+applies. With grants, a scan's budget is the smaller of the plan's and what is left; a scan whose budget
+was cut that way is not refused by the estimate up front but runs until the allowance is used, ends
+`partial` with the rest `not_assessed: budget_exhausted`, and the next scan reuses everything already
+read. With nothing left, starting a scan answers 409 `allowance_exhausted`.
+
+### Scope, packs and deletion
+
+`theauditflow pack`, `theauditflow scope` and `theauditflow delete-workspace` are operator commands:
+see [norm packs](norm-packs.md#adding-a-pack) and [retention and deletion](data-model.md#retention-and-deletion).
 
 ## Model provider
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `LLM_PROVIDER` | `fake` | `fake`, `claude_cli`, `anthropic`, `bedrock` (the last two are not built yet) |
-| `LLM_MODEL_CLAIMS`, `_SUMMARIZE`, `_COMPARE`, `_TRIAGE`, `_PREPARE` | none | Model id per role. No model id appears in code |
+| `LLM_MODELS_FILE` | `models/profiles.yaml` | Model profiles: one model id per role. No model id appears in code |
+| `LLM_MODEL_PROFILE` | the file's `default` (`economy`) | `economy`: Haiku reads, summarises, compares, selects and prepares, Sonnet judges each requirement; `quality`: Sonnet for every role, no selection. Applies to `claude_cli` and `anthropic`. An unknown profile stops the start |
+| `LLM_MODEL_CLAIMS`, `_SUMMARIZE`, `_COMPARE`, `_SELECT`, `_TRIAGE`, `_PREPARE` | from the profile | Model id for one role, overriding the profile. `bedrock` takes its model ids only from these |
 | `LLM_REGION` | none | Bedrock region; must be in the EU for `DATA_CLASS=customer` |
 | `LLM_MODEL_NO_RETENTION` | `false` | The configured Bedrock model has no provider-side retention |
 

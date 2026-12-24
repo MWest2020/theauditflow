@@ -21,6 +21,7 @@ RUN useradd --uid 10001 --user-group --no-create-home --shell /usr/sbin/nologin 
 WORKDIR /app
 COPY --from=build /app/.venv /app/.venv
 COPY normpacks/ /app/normpacks/
+COPY models/ /app/models/
 COPY eval/demo/sample.yaml eval/demo/expected.yaml /app/eval/demo/
 COPY eval/demo/documents/text/ /app/eval/demo/documents/text/
 COPY eval/demo/documents/files/ /app/eval/demo/documents/files/
@@ -32,6 +33,7 @@ ENV PATH=/app/.venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
     THEAUDITFLOW_IMAGE=1 \
     NORMPACK_DIR=/app/normpacks \
+    LLM_MODELS_FILE=/app/models/profiles.yaml \
     SAMPLE_DIR=/app/eval/demo \
     WEB_DIR=/app/web/dist \
     SITE_DIR=/app/site \

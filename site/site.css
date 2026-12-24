@@ -578,6 +578,12 @@ a.ref { color: var(--accent-text); padding: 12px 0 12px 8px; margin: -12px 0; te
 .plan-time .ic { width: 18px; height: 18px; margin-top: 2px; color: var(--accent-text); }
 .plan-time b, .p2-time b { color: var(--ink); }
 .offers-h { margin-top: clamp(40px, 5vw, 64px); font-size: 1.25rem; letter-spacing: -0.02em; }
+/* what an allowance buys: tokens per kind of scan */
+.tbl-wrap { margin-top: 16px; max-width: 760px; }
+.allow { table-layout: auto; }
+.allow td:last-child, .allow th:last-child { text-align: right; white-space: nowrap; font-family: var(--mono); font-size: 0.875rem; }
+.allow td { padding: 14px 0; }
+.allow-note { margin-top: 12px; max-width: 65ch; font-size: 0.875rem; color: var(--ink-3); }
 /* the two do-it-yourself options: compact, lower emphasis */
 .plans2 { display: grid; gap: 16px; margin-top: 16px; }
 .plan2 { display: grid; gap: 18px; align-content: start; padding: clamp(20px, 2.2vw, 26px); border: 1px solid var(--line); border-radius: var(--r-l); background: var(--bg-soft); }

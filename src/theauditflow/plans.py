@@ -1,10 +1,12 @@
 """Plans and the token budget per scan.
 
 A workspace is on one plan, set by the operator (`theauditflow plan`), never by its members. The plan
-gives the token budget of every scan the workspace starts; an operator may set a budget for one
-workspace instead. The plans follow the price page (`site-src/*/price*.html`); the default budgets
-come from the cost model (`docs/reference/pricing-cost-model.md`, `scripts/cost_model.py`): a scan at
-the plan's document limit against two full standards, with margin.
+gives the token budget of every scan the workspace starts, a guard against a runaway scan; an operator
+may set a budget for one workspace instead. What an offer may use across all its scans is its token
+allowance (src/theauditflow/allowance.py); a scan's budget is the smaller of the two. The plans follow
+the price page (`site-src/*/price*.html`); the default budgets come from the cost model
+(`docs/reference/pricing-cost-model.md`, `scripts/cost_model.py`): a scan at the document size the
+offer is sized for, against two full standards, with margin.
 
 Resolution, first match wins:
 
@@ -28,8 +30,8 @@ class Plan(StrEnum):
     OPEN_SOURCE = "open_source"  # run it yourself, own key
     OWN_KEY = "own_key"  # as a service, the customer's own key
     CONSULTANCY = "consultancy"  # a scan plus a day of consultancy
-    SCAN_INCLUDED = "scan_included"  # one scan, up to 250 documents, two standards, model use included
-    SAAS_INCLUDED = "saas_included"  # up to 1,000 documents, four scans a year, model use included
+    SCAN_INCLUDED = "scan_included"  # the audit-prep scan: a one-off token allowance, model use included
+    SAAS_INCLUDED = "saas_included"  # Audit-ready and Audit-ready Plus: a monthly token allowance
     ENTERPRISE = "enterprise"  # more documents or standards, by agreement
 
 
@@ -39,17 +41,18 @@ class PlanInfo:
     token_budget: int | None  # built-in default per scan (None: TOKEN_BUDGET)
 
 
-# Budgets: the cost model's tokens for a full scan at the document limit, two full packs (173
-# requirements), TRIAGE_MAX_PASSAGES=200, as the provider counts them (28.2 million at 250 documents,
-# 48.3 million at 1,000; measured 2026-12-24), plus about 25 % margin. Own-key plans pay their own
-# model use; their budget only guards against a runaway scan, at the enterprise size.
+# Budgets: the cost model's tokens for a full scan at the document size the offer is sized for, two
+# full packs (173 requirements), TRIAGE_MAX_PASSAGES=200, default model profile, as the provider counts
+# them (34.6 million at 250 documents, 61.0 million at 1,000; measured 2026-12-24), plus about 25 %.
+# Own-key plans pay their own model use; their budget only guards against a runaway scan, at the
+# enterprise size.
 PLANS: dict[Plan, PlanInfo] = {
     Plan.TRIAL: PlanInfo(None, None),
     Plan.OPEN_SOURCE: PlanInfo(None, 150_000_000),
     Plan.OWN_KEY: PlanInfo(None, 150_000_000),
-    Plan.CONSULTANCY: PlanInfo(250, 36_000_000),
-    Plan.SCAN_INCLUDED: PlanInfo(250, 36_000_000),
-    Plan.SAAS_INCLUDED: PlanInfo(1_000, 62_000_000),
+    Plan.CONSULTANCY: PlanInfo(250, 45_000_000),
+    Plan.SCAN_INCLUDED: PlanInfo(250, 45_000_000),
+    Plan.SAAS_INCLUDED: PlanInfo(1_000, 80_000_000),
     Plan.ENTERPRISE: PlanInfo(None, 150_000_000),
 }
 

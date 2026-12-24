@@ -1,0 +1,35 @@
+/* The bar on style preview pages (site/preview/<key>/): which style this is, and the others. Loaded after
+   the preview's own stylesheet; it does not depend on it. */
+.pv-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 6px 16px;
+  font: 500 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #111;
+  color: #eee;
+}
+.pv-bar .pv-label {
+  margin-right: 6px;
+  letter-spacing: 0.02em;
+}
+.pv-bar a {
+  color: #eee;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid #555;
+  text-decoration: none;
+}
+.pv-bar a:hover {
+  border-color: #eee;
+}
+.pv-bar a[aria-current="page"] {
+  background: #eee;
+  color: #111;
+  border-color: #eee;
+}
+.pv-bar a:focus-visible {
+  outline: 2px solid #8cf;
+  outline-offset: 2px;
+}

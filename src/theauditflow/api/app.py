@@ -59,6 +59,7 @@ from theauditflow.scan_overview import scan_overview
 from theauditflow.store import (
     DEMO_WORKSPACE,
     ActiveScan,
+    AllowanceExhausted,
     DbDecisionLog,
     event,
     get_audit,
@@ -795,6 +796,12 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
             )
         except ActiveScan as exc:
             raise ApiError(409, "scan_active", f"Scan {exc.scan_id} is still running.") from None
+        except AllowanceExhausted:
+            raise ApiError(
+                409,
+                "allowance_exhausted",
+                "The token allowance is used up; a top-up or next month's allowance is needed.",
+            ) from None
         return s.ScanStarted(id=str(scan_id), state="queued")
 
     @app.get(f"{W}/scans/latest", tags=["scans"], response_model=s.ScanStatus, responses=WS_ERRORS)

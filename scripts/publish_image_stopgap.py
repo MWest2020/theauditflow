@@ -40,6 +40,7 @@ ENV = {
     "PYTHONUNBUFFERED": "1",
     "THEAUDITFLOW_IMAGE": "1",
     "NORMPACK_DIR": "/app/normpacks",
+    "LLM_MODELS_FILE": "/app/models/profiles.yaml",
     "SAMPLE_DIR": "/app/eval/demo",
     "WEB_DIR": "/app/web/dist",
     "SITE_DIR": "/app/site",
@@ -89,6 +90,7 @@ def app_layer(lib: Path) -> bytes:
             tf.addfile(info)
         add(tf, lib, "app/lib")
         add(tf, ROOT / "normpacks", "app/normpacks")
+        add(tf, ROOT / "models", "app/models")
         add(tf, ROOT / "eval/demo/documents/text", "app/eval/demo/documents/text")
         add(tf, ROOT / "eval/demo/sample.yaml", "app/eval/demo/sample.yaml")
         add(tf, ROOT / "eval/demo/expected.yaml", "app/eval/demo/expected.yaml")

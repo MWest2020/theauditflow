@@ -10,10 +10,10 @@ favicon, three self-hosted font families in `site/fonts/` and app screenshots in
 
 | Dutch | English | Content |
 |---|---|---|
-| `/site/` | `/site/en/` | The promise, one real contradiction from the sample as proof, the three steps in one line, the demo button, the dashboard of the app, who it is for, links to the other pages |
+| `/site/` | `/site/en/` | The promise, one real contradiction from the sample as proof, the three steps in one line, the demo button, the dashboard of the app, any standard as a pack (`#normen`, `#standards`), who it is for, links to the other pages |
 | `bewijs/` | `en/proof/` | Where it starts (the file pile), three findings to switch between, an app screenshot of the list and of a contradiction, how it works (the three steps as one flow) with the decision demo (`#zelf-beslissen`, `#decide`) |
 | `wat-je-krijgt/` | `en/what-you-get/` | Page 1 of the summary with arrows into appendices B and C, the list of appendices, how it differs from typical tools |
-| `prijs/` | `en/pricing/` | One price per offer, labelled once as a price proposal that is not yet decided: three cards with the same anatomy (the audit-prep scan `#scan`, the scan with an advice day, the subscription with model use) and one line with what no offer includes, two compact do-it-yourself options (open source, subscription with an own key, not available yet) and three smaller items; per offer what you get, what is not included and how long it takes; what the price depends on; twelve buyer questions (`#vragen`, `#questions`); contact is the closing band (`#contact`). No price ranges anywhere on the site |
+| `prijs/` | `en/pricing/` | One price per offer, labelled once as a price proposal that is not yet decided, every offer capped on tokens, not scans: three cards with the same anatomy (the audit-prep scan `#scan`, the subscriptions Audit-klaar `#maand` / `#monthly` and Plus `#plus`) and one line with what no offer includes, a table of what an allowance buys, two compact do-it-yourself options (open source, subscription with an own key, not available yet) and five smaller items (top-up, scan with an advice day, consultants, large, advice day); per offer what you get, what is not included and how long it takes; what the price depends on; fourteen buyer questions (`#vragen`, `#questions`); contact is the closing band (`#contact`). No price ranges anywhere on the site |
 | `vertrouwen/` | `en/trust/` | The four pledges, privacy now and plan (`#privacy`), the language model and where the text goes (`#model`), what we keep and deletion (`#bewaren`, `#kept`), what it is not |
 | `open-source/` | `en/open-source/` | Licence, repository (as text), what you need to run it yourself, what is not built yet |
 
@@ -61,6 +61,25 @@ stroke icon set in the sprite in `scripts/build_site.py`, and a dark mode that i
 one. Boxes are kept for real artefacts (the evidence sheet, app frames, the printed summary, price
 cards); other rows are open columns under a hairline. Motion is one short entrance on the page head plus hover states, and is off under
 `prefers-reduced-motion`.
+
+### Style previews (24 December, for the owner to choose)
+
+The owner asked for finished style previews to choose from. The same twelve pages, with the same
+markup, are built a second time per style under `site/preview/<key>/` (`/site/preview/a/`,
+`/site/preview/b/`, `/site/preview/c/`, English under `.../en/`), each with its own stylesheet
+`site/styles/<key>.css` and fonts in `site/fonts/`. A thin bar at the top of a preview page
+(`site/styles/preview-bar.css`) names the style and links to the same page in the other styles and in
+the current one. The live site keeps `site.css` until the owner picks; picking one is copying its
+stylesheet over `site.css` and removing the previews (`STYLES` in `scripts/build_site.py`).
+
+| Key | Direction |
+|---|---|
+| `a` | Editorial ink and paper: warm paper, near-black ink, one deep accent, a serif for headings, rules like a well-made report |
+| `b` | Swiss precision: a strict grid, Schibsted Grotesk, numbered sections hanging from a rule, cobalt as the only signal colour, graphite dark mode |
+| `c` | Warm and human: sand neutrals, a deep green with a warm second colour, rounded cards with depth, a humanist sans |
+
+Each was made by a designer pass and reviewed by two independent reviewers until both scored it at
+least 8 of 10 (scores in the owner's mail of 24 December).
 
 ## Rules the pages keep
 

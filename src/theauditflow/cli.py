@@ -1,4 +1,4 @@
-"""Entrypoints: api, worker, migrate, openapi, preflight."""
+"""Entrypoints: api, worker, migrate, openapi, preflight, and the operator's plan, pack, scope and delete."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 from theauditflow.config import REPO_ROOT, ConfigError
 
@@ -40,6 +41,28 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="this workspace's own budget per scan in tokens; 'plan' clears it (the plan's budget applies)",
     )
+    al = sub.add_parser("allowance", help="show or grant a workspace's token allowance (operator)")
+    al.add_argument("workspace", help="workspace id")
+    al.add_argument("--grant", type=int, default=None, metavar="TOKENS", help="grant tokens now")
+    al.add_argument("--kind", default="topup", help="scan (6 months), topup (12 months), refund, adjust")
+    al.add_argument("--note", default="", help="why, e.g. the invoice or the failed scan")
+    al.add_argument("--monthly", default=None, metavar="TOKENS|off", help="a subscription's allowance per month")
+    pk = sub.add_parser("pack", help="list the norm packs, or check a new pack file before adding it (operator)")
+    pk.add_argument("file", nargs="?", type=Path, help="a pack.yaml to check; without it, list every pack on disk")
+    so = sub.add_parser("scope", help="show or set which requirements a workspace's audit covers (operator)")
+    so.add_argument("workspace", help="workspace id")
+    so.add_argument(
+        "--set",
+        dest="scope_items",
+        nargs="+",
+        default=None,
+        metavar="PACK[:CLAUSE,CLAUSE...]",
+        help="packs in scope; a pack id alone takes every requirement of that pack",
+    )
+    so.add_argument("--demo", action="store_true", help="go back to the demo scope")
+    dl = sub.add_parser("delete-workspace", help="delete every row of one workspace, on request (operator)")
+    dl.add_argument("workspace", help="workspace id")
+    dl.add_argument("--confirm", default=None, help="repeat the workspace id to delete; without it, only count")
     oa = sub.add_parser("openapi", help="write or check openapi/openapi.json")
     oa.add_argument("--check", action="store_true")
     w = sub.add_parser("worker", help="run the scan worker (operator machine for claude_cli)")
@@ -82,6 +105,14 @@ def main(argv: list[str] | None = None) -> int:
             return evaluate(get_settings(), args.runs, args.out)
         if args.cmd == "plan":
             return _plan(args.workspace, args.plan_name, args.token_budget)
+        if args.cmd == "allowance":
+            return _allowance(args.workspace, args.grant, args.kind, args.note, args.monthly)
+        if args.cmd == "pack":
+            return _pack(args.file)
+        if args.cmd == "scope":
+            return _scope(args.workspace, args.scope_items, args.demo)
+        if args.cmd == "delete-workspace":
+            return _delete_workspace(args.workspace, args.confirm)
         if args.cmd == "openapi":
             text = _openapi_text()
             if args.check:
@@ -157,6 +188,150 @@ def _plan(workspace: str, plan_name: str | None, token_budget: str | None) -> in
     return 0
 
 
+def _allowance(workspace: str, tokens: int | None, kind: str, note: str, monthly: str | None) -> int:
+    import uuid
+
+    from theauditflow.allowance import balance, grant, set_monthly
+    from theauditflow.config import get_settings
+    from theauditflow.db import Database
+
+    settings = get_settings()
+    if settings.database_url is None:
+        print("allowance: DATABASE_URL is not set", file=sys.stderr)
+        return 2
+    try:
+        ws = uuid.UUID(workspace)
+    except ValueError:
+        print(f"allowance: '{workspace}' is not a workspace id", file=sys.stderr)
+        return 2
+    db = Database(settings.database_url.get_secret_value())
+    try:
+        tokens_a_month = None if monthly in (None, "off") else int(monthly.replace("_", ""))
+        if monthly is not None and not set_monthly(db, ws, tokens_a_month):
+            print(f"allowance: no workspace {ws}", file=sys.stderr)
+            return 1
+        if tokens is not None:
+            with db.tx(ws) as tx:
+                grant(tx, kind, tokens, note)
+    except ValueError as exc:
+        print(f"allowance: {exc}", file=sys.stderr)
+        return 2
+    with db.tx(ws) as tx:
+        b = balance(tx)
+    if not b.metered:
+        print(f"allowance: workspace {ws} has no allowance; only the per-scan budget of its plan applies")
+        return 0
+    print(f"allowance: workspace {ws}: {b.remaining:,} tokens left, {b.used:,} used")
+    for g in b.grants:
+        dates = f"granted {g.granted_at:%Y-%m-%d}, until {g.valid_until:%Y-%m-%d}"
+        print(f"  {g.kind:8} {g.tokens:>14,} {dates}, left {g.left:,}")
+    return 0
+
+
+def _pack(file: Path | None) -> int:
+    from theauditflow.config import get_settings
+    from theauditflow.packs.loader import PackError, check_pack_file, load_packs
+
+    if file is not None:
+        pack, problems = check_pack_file(file)
+        if pack is None:
+            for p in problems:
+                print(f"pack: {p}", file=sys.stderr)
+            return 1
+        print(f"pack: ok: {pack.id} {pack.version}, {pack.standard}, {len(pack.requirements)} requirements")
+        return 0
+    try:
+        packs = load_packs(get_settings().normpack_dir)
+    except PackError as exc:
+        print(f"pack: {exc}", file=sys.stderr)
+        return 1
+    for pack in packs.values():
+        print(f"{pack.id}\t{pack.version}\t{len(pack.requirements)} requirements\t{pack.standard}")
+    return 0
+
+
+def parse_scope(items: list[str], packs: dict[str, Any]) -> dict[str, list[str]]:
+    """`iso27001-2022` (every requirement) or `iso27001-2022:5.2,A.5.1`, checked against the packs; clauses
+    come back in pack order."""
+    scope: dict[str, list[str]] = {}
+    for item in items:
+        pack_id, _, clauses = item.partition(":")
+        if pack_id not in packs:
+            raise ValueError(f"no pack {pack_id!r}; packs: {', '.join(packs)}")
+        order = [r.clause for r in packs[pack_id].requirements]
+        wanted = set(order) if not clauses else {c.strip() for c in clauses.split(",") if c.strip()}
+        unknown = sorted(wanted - set(order))
+        if unknown:
+            raise ValueError(f"{pack_id} has no requirement {', '.join(unknown)}")
+        scope[pack_id] = [c for c in order if c in wanted | set(scope.get(pack_id, []))]
+    if not scope:
+        raise ValueError("an empty scope")
+    return scope
+
+
+def _scope(workspace: str, items: list[str] | None, demo: bool) -> int:
+    import uuid
+
+    from theauditflow.config import get_settings
+    from theauditflow.db import Database
+    from theauditflow.packs.loader import load_packs
+    from theauditflow.store import get_audit, set_scope
+
+    settings = get_settings()
+    if settings.database_url is None:
+        print("scope: DATABASE_URL is not set", file=sys.stderr)
+        return 2
+    try:
+        ws = uuid.UUID(workspace)
+    except ValueError:
+        print(f"scope: '{workspace}' is not a workspace id", file=sys.stderr)
+        return 2
+    packs = load_packs(settings.normpack_dir)
+    db = Database(settings.database_url.get_secret_value())
+    with db.tx(ws) as tx:
+        try:
+            if items is not None or demo:
+                audit = set_scope(tx, parse_scope(items, packs) if items else None, settings.sample_dir)
+            else:
+                audit = get_audit(tx)
+        except (ValueError, LookupError) as exc:
+            print(f"scope: {exc}", file=sys.stderr)
+            return 1
+    for pack_id, clauses in audit.scope.items():
+        total = len(packs[pack_id].requirements) if pack_id in packs else 0
+        print(f"scope: {pack_id}: {len(clauses)} of {total} requirements")
+    return 0
+
+
+def _delete_workspace(workspace: str, confirm: str | None) -> int:
+    import uuid
+
+    from theauditflow.config import get_settings
+    from theauditflow.db import Database
+    from theauditflow.store import delete_workspace
+
+    settings = get_settings()
+    if settings.database_url is None:
+        print("delete-workspace: DATABASE_URL is not set", file=sys.stderr)
+        return 2
+    try:
+        ws = uuid.UUID(workspace)
+    except ValueError:
+        print(f"delete-workspace: '{workspace}' is not a workspace id", file=sys.stderr)
+        return 2
+    db = Database(settings.database_url.get_secret_value())
+    counts = delete_workspace(db, ws, really=confirm == str(ws))
+    total = sum(counts.values())
+    for table, n in counts.items():
+        if n:
+            print(f"delete-workspace: {table}: {n}")
+    if confirm != str(ws):
+        print(f"delete-workspace: {total} rows would be deleted; repeat the id with --confirm to delete them")
+        return 0
+    print(f"delete-workspace: deleted {total} rows of workspace {ws}")
+    return 0
+
+
 def _migrate() -> int:
     from theauditflow.config import get_settings
     from theauditflow.connectors import configured_sources
@@ -190,7 +365,7 @@ def _scan(run: bool) -> int:
     from theauditflow.db import Database
     from theauditflow.llm.select import provider_from_settings
     from theauditflow.packs.loader import load_packs
-    from theauditflow.store import DEMO_WORKSPACE, ActiveScan, seed, start_scan
+    from theauditflow.store import DEMO_WORKSPACE, ActiveScan, AllowanceExhausted, seed, start_scan
     from theauditflow.worker.main import drain
     from theauditflow.worker.queue import wait_idle
 
@@ -206,6 +381,9 @@ def _scan(run: bool) -> int:
         scan_id = start_scan(db, DEMO_WORKSPACE, settings, audit, sources, "operator-cli", label)
     except ActiveScan as exc:
         print(f"scan: scan {exc.scan_id} is still running", file=sys.stderr)
+        return 1
+    except AllowanceExhausted:
+        print("scan: the token allowance is used up (theauditflow allowance)", file=sys.stderr)
         return 1
     print(f"scan: {scan_id} queued ({len(sources)} sources, provider {label})", flush=True)
     if not run:
