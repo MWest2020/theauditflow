@@ -10,6 +10,12 @@ number, a theme, a short label, the question an auditor checks, and whether the 
 documented information there. It holds no text of the standard. Use the tool next to your own
 licensed copy.
 
+**Starter packs.** Since 24 December 2026 the main path is that a customer loads their own licensed
+standard into their own workspace ([own standards](own-standards.md),
+[ADR 0012](../explanation/adr/0012-customer-loaded-standards.md)). The packs below are starters:
+examples in our own words for a first look, for frameworks without a licence question, and for the
+evaluations. They stay without any text of a standard.
+
 **Any standard can be a pack.** Every directory under `normpacks/` (`NORMPACK_DIR`) with a
 `pack.yaml` is loaded and linted at start; nothing in the code names a standard. ISO/IEC 27001 and
 ISO 9001 were the first two packs; a sector standard, a customer's requirements or an
@@ -57,10 +63,31 @@ as planned ([claims](site-claims.md)).
 - **ENSIA.** ENSIA 2025 (and the 2026 note) still uses **BIO 1.04**; BIO2 takes legal effect with the
   Cyberbeveiligingswet. `ensia-bio2` is where ENSIA is heading, `ensia-suwinet` uses the BIO 1.04
   numbers of the Suwinet table, `ensia-digid` the 21 norm numbers of the DigiD assessment (VNG
-  "notitie verantwoordingsstelsel ENSIA 2025", annex 2). BIO2's copyright note says the ISO/NEN text in
-  it is used with NEN's permission, which does not extend to us; the government's own text falls under
-  Auteurswet article 15b. VNG's terms allow reuse with attribution, commercial use only with its
-  permission. We use only names and numbers and write our own questions, so no text of either is reused.
+  "notitie verantwoordingsstelsel ENSIA 2025", annex 2). We use only names and numbers and write our own questions, so no text of either is reused (see the
+  next point for the sources).
+- **Do the ENSIA and BIO packs need VNG's permission?** No, as long as they hold only names, numbers
+  and our own questions. Read on 24 December 2026:
+  - [vng.nl/proclaimer](https://vng.nl/proclaimer): content may be copied, distributed and shown with
+    attribution, but not used for commercial purposes without VNG's prior permission. That covers VNG's
+    *text*: the ENSIA questionnaires and guidance. We copy none of it.
+  - [BIO2 1.3, Staatscourant 2026, 7416](https://zoek.officielebekendmakingen.nl/stcrt-2026-7416.html):
+    the ISO/NEN text in it is used with NEN's permission (that permission is not ours). The first digits
+    of a measure number (5.01) are the ISO/IEC 27002 control number, the last two a BIO sequence number.
+  - [bio-overheid.nl/copyright](https://www.bio-overheid.nl/copyright/): the site is under CC0, unless
+    stated otherwise; a citation must not suggest that the government endorses the derived work.
+  - [logius.nl/copyright](https://www.logius.nl/copyright): CC0 for the site, unless a text says
+    otherwise. The DigiD norm document's own note could not be fetched; unverified.
+  - Auteurswet article 15b: a work published by a public authority may be reused unless copyright is
+    expressly reserved; Databankenwet article 8(2): no database right for public authorities unless
+    reserved. VNG is an association, not a public authority, so neither applies to VNG's own texts.
+  - Names and bare numbering are not original works (CJEU Infopaq C-5/08: "own intellectual
+    creation"); short, factual use of a framework's name ("prepares for ENSIA") is descriptive use.
+    A trademark search (BOIP, EUIPO) for "ENSIA" and "BIO" could not be completed automatically.
+  - So: names, measure numbers and our own questions need no permission from VNG, BZK, Logius or NEN.
+    Copying VNG's questionnaire or guidance wording commercially would need VNG's permission; reproducing
+    the ISO/IEC 27002 control titles would need NEN's. The site may keep naming ENSIA, provided it does
+    not suggest endorsement (no "approved by VNG", no logos), says we are independent, and does not call
+    the packs complete or official. Not legal advice.
 - **ISO/IEC 27017, 27018, 27701.** Numbering from public overviews (BSI, certification bodies), not
   from the standards. Newer editions exist: **27017:2026** (July 2026, built on 27002:2022),
   **27018:2025** and **27701:2025** (14 October 2025, now a management system standard of its own with

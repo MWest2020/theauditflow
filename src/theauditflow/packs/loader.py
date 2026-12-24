@@ -16,6 +16,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 PACK_IDS = ("iso27001-2022", "iso9001-2015")  # the packs the demo scope uses; others are found on disk
 _PACK_ID = re.compile(r"^[a-z0-9][a-z0-9-]{1,47}$")
+# Ids of a workspace's own standards start with this; no pack on disk may use it (own_standards.py).
+OWN_PREFIX = "own-"
 
 
 class PackRequirement(BaseModel):
@@ -28,6 +30,11 @@ class PackRequirement(BaseModel):
     documented_information_required: bool
     search_terms: list[str] = Field(default_factory=list)
 
+    @property
+    def question_heading(self) -> str:
+        """How the question is introduced to the model; a customer's own standard sends its own text."""
+        return "Question"
+
     def for_model(self) -> dict[str, str | bool]:
         """The only pack content a model request may carry: number, our label, our question, the flag."""
         return {
@@ -36,6 +43,21 @@ class PackRequirement(BaseModel):
             "question": self.question,
             "documented_information_required": self.documented_information_required,
         }
+
+
+class OwnRequirement(PackRequirement):
+    """A requirement of a customer's own standard, imported into their workspace (own_standards.py).
+
+    `question` holds the customer's own requirement text from the norm document they hold a licence
+    for, as they reviewed it; it never leaves their workspace and is never part of a shared pack."""
+
+    clause: str = Field(min_length=1, max_length=24)
+    label: str = Field(min_length=3, max_length=80)
+    question: str = Field(min_length=10, max_length=4000)
+
+    @property
+    def question_heading(self) -> str:
+        return "Requirement text (the organisation's own standard)"
 
 
 class Reviewer(BaseModel):
@@ -73,6 +95,8 @@ def load_pack(directory: Path, pack_id: str) -> Pack:
         raise PackError(f"{path}: {exc}") from exc
     if pack.id != pack_id:
         raise PackError(f"{path}: id {pack.id!r} does not match its directory")
+    if pack.id.startswith(OWN_PREFIX):
+        raise PackError(f"{path}: ids starting with {OWN_PREFIX!r} are kept for a workspace's own standards")
     clauses = [r.clause for r in pack.requirements]
     if len(set(clauses)) != len(clauses):
         raise PackError(f"{path}: duplicate clause numbers")

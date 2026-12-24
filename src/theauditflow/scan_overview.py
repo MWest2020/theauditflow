@@ -255,6 +255,25 @@ def load_result(db: Database, ws: uuid.UUID, provider_label: str) -> tuple[dict[
     return raw, texts
 
 
+def _drop_unknown(raw: dict[str, Any], packs: dict[str, Pack]) -> None:
+    """A workspace's own standard can be deleted or edited after a scan: its answers for requirements
+    that no longer exist are left out of the overview (they stay in the database), and so are the links
+    of contradictions to them."""
+    known: set[str] = set()
+    kept = []
+    for std in raw["standards"]:
+        pack = packs.get(std["pack"])
+        if pack is None:
+            continue
+        clauses = pack.by_clause()
+        std["requirements"] = {c: a for c, a in std["requirements"].items() if c in clauses}
+        known |= {f"{pack.id}:{c}" for c in std["requirements"]}
+        kept.append(std)
+    raw["standards"] = kept
+    for c in raw["contradictions"]:
+        c["requirements"] = [k for k in c["requirements"] if k in known]
+
+
 def scan_overview(
     db: Database,
     ws: uuid.UUID,
@@ -266,6 +285,7 @@ def scan_overview(
     provider_label: str,
 ) -> s.Overview:
     raw, texts = load_result(db, ws, provider_label)
+    _drop_unknown(raw, packs)
     provider = raw["scan"]["provider"] if raw["scan"]["id"] else provider_label
     notice = SCAN_NOTICE + (FAKE_NOTICE if provider == "fake" else "")
     return build_overview_from(

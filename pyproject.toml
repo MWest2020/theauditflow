@@ -31,6 +31,14 @@ dev = [
   "types-pyyaml",
   "types-defusedxml>=0.7.0.20260504",
   "hypothesis>=6.120,<6.170",
+  "nbformat>=5.11.1",
+]
+lab = [
+    "ipykernel>=7.4.0",
+    "jupyter-book>=1.0,<2",
+    "jupyterlab>=4.7.0",
+    "nbclient>=0.11.0",
+    "nbformat>=5.11.1",
 ]
 
 [build-system]
@@ -51,6 +59,7 @@ ignore = ["S101"]
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S105", "S106", "S108", "S603", "S607", "S608"]
 "scripts/*" = ["S108", "S603", "S607"]
+"notebooks/*" = ["S603", "S607", "B007"]
 
 [tool.mypy]
 strict = true

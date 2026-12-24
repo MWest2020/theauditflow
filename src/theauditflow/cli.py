@@ -1,4 +1,5 @@
-"""Entrypoints: api, worker, migrate, openapi, preflight, and the operator's plan, pack, scope and delete."""
+"""Entrypoints: api, worker, migrate, openapi, preflight, and the operator's plan, pack, standard, scope and
+delete."""
 
 from __future__ import annotations
 
@@ -60,6 +61,19 @@ def main(argv: list[str] | None = None) -> int:
         help="packs in scope; a pack id alone takes every requirement of that pack",
     )
     so.add_argument("--demo", action="store_true", help="go back to the demo scope")
+    st = sub.add_parser("standard", help="a workspace's own standards: import, review, activate, delete")
+    st.add_argument("workspace", help="workspace id")
+    st.add_argument("action", choices=["list", "import", "show", "apply", "activate", "delete"])
+    st.add_argument("target", nargs="?", default=None, help="import: the norm file; others: the standard id")
+    st.add_argument("file", nargs="?", type=Path, default=None, help="apply: the reviewed YAML from `show --out`")
+    st.add_argument("--name", default="", help="import: the standard's name (default: the document's title)")
+    st.add_argument("--out", type=Path, default=None, help="show: write the list as YAML to review and edit")
+    st.add_argument(
+        "--licence-confirmed",
+        action="store_true",
+        help="activate: the organisation confirms its licence allows this use, including the model provider",
+    )
+    st.add_argument("--by", default="operator-cli", help="who made the change, for the record")
     dl = sub.add_parser("delete-workspace", help="delete every row of one workspace, on request (operator)")
     dl.add_argument("workspace", help="workspace id")
     dl.add_argument("--confirm", default=None, help="repeat the workspace id to delete; without it, only count")
@@ -111,6 +125,8 @@ def main(argv: list[str] | None = None) -> int:
             return _pack(args.file)
         if args.cmd == "scope":
             return _scope(args.workspace, args.scope_items, args.demo)
+        if args.cmd == "standard":
+            return _standard(args)
         if args.cmd == "delete-workspace":
             return _delete_workspace(args.workspace, args.confirm)
         if args.cmd == "openapi":
@@ -274,6 +290,7 @@ def _scope(workspace: str, items: list[str] | None, demo: bool) -> int:
 
     from theauditflow.config import get_settings
     from theauditflow.db import Database
+    from theauditflow.own_standards import packs_for
     from theauditflow.packs.loader import load_packs
     from theauditflow.store import get_audit, set_scope
 
@@ -286,8 +303,8 @@ def _scope(workspace: str, items: list[str] | None, demo: bool) -> int:
     except ValueError:
         print(f"scope: '{workspace}' is not a workspace id", file=sys.stderr)
         return 2
-    packs = load_packs(settings.normpack_dir)
     db = Database(settings.database_url.get_secret_value())
+    packs = packs_for(db, ws, load_packs(settings.normpack_dir))
     with db.tx(ws) as tx:
         try:
             if items is not None or demo:
@@ -301,6 +318,121 @@ def _scope(workspace: str, items: list[str] | None, demo: bool) -> int:
         total = len(packs[pack_id].requirements) if pack_id in packs else 0
         print(f"scope: {pack_id}: {len(clauses)} of {total} requirements")
     return 0
+
+
+def _standard(args: argparse.Namespace) -> int:
+    import uuid
+
+    import yaml
+
+    from theauditflow.config import get_settings
+    from theauditflow.db import Database
+    from theauditflow.own_standards import (
+        OwnStandardError,
+        activate,
+        create_draft,
+        delete_standard,
+        get_standard,
+        list_standards,
+        save_standard,
+    )
+    from theauditflow.packs.importer import DraftRequirement, ImportFailed, import_isolated
+
+    settings = get_settings()
+    if settings.database_url is None:
+        print("standard: DATABASE_URL is not set", file=sys.stderr)
+        return 2
+    try:
+        ws = uuid.UUID(args.workspace)
+    except ValueError:
+        print(f"standard: '{args.workspace}' is not a workspace id", file=sys.stderr)
+        return 2
+    if args.action != "list" and not args.target:
+        print(
+            f"standard: {args.action} needs {'a file' if args.action == 'import' else 'a standard id'}", file=sys.stderr
+        )
+        return 2
+    db = Database(settings.database_url.get_secret_value())
+    try:
+        with db.tx(ws) as tx:
+            if args.action == "list":
+                for x in list_standards(tx):
+                    on = sum(1 for r in x.requirements if r.included)
+                    print(f"{x.id}\t{x.status}\trevision {x.revision}\t{on} of {len(x.requirements)} on\t{x.name}")
+                return 0
+            if args.action == "import":
+                path = Path(args.target)
+                result = import_isolated(path.name, "", path.read_bytes())
+                got = create_draft(tx, result, args.name, args.by, path.name)
+                print(f"standard: {got.id} draft, {len(got.requirements)} requirements read from {path.name}")
+                for note in result.notes:
+                    print(f"standard: note: {note}")
+                print(f"standard: review with `theauditflow standard {ws} show {got.id} --out <file.yaml>`")
+                return 0
+            if args.action == "show":
+                found = get_standard(tx, args.target)
+                if found is None:
+                    raise OwnStandardError("standard_not_found", f"no standard {args.target}")
+                doc = {
+                    "id": found.id,
+                    "name": found.name,
+                    "short_name": found.short_name,
+                    "revision": found.revision,
+                    "requirements": [
+                        {
+                            "clause": r.clause,
+                            "theme": r.theme,
+                            "label": r.label,
+                            "text": r.text,
+                            "documented_information_required": r.documented_information_required,
+                            "included": r.included,
+                        }
+                        for r in found.requirements
+                    ],
+                }
+                text = yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=110)
+                if args.out:
+                    args.out.write_text(text, encoding="utf-8")
+                    print(f"standard: {found.id} written to {args.out}; edit it, then `apply {found.id} {args.out}`")
+                else:
+                    print(text, end="")
+                return 0
+            if args.action == "apply":
+                if args.file is None:
+                    print("standard: apply needs the reviewed YAML file", file=sys.stderr)
+                    return 2
+                doc = yaml.safe_load(args.file.read_text(encoding="utf-8"))
+                reqs = [
+                    DraftRequirement(
+                        str(r["clause"]),
+                        str(r["theme"]),
+                        str(r["label"]),
+                        str(r["text"]),
+                        bool(r.get("documented_information_required", False)),
+                        bool(r.get("included", True)),
+                    )
+                    for r in doc["requirements"]
+                ]
+                got = save_standard(
+                    tx, args.target, str(doc["name"]), str(doc["short_name"]), reqs, args.by, int(doc["revision"])
+                )
+                print(f"standard: {got.id} saved as revision {got.revision}")
+                return 0
+            if args.action == "activate":
+                found = get_standard(tx, args.target)
+                rev = found.revision if found else 0
+                got = activate(tx, args.target, args.by, args.licence_confirmed, rev)
+                print(f"standard: {got.id} active; add it to the scope with `theauditflow scope {ws} --set {got.id}`")
+                return 0
+            delete_standard(tx, args.target)
+            print(f"standard: {args.target} deleted")
+            return 0
+    except (ImportFailed, OwnStandardError) as exc:
+        print(f"standard: {exc.code}: {exc.detail}", file=sys.stderr)
+        return 1
+    except OSError as exc:
+        print(f"standard: {exc}", file=sys.stderr)
+        return 1
 
 
 def _delete_workspace(workspace: str, confirm: str | None) -> int:

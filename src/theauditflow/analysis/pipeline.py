@@ -417,7 +417,7 @@ def select_passages(
     first candidates are kept instead, so nothing is lost silently."""
     pr = prompt(Role.SELECT)
     r = item.req
-    header = f"Requirement: {item.standard_short} {r.clause}, {r.label}\nQuestion: {r.question}\n"
+    header = f"Requirement: {item.standard_short} {r.clause}, {r.label}\n{r.question_heading}: {r.question}\n"
     picks: list[list[PassageRef]] = []
     for part in _chunks(picked, SELECT_CHUNK_CHARS):
         ids = {f"p{i + 1}": p for i, p in enumerate(part)}
@@ -505,7 +505,7 @@ def triage_requirement(
     r = item.req
     header = (
         f"Requirement: {item.standard_short} {r.clause}, {r.label}\n"
-        f"Question: {r.question}\n"
+        f"{r.question_heading}: {r.question}\n"
         f"Documented information required by the standard: {'yes' if r.documented_information_required else 'no'}\n"
         f"Documents searched: {searched}; documents that could not be read: {unreadable}\n"
     )
@@ -560,7 +560,7 @@ def prepare_requirement(
     r = item.req
     quotes = "\n".join(f'<quote document="{_attr(names[q.document_id])}">{q.text}</quote>' for q in proposal.quotes)
     content = (
-        f"Requirement: {item.standard_short} {r.clause}, {r.label}\nQuestion: {r.question}\n"
+        f"Requirement: {item.standard_short} {r.clause}, {r.label}\n{r.question_heading}: {r.question}\n"
         f"Proposed state: {proposal.state}\nBasis: {proposal.basis}\nRationale: {proposal.rationale}\n\n"
         f"Roles:\n{ROLE_LIST}\n\nQuotes:\n{quotes or '(none)'}"
     )

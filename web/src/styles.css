@@ -845,3 +845,10 @@ a.count::after { content: ""; }
   .ws-switch select { max-width: 100%; }
   .ws-new-pop { position: static; min-width: 0; }
 }
+
+/* Standards: the review table of an own standard */
+.std-review td { vertical-align: top; }
+.std-review input[type="text"] { width: 100%; min-width: 4.5rem; }
+.std-review td:nth-child(5) { width: 40%; }
+.std-review textarea { width: 100%; min-width: 18rem; min-height: 6rem; }
+

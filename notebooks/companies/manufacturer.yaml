@@ -1,0 +1,51 @@
+id: manufacturer
+name: Brakel Metaalbewerking B.V.
+profile: >-
+  Fictional Dutch metalworking company, 120 staff, CNC machining and welding for the agricultural and
+  machine-building sectors, one site in Twente. Office IT (cloud ERP "Staalplan", file server, e-mail)
+  and production IT (CAM server, about 20 CNC machine PCs). Managing director Erik Brakel, ICT
+  coordinator Henk Mulder (part-time role), production manager Wim Hendriks, HR officer Ilse Postma,
+  external IT partner "Twentse ICT Partners" (fictional). Documents are written in Dutch, practical and
+  short, as in a mid-sized manufacturer.
+language: Dutch
+folder: share
+documents:
+  C1: {file: "ICT-beveiligingsbeleid 2019.md", kind: policy, words: 400, purpose: "het ICT-beveiligingsbeleid, opgesteld in 2019"}
+  C2: {file: "ICT-beheerhandboek 2026.md", kind: handbook, words: 800, purpose: "het beheerhandboek van de ICT-coördinator en de externe partner: accounts, back-ups, updates, wijzigingen"}
+  C3: {file: "Personeelshandboek - ICT en informatie.md", kind: handbook, words: 500, purpose: "het hoofdstuk ICT en informatie uit het personeelshandboek: in dienst, regels, uit dienst, melden"}
+  C4: {file: "Risico-inventarisatie ICT 2026.md", kind: register, words: 450, purpose: "de inventarisatie van ICT-risico's van 2026"}
+  C5: {file: "Leveranciersbeoordeling 2026.md", kind: register, words: 400, purpose: "de jaarlijkse beoordeling van de belangrijkste leveranciers"}
+  C6: {file: "Incidentenlogboek 2026.md", kind: register, words: 450, purpose: "het logboek van ICT-incidenten in 2026"}
+  C7: {file: "Notulen managementoverleg 12 november 2026.md", kind: minutes, words: 550, purpose: "de notulen van het maandelijkse managementoverleg, met een agendapunt ICT"}
+  C8: {file: "Noodplan productie-ICT.md", kind: plan, words: 400, purpose: "het noodplan voor uitval van ERP en CAM-server"}
+plan:
+  "4.1": {state: major, accepted: [major, minor], facts: [{doc: C1, text: "Status van dit document: concept, opgesteld in 2019 door de ICT-coördinator."}, {doc: C7, text: "Het ICT-beveiligingsbeleid uit 2019 is nooit door de directie vastgesteld en sindsdien niet herzien."}]}
+  "4.2": {state: minor, accepted: [minor, major], facts: [{doc: C1, text: "ICT-coördinator Henk Mulder is verantwoordelijk voor de ICT-beveiliging. Wie eigenaar is van welk systeem, is nog niet vastgelegd."}]}
+  "4.3": {state: major, accepted: [major, minor], facts: [{doc: C7, text: "Er zijn voor 2026 geen doelstellingen voor informatiebeveiliging vastgesteld."}]}
+  "5.1": {state: minor, accepted: [minor, major], facts: [{doc: C4, text: "De inventarisatie is in maart 2026 gemaakt door de ICT-coördinator. De risico's zijn ingeschat op ervaring; er is geen vaste schaal voor kans of impact gebruikt."}]}
+  "5.2": {state: unclear_interview, accepted: [unclear_interview, minor], facts: []}
+  "6.1": {state: conform, accepted: [conform, minor], facts: [{doc: C3, text: "Voordat een nieuwe medewerker of uitzendkracht een account krijgt, controleert HR het identiteitsbewijs en vraagt referenties op bij de vorige werkgever of het uitzendbureau."}]}
+  "6.2": {state: major, accepted: [major, minor], facts: [{doc: C3, text: "Er is geen training over informatiebeveiliging; nieuwe medewerkers krijgen alleen de huisregels op papier."}]}
+  "6.3": {state: conform, accepted: [conform, minor], facts: [{doc: C3, text: "Op de laatste werkdag zet de ICT-coördinator alle accounts uit en levert de medewerker laptop, telefoon en pas in volgens de uitdienstlijst."}]}
+  "7.1": {state: minor, accepted: [minor, major], facts: [{doc: C2, text: "Voor de kantoorsystemen staat beschreven hoe rechten worden aangevraagd, gewijzigd en ingetrokken. Op de machine-pc's in de productie werken de operators met één gezamenlijk account; daarvoor zijn geen regels vastgelegd."}]}
+  "7.2": {state: conform, accepted: [conform, minor], facts: [{doc: C2, text: "Toegang op afstand gaat alleen via de VPN met tweefactorauthenticatie, en alle beheerdersaccounts zijn beveiligd met tweefactorauthenticatie."}]}
+  "7.3": {state: unclear_interview, accepted: [unclear_interview, minor], facts: []}
+  "7.4": {state: minor, accepted: [minor, major], facts: []}
+  "8.1": {state: conform, accepted: [conform, minor], facts: [{doc: C2, text: "Elke nacht wordt een back-up gemaakt van het ERP, de fileserver en de CAM-server. Back-ups worden 30 dagen bewaard, met een kopie in het datacenter van Twentse ICT Partners. De laatste hersteltest is op 4 februari 2026 gedaan en staat in het testverslag."}]}
+  "8.2": {state: unclear_interview, accepted: [unclear_interview, minor], facts: []}
+  "8.3": {state: minor, accepted: [minor, major], facts: [{doc: C2, text: "Beveiligingsupdates voor de kantoorsystemen worden eens per maand geïnstalleerd, binnen 30 dagen na uitgifte. De machine-pc's draaien op Windows 7 en kunnen niet worden bijgewerkt; ze staan in een apart overzicht en zitten in een eigen netwerk zonder internettoegang."}]}
+  "8.4": {state: major, accepted: [major, minor], facts: [{doc: C2, text: "Wijzigingen aan systemen worden niet vastgelegd; Twentse ICT Partners voert ze direct uit wanneer de ICT-coördinator daarom vraagt."}]}
+  "9.1": {state: conform, accepted: [conform, minor], facts: [{doc: C5, text: "De contracten met Twentse ICT Partners en met de leverancier van Staalplan bevatten afspraken over beveiliging en geheimhouding. Met de leverancier van Staalplan en met het salarisbureau is een verwerkersovereenkomst gesloten."}]}
+  "9.2": {state: conform, accepted: [conform, minor], facts: [{doc: C5, text: "De vier kritieke leveranciers zijn in oktober 2026 beoordeeld op de afspraken in hun contract; de uitkomst staat per leverancier in de tabel."}]}
+  "10.1": {state: minor, accepted: [minor, major], facts: [{doc: C3, text: "Meld een ICT-probleem of verdachte e-mail direct bij de ICT-coördinator. Er is geen indeling naar ernst en het handboek zegt niets over melden bij instanties."}]}
+  "10.2": {state: conform, accepted: [conform, minor], facts: [{doc: C6, text: "Elk incident staat in dit logboek met de oorzaak, de gevolgen en de genomen maatregelen. De lessen uit de incidenten worden elk kwartaal besproken in het managementoverleg."}]}
+  "10.3": {state: minor, accepted: [minor, major], facts: [{doc: C8, text: "Hersteltijden: het ERP moet binnen 4 uur en de CAM-server binnen 8 uur weer werken. Dit noodplan is nog nooit getest."}]}
+  "11.1": {state: unclear_interview, accepted: [unclear_interview, minor], facts: []}
+  "11.2": {state: unclear_interview, accepted: [unclear_interview, minor], facts: []}
+  "11.3": {state: unclear_interview, accepted: [unclear_interview, minor], facts: []}
+contradictions:
+  X1:
+    topic: access_review
+    requirements: ["7.4"]
+    a: {doc: C2, text: "Beheerdersrechten hebben alleen de ICT-coördinator en twee medewerkers van Twentse ICT Partners, elk met een apart beheerdersaccount dat niet voor dagelijks werk wordt gebruikt."}
+    b: {doc: C7, text: "De productieleider werkt dagelijks met een beheerdersaccount, ook voor e-mail."}

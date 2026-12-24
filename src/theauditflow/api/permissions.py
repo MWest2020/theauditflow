@@ -61,6 +61,16 @@ RULES: dict[tuple[str, str], Rule] = {
     ("GET", f"{W}/style/logo"): Rule(Perm.READ),
     ("PUT", f"{W}/style/logo"): Rule(Perm.MANAGE, "style.logo"),
     ("DELETE", f"{W}/style/logo"): Rule(Perm.MANAGE, "style.logo_remove"),
+    # The workspace's own standards (bring your own standard) and the audit scope.
+    ("GET", f"{W}/standards"): Rule(Perm.READ),
+    ("POST", f"{W}/standards"): Rule(Perm.PLAN, "standard.import"),
+    ("GET", f"{W}/standards/{{standard_id}}"): Rule(Perm.READ),
+    ("PUT", f"{W}/standards/{{standard_id}}"): Rule(Perm.PLAN, "standard.change"),
+    # The licence statement is the owner's: a consultant may prepare the list, not confirm the licence.
+    ("POST", f"{W}/standards/{{standard_id}}/activation"): Rule(Perm.MANAGE, "standard.activate"),
+    ("DELETE", f"{W}/standards/{{standard_id}}"): Rule(Perm.PLAN, "standard.delete"),
+    ("GET", f"{W}/scope"): Rule(Perm.READ),
+    ("PUT", f"{W}/scope"): Rule(Perm.PLAN, "audit.scope"),
 }
 
 # Routes that act on the signed-in user, not on a workspace: no rule, any signed-in user.

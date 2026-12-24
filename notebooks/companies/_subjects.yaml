@@ -1,0 +1,28 @@
+# What each requirement of the fictional Nordkade baseline is about, in a few words: the writer is told
+# not to mention the subjects of requirements a company's documents must leave open.
+standard: ../../eval/own-standard/nordkade-baseline-2.1.md
+subjects:
+  "4.1": "the information security policy, its approval, review or communication"
+  "4.2": "who is responsible for information security, or owners of systems"
+  "4.3": "information security objectives or targets"
+  "5.1": "information security risk assessment"
+  "5.2": "risk treatment, risk owners or accepting remaining risk"
+  "6.1": "screening of new staff or contractors (identity, references, certificates of conduct)"
+  "6.2": "security awareness training"
+  "6.3": "what happens to access or equipment when someone leaves"
+  "7.1": "rules for granting, changing or revoking access"
+  "7.2": "multi-factor or two-factor authentication"
+  "7.3": "periodic reviews of user access rights"
+  "7.4": "administrator or privileged accounts"
+  "8.1": "backups or restore tests"
+  "8.2": "logging, log retention or monitoring of logs"
+  "8.3": "security updates, patching or systems that cannot be updated"
+  "8.4": "change management or approval of changes to systems"
+  "9.1": "agreements or contracts with suppliers, processing agreements"
+  "9.2": "assessments or reviews of suppliers"
+  "10.1": "an incident response procedure, incident severity or notifying authorities"
+  "10.2": "recording incidents or lessons learned from incidents"
+  "10.3": "a continuity or recovery plan, recovery times, or continuity exercises"
+  "11.1": "internal audits"
+  "11.2": "a management review of information security"
+  "11.3": "nonconformities or corrective actions"

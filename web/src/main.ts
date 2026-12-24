@@ -13,6 +13,7 @@ import { logView, membersView, type AdminHooks } from "./view-admin";
 import { auditView, type AuditHooks } from "./view-audit";
 import { overviewView } from "./view-overview";
 import { firstRun } from "./view-sources";
+import { standardReviewView, standardsView, type StandardsHooks } from "./view-standards";
 import { styleView, type StyleHooks } from "./view-style";
 import { icon } from "./dom";
 import type { components } from "./api";
@@ -177,6 +178,7 @@ function profile(o: Overview | null): HTMLElement | null {
   if (orgs.length) sections.push(h("div", { class: "pp-menu" }, ...orgs));
   const admin = [
     o?.capabilities.manage_members ? item(t.nav.members, "members", href(["members"])) : null,
+    o ? item(t.nav.standards, "document", href(["standards"])) : null,
     o?.capabilities.manage_style ? item(t.nav.style, "style", href(["style"])) : null,
     o?.capabilities.read_log ? item(t.nav.log, "log", href(["log"])) : null,
   ].filter((x): x is HTMLElement => !!x);
@@ -295,6 +297,8 @@ function viewFor(ctx: Ctx): HTMLElement | null {
   if (a === "overview") return overviewView(ctx);
   if (a === "audit") return auditView(ctx, auditHooks);
   if (a === "style" && ctx.o.capabilities.manage_style) return styleView(ctx, styleHooks);
+  if (a === "standards" && b) return standardReviewView(ctx, b, standardsHooks);
+  if (a === "standards") return standardsView(ctx, standardsHooks);
   if (a === "dashboard") return dashboardView(ctx);
   if (a === "analysis" && b === "landscape") return landscapeView(ctx);
   if (a === "analysis" && b === "triage") return triageView(ctx);
@@ -601,6 +605,20 @@ const auditHooks: AuditHooks = {
 const styleHooks: StyleHooks = {
   styleChanged: refreshOverview,
   announce,
+};
+
+const standardsHooks: StandardsHooks = {
+  async scopeChanged() {
+    const { data } = await api.GET("/v1/workspaces/{workspace_id}/overview", { params: { path: wsPath() } });
+    if (data) {
+      overview = data;
+      index = buildIndex(data);
+    }
+  },
+  announce,
+  go(path) {
+    location.hash = href(path);
+  },
 };
 
 function problem(error: unknown, fallback: string): string {

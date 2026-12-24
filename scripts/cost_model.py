@@ -141,14 +141,19 @@ STANDARDS = {"ISO/IEC 27001 (full pack)": 120, "ISO 9001 (full pack)": 53}
 DEMO_SCOPE = 27  # 15 + 12 requirements
 
 # --- The offers on the price page (EUR excl. VAT; tokens in millions) --------------------------------
+# Lower-middle of the market to take share first (owner, 24 December 2026); see pricing-cost-model.md.
 OFFERS = (  # name, price, period, tokens (M) per period
-    ("Audit-prep scan", 750, "one-off", 75),
-    ("Audit-ready", 99, "a month", 40),
-    ("Audit-ready Plus", 199, "a month", 120),
-    ("Top-up", 39, "one-off", 25),
-    ("Allowance for consultants", 2_950, "one-off", 750),
-    ("Large", 3_950, "a year", 1_500),
+    ("Audit-prep scan", 595, "one-off", 75),
+    ("Audit-ready", 69, "a month", 40),
+    ("Audit-ready Plus", 149, "a month", 100),
+    ("Top-up", 29, "one-off", 20),
+    ("Allowance for consultants", 2_450, "one-off", 750),
+    ("Large", 3_450, "a year", 1_500),
 )
+ADVICE_DAY = 1_150  # EUR, eight hours; the market's consultant day is EUR 800 to 1,500
+HOSTING_PER_WORKSPACE_MONTH = 5  # EUR, an assumption: database, storage, backups, share of the cluster
+LAUNCH_CUSTOMERS = 10  # the launch offer: advice hours free with a one-year subscription
+LAUNCH_DAY_SHARE = {"Audit-ready": 0.5, "Audit-ready Plus": 1.0}  # half a day, or a whole day
 
 
 @dataclass
@@ -308,6 +313,27 @@ def main() -> None:
             f"| {name} | EUR {price:,} {period} | {tokens:,} M | EUR {lo:,.0f} / EUR {hi:,.0f} "
             f"| {1 - lo / price:.0%} / {1 - hi / price:.0%} |"
         )
+
+    print("\n## Launch offer: advice hours free with a one-year subscription\n")
+    print(
+        "| Subscription, one year | Revenue | Model use: full scans / rescans only | Hosting | Left before the hours "
+        "| Hours free, at list price | Left after them |"
+    )
+    print("|---|---|---|---|---|---|---|")
+    days = 0.0
+    for name, price, period, tokens in OFFERS:
+        if period != "a month":
+            continue
+        share = LAUNCH_DAY_SHARE[name]
+        days += share
+        rev, hosting, day = 12 * price, 12 * HOSTING_PER_WORKSPACE_MONTH, share * ADVICE_DAY
+        lo, hi = 12 * tokens * full_rate, 12 * tokens * re_rate
+        print(
+            f"| {name} | EUR {rev:,} | EUR {lo:,.0f} / EUR {hi:,.0f} | EUR {hosting} | EUR {rev - hosting - hi:,.0f} "
+            f"to {rev - hosting - lo:,.0f} | {8 * share:.0f} hours, EUR {day:,.0f} "
+            f"| EUR {rev - hosting - hi - day:,.0f} to {rev - hosting - lo - day:,.0f} |"
+        )
+    print(f"\nAt most {LAUNCH_CUSTOMERS} launch customers: at most {LAUNCH_CUSTOMERS} advice days of the founder.")
 
     print("\n## Tokens per scan (as the provider counts them, development route)\n")
     for docs in (250, 1_000):

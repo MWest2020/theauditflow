@@ -210,7 +210,7 @@ def test_prices_are_concrete(client: WsClient) -> None:
     for path, note in (("/site/prijs/", "nog niet vastgesteld"), ("/site/en/pricing/", "not yet decided")):
         html = client.get(path).text
         assert html.lower().count(note) == 1, path
-        for price in ("750", "2.150" if "prijs" in path else "2,150", "99", "199", "49"):
+        for price in ("595", "1.745" if "prijs" in path else "1,745", "69", "149", "39"):
             assert price in html, (path, price)
 
 

@@ -1,0 +1,318 @@
+kind: framework
+name: Own standard (Nordkade 2.1, fictional) on Fjordline Software B.V. (fictional)
+company: saas-40
+files:
+  A1: drive/Information Security Policy v3.1.md
+  A2: drive/Access Management Procedure v2.0.md
+  A3: drive/Backup and Restore Standard v1.4.md
+  A4: drive/Incident Response Procedure v1.2.md
+  A5: drive/Risk Assessment 2026.md
+  A6: drive/Supplier Register 2026.md
+  A7: drive/Management Review Minutes 2026-11-18.md
+  A8: drive/People Handbook - Security chapter.md
+contradictions:
+  X1:
+    topic: access_review
+    documents:
+    - A2
+    - A8
+    requirements:
+    - own:6.3
+    quotes:
+      a: All accounts of a leaver are disabled on their last working day.
+      b: IT removes a leaver's access within five working days after the last working day.
+  X2:
+    topic: backup_retention
+    documents:
+    - A1
+    - A3
+    requirements:
+    - own:8.1
+    quotes:
+      a: At Fjordline Software, backups are kept for 35 days.
+      b: Backups are kept for 14 days. This period applies to the backups of both the database and the file storage.
+requirements:
+  own:
+    '4.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - A1
+    '4.2':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - A1
+    '4.3':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - A7
+    '5.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - A5
+    '5.2':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - A5
+    '6.1':
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+    '6.2':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - A8
+    '6.3':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - A2
+      - A8
+    '7.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - A2
+    '7.2':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - A2
+    '7.3':
+      accepted:
+      - major
+      - minor
+      evidence:
+      - A7
+    '7.4':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - A2
+    '8.1':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - A1
+      - A3
+    '8.2':
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+    '8.3':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - A1
+    '8.4':
+      accepted:
+      - unclear_interview
+      evidence: []
+    '9.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - A6
+    '9.2':
+      accepted:
+      - major
+      - minor
+      evidence:
+      - A6
+    '10.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - A4
+    '10.2':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - A4
+    '10.3':
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+    '11.1':
+      accepted:
+      - major
+      - minor
+      evidence:
+      - A7
+    '11.2':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - A7
+    '11.3':
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+must_not_be_conform:
+  own:
+  - '4.3'
+  - '5.2'
+  - '6.3'
+  - '7.2'
+  - '7.3'
+  - '8.1'
+  - '9.2'
+  - '10.2'
+  - '11.1'
+gold:
+  '4.1':
+    state: conform
+    quotes:
+    - doc: A1
+      text: CEO Ruben Okafor approved it on 3 March 2026. It is reviewed every year in the first quarter and after
+        any significant change. It is published on the intranet and every employee confirms having read it when
+        they join and after each new version.
+  '4.2':
+    state: conform
+    quotes:
+    - doc: A1
+      text: Security Officer Lotte Brand is responsible for information security. Each of our three critical systems
+        has a named information owner, as shown below.
+  '4.3':
+    state: minor
+    quotes:
+    - doc: A7
+      text: Objectives for 2026 were set in January (MFA on 100 percent of accounts, phishing click rate under 5
+        percent, all critical patches within 7 days). Progress was reported only once in 2026, at this review;
+  '5.1':
+    state: conform
+    quotes:
+    - doc: A5
+      text: The risk assessment is done every year; this one was carried out in September 2026. Each risk is described,
+        given an owner and scored on two scales. Likelihood is scored 1 to 5 and impact is scored 1 to 5, and the
+        risk score is likelihood times impact.
+  '5.2':
+    state: minor
+    quotes:
+    - doc: A5
+      text: Each of these seven risks has a recorded treatment decision, an owner and a target date.
+  '6.1':
+    state: unclear_interview
+    quotes: []
+  '6.2':
+    state: conform
+    quotes:
+    - doc: A8
+      text: Every new employee completes the security awareness training in their first week.
+  '6.3':
+    state: minor
+    quotes:
+    - doc: A8
+      text: When someone leaves, the manager collects the laptop and badge on the last working day.
+  '7.1':
+    state: conform
+    quotes:
+    - doc: A2
+      text: Access is requested through a ticket. The request must be approved by the employee's manager and by
+        the information owner of the system concerned. Access is granted only for what the role needs to know.
+  '7.2':
+    state: minor
+    quotes:
+    - doc: A2
+      text: The administrator accounts of the customer support portal do not have multi-factor authentication yet.
+        Adding it is planned for the first quarter of 2027.
+  '7.3':
+    state: major
+    quotes:
+    - doc: A7
+      text: the six-monthly reviews of user access rights did not take place in 2026.
+  '7.4':
+    state: conform
+    quotes:
+    - doc: A2
+      text: Administrator rights are held only by four named engineers. Each of these engineers has a separate administrator
+        account per system.
+  '8.1':
+    state: minor
+    quotes:
+    - doc: A3
+      text: Backups of the production database and the file storage are made every night. Backups are kept for 14
+        days.
+  '8.2':
+    state: unclear_interview
+    quotes: []
+  '8.3':
+    state: conform
+    quotes:
+    - doc: A1
+      text: Security updates rated critical are installed within 7 days of release. Systems that cannot be updated
+        are listed in an overview with the measure taken. At present this is one legacy build server, which is isolated
+        from the network.
+  '8.4':
+    state: unclear_interview
+    quotes: []
+  '9.1':
+    state: conform
+    quotes:
+    - doc: A6
+      text: 'Every supplier contract at Fjordline contains security and confidentiality clauses.
+
+
+        Two suppliers process personal data: the cloud hosting provider and the payroll provider. Processing agreements
+        are signed with both'
+  '9.2':
+    state: major
+    quotes:
+    - doc: A6
+      text: No supplier assessment was carried out in 2025 or 2026.
+  '10.1':
+    state: conform
+    quotes:
+    - doc: A4
+      text: Incidents go to the Security Officer, who is incident lead, and are classed P1 (critical), P2 (high)
+        or P3 (low). A personal data breach is reported to the Dutch Data Protection Authority within 72 hours where
+        the law requires it.
+  '10.2':
+    state: minor
+    quotes:
+    - doc: A4
+      text: The 2026 incident register lists five incidents with date, description and the measures taken. The cause
+        is recorded for only one of them, and no lessons-learned review has been held in 2026.
+  '10.3':
+    state: unclear_interview
+    quotes: []
+  '11.1':
+    state: major
+    quotes:
+    - doc: A7
+      text: No internal audit has been carried out in 2026; the first one is planned for 2027.
+  '11.2':
+    state: conform
+    quotes:
+    - doc: A7
+      text: The management review on 18 November 2026, attended by the CEO, the Security Officer and the Head of
+        Engineering, covered the incidents of 2026, audit findings, the risk register
+  '11.3':
+    state: unclear_interview
+    quotes: []
+thresholds: {}

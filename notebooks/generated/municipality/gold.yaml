@@ -1,0 +1,328 @@
+kind: framework
+name: Own standard (Nordkade 2.1, fictional) on Gemeente Ommerwold (fictional)
+company: municipality
+files:
+  B1: nextcloud/Informatiebeveiligingsbeleid 2026-2028.md
+  B2: nextcloud/Procedure toegangsbeheer v4.md
+  B3: nextcloud/Back-up- en herstelbeleid v2.1.md
+  B4: nextcloud/Procedure beveiligingsincidenten en datalekken v3.md
+  B5: nextcloud/Risicoanalyse informatiebeveiliging 2026.md
+  B6: nextcloud/Overzicht verwerkers en leveranciers 2026.md
+  B7: nextcloud/Verslag directiebeoordeling 2026.md
+  B8: nextcloud/Rapport interne audit informatiebeveiliging 2026.md
+  B9: nextcloud/Continuiteitsplan ICT 2026.md
+contradictions:
+  X1:
+    topic: continuity
+    documents:
+    - B9
+    - B7
+    requirements:
+    - own:10.3
+    quotes:
+      a: Het continuïteitsplan is op 9 oktober 2026 getest met een uitwijkoefening.
+      b: Ten aanzien van de continuïteit wordt gemeld dat de voor 2026 geplande continuïteitsoefening is afgelast.
+  X2:
+    topic: backup_retention
+    documents:
+    - B3
+    - B9
+    requirements:
+    - own:8.1
+    quotes:
+      a: Back-ups worden 60 dagen bewaard. Deze bewaartermijn geldt voor de back-ups van de in hoofdstuk 2 genoemde
+        systemen.
+      b: Back-ups worden 30 dagen bewaard. Bij het herstel van een systeem houdt team ICT rekening met deze bewaartermijn.
+requirements:
+  own:
+    '4.1':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - B1
+    '4.2':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - B1
+    '4.3':
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+    '5.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - B5
+    '5.2':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - B5
+    '6.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - B2
+    '6.2':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - B7
+    '6.3':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - B2
+    '7.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - B2
+    '7.2':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - B2
+    '7.3':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - B8
+    '7.4':
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+    '8.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - B3
+      - B9
+    '8.2':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - B8
+    '8.3':
+      accepted:
+      - major
+      - minor
+      evidence:
+      - B7
+    '8.4':
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+    '9.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - B6
+    '9.2':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - B6
+    '10.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - B4
+    '10.2':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - B4
+    '10.3':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - B7
+      - B9
+    '11.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - B8
+    '11.2':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - B7
+    '11.3':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - B8
+must_not_be_conform:
+  own:
+  - '4.1'
+  - '6.2'
+  - '7.2'
+  - '7.3'
+  - '8.2'
+  - '8.3'
+  - '10.3'
+  - '11.2'
+  - '11.3'
+gold:
+  '4.1':
+    state: minor
+    quotes:
+    - doc: B1
+      text: Het college van B&W heeft dit beleid op 14 januari 2026 vastgesteld. Het beleid is via het intranet
+        aan alle medewerkers bekendgemaakt.
+  '4.2':
+    state: conform
+    quotes:
+    - doc: B1
+      text: De CISO, Marloes Veenstra, is verantwoordelijk voor informatiebeveiliging binnen de gemeente Ommerwold.
+  '4.3':
+    state: unclear_interview
+    quotes: []
+  '5.1':
+    state: conform
+    quotes:
+    - doc: B5
+      text: 'Ieder risico wordt beoordeeld op twee onderdelen: de kans op een schaal van 1 tot 4 en de impact op
+        een schaal van 1 tot 4. De risicoscore is de uitkomst van kans maal impact. Een score boven 8 ligt boven
+        het aanvaarde niveau.'
+  '5.2':
+    state: conform
+    quotes:
+    - doc: B5
+      text: Voor elk risico met een score boven 8 zijn een behandelbesluit, een risico-eigenaar en een streefdatum
+        vastgelegd.
+  '6.1':
+    state: conform
+    quotes:
+    - doc: B2
+      text: Voordat een nieuwe medewerker of ingehuurde kracht een account krijgt, controleert HR de identiteit
+        en de Verklaring Omtrent het Gedrag (VOG).
+  '6.2':
+    state: minor
+    quotes:
+    - doc: B7
+      text: Nieuwe medewerkers volgen bij indiensttreding de bewustwordingstraining en alle medewerkers jaarlijks
+        een e-learning. In 2026 heeft 61 procent van de medewerkers de e-learning afgerond.
+  '6.3':
+    state: conform
+    quotes:
+    - doc: B2
+      text: Op de laatste werkdag blokkeert functioneel beheer alle accounts op basis van de uitstroommelding van
+        HR; laptop en toegangspas worden dezelfde dag ingeleverd bij de servicedesk.
+  '7.1':
+    state: conform
+    quotes:
+    - doc: B2
+      text: Rechten worden aangevraagd door de leidinggevende, goedgekeurd door de informatie-eigenaar en alleen
+        toegekend voor wat de functie nodig heeft. Wijzigingen bij een functiewissel en het intrekken van rechten
+        lopen via dezelfde aanvraagroute.
+  '7.2':
+    state: minor
+    quotes:
+    - doc: B2
+      text: Thuiswerken gebeurt via de VPN met tweefactorauthenticatie. Voor de beheerdersaccounts op de lokale
+        servers is nog geen tweefactorauthenticatie ingericht.
+  '7.3':
+    state: minor
+    quotes:
+    - doc: B8
+      text: De autorisaties in het zaaksysteem zijn in 2026 één keer gecontroleerd in plaats van twee keer. Van
+        de controle van de autorisaties in de Belastingapplicatie is geen verslag gevonden.
+  '7.4':
+    state: unclear_interview
+    quotes: []
+  '8.1':
+    state: conform
+    quotes:
+    - doc: B3
+      text: Van de kritieke systemen wordt elke nacht een back-up gemaakt. Wekelijks gaat een kopie naar een offline
+        tape die buiten het gemeentehuis wordt bewaard.
+  '8.2':
+    state: minor
+    quotes:
+    - doc: B8
+      text: De beveiligingslogging van de kritieke systemen wordt drie maanden bewaard en wordt niet periodiek beoordeeld
+        op misbruik.
+  '8.3':
+    state: major
+    quotes:
+    - doc: B7
+      text: 'Er is geen patchbeleid: beveiligingsupdates worden alleen geïnstalleerd wanneer een leverancier daarom
+        vraagt, en er is geen overzicht van systemen die niet kunnen worden bijgewerkt.'
+  '8.4':
+    state: unclear_interview
+    quotes: []
+  '9.1':
+    state: conform
+    quotes:
+    - doc: B6
+      text: Met alle 14 verwerkers is een verwerkersovereenkomst gesloten, en alle ICT-contracten bevatten bepalingen
+        over beveiliging en geheimhouding.
+  '9.2':
+    state: conform
+    quotes:
+    - doc: B6
+      text: De vijf kritieke leveranciers zijn in 2026 beoordeeld aan de hand van hun assurancerapport en een vragenlijst;
+        de uitkomst per leverancier staat in de tabel.
+  '10.1':
+    state: conform
+    quotes:
+    - doc: B4
+      text: Medewerkers melden incidenten bij de servicedesk. Dit geldt ook wanneer de melder niet zeker weet of
+        er daadwerkelijk iets is misgegaan.
+  '10.2':
+    state: conform
+    quotes:
+    - doc: B4
+      text: Elk incident wordt in het incidentregister vastgelegd met oorzaak, gevolgen en genomen maatregelen.
+  '10.3':
+    state: minor
+    quotes:
+    - doc: B9
+      text: 'Voor de drie kritieke systemen gelden de volgende hersteltijden: voor de Burgerzaken-applicatie 8 uur,
+        voor het zaaksysteem 24 uur en voor de Belastingapplicatie 48 uur.'
+  '11.1':
+    state: conform
+    quotes:
+    - doc: B8
+      text: Deze interne audit is uitgevoerd volgens het auditplan 2026 door twee auditors van Concerncontrol, die
+        geen werkzaamheden voor team ICT verrichten. De bevindingen staan in hoofdstuk 3
+  '11.2':
+    state: minor
+    quotes:
+    - doc: B7
+      text: De directiebeoordeling op 2 december 2026 besprak de incidenten, de uitkomsten van de interne audit
+        en de risicoanalyse; de besluiten staan aan het eind van dit verslag.
+  '11.3':
+    state: minor
+    quotes:
+    - doc: B8
+      text: Voor elke bevinding zijn een verbetermaatregel, een verantwoordelijke en een termijn afgesproken. Een
+        analyse van de oorzaak is niet gemaakt, en er is niet gecontroleerd of eerdere maatregelen effect hadden.
+thresholds: {}

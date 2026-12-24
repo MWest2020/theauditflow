@@ -27,6 +27,8 @@ xlsx export read from it.
 - [Evaluation 2026-12-24](reference/eval-2026-12-24.md): the default model profile (Haiku reads and selects, Sonnet judges) against the gold set, every threshold met
 - [Evaluation 2026-12-22](reference/eval-2026-12-22.md): the pipeline with a real model (Sonnet for every role) against the gold set, every threshold met
 - [Dependencies](reference/dependencies.md): libraries and their licences
+- [Own standards](reference/own-standards.md): the customer loads their own licensed standard into their workspace, checks the list read from it and activates it; where the text lives and when it goes away
+- [Run the mock-company lab](how-to/own-standards-lab.md): three fictional companies written by one role and scanned through the API by another, in notebooks; how to upload the documents yourself
 - [Norm packs](reference/norm-packs.md): every standard and framework in our own words, which are tested on sample documents, and why there is no standard text
 - [Framework evaluations](reference/framework-evals.md): how a new pack is tested end to end on a synthetic set before the site may name it
 - [Claims on the site](reference/site-claims.md): every claim on the product site with its evidence, or marked planned; a test keeps it that way

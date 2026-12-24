@@ -1,0 +1,6 @@
+# Jupyter Book 1: `uv run --group lab jupyter-book build notebooks/` renders these notebooks as a book.
+title: Own standards on three fictional companies
+author: theauditflow
+execute:
+  execute_notebooks: "off"   # they call a model and start a local API; run them yourself, in order
+exclude_patterns: [generated, runs, "_build"]

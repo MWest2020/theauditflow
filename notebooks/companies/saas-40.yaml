@@ -1,0 +1,54 @@
+id: saas-40
+name: Fjordline Software B.V.
+profile: >-
+  Fictional Dutch software company, 40 staff, makes "Fjordline Planner", a web application for staff
+  scheduling used by care homes and retailers. Office in Amersfoort, everything else in the cloud.
+  CEO Ruben Okafor, Security Officer Lotte Brand, Head of Engineering Sanne de Wit, HR lead Joris Tan.
+  Internal documents are written in English.
+language: English
+folder: drive
+documents:
+  A1: {file: "Information Security Policy v3.1.md", kind: policy, words: 600, purpose: "the company's top-level security policy"}
+  A2: {file: "Access Management Procedure v2.0.md", kind: procedure, words: 600, purpose: "how accounts and access rights are managed"}
+  A3: {file: "Backup and Restore Standard v1.4.md", kind: standard, words: 450, purpose: "how backups of the production platform are made and restored"}
+  A4: {file: "Incident Response Procedure v1.2.md", kind: procedure, words: 600, purpose: "how security incidents are reported and handled, with a summary of the 2026 incident register as an annex"}
+  A5: {file: "Risk Assessment 2026.md", kind: register, words: 600, purpose: "the yearly risk assessment: method and the resulting risk register"}
+  A6: {file: "Supplier Register 2026.md", kind: register, words: 400, purpose: "the list of suppliers and what is agreed with them"}
+  A7: {file: "Management Review Minutes 2026-11-18.md", kind: minutes, words: 600, purpose: "minutes of the yearly management review of information security"}
+  A8: {file: "People Handbook - Security chapter.md", kind: handbook, words: 500, purpose: "the security chapter of the staff handbook: joining, training and leaving"}
+plan:
+  "4.1": {state: conform, accepted: [conform, minor], facts: [{doc: A1, text: "The policy was approved by CEO Ruben Okafor on 3 March 2026. It is reviewed every year in the first quarter and after any significant change. It is published on the intranet and every employee confirms having read it when they join and after each new version."}]}
+  "4.2": {state: conform, accepted: [conform, minor], facts: [{doc: A1, text: "Security Officer Lotte Brand is responsible for information security. A table lists the three critical systems (Fjordline Planner production, the customer database, the CI/CD platform), each with a named information owner and that owner's responsibilities."}]}
+  "4.3": {state: minor, accepted: [minor, major], facts: [{doc: A7, text: "Objectives for 2026 were set in January (MFA on 100 percent of accounts, phishing click rate under 5 percent, all critical patches within 7 days). Progress was reported only once in 2026, at this review; the mid-year progress report was skipped."}]}
+  "5.1": {state: conform, accepted: [conform, minor], facts: [{doc: A5, text: "The risk assessment is done every year; this one in September 2026. Method: likelihood scored 1 to 5 and impact scored 1 to 5, risk score is likelihood times impact, scores above 12 are above the accepted level. The results are recorded in the risk register below."}]}
+  "5.2": {state: minor, accepted: [minor, major], facts: [{doc: A5, text: "Each of the seven risks above 12 has a recorded treatment decision, an owner and a target date. The risk owners have approved the remaining risk for four of the seven; for the other three the approval is marked 'pending'."}]}
+  "6.1": {state: unclear_interview, accepted: [unclear_interview, minor], facts: []}
+  "6.2": {state: conform, accepted: [conform, minor], facts: [{doc: A8, text: "Every new employee completes the security awareness training in their first week, and everyone repeats the e-learning each October. HR records completion in the HR system; in 2026, 39 of 40 employees completed it."}]}
+  "6.3": {state: minor, accepted: [minor, major], facts: [{doc: A8, text: "When someone leaves, the manager collects the laptop and badge on the last working day."}]}
+  "7.1": {state: conform, accepted: [conform, minor], facts: [{doc: A2, text: "Access is requested through a ticket, approved by the employee's manager and the system's information owner, and granted only for what the role needs to know. Changes and revocations follow the same ticket route."}]}
+  "7.2": {state: minor, accepted: [minor, major], facts: [{doc: A2, text: "Multi-factor authentication is required for the VPN and for administrator accounts on the production platform and the CI/CD platform. The administrator accounts of the customer support portal do not have multi-factor authentication yet; this is planned for the first quarter of 2027."}]}
+  "7.3": {state: major, accepted: [major, minor], facts: [{doc: A7, text: "The six-monthly reviews of user access rights did not take place in 2026."}]}
+  "7.4": {state: conform, accepted: [conform, minor], facts: [{doc: A2, text: "Administrator rights are held only by four named engineers, each with a separate administrator account per system. Administrator accounts are never used for e-mail or other daily work."}]}
+  "8.1": {state: minor, accepted: [minor, major], facts: [{doc: A3, text: "Backups of the production database and file storage are made every night and kept for 14 days. One copy is stored in a second cloud region. The last restore test was carried out on 12 May 2026 and its result is recorded in the test log."}]}
+  "8.2": {state: unclear_interview, accepted: [unclear_interview, minor], facts: []}
+  "8.3": {state: conform, accepted: [conform, minor], facts: [{doc: A1, text: "Security updates rated critical are installed within 7 days of release. Systems that cannot be updated are listed in an overview with the measure taken; at present this is one legacy build server, which is isolated from the network."}]}
+  "8.4": {state: unclear_interview, accepted: [unclear_interview], facts: []}
+  "9.1": {state: conform, accepted: [conform, minor], facts: [{doc: A6, text: "Every supplier contract contains security and confidentiality clauses. Processing agreements are signed with the cloud hosting provider and the payroll provider, the two suppliers that process personal data."}]}
+  "9.2": {state: major, accepted: [major, minor], facts: [{doc: A6, text: "No supplier assessment was carried out in 2025 or 2026."}]}
+  "10.1": {state: conform, accepted: [conform, minor], facts: [{doc: A4, text: "Incidents are reported to the Security Officer, who acts as incident lead. Incidents are classified as P1 (critical), P2 (high) or P3 (low). A personal data breach is reported to the Dutch Data Protection Authority within 72 hours where the law requires it."}]}
+  "10.2": {state: minor, accepted: [minor, major], facts: [{doc: A4, text: "The 2026 incident register lists five incidents with date, description and the measures taken. The cause is recorded for only one of them, and no lessons-learned review has been held in 2026."}]}
+  "10.3": {state: unclear_interview, accepted: [unclear_interview, minor], facts: []}
+  "11.1": {state: major, accepted: [major, minor], facts: [{doc: A7, text: "No internal audit has been carried out in 2026; the first one is planned for 2027."}]}
+  "11.2": {state: conform, accepted: [conform, minor], facts: [{doc: A7, text: "The management review on 18 November 2026, attended by the CEO, the Security Officer and the Head of Engineering, covered the incidents of 2026, audit findings, the risk register and the status of the objectives. The decisions taken are recorded in a numbered list at the end of these minutes."}]}
+  "11.3": {state: unclear_interview, accepted: [unclear_interview, minor], facts: []}
+contradictions:
+  X1:
+    topic: access_review
+    requirements: ["6.3"]
+    a: {doc: A2, text: "All accounts of a leaver are disabled on their last working day."}
+    b: {doc: A8, text: "IT removes a leaver's access within five working days after the last working day."}
+  X2:
+    topic: backup_retention
+    requirements: ["8.1"]
+    a: {doc: A1, text: "Backups are kept for 35 days."}
+    b: {doc: A3, text: "Backups are kept for 14 days."}

@@ -53,7 +53,20 @@ from theauditflow.identity import (
     workspace_name,
     workspaces_of,
 )
-from theauditflow.packs.loader import load_packs
+from theauditflow.own_standards import (
+    OwnStandard,
+    OwnStandardError,
+    activate,
+    create_draft,
+    delete_standard,
+    get_standard,
+    list_standards,
+    packs_for,
+    save_standard,
+)
+from theauditflow.own_standards import version as own_version
+from theauditflow.packs.importer import DraftRequirement, ImportFailed, import_isolated
+from theauditflow.packs.loader import OWN_PREFIX, load_packs
 from theauditflow.sample.overview import build_overview
 from theauditflow.scan_overview import scan_overview
 from theauditflow.store import (
@@ -68,6 +81,7 @@ from theauditflow.store import (
     record,
     scan_status,
     seed,
+    set_scope,
     start_scan,
 )
 from theauditflow.style import Checked, StyleError, check, check_logo, ink_for
@@ -144,13 +158,16 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
 
     def version(ws: uuid.UUID) -> tuple[Any, ...]:
         scan = latest_scan(database(), ws) if scanning else None
-        return (scan["id"] if scan else None, DbDecisionLog(database(), ws).version())
+        with database().tx(ws) as tx:
+            own = own_version(tx)
+        return (scan["id"] if scan else None, DbDecisionLog(database(), ws).version(), own)
 
     def rebuild(ws: uuid.UUID) -> s.Overview:
         log = DbDecisionLog(database(), ws).load()
         caps = s.read_only_capabilities("database")
         if scanning:
-            return scan_overview(database(), ws, packs, settings.display_name, "", log, caps, provider_label)
+            mine = packs_for(database(), ws, packs)
+            return scan_overview(database(), ws, mine, settings.display_name, "", log, caps, provider_label)
         with database().tx(ws) as tx:
             name = workspace_name(tx)
         return build_overview(
@@ -774,6 +791,216 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
                 "Content-Disposition": "inline",
             },
         )
+
+    # --- own standards (bring your own standard) and the audit scope -----------------------------
+
+    def _scope_counts(tx: Any) -> dict[str, int]:
+        return {k: len(v) for k, v in get_audit(tx).scope.items()}
+
+    def _own_info(st: OwnStandard, in_scope: int) -> s.OwnStandardInfo:
+        return s.OwnStandardInfo(
+            id=st.id,
+            name=st.name,
+            short_name=st.short_name,
+            status=st.status,
+            revision=st.revision,
+            source_name=st.source_name,
+            requirements_total=len(st.requirements),
+            requirements_included=sum(1 for r in st.requirements if r.included),
+            in_scope=in_scope,
+            licence_confirmed_by=st.licence_confirmed_by,
+            licence_confirmed_at=_iso(st.licence_confirmed_at),
+            updated_by=st.updated_by,
+            updated_at=_iso(st.updated_at) or "",
+        )
+
+    def _own_detail(st: OwnStandard, in_scope: int, notes: tuple[str, ...] = ()) -> s.OwnStandardDetail:
+        return s.OwnStandardDetail(
+            **_own_info(st, in_scope).model_dump(),
+            requirements=[
+                s.OwnRequirementItem(
+                    clause=r.clause,
+                    theme=r.theme,
+                    label=r.label,
+                    text=r.text,
+                    documented_information_required=r.documented_information_required,
+                    included=r.included,
+                )
+                for r in st.requirements
+            ],
+            notes=list(notes),
+        )
+
+    def _own_error(exc: OwnStandardError) -> ApiError:
+        status = (
+            404
+            if exc.code == "standard_not_found"
+            else 409
+            if exc.code in ("stale_revision", "too_many_standards")
+            else 422
+        )
+        return ApiError(status, exc.code, "The standard cannot be saved." if status != 404 else exc.detail, exc.detail)
+
+    @app.get(f"{W}/standards", tags=["standards"], response_model=s.StandardsList, responses=WS_ERRORS)
+    def get_standards(m: CurrentMember) -> s.StandardsList:
+        with database().tx(m.workspace_id) as tx:
+            counts = _scope_counts(tx)
+            own = list_standards(tx)
+        return s.StandardsList(
+            own=[_own_info(st, counts.get(st.id, 0)) for st in own],
+            starter=[
+                s.StarterPack(
+                    id=p.id,
+                    standard=p.standard,
+                    short_name=p.short_name,
+                    requirements_total=len(p.requirements),
+                    in_scope=counts.get(p.id, 0),
+                )
+                for p in packs.values()
+            ],
+        )
+
+    @app.post(
+        f"{W}/standards",
+        tags=["standards"],
+        status_code=201,
+        response_model=s.OwnStandardDetail,
+        responses={**WS_ERRORS, 409: PROBLEM, 422: INVALID},
+    )
+    def post_standard(body: s.OwnStandardImportRequest, m: CurrentMember) -> s.OwnStandardDetail:
+        try:
+            raw = base64.b64decode(body.data_base64, validate=True)
+        except (binascii.Error, ValueError):
+            raise ApiError(
+                422, "file_unreadable", "The file cannot be read.", "The upload is not valid base64."
+            ) from None
+        try:
+            result = import_isolated(body.file_name, body.content_type, raw)
+            with database().tx(m.workspace_id) as tx:
+                st = create_draft(tx, result, body.name, m.who.actor, body.file_name)
+        except ImportFailed as exc:
+            record(
+                database(), m.workspace_id, m.who.actor, "standard.import", "workspace", str(m.workspace_id),
+                outcome="refused", actor_id=m.who.user.id, request_id=m.request_id,
+            )  # fmt: skip
+            raise ApiError(422, exc.code, "No requirements could be read from this file.", exc.detail) from None
+        except OwnStandardError as exc:
+            raise _own_error(exc) from None
+        _log(m, "standard.import", "standard", st.id)
+        return _own_detail(st, 0, result.notes)
+
+    @app.get(
+        f"{W}/standards/{{standard_id}}", tags=["standards"], response_model=s.OwnStandardDetail, responses=WS_ERRORS
+    )
+    def get_standard_detail(standard_id: str, m: CurrentMember) -> s.OwnStandardDetail:
+        with database().tx(m.workspace_id) as tx:
+            st = get_standard(tx, standard_id)
+            counts = _scope_counts(tx)
+        if st is None:
+            raise ApiError(404, "standard_not_found", "No such standard in this workspace.")
+        return _own_detail(st, counts.get(st.id, 0))
+
+    @app.put(
+        f"{W}/standards/{{standard_id}}",
+        tags=["standards"],
+        response_model=s.OwnStandardDetail,
+        responses={**WS_ERRORS, 409: PROBLEM, 422: INVALID},
+    )
+    def put_standard(standard_id: str, body: s.OwnStandardSaveRequest, m: CurrentMember) -> s.OwnStandardDetail:
+        reqs = [
+            DraftRequirement(r.clause, r.theme, r.label, r.text, r.documented_information_required, r.included)
+            for r in body.requirements
+        ]
+        try:
+            with database().tx(m.workspace_id) as tx:
+                st = save_standard(tx, standard_id, body.name, body.short_name, reqs, m.who.actor, body.revision)
+                counts = _scope_counts(tx)
+        except OwnStandardError as exc:
+            raise _own_error(exc) from None
+        _log(m, "standard.change", "standard", st.id)
+        return _own_detail(st, counts.get(st.id, 0))
+
+    @app.post(
+        f"{W}/standards/{{standard_id}}/activation",
+        tags=["standards"],
+        response_model=s.OwnStandardDetail,
+        responses={**WS_ERRORS, 409: PROBLEM, 422: INVALID},
+    )
+    def activate_standard(
+        standard_id: str, body: s.OwnStandardActivateRequest, m: CurrentMember
+    ) -> s.OwnStandardDetail:
+        try:
+            with database().tx(m.workspace_id) as tx:
+                st = activate(tx, standard_id, m.who.actor, body.licence_confirmed, body.revision)
+                counts = _scope_counts(tx)
+        except OwnStandardError as exc:
+            raise _own_error(exc) from None
+        _log(m, "standard.activate", "standard", st.id)
+        return _own_detail(st, counts.get(st.id, 0))
+
+    @app.delete(f"{W}/standards/{{standard_id}}", tags=["standards"], status_code=204, responses=WS_ERRORS)
+    def delete_own_standard(standard_id: str, m: CurrentMember) -> Response:
+        try:
+            with database().tx(m.workspace_id) as tx:
+                delete_standard(tx, standard_id)
+        except OwnStandardError as exc:
+            raise _own_error(exc) from None
+        _log(m, "standard.delete", "standard", standard_id)
+        return Response(status_code=204)
+
+    def _scope_info(tx: Any, mine: dict[str, Any]) -> s.ScopeInfo:
+        audit = get_audit(tx)
+        return s.ScopeInfo(
+            audit_id=str(audit.id),
+            items=[
+                s.ScopeEntry(
+                    pack=pid,
+                    standard=mine[pid].standard if pid in mine else pid,
+                    short_name=mine[pid].short_name if pid in mine else pid,
+                    own=pid.startswith(OWN_PREFIX),
+                    clauses=clauses,
+                    total=len(mine[pid].requirements) if pid in mine else 0,
+                )
+                for pid, clauses in audit.scope.items()
+            ],
+        )
+
+    @app.get(f"{W}/scope", tags=["standards"], response_model=s.ScopeInfo, responses=WS_ERRORS)
+    def get_scope(m: CurrentMember) -> s.ScopeInfo:
+        mine = packs_for(database(), m.workspace_id, packs)
+        with database().tx(m.workspace_id) as tx:
+            return _scope_info(tx, mine)
+
+    @app.put(f"{W}/scope", tags=["standards"], response_model=s.ScopeInfo, responses={**WS_ERRORS, 422: INVALID})
+    def put_scope(body: s.ScopeRequest, m: CurrentMember) -> s.ScopeInfo:
+        mine = packs_for(database(), m.workspace_id, packs)
+        scope: dict[str, list[str]] = {}
+        for item in body.items:
+            pack = mine.get(item.pack)
+            if pack is None:
+                raise ApiError(
+                    422, "unknown_pack", "The scope names a standard this workspace does not have.", item.pack
+                )
+            order = [r.clause for r in pack.requirements]
+            wanted = set(order) if item.clauses is None else {c.strip() for c in item.clauses}
+            unknown = sorted(wanted - set(order))
+            if unknown:
+                raise ApiError(
+                    422, "unknown_clause", "The scope names requirements the standard does not have.",
+                    f"{pack.id}: {', '.join(unknown[:10])}",
+                )  # fmt: skip
+            prev = set(scope.get(pack.id, []))
+            scope[pack.id] = [c for c in order if c in wanted | prev]
+        scope = {k: v for k, v in scope.items() if v}
+        if not scope:
+            raise ApiError(422, "empty_scope", "Choose at least one requirement.")
+        with database().tx(m.workspace_id) as tx:
+            set_scope(tx, scope, settings.sample_dir)
+            info = _scope_info(tx, mine)
+        with cache_lock:  # the overview lists the scope's requirements
+            cache.pop(m.workspace_id, None)
+        _log(m, "audit.scope", "audit", info.audit_id)
+        return info
 
     # --- scans ------------------------------------------------------------------------------------
 

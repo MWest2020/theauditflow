@@ -368,7 +368,9 @@ DERIVED = ("action_proposal", "proposal", "contradiction", "topic_statement", "c
 def scope_items(packs: dict[str, Pack], scope: dict[str, list[str]]) -> list[pl.ScopeItem]:
     out = []
     for pack_id, clauses in scope.items():
-        pack = packs[pack_id]
+        pack = packs.get(pack_id)
+        if pack is None:  # a workspace's own standard deleted after it was put in scope
+            continue
         wanted = set(clauses)
         for req in pack.requirements:
             if req.clause in wanted:

@@ -17,6 +17,7 @@ recognised by `kind: framework` in its `expected.yaml` and evaluated by
 | `eval/frameworks/ensia/` | `ensia-bio2`, `ensia-digid`, `ensia-suwinet` | [2026-12-24](eval-2026-12-24-ensia.md): all three passed |
 | `eval/frameworks/iso-cloud-privacy/` | `iso27017-2015`, `iso27018-2019`, `iso27701-2019` | [2026-12-24](eval-2026-12-24-iso-cloud-privacy.md): none passed |
 | `eval/frameworks/soc2/` | `soc2-tsc-2017` | [2026-12-24](eval-2026-12-24-soc2.md): passed |
+| `notebooks/generated/<company>/` (own standard) | a workspace's own standard (Nordkade 2.1, fictional) | [2026-12-24](eval-2026-12-24-own-standard.md): two of three companies passed |
 
 The latest result per pack, with a link to its report, is in the table of [norm packs](norm-packs.md).
 

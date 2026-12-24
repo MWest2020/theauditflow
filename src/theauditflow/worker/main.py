@@ -20,6 +20,7 @@ from theauditflow.connectors import ConfiguredSource, configured_sources
 from theauditflow.db import Database
 from theauditflow.llm.port import LlmError, LlmProvider, LlmRequest, Role
 from theauditflow.llm.select import provider_from_settings
+from theauditflow.own_standards import packs_for
 from theauditflow.packs.loader import Pack, load_packs
 from theauditflow.store import seed
 from theauditflow.worker import queue
@@ -96,7 +97,8 @@ def run_job(
                     raise RuntimeError(f"source {job['source_id']} is no longer configured")
                 run_source(db, ws, scan_id, src)  # type: ignore[arg-type]
             else:
-                run_analyse(db, ws, scan_id, settings, provider, packs)  # type: ignore[arg-type]
+                own = packs_for(db, ws, packs)  # type: ignore[arg-type]
+                run_analyse(db, ws, scan_id, settings, provider, own)  # type: ignore[arg-type]
     except Exception as exc:
         detail = f"{type(exc).__name__}: {exc}"
         print(f"worker: job {job['id']} ({job['kind']}) failed: {detail}", file=sys.stderr)

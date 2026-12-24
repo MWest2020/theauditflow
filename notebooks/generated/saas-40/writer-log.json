@@ -1,0 +1,72 @@
+{
+  "prompt": "writer-1",
+  "prompt_sha256": "99d58c9b3ed91f05",
+  "model": "claude-sonnet-5-6",
+  "documents": {
+    "A1": {
+      "file": "Information Security Policy v3.1.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2357,
+        "output": 2479
+      }
+    },
+    "A2": {
+      "file": "Access Management Procedure v2.0.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2345,
+        "output": 1814
+      }
+    },
+    "A3": {
+      "file": "Backup and Restore Standard v1.4.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2203,
+        "output": 1442
+      }
+    },
+    "A4": {
+      "file": "Incident Response Procedure v1.2.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2285,
+        "output": 2630
+      }
+    },
+    "A5": {
+      "file": "Risk Assessment 2026.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2281,
+        "output": 2410
+      }
+    },
+    "A6": {
+      "file": "Supplier Register 2026.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2202,
+        "output": 1008
+      }
+    },
+    "A7": {
+      "file": "Management Review Minutes 2026-11-18.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2367,
+        "output": 2028
+      }
+    },
+    "A8": {
+      "file": "People Handbook - Security chapter.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2245,
+        "output": 1599
+      }
+    }
+  },
+  "generated_at": "2026-12-24T20:17:54+00:00"
+}

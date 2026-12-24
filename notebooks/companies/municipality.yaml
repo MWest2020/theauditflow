@@ -1,0 +1,57 @@
+id: municipality
+name: Gemeente Ommerwold
+profile: >-
+  Fictional Dutch municipality ("gemeente") of about 41,000 inhabitants with 380 staff. Critical
+  systems: the civil registry application ("Burgerzaken-applicatie"), the municipal tax application
+  ("Belastingapplicatie") and the case management system ("zaaksysteem"). College van burgemeester en
+  wethouders (B&W), gemeentesecretaris Annelies Groen, CISO Marloes Veenstra, privacy officer (FG)
+  Ahmed Bakker, team ICT led by Pieter Smit, concern control department ("Concerncontrol") led by
+  Femke Dijkstra. Internal documents are written in Dutch, in the formal style of a municipality.
+language: Dutch
+folder: nextcloud
+documents:
+  B1: {file: "Informatiebeveiligingsbeleid 2026-2028.md", kind: policy, words: 650, purpose: "het strategische informatiebeveiligingsbeleid van de gemeente"}
+  B2: {file: "Procedure toegangsbeheer v4.md", kind: procedure, words: 650, purpose: "hoe accounts en rechten worden aangevraagd, gewijzigd en ingetrokken (in-, door- en uitstroom)"}
+  B3: {file: "Back-up- en herstelbeleid v2.1.md", kind: policy, words: 450, purpose: "hoe back-ups worden gemaakt, bewaard en teruggezet"}
+  B4: {file: "Procedure beveiligingsincidenten en datalekken v3.md", kind: procedure, words: 600, purpose: "hoe incidenten en datalekken worden gemeld, afgehandeld en geregistreerd"}
+  B5: {file: "Risicoanalyse informatiebeveiliging 2026.md", kind: register, words: 600, purpose: "de jaarlijkse risicoanalyse: methode en risicotabel"}
+  B6: {file: "Overzicht verwerkers en leveranciers 2026.md", kind: register, words: 450, purpose: "het overzicht van verwerkers en ICT-leveranciers met afspraken en beoordelingen"}
+  B7: {file: "Verslag directiebeoordeling 2026.md", kind: minutes, words: 650, purpose: "het verslag van de jaarlijkse directiebeoordeling informatiebeveiliging"}
+  B8: {file: "Rapport interne audit informatiebeveiliging 2026.md", kind: report, words: 600, purpose: "het rapport van de interne audit door Concerncontrol"}
+  B9: {file: "Continuiteitsplan ICT 2026.md", kind: plan, words: 500, purpose: "het continuïteitsplan voor de kritieke systemen"}
+plan:
+  "4.1": {state: minor, accepted: [minor, major], facts: [{doc: B1, text: "Het beleid is op 14 januari 2026 vastgesteld door het college van B&W en via het intranet aan alle medewerkers bekendgemaakt. Het beleid wordt eens per drie jaar herzien; de volgende herziening is in 2028."}]}
+  "4.2": {state: conform, accepted: [conform, minor], facts: [{doc: B1, text: "De CISO, Marloes Veenstra, is verantwoordelijk voor informatiebeveiliging. Per kritiek systeem is een informatie-eigenaar aangewezen met zijn taken: de Burgerzaken-applicatie (afdelingshoofd Publiekszaken), de Belastingapplicatie (afdelingshoofd Belastingen) en het zaaksysteem (afdelingshoofd Informatievoorziening)."}]}
+  "4.3": {state: unclear_interview, accepted: [unclear_interview, minor], facts: []}
+  "5.1": {state: conform, accepted: [conform, minor], facts: [{doc: B5, text: "De risicoanalyse wordt elk jaar uitgevoerd, deze in juni 2026. Methode: kans op een schaal van 1 tot 4 en impact op een schaal van 1 tot 4; de risicoscore is kans maal impact; een score boven 8 ligt boven het aanvaarde niveau. De uitkomsten staan in de risicotabel."}]}
+  "5.2": {state: conform, accepted: [conform, minor], facts: [{doc: B5, text: "Voor elk risico met een score boven 8 zijn een behandelbesluit, een risico-eigenaar en een streefdatum vastgelegd. De risico-eigenaren hebben het restrisico van alle risico's schriftelijk geaccepteerd."}]}
+  "6.1": {state: conform, accepted: [conform, minor], facts: [{doc: B2, text: "Voordat een nieuwe medewerker of ingehuurde kracht een account krijgt, controleert HR de identiteit en de Verklaring Omtrent het Gedrag (VOG)."}]}
+  "6.2": {state: minor, accepted: [minor, major], facts: [{doc: B7, text: "Nieuwe medewerkers volgen bij indiensttreding de bewustwordingstraining en alle medewerkers jaarlijks een e-learning. In 2026 heeft 61 procent van de medewerkers de e-learning afgerond; van ingehuurde krachten wordt niet bijgehouden of zij de training volgen."}]}
+  "6.3": {state: conform, accepted: [conform, minor], facts: [{doc: B2, text: "Op de laatste werkdag blokkeert functioneel beheer alle accounts op basis van de uitstroommelding van HR; laptop en toegangspas worden dezelfde dag ingeleverd bij de servicedesk."}]}
+  "7.1": {state: conform, accepted: [conform, minor], facts: [{doc: B2, text: "Rechten worden aangevraagd door de leidinggevende, goedgekeurd door de informatie-eigenaar en alleen toegekend voor wat de functie nodig heeft. Wijzigingen bij een functiewissel en het intrekken van rechten lopen via dezelfde aanvraagroute."}]}
+  "7.2": {state: minor, accepted: [minor, major], facts: [{doc: B2, text: "Thuiswerken gebeurt via de VPN met tweefactorauthenticatie. Voor de beheerdersaccounts op de lokale servers is nog geen tweefactorauthenticatie ingericht."}]}
+  "7.3": {state: minor, accepted: [minor, major], facts: [{doc: B8, text: "De autorisaties in het zaaksysteem zijn in 2026 één keer gecontroleerd in plaats van twee keer; van de controle in de Belastingapplicatie is geen verslag gevonden."}]}
+  "7.4": {state: unclear_interview, accepted: [unclear_interview, minor], facts: []}
+  "8.1": {state: conform, accepted: [conform, minor], facts: [{doc: B3, text: "Van de kritieke systemen wordt elke nacht een back-up gemaakt. Wekelijks gaat een kopie naar een offline tape die buiten het gemeentehuis wordt bewaard. De laatste hersteltest is op 18 maart 2026 uitgevoerd en vastgelegd in het testverslag."}]}
+  "8.2": {state: minor, accepted: [minor, major], facts: [{doc: B8, text: "De beveiligingslogging van de kritieke systemen wordt drie maanden bewaard en wordt niet periodiek beoordeeld op misbruik."}]}
+  "8.3": {state: major, accepted: [major, minor], facts: [{doc: B7, text: "Er is geen patchbeleid: beveiligingsupdates worden alleen geïnstalleerd wanneer een leverancier daarom vraagt, en er is geen overzicht van systemen die niet kunnen worden bijgewerkt."}]}
+  "8.4": {state: unclear_interview, accepted: [unclear_interview, minor], facts: []}
+  "9.1": {state: conform, accepted: [conform, minor], facts: [{doc: B6, text: "Met alle 14 verwerkers is een verwerkersovereenkomst gesloten, en alle ICT-contracten bevatten bepalingen over beveiliging en geheimhouding."}]}
+  "9.2": {state: conform, accepted: [conform, minor], facts: [{doc: B6, text: "De vijf kritieke leveranciers zijn in 2026 beoordeeld aan de hand van hun assurancerapport en een vragenlijst; de uitkomst per leverancier staat in de tabel."}]}
+  "10.1": {state: conform, accepted: [conform, minor], facts: [{doc: B4, text: "Medewerkers melden incidenten bij de servicedesk; de CISO coördineert de afhandeling en de FG beoordeelt of er sprake is van een datalek. Incidenten worden ingedeeld als laag, midden of hoog. Een datalek wordt waar de wet dat vereist binnen 72 uur gemeld bij de Autoriteit Persoonsgegevens."}]}
+  "10.2": {state: conform, accepted: [conform, minor], facts: [{doc: B4, text: "Elk incident wordt in het incidentregister vastgelegd met oorzaak, gevolgen en genomen maatregelen. De CISO bespreekt elk kwartaal de lessen uit de incidenten met team ICT."}]}
+  "10.3": {state: minor, accepted: [minor, major], facts: [{doc: B9, text: "Voor de drie kritieke systemen gelden hersteltijden: Burgerzaken-applicatie 8 uur, zaaksysteem 24 uur, Belastingapplicatie 48 uur."}]}
+  "11.1": {state: conform, accepted: [conform, minor], facts: [{doc: B8, text: "Deze interne audit is uitgevoerd volgens het auditplan 2026 door twee auditors van Concerncontrol, die geen werkzaamheden voor team ICT verrichten. De bevindingen staan in hoofdstuk 3 van dit rapport."}]}
+  "11.2": {state: minor, accepted: [minor, major], facts: [{doc: B7, text: "De directiebeoordeling op 2 december 2026 besprak de incidenten, de uitkomsten van de interne audit en de risicoanalyse; de besluiten staan aan het eind van dit verslag. De doelstellingen voor informatiebeveiliging kwamen niet aan bod."}]}
+  "11.3": {state: minor, accepted: [minor, major], facts: [{doc: B8, text: "Voor elke bevinding zijn een verbetermaatregel, een verantwoordelijke en een termijn afgesproken. Een analyse van de oorzaak is niet gemaakt, en er is niet gecontroleerd of eerdere maatregelen effect hadden."}]}
+contradictions:
+  X1:
+    topic: continuity
+    requirements: ["10.3"]
+    a: {doc: B9, text: "Het continuïteitsplan is op 9 oktober 2026 getest met een uitwijkoefening."}
+    b: {doc: B7, text: "De voor 2026 geplande continuïteitsoefening is afgelast."}
+  X2:
+    topic: backup_retention
+    requirements: ["8.1"]
+    a: {doc: B3, text: "Back-ups worden 60 dagen bewaard."}
+    b: {doc: B9, text: "Back-ups worden 30 dagen bewaard."}

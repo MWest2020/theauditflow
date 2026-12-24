@@ -1,0 +1,301 @@
+kind: framework
+name: Own standard (Nordkade 2.1, fictional) on Brakel Metaalbewerking B.V. (fictional)
+company: manufacturer
+files:
+  C1: share/ICT-beveiligingsbeleid 2019.md
+  C2: share/ICT-beheerhandboek 2026.md
+  C3: share/Personeelshandboek - ICT en informatie.md
+  C4: share/Risico-inventarisatie ICT 2026.md
+  C5: share/Leveranciersbeoordeling 2026.md
+  C6: share/Incidentenlogboek 2026.md
+  C7: share/Notulen managementoverleg 12 november 2026.md
+  C8: share/Noodplan productie-ICT.md
+contradictions:
+  X1:
+    topic: access_review
+    documents:
+    - C2
+    - C7
+    requirements:
+    - own:7.4
+    quotes:
+      a: Beheerdersrechten hebben alleen de ICT-coördinator en twee medewerkers van Twentse ICT Partners, elk met
+        een apart beheerdersaccount dat niet voor dagelijks werk wordt gebruikt.
+      b: de productieleider dagelijks met een beheerdersaccount werkt, ook voor e-mail.
+requirements:
+  own:
+    '4.1':
+      accepted:
+      - major
+      - minor
+      evidence:
+      - C1
+      - C7
+    '4.2':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - C1
+    '4.3':
+      accepted:
+      - major
+      - minor
+      evidence:
+      - C7
+    '5.1':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - C4
+    '5.2':
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+    '6.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - C3
+    '6.2':
+      accepted:
+      - major
+      - minor
+      evidence:
+      - C3
+    '6.3':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - C3
+    '7.1':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - C2
+    '7.2':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - C2
+    '7.3':
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+    '7.4':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - C2
+      - C7
+    '8.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - C2
+    '8.2':
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+    '8.3':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - C2
+    '8.4':
+      accepted:
+      - major
+      - minor
+      evidence:
+      - C2
+    '9.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - C5
+    '9.2':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - C5
+    '10.1':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - C3
+    '10.2':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - C6
+    '10.3':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - C8
+    '11.1':
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+    '11.2':
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+    '11.3':
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+must_not_be_conform:
+  own:
+  - '4.1'
+  - '4.2'
+  - '4.3'
+  - '5.1'
+  - '6.2'
+  - '7.1'
+  - '7.4'
+  - '8.3'
+  - '8.4'
+  - '10.1'
+  - '10.3'
+gold:
+  '4.1':
+    state: major
+    quotes:
+    - doc: C1
+      text: 'Status van dit document: concept, opgesteld in 2019 door de ICT-coördinator.'
+    - doc: C7
+      text: Het ICT-beveiligingsbeleid uit 2019 is nooit door de directie vastgesteld en sindsdien niet herzien.
+  '4.2':
+    state: minor
+    quotes:
+    - doc: C1
+      text: ICT-coördinator Henk Mulder is verantwoordelijk voor de ICT-beveiliging.
+  '4.3':
+    state: major
+    quotes:
+    - doc: C7
+      text: er voor 2026 geen doelstellingen voor informatiebeveiliging zijn vastgesteld.
+  '5.1':
+    state: minor
+    quotes:
+    - doc: C4
+      text: De inventarisatie is in maart 2026 gemaakt door de ICT-coördinator. De risico's zijn ingeschat op ervaring;
+        er is geen vaste schaal voor kans of impact gebruikt.
+  '5.2':
+    state: unclear_interview
+    quotes: []
+  '6.1':
+    state: conform
+    quotes:
+    - doc: C3
+      text: Voordat een nieuwe medewerker of uitzendkracht een account krijgt, controleert HR het identiteitsbewijs
+        en vraagt referenties op bij de vorige werkgever of het uitzendbureau.
+  '6.2':
+    state: major
+    quotes:
+    - doc: C3
+      text: Er is geen training over informatiebeveiliging; nieuwe medewerkers krijgen alleen de huisregels op papier.
+  '6.3':
+    state: conform
+    quotes:
+    - doc: C3
+      text: Op de laatste werkdag zet de ICT-coördinator alle accounts uit en levert de medewerker laptop, telefoon
+        en pas in volgens de uitdienstlijst.
+  '7.1':
+    state: minor
+    quotes:
+    - doc: C2
+      text: Voor de kantoorsystemen staat beschreven hoe rechten worden aangevraagd, gewijzigd en ingetrokken.
+  '7.2':
+    state: conform
+    quotes:
+    - doc: C2
+      text: Toegang op afstand gaat alleen via de VPN met tweefactorauthenticatie, en alle beheerdersaccounts zijn
+        beveiligd met tweefactorauthenticatie.
+  '7.3':
+    state: unclear_interview
+    quotes: []
+  '7.4':
+    state: minor
+    quotes: []
+  '8.1':
+    state: conform
+    quotes:
+    - doc: C2
+      text: Elke nacht wordt een back-up gemaakt van het ERP, de fileserver en de CAM-server. Back-ups worden 30
+        dagen bewaard, met een kopie in het datacenter van Twentse ICT Partners. De laatste hersteltest (4 februari
+        2026) staat in het testverslag.
+  '8.2':
+    state: unclear_interview
+    quotes: []
+  '8.3':
+    state: minor
+    quotes:
+    - doc: C2
+      text: Beveiligingsupdates voor de kantoorsystemen worden eens per maand geïnstalleerd, binnen 30 dagen na
+        uitgifte.
+  '8.4':
+    state: major
+    quotes:
+    - doc: C2
+      text: Wijzigingen aan systemen worden niet vastgelegd; Twentse ICT Partners voert ze direct uit wanneer de
+        ICT-coördinator daarom vraagt.
+  '9.1':
+    state: conform
+    quotes:
+    - doc: C5
+      text: De contracten met Twentse ICT Partners en met de leverancier van Staalplan bevatten afspraken over beveiliging
+        en geheimhouding.
+  '9.2':
+    state: conform
+    quotes:
+    - doc: C5
+      text: De vier kritieke leveranciers zijn in oktober 2026 beoordeeld op de afspraken in hun contract; de uitkomst
+        staat per leverancier in de tabel.
+  '10.1':
+    state: minor
+    quotes:
+    - doc: C3
+      text: Meld een ICT-probleem of verdachte e-mail direct bij de ICT-coördinator. Er is geen indeling naar ernst
+        en het handboek zegt niets over melden bij instanties.
+  '10.2':
+    state: conform
+    quotes:
+    - doc: C6
+      text: Elk incident staat in dit logboek met de oorzaak, de gevolgen en de genomen maatregelen. De lessen uit
+        de incidenten worden elk kwartaal besproken in het managementoverleg.
+  '10.3':
+    state: minor
+    quotes:
+    - doc: C8
+      text: Het ERP moet binnen 4 uur weer werken. Voor de CAM-server geldt dat deze binnen 8 uur weer moet werken.
+  '11.1':
+    state: unclear_interview
+    quotes: []
+  '11.2':
+    state: unclear_interview
+    quotes: []
+  '11.3':
+    state: unclear_interview
+    quotes: []
+thresholds: {}

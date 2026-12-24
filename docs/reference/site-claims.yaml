@@ -179,26 +179,23 @@ C19:
 - The basis for the production version, backups included.
 - Your documents, the text and the EU.
 C20:
-- Another framework, such as a sector standard, a customer’s requirements or your own policy framework, we add in the same format; it is checked when it is loaded.
 - Auditvoorbereiding · Elke norm of elk kader
 - Daarmee toetst {{DISPLAY_NAME}} je documenten tegen ISO-normen, een sectornorm, een klanteis of je eigen kader.
-- Een ander kader, zoals een sectornorm, de eisen van een klant of je eigen beleidskader, zetten we erbij in hetzelfde formaat; bij het laden wordt het gecontroleerd.
 - 'Een norm komt binnen als normpakket: per eis een nummer, een korte naam en de vraag die een auditor stelt, in eigen woorden.'
 - 'Elke norm komt binnen als normpakket: per eis een nummer, een korte naam en de vraag die een auditor stelt, in eigen woorden.'
-- Erbij te zetten Elk ander kader, als bestand in hetzelfde formaat.
 - 'Every standard comes in as a standard pack: per requirement a number, a short name and the question an auditor asks, in our own words.'
-- Het wordt bij het laden gecontroleerd.
-- It is checked when it is loaded.
 - With it, {{DISPLAY_NAME}} checks your documents against ISO standards, a sector standard, a customer requirement or your own framework.
 - '{{DISPLAY_NAME}}: weet vóór de audit waar je staat, voor elke norm'
 C21:
 - De auditor beslist Geen certificaat, geen normtekst.
-- De tekst van een norm zelf zetten we er nooit in.
 - Geen tekst van de normen.
 - No text of the standards
 - No text of the standards.
 - The auditor decides No certificate, no text of the standards.
-- The text of a standard itself never goes in.
+- 'In onze eigen normpakketten staat geen tekst van een norm: we verwijzen naar clausulenummers en gebruiken eigen vragen.'
+- In onze eigen pakketten staat nooit tekst van een norm.
+- Our own packs never hold text of a standard.
+- 'Our own standard packs hold no text of a standard: we refer to clause numbers and use our own questions.'
 C22:
 - De formulering is nog niet naast een licentie-exemplaar van de norm gelegd.
 - 'Getest op voorbeelddocumenten ISO/IEC 27001 en ISO 9001: elke eis staat in het pakket, de evaluatie op een verzonnen set toetste er 15 en 12.'
@@ -217,6 +214,8 @@ C23:
 - Ook getest op voorbeelddocumenten ENSIA, met een selectie van 35 BIO2-overheidsmaatregelen, 15 DigiD-normen en 14 Suwinet-maatregelen, en SOC 2, met alle 61 criteria.
 - 'Tested on sample documents: ISO/IEC 27001, ISO 9001, ENSIA (BIO2 selection, DigiD, Suwinet) and SOC 2.'
 - The evaluation on a made-up municipality and a made-up SaaS company tested 25 and 18 of them, and every pack met every threshold.
+- De pakketten zijn een selectie in eigen woorden, niet officieel; {{DISPLAY_NAME}} is onafhankelijk van VNG en het ENSIA-programma.
+- The packs are a selection in our own words, not official; {{DISPLAY_NAME}} is independent of VNG and the ENSIA programme.
 C24:
 - Gepland ISO/IEC 27017, 27018 en 27701.
 - Planned ISO/IEC 27017, 27018 and 27701.
@@ -295,22 +294,15 @@ C30:
 C31:
 - 1,5 miljard tokens per jaar, voor meer normen of meer dan 3.000 documenten, een adviesdag per jaar en een verwerkersovereenkomst op maat.
 - 1.5 billion tokens a year, for more standards or more than 3,000 documents, one advice day a year and a tailored data processing agreement.
-- 25 miljoen tokens extra, bij elk aanbod met modelgebruik.
-- 25 million extra tokens, with any offer that includes model use.
 - 750 miljoen tokens om te verdelen over je klanten, elk in een eigen werkruimte.
 - 750 million tokens to share across your clients, each in a workspace of its own.
 - Acht uur van de oprichter of een partner die je vooraf kent.
-- 'Advice: a separate advice day is €1,400'
-- 'Advies: een losse adviesdag is € 1.400'
 - Als dienst, met of zonder modelgebruik in de prijs, en desgewenst met uren van de oprichter of een partner.
 - 'Als dienst: wij draaien het, met login en updates, en het modelgebruik betaal je zelf met je eigen sleutel of het zit in de prijs.'
 - An hour to go through the result together.
 - As a service, with or without model use in the price, and with hours from the founder or a partner if you want.
 - 'As a service: we run it, with login and updates, and you pay for model use yourself with your own API key, or it is included in the price.'
-- Audit-klaar kost € 99 per maand met 40 miljoen tokens per maand, Plus € 199 met 120 miljoen.
-- Audit-ready costs €99 a month with 40 million tokens a month, Plus €199 with 120 million.
 - 'Bij geen enkel aanbod: documenten schrijven of herschrijven, aanwezig zijn bij de audit, een certificaat.'
-- De audit-prep scan kost € 750, eenmalig, met 75 miljoen tokens.
 - 'De audit-prep scan plus acht uur van de oprichter of een partner die je vooraf kent: de gaps doorlopen, de volgorde bepalen en de gesprekken met de auditor voorbereiden.'
 - Een uur om de uitkomst samen door te nemen.
 - Eight hours from the founder or a partner you know beforehand.
@@ -328,25 +320,43 @@ C31:
 - Om mee te beginnen
 - One hour online each quarter to go through where you stand
 - One hour online to go through the outcome together
-- The audit-prep scan costs €750, one-off, with 75 million tokens.
 - 'The audit-prep scan plus eight hours from the founder or a partner you know beforehand: going through the gaps, setting the order and preparing the conversations with the auditor.'
 - Twee jaar toegang tot de app, met je uitkomsten, besluiten en auditlog
 - Two years of access to the app, with your outcomes, decisions and audit log
 - 'Voor een mkb-organisatie die zich voorbereidt op een audit: fase 1 of 2, een controle-audit of een overgangsaudit, tegen elke norm of elk kader.'
 - Voor organisaties met veel documenten of meer normen tegelijk, of die elke maand alles opnieuw willen laten lezen.
 - 'Voor wie het hele jaar wil zien waar het staat: na elke wijziging een herscan, niet vier keer per jaar.'
-- € 1.400 per dag
-- € 199 per maand, maandelijks opzegbaar 120 miljoen tokens per maand
-- € 3.950 per jaar
-- € 39 per 25 miljoen tokens
-- € 49 per maand, maandelijks opzegbaar
-- € 750 eenmalig 75 miljoen tokens, zes maanden geldig
-- € 99 per maand, maandelijks opzegbaar 40 miljoen tokens per maand
-- €199 per month, cancel monthly 120 million tokens a month
-- €39 per 25 million tokens
-- €49 per month, cancel monthly
-- €750 one-off 75 million tokens, valid for six months
-- €99 per month, cancel monthly 40 million tokens a month
+- 20 miljoen tokens extra, bij elk aanbod met modelgebruik.
+- 20 million extra tokens, with any offer that includes model use.
+- 'Advice: a separate advice day is €1,150'
+- 'Advies: een losse adviesdag is € 1.150'
+- Audit-klaar kost € 69 per maand met 40 miljoen tokens per maand, Plus € 149 met 100 miljoen.
+- Audit-ready costs €69 a month with 40 million tokens a month, Plus €149 with 100 million.
+- De audit-prep scan kost € 595, eenmalig, met 75 miljoen tokens.
+- 'Gepland: back-ups met een geteste terugzetprocedure, 30 dagen bewaard bij elk abonnement; wie ze langer wil bewaren, kiest 90 dagen of een jaar.'
+- Longer backup retention Planned
+- 'Planned: backups with a tested restore procedure, kept for 30 days with every subscription; to keep them longer, choose 90 days or a year.'
+- The audit-prep scan costs €595, one-off, with 75 million tokens.
+- € 0 bij een jaarcontract
+- € 1.150 per dag
+- € 149 per maand, maandelijks opzegbaar 100 miljoen tokens per maand
+- € 29 per 20 miljoen tokens
+- € 3.450 per jaar
+- € 39 per maand, maandelijks opzegbaar
+- € 595 eenmalig 75 miljoen tokens, zes maanden geldig
+- € 69 per maand, maandelijks opzegbaar 40 miljoen tokens per maand
+- € 9 per maand voor 90 dagen, € 19 voor een jaar
+- €0 with a one-year contract
+- €149 per month, cancel monthly 100 million tokens a month
+- €29 per 20 million tokens
+- €39 per month, cancel monthly
+- €595 one-off 75 million tokens, valid for six months
+- €69 per month, cancel monthly 40 million tokens a month
+- €9 a month for 90 days, €19 for a year
+- Bij Audit-klaar voor een jaar is dat een halve dag, vier uur.
+- 'Take Audit-ready Plus for a year and get an advice day with it: eight hours from the founder, online or on site.'
+- 'Wie Audit-klaar Plus voor een jaar afneemt, krijgt er een adviesdag bij: acht uur van de oprichter, online of op locatie.'
+- With Audit-ready for a year it is half a day, four hours.
 C32:
 - Gepland De eerste scan binnen één werkdag na de leestoegang.
 - Gepland De uitslag binnen één werkdag nadat de leestoegang er is, en de bespreking in dezelfde week.
@@ -464,6 +474,17 @@ C41:
 - Nog niet gebouwd Verwijderen uit back-ups en een export vooraf; dat komt er vóór de eerste klant met echte documenten.
 - Not built yet Deletion from backups and an export first; these will be built before the first client with real documents.
 - Verwijderen uit back-ups regelen we vóór de eerste klant met echte documenten.
+C42:
+- 'A standard you load yourself stays in your own workspace: no other organisation can see it, and it is deleted with the workspace.'
+- De eisen worden uit hun nummers gelezen; jij controleert de lijst.
+- 'Een norm die je zelf inlaadt, blijft in je eigen werkruimte: geen andere organisatie ziet hem, en hij wordt met de werkruimte verwijderd.'
+- Geen andere organisatie ziet de tekst.
+- Je eigen norm Laad de norm waarvoor je een licentie hebt zelf in, in je eigen werkruimte.
+- 'Je eigen norm, een sectornorm, de eisen van een klant of je eigen beleidskader laad je zelf in je werkruimte, als PDF, Word, Excel of tekst: de eisen worden uit hun nummers gelezen en jij controleert de lijst voordat hij gebruikt wordt.'
+- No other organisation sees the text.
+- The requirements are read from their numbers; you check the list.
+- Your own standard Load the standard you hold a licence for yourself, into your own workspace.
+- 'Your own standard, a sector standard, a customer’s requirements or your own policy framework you load yourself into your workspace, as PDF, Word, Excel or text: the requirements are read from their numbers and you check the list before it is used.'
 N01:
 - A product that reads your documents should be one you can check.
 - Appendix B-02 is now under What you get

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import uuid
 from collections.abc import Callable
 from typing import Any
@@ -21,6 +22,10 @@ KEY = "iso27001-2022:A.5.18"
 NOTE = "Checked against the signed policy, page four."  # must never appear in the audit log
 # A 1x1 PNG.
 PNG_B64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+
+OWN_NORM_B64 = base64.b64encode(b"# Own norm\n\n## 1.1 Backup\n\nBackups are made every day.\n").decode()
+OWN_REQ = {"clause": "1.1", "theme": "Operations", "label": "Backup", "text": "Backups are made every day.",
+           "documented_information_required": False}  # fmt: skip
 
 
 def audit_id(c: WsClient) -> str:
@@ -101,6 +106,24 @@ def _calls(c: WsClient, target: str) -> list[tuple[str, str, str, dict[str, Any]
         ("PUT", "{W}/style/logo", f"{ws}/style/logo", {"content_type": "image/png", "data_base64": PNG_B64}),
         ("GET", "{W}/style/logo", f"{ws}/style/logo", None),
         ("DELETE", "{W}/style/logo", f"{ws}/style/logo", None),
+        ("GET", "{W}/standards", f"{ws}/standards", None),
+        ("POST", "{W}/standards", f"{ws}/standards", {"file_name": "n.md", "data_base64": OWN_NORM_B64}),
+        ("GET", "{W}/standards/{standard_id}", f"{ws}/standards/own-none", None),
+        (
+            "PUT",
+            "{W}/standards/{standard_id}",
+            f"{ws}/standards/own-none",
+            {"name": "Own norm", "short_name": "Own", "revision": 1, "requirements": [OWN_REQ]},
+        ),
+        (
+            "POST",
+            "{W}/standards/{standard_id}/activation",
+            f"{ws}/standards/own-none/activation",
+            {"licence_confirmed": True, "revision": 1},
+        ),
+        ("DELETE", "{W}/standards/{standard_id}", f"{ws}/standards/own-none", None),
+        ("GET", "{W}/scope", f"{ws}/scope", None),
+        ("PUT", "{W}/scope", f"{ws}/scope", {"items": [{"pack": "iso27001-2022", "clauses": ["A.5.18", "5.2"]}]}),
     ]
 
 

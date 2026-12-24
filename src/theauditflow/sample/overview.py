@@ -26,7 +26,7 @@ from theauditflow.analysis.states import PRIORITY_ORDER, ActionType, Basis, Prio
 from theauditflow.analysis.topics import ROLES, TOPICS
 from theauditflow.api import schemas as s
 from theauditflow.decisions import DecisionLog, Row, TargetType, evidence_fingerprint
-from theauditflow.packs.loader import Pack
+from theauditflow.packs.loader import OWN_PREFIX, Pack
 
 SAMPLE_NOTICE = (
     "Made-up documents of a fictional company and fixed example answers. "
@@ -304,7 +304,12 @@ def build_overview_from(
         related = [
             o.key
             for o in requirements
-            if o.pack_id != r.pack_id and o.clause == r.clause and not r.clause.startswith("A.")
+            if o.pack_id != r.pack_id
+            and o.clause == r.clause
+            and not r.clause.startswith("A.")
+            # an organisation's own standard numbers its clauses its own way: the same number is no relation
+            and not r.pack_id.startswith(OWN_PREFIX)
+            and not o.pack_id.startswith(OWN_PREFIX)
         ]
         shared = [o.key for o in requirements if o.key != r.key and docs_of[r.key] & docs_of[o.key]]
         linked_reqs.append(r.model_copy(update={"related_keys": related, "shares_documents_with": shared}))

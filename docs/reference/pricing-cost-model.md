@@ -119,30 +119,62 @@ operator grants tokens with `theauditflow allowance` (see [configuration](config
 
 | Offer | Price (excl. VAT) | Tokens | What that is in scans | Model cost if every token is used: full scans / rescans only | Margin on model use |
 |---|---|---|---|---|---|
-| Audit-prep scan | EUR 750 one-off | 75 M, six months | one full scan of 250 documents against two standards (35 M) and about ten rescans | EUR 25 / 51 | 97 % / 93 % |
-| Audit-ready | EUR 99 a month, cancel monthly | 40 M a month, two months roll-over | a full scan of 250 documents every month, plus rescans | EUR 13 / 27 | 87 % / 73 % |
-| Audit-ready Plus | EUR 199 a month, cancel monthly | 120 M a month, two months roll-over | a full scan of 1,000 documents (61 M) every month, plus rescans; an hour's review each quarter | EUR 40 / 81 | 80 % / 59 % |
-| Top-up | EUR 39 | 25 M, twelve months | seven rescans of 250 documents | EUR 8 / 17 | 79 % / 57 % |
-| Scan with an advice day | EUR 2,150 | as the audit-prep scan | the scan plus EUR 1,400 for the day | as the scan | the day is in the market's EUR 800 to 1,500 |
-| Allowance for consultants | EUR 2,950 one-off | 750 M, two years | about twenty full scans of 250 documents, spread over clients | EUR 250 / 507 | 92 % / 83 % |
-| Large | EUR 3,950 a year | 1,500 M a year | more standards or more than 3,000 documents, an advice day, own processing agreement | EUR 501 / 1,014 | 87 % / 74 % |
-| Own model key (not built) | EUR 49 a month | none: the customer pays the model | unlimited scans | hosting only | n/a |
+| Audit-prep scan | EUR 595 one-off | 75 M, six months | one full scan of 250 documents against two standards (35 M) and about ten rescans | EUR 25 / 51 | 96 % / 91 % |
+| Audit-ready | EUR 69 a month, cancel monthly | 40 M a month, two months roll-over | a full scan of 250 documents every month, plus rescans | EUR 13 / 27 | 81 % / 61 % |
+| Audit-ready Plus | EUR 149 a month, cancel monthly | 100 M a month, two months roll-over | a full scan of 1,000 documents (61 M) every month, plus rescans; an hour's review each quarter | EUR 33 / 68 | 78 % / 55 % |
+| Top-up | EUR 29 | 20 M, twelve months | five or six rescans of 250 documents | EUR 7 / 14 | 77 % / 53 % |
+| Scan with an advice day | EUR 1,745 | as the audit-prep scan | the scan plus EUR 1,150 for the day | as the scan | the day in the lower half of the market's EUR 800 to 1,500 |
+| Allowance for consultants | EUR 2,450 one-off | 750 M, two years | about twenty full scans of 250 documents, spread over clients | EUR 250 / 507 | 90 % / 79 % |
+| Large | EUR 3,450 a year | 1,500 M a year | more standards or more than 3,000 documents, an advice day, own processing agreement | EUR 501 / 1,014 | 85 % / 71 % |
+| Longer backup retention (planned) | EUR 9 a month for 90 days, EUR 19 for a year | none | backups are kept 30 days with every subscription | storage only | above 90 % |
+| Own model key (not built) | EUR 39 a month | none: the customer pays the model | unlimited scans | hosting only | n/a |
 | Open source | EUR 0 | n/a | n/a | n/a | n/a |
 
 EUR 0.33 per million tokens in full scans, EUR 0.68 in rescans (they lean more on Sonnet). Model use only;
-hosting, support and payment costs are not in these numbers.
+hosting (assumed EUR 5 per workspace a month in the launch table), support and payment costs are not in the
+margins above.
 
-Why these prices:
+### Where these prices sit: the lower middle, to take share first
 
-- **EUR 99 a month** sits at the top of the Dutch ISMS tools' entry range (EUR 49 to 109 a month) and far
-  under the owner's earlier EUR 299, which he called expensive for four scans a year. The month now buys
-  what a subscription is for: a rescan after every change, results kept for as long as it runs.
-- **EUR 750** for the one-off scan is the bottom of the owner's first proposal and under the cheapest
-  fixed-price baselines in the market (EUR 795 to 1,450); it includes rescans after the fixes, so a
-  failed or partial scan does not leave the customer with nothing.
-- **Healthy margin in the worst case modelled**: at least 73 % on every subscription month even if all
-  its tokens went into rescans, 87 % and more when they go into full scans. A customer who uses little
-  costs less.
+The owner (24 December): not at the top of the market; take share first, then raise prices after
+features or upsell, for example backups kept longer than the standard period. The earlier proposal
+(EUR 750, 99, 199) put the subscription at the top of the Dutch ISMS tools' entry range.
+
+| Offer | Market (Dutch figures, December 2026, [brief](../how-to/site-and-pricing-brief.md)) | Before | Now |
+|---|---|---|---|
+| Subscription, entry | ISMS tools EUR 49 to 109 a month | EUR 99 (top) | EUR 69 (lower middle) |
+| Subscription, larger | full ISMS tools EUR 1,850 to 4,250 a year | EUR 199 a month (EUR 2,388 a year) | EUR 149 a month (EUR 1,788 a year), and Large at EUR 3,450 a year |
+| One-off scan | cheap fixed-price baselines EUR 795 to 1,450 (with a consultant), gap analyses EUR 2,500 to 7,500 | EUR 750 | EUR 595: under the baselines, because it is the tool, not a consultant |
+| Advice day | consultant EUR 800 to 1,500 a day | EUR 1,400 | EUR 1,150 |
+
+Upgrade paths, so the lower start does not lock the price in:
+
+- **Features.** When the four-page summary report, the EU model route for customer documents and the
+  own-key subscription are built, the price for new customers can go up; customers keep the price of their
+  running contract for its term.
+- **Backup retention.** Every subscription keeps backups 30 days (planned, with a tested restore); 90 days
+  for EUR 9 a month and a year for EUR 19 a month. Cost is storage of one workspace's database dump, cents a
+  month.
+- **More tokens** as top-ups, then Plus, then Large.
+
+### Launch offer: the first ten customers
+
+A one-year commitment to a subscription earns free advice hours from the founder: a full day (eight
+hours) with Audit-ready Plus, half a day (four hours) with Audit-ready. At most ten customers.
+
+| Subscription, one year | Revenue | Model use if every token is used: full scans / rescans only | Hosting | The hours at list price | Left in year one |
+|---|---|---|---|---|---|
+| Audit-ready | EUR 828 | EUR 160 / 325 | EUR 60 | 4 hours, EUR 575 | EUR -132 to 33 |
+| Audit-ready Plus | EUR 1,788 | EUR 401 / 812 | EUR 60 | 8 hours, EUR 1,150 | EUR -234 to 177 |
+
+Even if a customer used every token in rescans, the first year about breaks even with the founder's hours
+valued at list price; from the second year the subscription keeps its margin. A customer who uses a
+quarter of the allowance leaves EUR 400 to 900 more. Ten customers is ten days of the founder's time;
+fifty would be fifty days, about a quarter of a working year, so the offer stops at ten (or turns into
+half days from customer eleven).
+
+Why tokens and not scans, and the measured cost per scan, are unchanged:
+
 - **Tokens, not scans**, per the owner: a token is the same whatever the scan size, so a small company
   and a large one pay for what is read, and the app shows the tokens per scan.
 - **Turnaround**: the scan takes about an hour at 250 documents; the outcome with the automatic triage

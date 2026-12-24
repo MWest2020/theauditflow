@@ -1,0 +1,72 @@
+{
+  "prompt": "writer-1",
+  "prompt_sha256": "99d58c9b3ed91f05",
+  "model": "claude-sonnet-5-6",
+  "documents": {
+    "C1": {
+      "file": "ICT-beveiligingsbeleid 2019.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2306,
+        "output": 1889
+      }
+    },
+    "C2": {
+      "file": "ICT-beheerhandboek 2026.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2794,
+        "output": 3668
+      }
+    },
+    "C3": {
+      "file": "Personeelshandboek - ICT en informatie.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2488,
+        "output": 1771
+      }
+    },
+    "C4": {
+      "file": "Risico-inventarisatie ICT 2026.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2265,
+        "output": 2116
+      }
+    },
+    "C5": {
+      "file": "Leveranciersbeoordeling 2026.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2358,
+        "output": 2148
+      }
+    },
+    "C6": {
+      "file": "Incidentenlogboek 2026.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2257,
+        "output": 2320
+      }
+    },
+    "C7": {
+      "file": "Notulen managementoverleg 12 november 2026.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2339,
+        "output": 2131
+      }
+    },
+    "C8": {
+      "file": "Noodplan productie-ICT.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2248,
+        "output": 1256
+      }
+    }
+  },
+  "generated_at": "2026-12-24T20:21:49+00:00"
+}

@@ -1,0 +1,80 @@
+{
+  "prompt": "writer-1",
+  "prompt_sha256": "99d58c9b3ed91f05",
+  "model": "claude-sonnet-5-6",
+  "documents": {
+    "B1": {
+      "file": "Informatiebeveiligingsbeleid 2026-2028.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2425,
+        "output": 1902
+      }
+    },
+    "B2": {
+      "file": "Procedure toegangsbeheer v4.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2535,
+        "output": 3066
+      }
+    },
+    "B3": {
+      "file": "Back-up- en herstelbeleid v2.1.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2310,
+        "output": 1427
+      }
+    },
+    "B4": {
+      "file": "Procedure beveiligingsincidenten en datalekken v3.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2404,
+        "output": 2014
+      }
+    },
+    "B5": {
+      "file": "Risicoanalyse informatiebeveiliging 2026.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2398,
+        "output": 2548
+      }
+    },
+    "B6": {
+      "file": "Overzicht verwerkers en leveranciers 2026.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2327,
+        "output": 2277
+      }
+    },
+    "B7": {
+      "file": "Verslag directiebeoordeling 2026.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2521,
+        "output": 2791
+      }
+    },
+    "B8": {
+      "file": "Rapport interne audit informatiebeveiliging 2026.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2500,
+        "output": 1995
+      }
+    },
+    "B9": {
+      "file": "Continuiteitsplan ICT 2026.md",
+      "attempts": 1,
+      "usage": {
+        "input": 2303,
+        "output": 2208
+      }
+    }
+  },
+  "generated_at": "2026-12-24T20:19:58+00:00"
+}

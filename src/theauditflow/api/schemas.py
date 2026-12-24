@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import AfterValidator, BaseModel, Field
 
 from theauditflow.analysis.states import ActionType, Basis, Priority, State
 
@@ -695,3 +696,107 @@ def read_only_capabilities(decisions_kept: Literal["memory", "database"] = "memo
         manage_members=False,
         decisions_kept=decisions_kept,
     )
+
+
+# --- own standards (bring your own standard) and the audit scope ------------------------------------
+
+_CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ud800-\udfff]")
+
+
+def _no_control(v: str) -> str:
+    """Control characters and lone surrogates cannot be stored (PostgreSQL refuses NUL): refused as invalid."""
+    if _CONTROL.search(v):
+        raise ValueError("control characters are not allowed")
+    return v
+
+
+Text = Annotated[str, AfterValidator(_no_control)]
+
+
+class OwnRequirementItem(BaseModel):
+    """One requirement of a workspace's own standard, as extracted and as the customer reviewed it."""
+
+    clause: Text = Field(min_length=1, max_length=24)
+    theme: Text = Field(min_length=3, max_length=60)
+    label: Text = Field(min_length=3, max_length=80)
+    text: Text = Field(min_length=10, max_length=4000)
+    documented_information_required: bool
+    included: bool = True
+
+
+class OwnStandardInfo(BaseModel):
+    id: str
+    name: str
+    short_name: str
+    status: Literal["draft", "active"]
+    revision: int
+    source_name: str
+    requirements_total: int
+    requirements_included: int
+    in_scope: int  # requirements of this standard in the audit scope
+    licence_confirmed_by: str | None
+    licence_confirmed_at: str | None
+    updated_by: str
+    updated_at: str
+
+
+class OwnStandardDetail(OwnStandardInfo):
+    requirements: list[OwnRequirementItem]
+    notes: list[str] = []  # what the import skipped or cut, right after an upload
+
+
+class StarterPack(BaseModel):
+    """A pack shipped with the product: our own questions, no text of the standard."""
+
+    id: str
+    standard: str
+    short_name: str
+    requirements_total: int
+    in_scope: int
+
+
+class StandardsList(BaseModel):
+    own: list[OwnStandardInfo]
+    starter: list[StarterPack]
+
+
+class OwnStandardImportRequest(BaseModel):
+    file_name: Text = Field(min_length=1, max_length=200)
+    content_type: str = Field("", max_length=200)
+    data_base64: str = Field(min_length=4, max_length=7_000_000)  # 5 MB file
+    name: Text = Field("", max_length=120)  # empty: the document's own title
+
+
+class OwnStandardSaveRequest(BaseModel):
+    name: Text = Field(min_length=3, max_length=120)
+    short_name: Text = Field(min_length=3, max_length=20)
+    revision: int  # the revision the editor started from
+    requirements: list[OwnRequirementItem] = Field(min_length=1, max_length=1000)
+
+
+class OwnStandardActivateRequest(BaseModel):
+    licence_confirmed: bool
+    revision: int  # the revision the person confirming the licence has looked at
+
+
+class ScopeRequestItem(BaseModel):
+    pack: str = Field(min_length=2, max_length=48)
+    clauses: list[str] | None = Field(None, max_length=1000)  # None: every requirement switched on
+
+
+class ScopeRequest(BaseModel):
+    items: list[ScopeRequestItem] = Field(min_length=1, max_length=50)
+
+
+class ScopeEntry(BaseModel):
+    pack: str
+    standard: str
+    short_name: str
+    own: bool
+    clauses: list[str]
+    total: int
+
+
+class ScopeInfo(BaseModel):
+    audit_id: str
+    items: list[ScopeEntry]
