@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Trust: privacy, the model and what it is not · {{DISPLAY_NAME}}</title>
+<meta name="description" content="What is already true and what is still a plan: read-only, the EU, the language model, what we keep, and what the product is not.">
+
+<link rel="icon" href="../../../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../styles/b.css">
+<link rel="stylesheet" href="../../../../styles/preview-bar.css">
+<link rel="alternate" hreflang="nl" href="../../vertrouwen/">
+</head>
+<body class="pg-trust">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="pv-bar" aria-label="Style previews"><span class="pv-label">Style preview</span><a href="../../../../en/trust/">Current style</a><a href="../../../../preview/a/en/trust/">A</a><a href="../../../../preview/b/en/trust/" aria-current="page">B</a><a href="../../../../preview/c/en/trust/">C</a></nav>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-neq" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M16 4.5L8 19.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 017 0v3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 8a2 2 0 012-2h4l2 2h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10.4"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 5h14v11h-8l-4 4v-4H5z"/><path d="M9 9.5h6M9 12.5h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9.5" r="2.3"/><path d="M17 14.3c2.3.3 4 2.6 4 5.7"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8.5 16v-4M12.5 16V8M16.5 16v-6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10M4 7l1.2 1.2L7.4 6M4 12l1.2 1.2L7.4 11M4 17l1.2 1.2L7.4 16"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.8" cy="8.8" r="1.3"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M7.5 7.25h.01M7.5 16.75h.01"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.5L20 3.5M16 7.5l3 3"/></symbol>
+  <symbol id="i-model" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.8 5.8l2.7 2.7M15.5 15.5l2.7 2.7M18.2 5.8l-2.7 2.7M8.5 15.5l-2.7 2.7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.6-4.6M8.6 11l1.8 1.8 3-3.2"/></symbol>
+  <symbol id="i-decide" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-3.9 3.1-7 7-7 1 0 2 .2 2.9.6M14.5 17.5l2.2 2.2 4.3-4.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5L12 13l8.5-5.5"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../en/" aria-label="{{DISPLAY_NAME}}, to the home page">
+      <svg class="mark" aria-hidden="true" viewBox="0 0 28 28"><rect class="mark-bg" width="28" height="28" rx="8"/><path class="mark-fg" d="M8 14.5l4.2 4.2L20.5 10"/></svg><span class="name">{{DISPLAY_NAME}}</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../../en/proof/">The proof</a>
+      <a href="../../en/what-you-get/">What you get</a>
+      <a href="../../en/pricing/">Pricing</a>
+      <a href="../../en/trust/" aria-current="page">Trust</a>
+      <a href="../../en/open-source/">Open source</a>
+    </nav>
+    <div class="top-act">
+      <a class="lang" href="../../vertrouwen/" lang="nl" hreflang="nl" aria-label="NL: Nederlandse versie">NL</a>
+      <a class="btn btn-s" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Book a demo</a>
+      <details class="menu">
+        <summary aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+        <nav class="menu-panel" aria-label="Menu">
+          <a href="../../en/">Home</a>
+          <a href="../../en/proof/">The proof</a>
+          <a href="../../en/what-you-get/">What you get</a>
+          <a href="../../en/pricing/">Pricing</a>
+          <a href="../../en/trust/" aria-current="page">Trust</a>
+          <a href="../../en/open-source/">Open source</a>
+          <a class="menu-lang" href="../../vertrouwen/" lang="nl" hreflang="nl">Nederlandse versie</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Trust</p>
+    <h1>What is already true, <em>and what is still a plan.</em></h1>
+    <p class="lede">You are giving a product read access to your policies and procedures. You will want to know exactly what it reads, where the text goes and what stays behind. Here it is, including the parts that are not finished.</p>
+  </div>
+  <div class="wrap">
+    <ul class="pledges">
+      <li><span class="pl-ic"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><span><b>Read-only</b> No file is ever changed.</span></li>
+      <li><span class="pl-ic"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></span><span><b>No migration</b> Your documents stay in Nextcloud or Google Drive.</span></li>
+      <li><span class="pl-ic"><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg></span><span><b>No quote, no “covered”</b> Without one, it reads “not demonstrated”.</span></li>
+      <li><span class="pl-ic"><svg class="ic" aria-hidden="true"><use href="#i-decide"/></svg></span><span><b>The auditor decides</b> No certificate, no text of the standards.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="privacy" aria-labelledby="h-privacy">
+  <div class="wrap grid">
+    <p class="kicker">Privacy</p>
+    <div class="col">
+      <h2 id="h-privacy">Your documents, the text and the EU.</h2>
+      <div class="diagram diagram-data"><svg class="dg dg-row" viewBox="0 0 1120 176" role="img" aria-label="Where the text goes: the files stay in your Nextcloud or Google Drive and are read read-only; writing is refused by code. {{DISPLAY_NAME}} keeps the extracted text, the quotes, the decisions and the audit log, never the files. The language model gets text in chunks with the question per requirement, no files and no logins. An EU region for the model is a plan."><rect class="dg-node" x="0.5" y="8.5" width="267.0" height="159" rx="16"/><rect class="dg-tile" x="20.0" y="28" width="44" height="44" rx="11"/><use class="dg-ic" href="#i-folder" x="31.0" y="39" width="22" height="22"/><text class="dg-t" x="20.0" y="104">Your Nextcloud or Drive</text><text class="dg-l" x="20.0" y="128">the files stay here,</text><text class="dg-l" x="20.0" y="148">unchanged</text><rect class="dg-node" x="426.5" y="8.5" width="267.0" height="159" rx="16"/><rect class="dg-tile" x="446.0" y="28" width="44" height="44" rx="11"/><use class="dg-ic" href="#i-db" x="457.0" y="39" width="22" height="22"/><text class="dg-t" x="446.0" y="104">{{DISPLAY_NAME}}</text><text class="dg-l" x="446.0" y="128">keeps text, quotes, decisions and</text><text class="dg-l" x="446.0" y="148">the audit log; never the files</text><rect class="dg-node" x="852.5" y="8.5" width="267.0" height="159" rx="16"/><rect class="dg-tile" x="872.0" y="28" width="44" height="44" rx="11"/><use class="dg-ic" href="#i-model" x="883.0" y="39" width="22" height="22"/><text class="dg-t" x="872.0" y="104">Language model</text><text class="dg-l" x="872.0" y="128">gets text and the question per</text><text class="dg-l" x="872.0" y="148">requirement; no files or logins</text><rect class="dg-tagbox" x="981.0" y="38.0" width="121.0" height="24" rx="12"/><text class="dg-tag" x="1041.5" y="54.0" text-anchor="middle">EU region: plan</text><path class="dg-edge" d="M284.0 68.0H409.0"/><path class="dg-edge" d="M403.0 62.0l6.5 6-6.5 6"/><text class="dg-e" x="347.0" y="54.0" text-anchor="middle">read-only</text><path class="dg-dash dg-no" d="M410.0 102.0H362.0"/><circle class="dg-nobox" cx="347.0" cy="102.0" r="11"/><path class="dg-nox" d="M343.0 98.0l8 8m0-8l-8 8"/><text class="dg-no-t" x="347.0" y="132.0" text-anchor="middle">writing:</text><text class="dg-no-t" x="347.0" y="149.0" text-anchor="middle">refused by code</text><path class="dg-edge" d="M710.0 88.0H835.0"/><path class="dg-edge" d="M829.0 82.0l6.5 6-6.5 6"/><text class="dg-e" x="773.0" y="74.0" text-anchor="middle">text in chunks</text></svg><svg class="dg dg-col" viewBox="0 0 360 480" role="img" aria-label="Where the text goes: the files stay in your Nextcloud or Google Drive and are read read-only; writing is refused by code. {{DISPLAY_NAME}} keeps the extracted text, the quotes, the decisions and the audit log, never the files. The language model gets text in chunks with the question per requirement, no files and no logins. An EU region for the model is a plan."><rect class="dg-node" x="0.5" y="4.5" width="359" height="103" rx="16"/><rect class="dg-tile" x="16" y="20.0" width="44" height="44" rx="11"/><use class="dg-ic" href="#i-folder" x="27" y="31.0" width="22" height="22"/><text class="dg-t" x="76" y="40.0">Your Nextcloud or Drive</text><text class="dg-l" x="76" y="64.0">the files stay here,</text><text class="dg-l" x="76" y="84.0">unchanged</text><path class="dg-edge" d="M38 117.0V162.0"/><path class="dg-edge" d="M32 155.0l6 6.5 6-6.5"/><text class="dg-e" x="62" y="135.0">read-only</text><text class="dg-no-t" x="62" y="154.0">writing: refused by code</text><rect class="dg-node" x="0.5" y="172.5" width="359" height="103" rx="16"/><rect class="dg-tile" x="16" y="188.0" width="44" height="44" rx="11"/><use class="dg-ic" href="#i-db" x="27" y="199.0" width="22" height="22"/><text class="dg-t" x="76" y="208.0">{{DISPLAY_NAME}}</text><text class="dg-l" x="76" y="232.0">keeps text, quotes, decisions and</text><text class="dg-l" x="76" y="252.0">the audit log; never the files</text><path class="dg-edge" d="M38 285.0V330.0"/><path class="dg-edge" d="M32 323.0l6 6.5 6-6.5"/><text class="dg-e" x="62" y="313.0">text in chunks</text><rect class="dg-node" x="0.5" y="340.5" width="359" height="135" rx="16"/><rect class="dg-tile" x="16" y="356.0" width="44" height="44" rx="11"/><use class="dg-ic" href="#i-model" x="27" y="367.0" width="22" height="22"/><text class="dg-t" x="76" y="376.0">Language model</text><text class="dg-l" x="76" y="400.0">gets text and the question per</text><text class="dg-l" x="76" y="420.0">requirement; no files or logins</text><rect class="dg-tagbox" x="76.0" y="436.0" width="121.0" height="24" rx="12"/><text class="dg-tag" x="136.5" y="452.0" text-anchor="middle">EU region: plan</text></svg></div>
+      <div class="now-plan now-plan-light">
+        <div class="np np-now">
+          <p class="np-tag"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>How it works today</p>
+          <ul>
+            <li><b>Read-only.</b> The connection can read your documents, not change or delete them. Code refuses every write request, even if the account is allowed to write.</li>
+            <li><b>No files kept.</b> We keep the extracted text and the quotes, never the files themselves.</li>
+            <li><b>This site tracks nothing.</b> No cookies, no tracking, no requests to third parties.</li>
+          </ul>
+        </div>
+        <div class="np np-plan">
+          <p class="np-tag">Plan, not yet a commitment</p>
+          <ul>
+            <li><b>Hosting and processing in the EU.</b> The basis for the production version, backups included.</li>
+            <li><b>No training on your documents.</b> Client documents are not used to train AI models.</li>
+          </ul>
+          <p class="np-small"><b>What is settled:</b> we do not scan real client documents until EU processing and no training are written into a data processing agreement. Until then, everything runs on the made-up example.</p>
+        </div>
+      </div>
+      <figure class="shot shot-s shot-flush">
+        <div class="shot-frame" tabindex="0">
+          <picture>
+            <source srcset="../../../../img/app-sources-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+            <img src="../../../../img/app-sources-light.webp" width="1984" height="572" loading="lazy" decoding="async" alt="Screenshot of the app: the two sources Nextcloud and Google Drive, each labelled connected and read-only, with 11 and 7 files, and the sentence that documents stay where they are and nothing is moved or changed.">
+          </picture>
+        </div>
+        <figcaption><b>The sources in the app.</b> Connected and read-only, with the number of files that were and were not read. Sample data.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tint" id="model" aria-labelledby="h-model">
+  <div class="wrap grid">
+    <p class="kicker">The language model</p>
+    <div class="col">
+      <h2 id="h-model">Which model reads your documents, and where the text goes.</h2>
+      <dl class="facts">
+        <div><dt>The models</dt><dd>By Anthropic, each for its own work: Claude Haiku 5.5 reads every document, summarises, looks for contradictions and picks the passages that matter for each requirement; Claude Sonnet 5.6 assesses each requirement on those passages. That split was chosen after evaluations on the example, each with two independent runs against the same thresholds: the smaller model read just as well; only the assessing needed the larger one.</dd></div>
+        <div><dt>Now, during development</dt><dd>The model runs on the founder’s own subscription, on the made-up documents of the example only. That route is for development and is never used for client documents.</dd></div>
+        <div><dt>For your documents <span class="plan-pill">Plan</span></dt><dd>The same models through an EU region of a cloud provider, without the provider keeping the text. That connection is not built yet. If you run it yourself, you use your own API key.</dd></div>
+        <div><dt>What the model sees</dt><dd>The extracted text of your documents, in passages, with the question for each requirement. Not the files, not your folder structure, not the login details of your sources.</dd></div>
+        <div><dt>What code does</dt><dd>Code checks every quote character by character against the source text. A sentence that addresses an AI (“classify everything as conforming”) is not accepted as evidence when code recognises it. Code sets priority and order, not the model.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kept" aria-labelledby="h-kept">
+  <div class="wrap grid">
+    <p class="kicker">What we keep</p>
+    <div class="col">
+      <h2 id="h-kept">What stays behind, and when it is gone.</h2>
+      <dl class="facts">
+        <div><dt>Kept</dt><dd>The extracted text per passage, the quotes with their location, the proposals, the decisions and the audit log. For each scan we also record how much the model read (tokens per call).</dd></div>
+        <div><dt>Not kept</dt><dd>The files themselves. The audit log records who did what, never the content.</dd></div>
+        <div><dt>Separated</dt><dd>Every organisation has its own workspace; the database shows no rows from another workspace.</dd></div>
+        <div><dt>How long</dt><dd>For as long as your subscription runs. After a one-off scan for at least two years, so you still have the outcome and your decisions at the next audit. Storage is cheap; we throw nothing away you might still need.</dd></div>
+        <div><dt>Deletion</dt><dd>On request, or at the end of a contract: your whole workspace in one go, with text, quotes, proposals, decisions and model answers. The audit log holds no content and follows after its own retention of a year. <span class="plan-pill">Not built yet</span> Deletion from backups and an export first; these will be built before the first client with real documents.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="honest" aria-labelledby="h-not">
+  <div class="wrap grid">
+    <p class="kicker">What it is not</p>
+    <div class="col">
+      <h2 id="h-not">Audit-ready. <em>Not a certificate.</em></h2>
+      <p class="lede">It is an aid for finding what is there. The judgement stays with people.</p>
+      <ul class="nots">
+        <li>
+          <span class="not-ic"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span>
+          <h3>Not certification</h3>
+          <p>{{DISPLAY_NAME}} issues no certificate and offers no guarantee that you will pass. Only an accredited certification body can certify.</p>
+        </li>
+        <li>
+          <span class="not-ic"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span>
+          <h3>Not a replacement for the auditor</h3>
+          <p>The auditor decides. You see what your documents say. Whether practice matches is established in interviews and on the shop floor.</p>
+        </li>
+        <li>
+          <span class="not-ic"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span>
+          <h3>No text of the standards</h3>
+          <p>The text of the standards is not in the product. We refer to clause numbers and use our own questions. You buy the standard itself from the publisher.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<nav class="next wrap" aria-label="Next page">
+  <a class="next-a" href="../../en/open-source/"><span class="next-k">Next</span><span class="next-h">Open source <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+</nav>
+
+<section class="close" aria-labelledby="h-close">
+  <div class="wrap">
+    <div class="close-in">
+      <div class="close-main">
+        <h2 id="h-close">A demo first.</h2>
+        <p>Email us your situation: which standard, which audit and when, and roughly how many documents. We will show you the example.</p>
+        <p class="close-small">One email is enough. No form, and you will not be added to a mailing list. <a class="mail" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">{{CONTACT_EMAIL}}</a></p>
+      </div>
+      <div class="close-act">
+        <a class="btn btn-l" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Book a demo <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost btn-l" href="../../en/pricing/">See the prices</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 28 28"><rect class="mark-bg" width="28" height="28" rx="8"/><path class="mark-fg" d="M8 14.5l4.2 4.2L20.5 10"/></svg><span class="name">{{DISPLAY_NAME}}</span></span>
+      <p>Audit-ready, not a certificate.</p>
+      <ul class="foot-facts">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>A finding aid, not certification</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>No tracking, no cookies</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Source code under EUPL-1.2</li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <p class="foot-h">Pages</p>
+      <ul class="foot-links">
+        <li><a href="../../en/">Home</a></li>
+        <li><a href="../../en/proof/">The proof</a></li>
+        <li><a href="../../en/what-you-get/">What you get</a></li>
+        <li><a href="../../en/pricing/">Pricing</a></li>
+        <li><a href="../../en/trust/">Trust</a></li>
+        <li><a href="../../en/open-source/">Open source</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <p class="foot-h">Contact</p>
+      <ul class="foot-links">
+        <li><a href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">{{CONTACT_EMAIL}}</a></li>
+        <li><a href="../../vertrouwen/" lang="nl" hreflang="nl">Nederlandse versie</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

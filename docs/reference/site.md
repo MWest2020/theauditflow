@@ -78,8 +78,12 @@ stylesheet over `site.css` and removing the previews (`STYLES` in `scripts/build
 | `b` | Swiss precision: a strict grid, Schibsted Grotesk, numbered sections hanging from a rule, cobalt as the only signal colour, graphite dark mode |
 | `c` | Warm and human: sand neutrals, a deep green with a warm second colour, rounded cards with depth, a humanist sans |
 
-Each was made by a designer pass and reviewed by two independent reviewers until both scored it at
-least 8 of 10 (scores in the owner's mail of 24 December).
+Each was made by a designer pass and reviewed by two independent reviewers (Gemini through `agy`, and
+a separate Claude reviewer), in rounds, on screenshots of every page at 390 and 1280 px in light and
+dark; the last scores are in the owner's mail of 24 December. Fonts the previews add, all SIL Open
+Font License 1.1, latin subset, with their licence next to them: Newsreader variable roman and italic
+(A), Schibsted Grotesk (B), Bricolage Grotesque and Figtree (C). The previews were not run through axe;
+the designers checked text contrast numerically (WCAG AA in both themes).
 
 ## Rules the pages keep
 

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Het bewijs: drie bevindingen en zelf beslissen · {{DISPLAY_NAME}}</title>
+<meta name="description" content="Drie bevindingen uit een fictief voorbeeld, elk met het letterlijke citaat en de vindplaats, en een voorbeeld waarin je zelf besluit.">
+
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles/a.css">
+<link rel="stylesheet" href="../../../styles/preview-bar.css">
+<link rel="alternate" hreflang="en" href="../en/proof/">
+</head>
+<body class="pg-proof">
+<a class="skip" href="#main">Naar de inhoud</a>
+<nav class="pv-bar" aria-label="Stijlvoorbeelden"><span class="pv-label">Stijlvoorbeeld</span><a href="../../../bewijs/">Huidige stijl</a><a href="../../../preview/a/bewijs/" aria-current="page">A</a><a href="../../../preview/b/bewijs/">B</a><a href="../../../preview/c/bewijs/">C</a></nav>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-neq" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M16 4.5L8 19.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 017 0v3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 8a2 2 0 012-2h4l2 2h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10.4"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 5h14v11h-8l-4 4v-4H5z"/><path d="M9 9.5h6M9 12.5h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9.5" r="2.3"/><path d="M17 14.3c2.3.3 4 2.6 4 5.7"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8.5 16v-4M12.5 16V8M16.5 16v-6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10M4 7l1.2 1.2L7.4 6M4 12l1.2 1.2L7.4 11M4 17l1.2 1.2L7.4 16"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.8" cy="8.8" r="1.3"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M7.5 7.25h.01M7.5 16.75h.01"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.5L20 3.5M16 7.5l3 3"/></symbol>
+  <symbol id="i-model" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.8 5.8l2.7 2.7M15.5 15.5l2.7 2.7M18.2 5.8l-2.7 2.7M8.5 15.5l-2.7 2.7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.6-4.6M8.6 11l1.8 1.8 3-3.2"/></symbol>
+  <symbol id="i-decide" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-3.9 3.1-7 7-7 1 0 2 .2 2.9.6M14.5 17.5l2.2 2.2 4.3-4.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5L12 13l8.5-5.5"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../" aria-label="{{DISPLAY_NAME}}, naar de startpagina">
+      <svg class="mark" aria-hidden="true" viewBox="0 0 28 28"><rect class="mark-bg" width="28" height="28" rx="8"/><path class="mark-fg" d="M8 14.5l4.2 4.2L20.5 10"/></svg><span class="name">{{DISPLAY_NAME}}</span>
+    </a>
+    <nav class="nav" aria-label="Hoofdnavigatie">
+      <a href="../bewijs/" aria-current="page">Het bewijs</a>
+      <a href="../wat-je-krijgt/">Wat je krijgt</a>
+      <a href="../prijs/">Prijs</a>
+      <a href="../vertrouwen/">Vertrouwen</a>
+      <a href="../open-source/">Open source</a>
+    </nav>
+    <div class="top-act">
+      <a class="lang" href="../en/proof/" lang="en" hreflang="en" aria-label="EN: English version">EN</a>
+      <a class="btn btn-s" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Plan een demo</a>
+      <details class="menu">
+        <summary aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+        <nav class="menu-panel" aria-label="Menu">
+          <a href="../">Home</a>
+          <a href="../bewijs/" aria-current="page">Het bewijs</a>
+          <a href="../wat-je-krijgt/">Wat je krijgt</a>
+          <a href="../prijs/">Prijs</a>
+          <a href="../vertrouwen/">Vertrouwen</a>
+          <a href="../open-source/">Open source</a>
+          <a class="menu-lang" href="../en/proof/" lang="en" hreflang="en">English version</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Het bewijs</p>
+    <h1>Bewijs in plaats van <em>beloftes.</em></h1>
+    <p class="lede">Drie bevindingen uit een voorbeeld, en een voorbeeld waarin je zelf besluit. Elke zin tussen aanhalingstekens komt letterlijk uit een document van Noordwal Demo B.V., een verzonnen bedrijf.</p>
+  </div>
+</section>
+
+<section class="sec" id="probleem" aria-labelledby="h-probleem">
+  <div class="wrap grid">
+    <p class="kicker">Waar het begint</p>
+    <div class="col">
+      <h2 id="h-probleem">De audit staat gepland. Niemand weet precies wat er op papier staat.</h2>
+      <div class="prob">
+        <div class="prob-copy">
+          <p class="big">Het beleid staat in Drive, de procedures in Nextcloud. Er zwerft nog een oude versie rond. Niemand heeft ze dit jaar allemaal naast elkaar gelegd.</p>
+          <p>De auditor doet dat wel. Wat hij dan vindt, is een bevinding. Zes weken eerder was het een actiepunt geweest.</p>
+        </div>
+
+        <figure class="pile" aria-labelledby="pile-cap">
+          <div class="pile-col">
+            <p class="pile-src"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Nextcloud</p>
+            <ul>
+              <li>Informatiebeveiligingsbeleid v3.0.docx <span class="note n-warn"><span>oude versie, nog in omloop</span></span></li>
+              <li>Procedure toegangsbeheer v2.0.docx</li>
+              <li>Back-upprocedure.pdf <span class="note"><span>staat er twee keer</span></span></li>
+              <li>Incidentprocedure v1.0.docx</li>
+              <li>Directiebeoordeling 2025.md</li>
+              <li>Getekende verklaring.pdf <span class="note n-warn"><span>scan zonder tekst: niet te lezen</span></span></li>
+              <li>Procedure klachtenafhandeling v1.2.docx</li>
+            </ul>
+          </div>
+          <div class="pile-col">
+            <p class="pile-src"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Google Drive</p>
+            <ul>
+              <li>Informatiebeveiligingsbeleid v3.1 <span class="note n-warn"><span>minimaal 12 tekens, v3.0 zegt 8</span></span></li>
+              <li>Risicoregister</li>
+              <li>Personeelshandboek.pdf</li>
+              <li>Back-upprocedure.pdf <span class="note"><span>hetzelfde bestand</span></span></li>
+              <li>Kwaliteitshandboek v2.0</li>
+              <li>Klanttevredenheidsonderzoek 2025.pdf</li>
+            </ul>
+          </div>
+          <figcaption id="pile-cap">Dertien van de 18 bestanden van Noordwal Demo B.V. (fictief). 15 zijn gelezen, 2 overgeslagen, 1 was niet leesbaar. Ook dat staat in het overzicht.</figcaption>
+        </figure>
+      </div>
+      <figure class="shot shot-flush">
+        <div class="shot-frame" tabindex="0">
+          <picture>
+            <source srcset="../../../img/app-triage-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+            <img src="../../../img/app-triage-light.webp" width="1984" height="1046" loading="lazy" decoding="async" alt="Schermafbeelding van de app: de eerste acht eisen van de lijst, met per eis de uitkomst (grote gap of kleine gap), de prioriteit en of er al is besloten. Bij twee eisen staat dat documenten elkaar tegenspreken.">
+          </picture>
+        </div>
+        <figcaption><b>De eisen op prioriteit.</b> De eerste acht van de 27 eisen in de app, van beide normen in één lijst: de grote gaps bovenaan, dan de kleine. Voorbeeldgegevens.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tint" id="bewijs" aria-labelledby="h-bewijs">
+  <div class="wrap grid">
+    <p class="kicker">Drie bevindingen</p>
+    <div class="col">
+      <h2 id="h-bewijs">Gedekt, tegenstrijdig, of niet aangetoond.</h2>
+      <p class="lede">Kies een bevinding. Je ziet de eis, het voorstel en de zinnen waar dat voorstel op rust.</p>
+
+      <div class="proof">
+        <fieldset class="tabs">
+          <legend>Kies een bevinding</legend>
+          <input type="radio" name="proof" id="pr-1" class="vh" checked>
+          <label for="pr-1"><span class="dot s-covered" aria-hidden="true"></span>Gedekt</label>
+          <input type="radio" name="proof" id="pr-2" class="vh">
+          <label for="pr-2"><span class="dot s-major" aria-hidden="true"></span>Tegenstrijdig</label>
+          <input type="radio" name="proof" id="pr-3" class="vh">
+          <label for="pr-3"><span class="dot s-ask" aria-hidden="true"></span>Niet aangetoond</label>
+        </fieldset>
+
+        <div class="sheet proof-sheet">
+          <div class="sheet-head">
+            <span class="sheet-org">Noordwal Demo B.V.</span>
+            <span class="tag">Fictief voorbeeld</span>
+          </div>
+
+          <article class="panel p-1" aria-labelledby="p1-h">
+            <div class="req">
+              <span class="clause">27001 · 5.2</span>
+              <span class="chip c-covered">Gedekt</span>
+              <h3 class="req-title" id="p1-h">Beveiligingsbeleid vastgesteld door de directie</h3>
+            </div>
+            <div class="panel-grid">
+              <div>
+                <div class="quote">
+                  <blockquote>“Vastgesteld door de directie op 14 maart 2025.”</blockquote>
+                  <p class="src"><span>Google Drive</span> <span>Informatiebeveiligingsbeleid v3.1</span> <span>kop Informatiebeveiligingsbeleid</span></p>
+                  <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Woord voor woord gecontroleerd</p>
+                </div>
+                <div class="quote">
+                  <blockquote>“Dit beleid is bekendgemaakt aan alle medewerkers via het intranet”</blockquote>
+                  <p class="src"><span>Google Drive</span> <span>Informatiebeveiligingsbeleid v3.1</span> <span>kop 7 Bekendmaking en herziening</span></p>
+                  <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Woord voor woord gecontroleerd</p>
+                </div>
+              </div>
+              <div class="expl">
+                <p class="note-h">Wat je hier ziet</p>
+                <p>De eis, het voorgestelde oordeel en de zinnen waar dat oordeel op rust. Elke zin heeft een vindplaats. Je kunt het zelf nalezen, en de auditor ook.</p>
+                <p>Het vinkje betekent één ding: code heeft het citaat teken voor teken naast de brontekst gelegd, en het staat er zo.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel p-2" aria-labelledby="p2-h">
+            <div class="req">
+              <span class="clause">27001 · A.8.13</span>
+              <span class="chip c-major">Tegenstrijdig</span>
+              <h3 class="req-title" id="p2-h">Back-ups: hoe lang bewaren we ze?</h3>
+            </div>
+            <div class="versus wide">
+              <div class="quote q-a">
+                <p class="q-label">Het beleid</p>
+                <blockquote>“Back-ups worden <mark class="mk">30 dagen</mark> bewaard.”</blockquote>
+                <p class="src"><span>Google Drive</span> <span>Informatiebeveiligingsbeleid v3.1</span> <span>kop 6 Back-ups</span></p>
+                <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Woord voor woord gecontroleerd</p>
+              </div>
+              <p class="vs"><svg class="ic ic-neq" aria-hidden="true"><use href="#i-neq"/></svg><span class="vs-t">spreekt tegen</span></p>
+              <div class="quote q-b">
+                <p class="q-label">De procedure</p>
+                <blockquote>“Back-ups worden <mark class="mk">14 dagen</mark> bewaard op een aparte locatie.”</blockquote>
+                <p class="src"><span>Nextcloud</span> <span>Back-upprocedure.pdf</span> <span>pagina 2</span></p>
+                <p class="verified"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Woord voor woord gecontroleerd</p>
+              </div>
+            </div>
+            <div class="expl expl-row">
+              <p class="note-h">Wat je hier ziet</p>
+              <p>Twee documenten die elkaar tegenspreken, naast elkaar. Het product kiest geen winnaar. De eigenaar besluit welke termijn geldt. In dit voorbeeld staan vijf van zulke tegenstrijdigheden.</p>
+            </div>
+          </article>
+
+          <article class="panel p-3" aria-labelledby="p3-h">
+            <div class="req">
+              <span class="clause">27001 · A.5.30</span>
+              <span class="chip c-ask">Niet aangetoond</span>
+              <h3 class="req-title" id="p3-h">ICT-continuïteit</h3>
+            </div>
+            <div class="panel-grid">
+              <div>
+                <div class="absent">
+                  <p class="absent-h">Niet aangetoond</p>
+                  <p>Geen enkel gelezen document gaat over hoe kritieke ICT-diensten doorgaan of herstellen na een verstoring. Er is geen citaat, dus er staat geen “voldoet”.</p>
+                </div>
+                <div class="ask">
+                  <p class="ask-h">Vraag voor de IT-manager</p>
+                  <p>Als het transportplanningssysteem een dag uitvalt, wat gebeurt er dan, en is dat getest?</p>
+                </div>
+              </div>
+              <div class="expl">
+                <p class="note-h">Wat je hier ziet</p>
+                <p>Eerlijkheid over wat er niet staat. Misschien is het goed geregeld en alleen niet opgeschreven. Dat weet een document niet, dus krijg je de vraag die je moet stellen, en aan wie.</p>
+                <p>Een taalmodel dat iets aannemelijks bedenkt, komt hier niet doorheen: zonder letterlijk citaat telt het niet.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <figure class="shot">
+      <div class="shot-frame" tabindex="0">
+        <picture>
+          <source srcset="../../../img/app-contradiction-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+          <img src="../../../img/app-contradiction-light.webp" width="2040" height="1262" loading="lazy" decoding="async" alt="Schermafbeelding van de app: tegenstrijdigheid C1 over toegangsrechten. Links de zin uit het Informatiebeveiligingsbeleid v3.1 op Google Drive, rechts de zin uit de Procedure toegangsbeheer v2.0 op Nextcloud, met tussen beide een ongelijkteken. Daaronder een paneel waarin de eigenaar de tegenstrijdigheid bevestigt of afwijst.">
+        </picture>
+      </div>
+      <figcaption><b>Zo ziet het er in de app uit.</b> Dezelfde tegenstrijdigheid als op de startpagina, met het besluit eronder. De app is nu nog Engelstalig; de documenten zijn Nederlands. Noordwal Demo B.V. is fictief.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="werkwijze" aria-labelledby="h-werkwijze">
+  <div class="wrap grid">
+    <p class="kicker">Zo werkt het</p>
+    <div class="col">
+      <h2 id="h-werkwijze">Drie stappen. Je documenten verlaten hun map niet.</h2>
+      <ol class="steps steps-flow">
+        <li>
+          <span class="step-top"><span class="step-ic"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></span><span class="step-n" aria-hidden="true">1</span><span class="step-edge" aria-hidden="true"><span class="se-l">alleen-lezen</span><span class="se-a"></span></span></span>
+          <h3>Koppel je bronnen, <span class="nb">alleen-lezen</span></h3>
+          <p>Je geeft leestoegang tot de mappen in Nextcloud of Google Drive. Geen import, geen nieuw documentsysteem. Bestanden worden nooit gewijzigd.</p>
+        </li>
+        <li>
+          <span class="step-top"><span class="step-ic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><span class="step-n" aria-hidden="true">2</span><span class="step-edge" aria-hidden="true"><span class="se-l">voorstel met citaat</span><span class="se-a"></span></span></span>
+          <h3>Lezen, citeren, controleren</h3>
+          <p>Een taalmodel leest en stelt voor. Code vergelijkt elk citaat woord voor woord met de brontekst. Staat het er niet letterlijk, dan telt het niet.</p>
+        </li>
+        <li>
+          <span class="step-top"><span class="step-ic"><svg class="ic" aria-hidden="true"><use href="#i-decide"/></svg></span><span class="step-n" aria-hidden="true">3</span></span>
+          <h3>Mensen beslissen</h3>
+          <p>Elke eis krijgt een voorgestelde uitkomst en een prioriteit. De eigenaar besluit, de auditor bevestigt of betwist. Alles komt in het auditlog.</p>
+        </li>
+      </ol>
+
+      <div class="dec" id="zelf-beslissen" role="group" aria-labelledby="dec-h">
+        <div class="dec-ev">
+          <p class="dec-k">Probeer stap 3 zelf</p>
+          <h3 class="dec-h" id="dec-h">De scan stelt voor. Jij besluit.</h3>
+          <div class="req">
+            <span class="clause">9001 · 8.2.1</span>
+            <span class="chip c-covered">Voorstel: gedekt</span>
+            <p class="req-title">Contact met klanten</p>
+          </div>
+          <p class="dec-why">Klachten worden dezelfde dag geregistreerd. Maar over de termijn voor een inhoudelijke reactie spreken twee documenten elkaar tegen:</p>
+          <div class="versus">
+            <div class="quote q-a">
+              <blockquote>“Klachten worden binnen <mark class="mk">5 werkdagen</mark> inhoudelijk beantwoord.”</blockquote>
+              <p class="src"><span>Google Drive</span> <span>Kwaliteitshandboek v2.0</span> <span>kop 3 Klachten</span></p>
+            </div>
+            <p class="vs"><svg class="ic ic-neq" aria-hidden="true"><use href="#i-neq"/></svg><span class="vs-t">spreekt tegen</span></p>
+            <div class="quote q-b">
+              <blockquote>“De kwaliteitscoördinator stuurt binnen <mark class="mk">10 werkdagen</mark> een inhoudelijke reactie aan de klant.”</blockquote>
+              <p class="src"><span>Nextcloud</span> <span>Procedure klachtenafhandeling v1.2.docx</span> <span>kop 2 Behandeling</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dec-side">
+          <fieldset class="choice own">
+            <legend><span class="who">Eigenaar</span> Wat besluit jij voor 8.2.1?</legend>
+            <label><input type="radio" name="dec" id="d-none" checked><span>Nog niet besloten</span></label>
+            <label><input type="radio" name="dec" id="d-cov"><span><i class="dot s-covered" aria-hidden="true"></i>Gedekt <small>zoals voorgesteld</small></span></label>
+            <label><input type="radio" name="dec" id="d-min"><span><i class="dot s-minor" aria-hidden="true"></i>Kleine gap</span></label>
+            <label><input type="radio" name="dec" id="d-maj"><span><i class="dot s-major" aria-hidden="true"></i>Grote gap</span></label>
+            <label><input type="radio" name="dec" id="d-ask"><span><i class="dot s-ask" aria-hidden="true"></i>Onduidelijk: navragen</span></label>
+          </fieldset>
+
+          <fieldset class="choice aud">
+            <legend><span class="who who-aud">Auditor</span> Bevestigen of betwisten?</legend>
+            <label><input type="radio" name="aud" id="a-wait" checked><span>Nog niet bekeken</span></label>
+            <label><input type="radio" name="aud" id="a-ok"><span>Bevestigen</span></label>
+            <label><input type="radio" name="aud" id="a-no"><span>Betwisten <small>met een reden</small></span></label>
+          </fieldset>
+          <p class="aud-wait">De auditor komt aan bod zodra de eigenaar heeft besloten.</p>
+
+          <div class="log" role="group" aria-labelledby="log-h">
+            <p class="log-h" id="log-h">Auditlog van deze eis</p>
+            <ol>
+              <li class="lg-scan"><b>Scan</b> stelt voor: gedekt. Eén citaat, door code vergeleken met de brontekst.</li>
+              <li class="lg-own lg-none"><b>Eigenaar</b> heeft nog niet besloten.</li>
+              <li class="lg-own lg-cov"><b>Eigenaar</b> besluit: gedekt. Gelijk aan het voorstel.</li>
+              <li class="lg-own lg-min"><b>Eigenaar</b> besluit: kleine gap. <em>Wijkt af van het voorstel.</em> Het voorstel blijft zichtbaar in het log.</li>
+              <li class="lg-own lg-maj"><b>Eigenaar</b> besluit: grote gap. <em>Wijkt af van het voorstel.</em> Het voorstel blijft zichtbaar in het log.</li>
+              <li class="lg-own lg-ask"><b>Eigenaar</b> besluit: onduidelijk, navragen. <em>Wijkt af van het voorstel.</em> Het voorstel blijft zichtbaar in het log.</li>
+              <li class="lg-aud lg-wait"><b>Auditor</b> heeft het besluit nog niet bekeken.</li>
+              <li class="lg-aud lg-ok"><b>Auditor</b> bevestigt het besluit.</li>
+              <li class="lg-aud lg-no"><b>Auditor</b> betwist het besluit, met een reden.</li>
+            </ol>
+          </div>
+          <p class="dec-foot">Nagebouwd voorbeeld op de voorbeeldgegevens, niet de app zelf.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<nav class="next wrap" aria-label="Volgende pagina">
+  <a class="next-a" href="../wat-je-krijgt/"><span class="next-k">Volgende</span><span class="next-h">Wat je krijgt <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+</nav>
+
+<section class="close" aria-labelledby="h-close">
+  <div class="wrap">
+    <div class="close-in">
+      <div class="close-main">
+        <h2 id="h-close">Eerst een demo.</h2>
+        <p>Mail je situatie: welke norm, welke audit en wanneer, en ongeveer hoeveel documenten. Dan laten we het voorbeeld zien.</p>
+        <p class="close-small">Eén mail is genoeg. Geen formulier, en je komt niet op een lijst. <a class="mail" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">{{CONTACT_EMAIL}}</a></p>
+      </div>
+      <div class="close-act">
+        <a class="btn btn-l" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Plan een demo <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost btn-l" href="../prijs/">Bekijk de prijzen</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 28 28"><rect class="mark-bg" width="28" height="28" rx="8"/><path class="mark-fg" d="M8 14.5l4.2 4.2L20.5 10"/></svg><span class="name">{{DISPLAY_NAME}}</span></span>
+      <p>Klaar voor de audit, geen certificaat.</p>
+      <ul class="foot-facts">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Hulpmiddel, geen certificering</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Geen tracking, geen cookies</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Broncode onder EUPL-1.2</li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <p class="foot-h">Pagina’s</p>
+      <ul class="foot-links">
+        <li><a href="../">Home</a></li>
+        <li><a href="../bewijs/">Het bewijs</a></li>
+        <li><a href="../wat-je-krijgt/">Wat je krijgt</a></li>
+        <li><a href="../prijs/">Prijs</a></li>
+        <li><a href="../vertrouwen/">Vertrouwen</a></li>
+        <li><a href="../open-source/">Open source</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <p class="foot-h">Contact</p>
+      <ul class="foot-links">
+        <li><a href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">{{CONTACT_EMAIL}}</a></li>
+        <li><a href="../en/proof/" lang="en" hreflang="en">English version</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
