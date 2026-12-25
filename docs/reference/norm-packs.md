@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 ---
 
 # Norm packs
@@ -29,16 +29,21 @@ organisation's own framework is one more directory in the same format.
 | `normpacks/ensia-bio2/` | BIO2 1.3 government measures, a selection for ENSIA | 35 of 117 measure numbers | see the pack |
 | `normpacks/ensia-digid/` | DigiD ICT security assessment norm 3.0 (Logius), as used in ENSIA 2025 | 15 of 21 norms | see the pack |
 | `normpacks/ensia-suwinet/` | Suwinet guideline GeVS 2025: BIO 1.04 measures selected for Suwinet | 14 of 26 | see the pack |
-| `normpacks/iso27017-2015/` | ISO/IEC 27017:2015: the seven CLD controls and cloud guidance on 27 controls | 34 | see the pack |
-| `normpacks/iso27018-2019/` | ISO/IEC 27018:2019, Annex A | 25 | see the pack |
-| `normpacks/iso27701-2019/` | ISO/IEC 27701:2019, Annex A (controllers, 31) and Annex B (processors, 18) | 49 | see the pack |
+| `normpacks/bio-1-04/` | BIO 1.04, a selection of government measures | 30 of 138 measure numbers | see the pack |
+| `normpacks/nen7510-2024/` | NEN 7510-1:2024, a selection: 8 management clauses and 28 Annex A controls, all eight healthcare-specific ones | 36 | see the pack |
+| `normpacks/iso27017-2026/` | ISO/IEC 27017:2026: the four cloud-specific controls and cloud guidance on 31 controls (ISO/IEC 27002:2022 numbering) | 35 | see the pack |
+| `normpacks/iso27018-2025/` | ISO/IEC 27018:2025, Annex A (numbering partly verified, see below) | 25 | see the pack |
+| `normpacks/iso27701-2025/` | ISO/IEC 27701:2025, Annex A tables A.1 (controllers, 31) and A.2 (processors, 18) | 49 | see the pack |
+| `normpacks/iso27017-2015/` | previous edition: ISO/IEC 27017:2015, the seven CLD controls and cloud guidance on 27 controls | 34 | see the pack |
+| `normpacks/iso27018-2019/` | previous edition: ISO/IEC 27018:2019, Annex A | 25 | see the pack |
+| `normpacks/iso27701-2019/` | previous edition: ISO/IEC 27701:2019, Annex A (controllers, 31) and Annex B (processors, 18) | 49 | see the pack |
 | `normpacks/soc2-tsc-2017/` | AICPA Trust Services Criteria 2017 (revised points of focus 2022), all five categories | 61 | 25 |
 
 ## Tested on sample documents
 
 A pack may be named on the site as tested only after it passed a
 [framework evaluation](framework-evals.md) (the demo packs: the [demo evaluation](eval-2026-12-24.md)).
-Economy profile, two independent runs each, 24 December 2026:
+Economy profile, two independent runs each, 24 and 25 December 2026:
 
 | Pack | Set | In scope | Within accepted (run 1) | Runs agree | Result |
 |---|---|---|---|---|---|
@@ -46,17 +51,34 @@ Economy profile, two independent runs each, 24 December 2026:
 | `ensia-digid` | [ensia](eval-2026-12-24-ensia.md) | 6 | 6 | 6 | **passed** |
 | `ensia-suwinet` | [ensia](eval-2026-12-24-ensia.md) | 6 | 6 | 6 | **passed** |
 | `soc2-tsc-2017` | [soc2](eval-2026-12-24-soc2.md) | 18 | 16 | 15 | **passed** |
-| `iso27017-2015` | [iso-cloud-privacy](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 10 | 12 | not passed: conform on CLD.12.4.5 (must not be), contradiction X2 not found |
-| `iso27018-2019` | [iso-cloud-privacy](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 9 (need 10) | 12 | not passed: X2 not found |
-| `iso27701-2019` | [iso-cloud-privacy](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 11 | 12 | not passed: X2 not found |
+| `bio-1-04` | [bio104](eval-2026-12-25-bio104.md) | 16 | 16 | 15 | **passed** |
+| `nen7510-2024` | [nen7510](eval-2026-12-25-nen7510.md) | 17 | 16 | 17 | **passed** |
+| `iso27017-2026` | [iso-cloud-privacy](eval-2026-12-25-iso-cloud-privacy.md) | 12 | 11 | 11 | not passed: contradiction X2 not listed |
+| `iso27018-2025` | [iso-cloud-privacy](eval-2026-12-25-iso-cloud-privacy.md) | 12 | 10 | 12 | not passed: contradiction X2 not listed |
+| `iso27701-2025` | [iso-cloud-privacy](eval-2026-12-25-iso-cloud-privacy.md) | 12 | 12 | 12 | not passed: contradiction X2 not listed |
+| `iso27017-2015` | [iso-cloud-privacy, 24 Dec](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 10 | 12 | not passed (previous edition and gold) |
+| `iso27018-2019` | [iso-cloud-privacy, 24 Dec](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 9 (need 10) | 12 | not passed (previous edition and gold) |
+| `iso27701-2019` | [iso-cloud-privacy, 24 Dec](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 11 | 12 | not passed (previous edition and gold) |
 
 How hard these were: in the ENSIA set most requirements accept two states, and DigiD and Suwinet had
 six requirements each, so their pass is a small sample. In the SOC 2 set both majors came out as minor
-(accepted), and agreement was exactly at the threshold. In the ISO set the reading check suggests that
-some gold answers are stricter than the documents (A.11.6, A.12.1, A.7.2.1, CLD.12.4.5: the model
-found a real gap or a real arrangement the gold answer did not count); the gold set is not changed after
-seeing the model's answers. The site names the passed packs as tested on sample documents, the others
-as planned ([claims](site-claims.md)).
+(accepted), and agreement was exactly at the threshold. The BIO 1.04 set reuses the ENSIA documents with
+its own scope of 16 measures and its own gold, written before the run; most requirements accept two
+states. The NEN 7510 set is a new fictional care organisation (nine documents, 17 requirements of which
+five healthcare-specific, two planted contradictions); its one miss was A.6.9 (board training), proposed
+as unclear in both runs although a document says neither board had any training in 2025, and the set
+used its full allowance of two contradictions the gold does not list (both are real differences in who
+decides or assesses).
+
+For the ISO cloud and privacy set the reading check of 24 December suggested some gold answers were
+stricter than the documents. On the owner's decision (25 December) the packs moved to the newest
+editions and the gold was **re-graded blind** by an independent model that saw no model output
+([procedure](framework-evals.md#blind-re-grade-of-a-gold-set)); 15 of 36 accepted-state sets changed,
+three gold states went from conform to minor. On the new gold every threshold passes except one, for all
+three packs: the planted contradiction X2 (deletion within 30 days in the processing agreement against
+90 days in the procedure) is not listed as a contradiction, although the triage rationale of all three
+affected requirements names it. That is a gap in the compare step, not in the packs. The site names the
+passed packs as tested on sample documents, the others as planned ([claims](site-claims.md)).
 
 ## Licence and edition notes for the framework packs
 
@@ -88,11 +110,39 @@ as planned ([claims](site-claims.md)).
     the ISO/IEC 27002 control titles would need NEN's. The site may keep naming ENSIA, provided it does
     not suggest endorsement (no "approved by VNG", no logos), says we are independent, and does not call
     the packs complete or official. Not legal advice.
-- **ISO/IEC 27017, 27018, 27701.** Numbering from public overviews (BSI, certification bodies), not
-  from the standards. Newer editions exist: **27017:2026** (July 2026, built on 27002:2022),
-  **27018:2025** and **27701:2025** (14 October 2025, now a management system standard of its own with
-  a restructured Annex A). Their control lists could not be verified from public sources, so the packs
-  stay on the 2015 and 2019 numbering and say so.
+- **ISO/IEC 27017, 27018, 27701: the newest editions (25 December 2026).** The packs moved to
+  **27017:2026**, **27018:2025** and **27701:2025**; the 2015 and 2019 packs stay as the previous
+  editions, for workspaces still certified against them. Numbering from public sources only, never the
+  standards' text or control titles; how far each could be checked:
+  - **27017:2026: partly.** ISO's catalogue (second edition, July 2026) and
+    [iso27001security.com](https://www.iso27001security.com/html/27017): clauses 5 to 8 follow
+    ISO/IEC 27002:2022, four cloud-specific controls 5.38, 5.39, 8.35 and 8.36 (also in a tool vendor's
+    release note, written CLD.5.38 and so on; the pack uses that form). Where the seven 2015 CLD controls
+    went (5.38, 5.11, 8.35, 8.9, 5.37, 8.16, 8.20) comes from one consultancy overview only. Which
+    ISO/IEC 27002:2022 controls carry cloud guidance could not be verified: the 31 in the pack are our
+    selection, carried over from the 2015 pack by the public 2013-to-2022 correspondence.
+  - **27018:2025: partly.** The publisher's preview of the third edition (August 2025) confirms the
+    structure: clauses 5 to 8 carry guidance on all 93 ISO/IEC 27002:2022 controls, Annex A is the
+    extended control set by the ISO/IEC 29100 principles, a new Annex B maps the 2019 edition. The
+    preview does not list the Annex A numbers; one consultancy names five (A.2.1, A.5.1, A.10.1, A.11.8,
+    A.12.1) on the same subjects as in 2019, so the pack keeps the 2019 Annex A numbering and says the
+    other twenty are not confirmed for 2025.
+  - **27701:2025: yes, from two public overviews.** Annex A has three tables: A.1 for controllers (31,
+    A.1.2.2 to A.1.5.5), A.2 for processors (18, A.2.2.2 to A.2.5.9) and A.3 for shared security
+    controls (29). The full list is from one overview (docs.modulos.ai); the counts and seven numbers,
+    with four 2019-to-2025 examples, are confirmed by a second (isms.online). The pack covers A.1 and A.2;
+    clauses 4 to 10 and table A.3 are left out.
+- **BIO 1.04.** Numbers checked against the public BIO v1.04zv (138 government measures, numbered after
+  the ISO/IEC 27002:2017 control plus a sequence number); `bio-1-04` is a selection of 30. ENSIA 2025
+  still uses BIO 1.04, so this pack is what municipalities are assessed against today; `ensia-bio2` is
+  where ENSIA is heading. The same licence reasoning as for the ENSIA packs applies: numbers and our own
+  questions only.
+- **NEN 7510:2024.** Part 1 holds the requirements (clauses 4 to 10 as in ISO/IEC 27001:2022, Annex A
+  with the 93 ISO/IEC 27002:2022 controls plus eight healthcare-specific ones), part 2 the guidance
+  (amended in 2026, A1:2026; part 1 unchanged). The healthcare-specific numbers (5.38 to 5.43, 6.9, 8.35)
+  come from one overview of all 101 controls; four of them are confirmed by a second source (NOREA) and
+  two by a published statement of applicability. NEN text is copyrighted and sold by NEN: no text of the
+  standard and no control titles, only numbers and our own questions.
 - **SOC 2.** The AICPA text and points of focus are copyrighted; only the 61 criterion ids (checked
   against a public crosswalk) are used. A SOC 2 type II report is about operation over a period;
   documents show design, so operating evidence is a question for the interview.
