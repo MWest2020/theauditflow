@@ -2,12 +2,17 @@
 with the gold set (`eval/demo/sample.yaml`, the hand-written answers) and the expected results
 (`eval/demo/expected.yaml`), check the thresholds of the demo-evaluation spec, write a report.
 
-Runs are independent: each gets its own cache salt, so a second run asks the model again.
+Runs are independent: each gets its own cache salt, so a second run asks the model again. With `cached`
+every run shares the first run's salt, as a rescan of unchanged documents does: later runs are answered
+from the stored model answers (the systematic part of the variance check, notebooks/04-variance.ipynb).
+With `salt` the runs reuse an earlier evaluation's salt in the same database: only requests that changed
+(a new prompt version) are asked again.
 For the operator's machine (claude_cli) or CI (fake); never in the cluster.
 """
 
 from __future__ import annotations
 
+import json
 import uuid
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -60,6 +65,7 @@ class Run:
     budget: int
     models: dict[str, str]
     gold_of: dict[str, str] = field(default_factory=dict)  # pipeline document id -> gold id
+    cached_calls: int = 0  # model requests answered from the stored answers
 
     def states(self) -> dict[str, str]:
         return {r.key: str(r.proposed_state) for r in self.overview.triage.requirements}
@@ -111,6 +117,7 @@ def run_once(db: Database, settings: Settings, label: str) -> Run:
         tokens_out=int(usage.get("tout", 0)),
         calls=int(usage.get("calls", 0)),
         failed=int(usage.get("failed", 0)),
+        cached_calls=int(usage.get("cached", 0)),
         budget=int(scan["token_budget"]) if scan else 0,
         models={r["role"]: r["model_id"] for r in status.get("models", [])},
         gold_of=gold_of,
@@ -401,20 +408,71 @@ def report(
     return "\n".join(lines)
 
 
-def main(settings: Settings, runs_n: int, out: Path | None) -> int:
+def dump_run(run: Run, path: Path) -> None:
+    """One run's outcome in plain JSON (documents by their gold ids), for the run-to-run variance notebook
+    (`notebooks/04-variance.ipynb`): states, bases, quoted documents, contradictions and claims."""
+    g = run.gold_of
+    data = {
+        "scan_id": run.scan_id,
+        "state": run.state,
+        "tokens_in": run.tokens_in,
+        "tokens_out": run.tokens_out,
+        "calls": run.calls,
+        "cached_calls": run.cached_calls,
+        "failed": run.failed,
+        "models": run.models,
+        "prompts": versions(),
+        "requirements": {
+            r.key: {
+                "state": str(r.proposed_state),
+                "basis": str(r.basis),
+                "reason_code": r.reason_code,
+                "documents": sorted({g.get(q.document_id, "?") for q in r.quotes}),
+                "quotes": [q.text for q in r.quotes],
+                "rationale": r.rationale,
+            }
+            for r in run.overview.triage.requirements
+        },
+        "contradictions": [
+            {
+                "id": c.id,
+                "topic": c.topic_key,
+                "documents": sorted([g.get(c.a.document_id, "?"), g.get(c.b.document_id, "?")]),
+                "requirement_keys": list(c.requirement_keys),
+                "explanation": c.explanation,
+            }
+            for c in run.overview.contradictions
+        ],
+        "claims": [{"document": d, "topic": t, "quote": q} for d, t, q in sorted(run.claims)],
+        "asked": sorted({q.requirement_key for g in run.overview.preparation.questions_by_role for q in g.questions}),
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+
+
+def main(
+    settings: Settings,
+    runs_n: int,
+    out: Path | None,
+    dump: Path | None = None,
+    cached: bool = False,
+    salt: str | None = None,
+) -> int:
     if settings.database_url is None:
         print("eval: DATABASE_URL is not set (use a local database)")
         return 2
     db = Database(settings.database_url.get_secret_value())
     gold = yaml.safe_load((settings.sample_dir / "sample.yaml").read_text(encoding="utf-8"))
     expected = yaml.safe_load((settings.sample_dir / "expected.yaml").read_text(encoding="utf-8"))
-    salt = uuid.uuid4().hex[:8]
+    salt = salt or uuid.uuid4().hex[:8]
     runs = []
     for i in range(1, runs_n + 1):
-        run_settings = settings.model_copy(update={"llm_cache_salt": f"eval-{salt}-{i}"})
+        run_settings = settings.model_copy(update={"llm_cache_salt": f"eval-{salt}-{1 if cached else i}"})
         print(f"eval: run {i} of {runs_n}", flush=True)
         runs.append(run_once(db, run_settings, f"{salt}-{i}"))
         print(f"eval: run {i} {runs[-1].state}, {runs[-1].calls} calls", flush=True)
+        if dump is not None:
+            dump_run(runs[-1], dump / f"run-{i}.json")
     provider = "fake (gold answers)" if settings.llm_provider is LlmProviderKind.FAKE else str(settings.llm_provider)
     day = datetime.now(UTC).date().isoformat()
     if expected.get("kind") == "framework":

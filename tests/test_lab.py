@@ -151,7 +151,12 @@ def test_write_then_scan_twice_through_the_api_then_compare(
 
 def test_the_notebooks_are_valid_and_only_call_the_lab_module() -> None:
     books = sorted((REPO_ROOT / "notebooks").glob("*.ipynb"))
-    assert [b.name for b in books] == ["01-generate.ipynb", "02-scan-via-api.ipynb", "03-compare.ipynb"]
+    assert [b.name for b in books] == [
+        "01-generate.ipynb",
+        "02-scan-via-api.ipynb",
+        "03-compare.ipynb",
+        "04-variance.ipynb",
+    ]
     for b in books:
         nb = nbformat.read(b, as_version=4)
         nbformat.validate(nb)
@@ -159,3 +164,38 @@ def test_the_notebooks_are_valid_and_only_call_the_lab_module() -> None:
         assert "import lab" in code, b.name
         assert not re.search(r"\b(requests|urllib|subprocess)\b", code), b.name  # the API only, through lab
         assert all(not c.get("outputs") for c in nb.cells if c.cell_type == "code"), f"{b.name}: clear outputs"
+
+
+def _dump(states: dict[str, str], pairs: list[list[str]], asked: list[str]) -> dict[str, Any]:
+    return {
+        "tokens_in": 10,
+        "tokens_out": 5,
+        "requirements": {k: {"state": s, "basis": "quote", "documents": ["W1"]} for k, s in states.items()},
+        "contradictions": [{"documents": p, "topic": "x"} for p in pairs],
+        "claims": [{"document": "W1", "topic": "other", "quote": "Back-ups 14 dagen."}],
+        "asked": asked,
+    }
+
+
+def test_variance_counts_agreement_flips_and_runs_that_pass_alone() -> None:
+    expected = {
+        "contradictions": {"X1": {"documents": ["W1", "W2"], "requirements": ["p:1"]}},
+        "requirements": {
+            "p": {
+                "1": {"accepted": ["minor", "major"], "evidence": ["W1"]},
+                "2": {"accepted": ["unclear_interview"], "evidence": []},
+            }
+        },
+        "must_not_be_conform": {"p": ["1", "2"]},
+        "thresholds": {"within_accepted": 1.0},
+    }
+    good = _dump({"p:1": "minor", "p:2": "unclear_interview"}, [["W1", "W2"]], ["p:2"])
+    flip = _dump({"p:1": "major", "p:2": "unclear_interview"}, [], ["p:2"])
+    v = lab.variance([good, good, flip], expected)
+    p = v["packs"]["p"]
+    assert (p["unanimous"], p["runs_passed"]) == (1, 2)
+    assert v["contradictions"] == {"X1": 2} and v["unexpected_per_run"] == [0, 0, 0]
+    r1 = next(r for r in v["requirements"] if r["key"] == "p:1")
+    assert (r1["modal"], r1["flips"], r1["within"]) == ("minor", 1, 3)
+    assert abs(p["pairwise_agreement"] - (1 + 0.5 + 0.5) / 3) < 1e-9
+    assert "| p:1 | minor |" in lab.variance_report("set", v)

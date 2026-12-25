@@ -147,6 +147,19 @@ def test_absence_stands_where_documented_information_is_required() -> None:
     assert (prop.state, prop.basis) == (State.MAJOR, Basis.ABSENCE)
 
 
+def test_a_document_saying_it_is_not_done_is_quoted_evidence() -> None:
+    # triage-4: a passage stating the lapse is basis "quote" and stands; basis "absence" stays absence
+    # alone (ADR 0006), also when the model quotes neighbouring passages with it.
+    from theauditflow.prompts import Role, prompt
+
+    assert '(such as "no audits this year" or "restores\nare not recorded")' in prompt(Role.TRIAGE).system
+    quote = [{"passage_id": "p1", "quote_text": "Ieder kwartaal voert IT een hersteltest uit."}]
+    stated, _ = triage({"state": "major", "basis": "quote", "rationale": "Not recorded.", "quotes": quote})
+    assert (stated.state, stated.basis) == (State.MAJOR, Basis.QUOTE)
+    neighbour, _ = triage({"state": "major", "basis": "absence", "rationale": "Nothing on it.", "quotes": quote})
+    assert (neighbour.state, neighbour.basis) == (State.UNCLEAR_INTERVIEW, Basis.ABSENCE)
+
+
 def test_claims_keep_only_verified_quotes_and_never_the_injection() -> None:
     counters = pl.Counters()
     answer = {
@@ -207,6 +220,139 @@ def test_contradiction_rules() -> None:
         pl.find_contradictions(caller(answer), claims, NAMES, {"dA": "G1", "dB": "G1"}, [item()], pl.Counters(), 1)
         == []
     )
+
+
+def test_claims_left_as_other_are_compared_too() -> None:
+    seen: list[str] = []
+
+    def call(p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]:
+        seen.append(meta["topic"])
+        pairs = [{"claim_a": "K1", "claim_b": "K2", "explanation": "30 against 90 days", "requirement_keys": []}]
+        return {"pairs": pairs if meta["topic"] == "other" else []}
+
+    a, b = claim("K1", "dA", "x" * 30), claim("K2", "dB", "y" * 30)
+    claims = [
+        pl.Claim(a.id, a.document_id, "other", a.statement, a.quote),
+        pl.Claim(b.id, "dB", "x", b.statement, b.quote),
+    ]
+    found = pl.find_contradictions(call, claims, NAMES, {}, [item()], pl.Counters(), 1)
+    assert seen == ["other"] and [(c.topic, c.claim_a, c.claim_b) for c in found] == [("other", "K1", "K2")]
+
+
+def test_a_claim_is_compared_under_its_second_topic_too() -> None:
+    seen: list[str] = []
+
+    def call(p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]:
+        seen.append(meta["topic"])
+        pairs = [{"claim_a": "K1", "claim_b": "K2", "explanation": "5 years against 12 months", "requirement_keys": []}]
+        return {"pairs": pairs if set(meta["claims"]) == {"K1", "K2"} else []}
+
+    a, b = claim("K1", "dA", "x" * 30), claim("K2", "dB", "y" * 30)
+    claims = [
+        pl.Claim("K1", "dA", "logging", a.statement, a.quote),
+        pl.Claim("K2", "dB", "backup_retention", b.statement, b.quote, also="logging"),
+    ]
+    found = pl.find_contradictions(call, claims, NAMES, {}, [item()], pl.Counters(), 1)
+    assert "logging" in seen and [(c.topic, c.claim_a) for c in found] == [("logging", "K1")]
+
+
+def test_one_claim_against_two_passages_of_one_document_is_listed_once() -> None:
+    q = pl.QuoteRef
+    claims = [
+        pl.Claim("K1", "dA", "backup_retention", "30 days", q("dA", "vA", 0, 0, 30, "a" * 30)),
+        pl.Claim("K2", "dB", "backup_retention", "90 days", q("dB", "vB", 1, 0, 30, "b" * 30)),
+        pl.Claim("K3", "dB", "backup_retention", "35 days", q("dB", "vB", 2, 0, 30, "c" * 30)),
+    ]
+    answer = {
+        "pairs": [
+            {"claim_a": "K1", "claim_b": "K2", "explanation": "30 against 90 days", "requirement_keys": []},
+            {"claim_a": "K3", "claim_b": "K1", "explanation": "30 against 35 days", "requirement_keys": []},
+        ]
+    }
+    found = pl.find_contradictions(caller(answer), claims, NAMES, {}, [item()], pl.Counters(), 1)
+    assert len(found) == 1
+
+
+def test_two_documents_conflicting_on_one_topic_are_listed_once() -> None:
+    q = pl.QuoteRef
+    claims = [
+        pl.Claim("K1", "dA", "access_review", "yearly", q("dA", "vA", 0, 0, 30, "a" * 30)),
+        pl.Claim("K2", "dA", "access_review", "owner", q("dA", "vA", 1, 0, 30, "b" * 30)),
+        pl.Claim("K3", "dB", "access_review", "two-yearly", q("dB", "vB", 2, 0, 30, "c" * 30)),
+        pl.Claim("K4", "dB", "access_review", "twice", q("dB", "vB", 3, 0, 30, "d" * 30)),
+    ]
+    answer = {
+        "pairs": [
+            {"claim_a": "K1", "claim_b": "K3", "explanation": "1 against 2 years", "requirement_keys": []},
+            {"claim_a": "K2", "claim_b": "K4", "explanation": "the same, other words", "requirement_keys": []},
+        ]
+    }
+    found = pl.find_contradictions(caller(answer), claims, NAMES, {}, [item()], pl.Counters(), 1)
+    assert len(found) == 1
+
+
+def test_in_the_other_group_two_pairs_of_two_documents_stay_two() -> None:
+    q = pl.QuoteRef
+    claims = [
+        pl.Claim(f"K{i}", d, "other", "x", q(d, "v" + d, i, 0, 30, str(i) * 30))
+        for i, d in enumerate(["dA", "dA", "dB", "dB"], 1)
+    ]
+    answer = {
+        "pairs": [
+            {"claim_a": "K1", "claim_b": "K3", "explanation": "one subject", "requirement_keys": []},
+            {"claim_a": "K2", "claim_b": "K4", "explanation": "another subject", "requirement_keys": []},
+        ]
+    }
+    assert len(pl.find_contradictions(caller(answer), claims, NAMES, {}, [item()], pl.Counters(), 1)) == 2
+
+
+def test_found_under_a_second_topic_it_is_listed_under_the_claims_own_topic() -> None:
+    q = pl.QuoteRef
+    claims = [
+        pl.Claim("K1", "dA", "backup_retention", "30", q("dA", "vA", 0, 0, 30, "a" * 30), also="access_review"),
+        pl.Claim("K2", "dB", "backup_retention", "90", q("dB", "vB", 1, 0, 30, "b" * 30), also="access_review"),
+        pl.Claim("K3", "dA", "backup_retention", "1 m", q("dA", "vA", 2, 0, 30, "c" * 30)),
+        pl.Claim("K4", "dB", "backup_retention", "3 m", q("dB", "vB", 3, 0, 30, "d" * 30)),
+    ]
+
+    def call(p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]:
+        if meta["topic"] == "access_review":
+            return {"pairs": [{"claim_a": "K1", "claim_b": "K2", "explanation": "30 vs 90", "requirement_keys": []}]}
+        return {
+            "pairs": [
+                {
+                    "claim_a": "K3",
+                    "claim_b": "K4",
+                    "explanation": "1 vs 3 months",
+                    "requirement_keys": ["iso27001-2022:A.8.24"],
+                },
+            ]
+        }
+
+    found = pl.find_contradictions(call, claims, NAMES, {}, [item()], pl.Counters(), 1)
+    assert [(c.topic, c.claim_a) for c in found] == [("backup_retention", "K1")]
+
+
+def test_claims_are_kept_in_passage_order() -> None:
+    answer = {
+        "claims": [
+            {
+                "topic": "continuity",
+                "also_topic": "backup_retention",
+                "statement": "Tested.",
+                "passage_id": "p1",
+                "quote_text": "Ieder kwartaal voert IT een hersteltest uit.",
+            },
+            {
+                "topic": "backup_retention",
+                "statement": "Kept.",
+                "passage_id": "p1",
+                "quote_text": "Back-ups worden 14 dagen bewaard",
+            },
+        ]
+    }
+    got = pl.extract_claims(caller(answer), DOCS[:1], pl.Counters(), 1)
+    assert [(c.statement, c.also) for c in got] == [("Kept.", None), ("Tested.", "backup_retention")]
 
 
 def test_contradiction_id_is_stable() -> None:

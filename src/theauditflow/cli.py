@@ -34,6 +34,16 @@ def main(argv: list[str] | None = None) -> int:
     ev = sub.add_parser("eval", help="run the pipeline on the synthetic set and compare with the gold set")
     ev.add_argument("--runs", type=int, default=2)
     ev.add_argument("--out", type=Path, default=None, help="report path (default docs/reference/eval-<date>.md)")
+    ev.add_argument("--dump", type=Path, default=None, help="also write each run's outcome as run-<n>.json here")
+    ev.add_argument(
+        "--cached", action="store_true", help="every run shares run 1's cache salt: a rescan of unchanged documents"
+    )
+    ev.add_argument(
+        "--salt",
+        default=None,
+        help="reuse the cache salt of an earlier evaluation (its scans' started_by, eval:<salt>-<n>): every "
+        "unchanged request is answered from the stored answers, a changed prompt is asked again",
+    )
     pl = sub.add_parser("plan", help="show or set a workspace's plan and token budget per scan (operator)")
     pl.add_argument("workspace", help="workspace id")
     pl.add_argument("--set", dest="plan_name", default=None, help="the plan: " + ", ".join(_plan_names()))
@@ -116,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
             from theauditflow.config import get_settings
             from theauditflow.evaluation import main as evaluate
 
-            return evaluate(get_settings(), args.runs, args.out)
+            return evaluate(get_settings(), args.runs, args.out, args.dump, args.cached, args.salt)
         if args.cmd == "plan":
             return _plan(args.workspace, args.plan_name, args.token_budget)
         if args.cmd == "allowance":

@@ -16,13 +16,13 @@ import re
 import sys
 from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from typing import Any, Protocol
 
 from theauditflow.analysis.quotes import verify_quote
 from theauditflow.analysis.states import Basis, State
-from theauditflow.analysis.topics import ROLES, TOPICS
+from theauditflow.analysis.topics import OTHER, ROLES, TOPICS, topic_label
 from theauditflow.llm.port import LlmError, Role
 from theauditflow.packs.loader import OwnRequirement, PackRequirement
 from theauditflow.prompts import Prompt, prompt
@@ -81,6 +81,9 @@ class Claim:
     topic: str
     statement: str
     quote: QuoteRef
+    # A second topic when the subject belongs to two (a log retention period: logging and retention). It
+    # widens the comparison only; the landscape and the stored claim use `topic`.
+    also: str | None = None
 
 
 @dataclass(frozen=True)
@@ -177,8 +180,9 @@ def run_parallel[T, R](items: Sequence[T], fn: Callable[[T], R], workers: int) -
 TOPIC_LIST = "\n".join(f"- {k}: {v}" for k, v in TOPICS.items())
 
 
-def claims_for_document(call: Caller, doc: DocInput, counters: Counters) -> list[tuple[str, str, QuoteRef]]:
-    """One call per document. Returns (topic, statement, verified quote); unverifiable claims are dropped."""
+def claims_for_document(call: Caller, doc: DocInput, counters: Counters) -> list[tuple[str, str, QuoteRef, str | None]]:
+    """One call per document. Returns (topic, statement, verified quote, second topic or None);
+    unverifiable claims are dropped."""
     pr = prompt(Role.CLAIMS)
     ids = {f"p{i + 1}": p for i, p in enumerate(doc.passages)}
     content = (
@@ -198,7 +202,10 @@ def claims_for_document(call: Caller, doc: DocInput, counters: Counters) -> list
     for c in out.get("claims", []):
         q = _check_quote(ids, c["passage_id"], c["quote_text"], counters)
         if q is not None:
-            found.append((c["topic"], c["statement"].strip(), q))
+            also = c.get("also_topic")
+            found.append(
+                (c["topic"], c["statement"].strip(), q, also if also in TOPICS and also != c["topic"] else None)
+            )
     return found
 
 
@@ -208,7 +215,9 @@ def extract_claims(call: Caller, docs: Sequence[DocInput], counters: Counters, w
     seen: set[tuple[str, int, int, int]] = set()
     ids_used: set[str] = set()
     for doc, found in zip(docs, results, strict=True):
-        for topic, statement, q in found:
+        # Passage order, not the order the model listed them in: the same claims then make the same
+        # summary and comparison requests (and hit the cache), whatever order a run returned them in.
+        for topic, statement, q, also in sorted(found, key=lambda f: (f[2].ordinal, f[2].start, f[2].end)):
             key = (doc.id, q.ordinal, q.start, q.end)
             if key in seen:
                 continue
@@ -217,7 +226,7 @@ def extract_claims(call: Caller, docs: Sequence[DocInput], counters: Counters, w
             while cid in ids_used:  # a different quote with the same short hash: lengthen until unique
                 cid = claim_id(doc.id, q, len(cid) + 3)
             ids_used.add(cid)
-            claims.append(Claim(cid, doc.id, topic, statement, q))
+            claims.append(Claim(cid, doc.id, topic, statement, q, also))
     return claims
 
 
@@ -298,7 +307,7 @@ def compare_topic(
 ) -> list[FoundContradiction]:
     pr = prompt(Role.COMPARE)
     reqs = "\n".join(f"- {s.key}: {s.standard_short} {s.req.clause} {s.req.label}" for s in scope)
-    content = f"Topic: {TOPICS[topic]}\n\nRequirements in scope:\n{reqs}\n\n{_claim_lines(claims, names)}"
+    content = f"Topic: {topic_label(topic)}\n\nRequirements in scope:\n{reqs}\n\n{_claim_lines(claims, names)}"
     meta = {
         "topic": topic,
         "claims": {c.id: {"document": names[c.document_id], "quote": c.quote.text} for c in claims},
@@ -339,18 +348,45 @@ def find_contradictions(
     counters: Counters,
     workers: int,
 ) -> list[FoundContradiction]:
+    """Per topic, a claim also under its second topic, and once more over the claims that fit no topic
+    (`OTHER`). Two documents that set different values for one rule are often labelled differently by the
+    claims step (a log retention period under logging in one, under retention in the other), and a claim
+    left as "other" was never compared at all (evaluation of 25 December 2026)."""
     by_topic: dict[str, list[Claim]] = {}
     for c in claims:
-        if c.topic in TOPICS:
-            by_topic.setdefault(c.topic, []).append(c)
-    topics = [t for t in TOPICS if len({c.document_id for c in by_topic.get(t, [])}) >= 2]
+        by_topic.setdefault(c.topic if c.topic in TOPICS else OTHER, []).append(c)
+        if c.also is not None:
+            by_topic.setdefault(c.also, []).append(c)
+    topics = [t for t in [*TOPICS, OTHER] if len({c.document_id for c in by_topic.get(t, [])}) >= 2]
     results = run_parallel(
         topics, lambda t: compare_topic(call, t, by_topic[t], names, group_of, scope, counters), workers
     )
+    by_id = {c.id: c for c in claims}
     unique: dict[str, FoundContradiction] = {}
+    sides: set[tuple[str, str]] = set()  # (claim id, the other side's document) already listed
+    pairs: set[tuple[str, frozenset[str]]] = set()  # (topic, the two documents) already listed
+    # Topic order, then a pair linked to a requirement before one that is not, then by id: the same
+    # contradictions give the same list, and when two listings are one conflict the linked one stays.
     for group in results:
-        for found in group:
-            unique.setdefault(found.id, found)
+        for found in sorted(group, key=lambda f: (not f.requirement_keys, f.id)):
+            if found.id in unique:  # the same two passages under a second topic
+                continue
+            a, b = by_id[found.claim_a], by_id[found.claim_b]
+            # One conflict is listed once: one claim against two passages of the same other document (a
+            # deletion promise against both the production and the backup period of one procedure), or
+            # two documents that conflict on one topic, found through more than one pair of claims. Not in
+            # the group of claims that fit no topic: it mixes subjects, so two pairs there are two conflicts.
+            # Found under a second topic while both claims share their own topic: list it under that one,
+            # which has a landscape entry.
+            if a.topic == b.topic and a.topic in TOPICS and found.topic != a.topic:
+                found = replace(found, topic=a.topic)
+            ends = {(a.id, b.document_id), (b.id, a.document_id)}
+            pair = (found.topic, frozenset({a.document_id, b.document_id}))
+            if ends & sides or (found.topic != OTHER and pair in pairs):
+                continue
+            unique[found.id] = found
+            sides |= ends
+            pairs.add(pair)
     return list(unique.values())
 
 
@@ -536,7 +572,9 @@ def apply_triage_rules(
 ) -> Proposal:
     state, basis = State(out["state"]), Basis(out["basis"])
     rationale = out["rationale"].strip()
-    # Absence alone is not a nonconformity unless the standard requires documented information.
+    # Absence alone is not a nonconformity unless the standard requires documented information (ADR 0006).
+    # A document saying it is not done ("restores are not recorded") is evidence: the prompt has the model
+    # quote it with basis "quote", so it is not caught here (triage-4).
     if state in (State.MINOR, State.MAJOR) and basis is Basis.ABSENCE and not item.req.documented_information_required:
         state = State.UNCLEAR_INTERVIEW
     # No supported finding without a verified quote.

@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-25
 ---
 
 # Architecture
@@ -61,7 +61,7 @@ Dotted lines arrive with `add-platform-foundation`; the outbound guard with `add
 | dedup | hashes, passage text | exact groups, near groups, primary, differences | no |
 | claims | passages of each primary document | claims with verified quotes | one per document |
 | landscape | claims per topic | one to five statements, each tied to claims | one per topic |
-| contradictions | claims per topic | pairs with two verified quotes | one per topic |
+| contradictions | claims per topic, and the claims that fit no topic as one more group | pairs with two verified quotes | one per topic, plus one for "other subjects" |
 | triage | requirement, candidate passages | proposal with verified quotes or absence basis; priority by rule | one per requirement |
 | prepare | open requirement, its quotes | action text, interview questions per role | one per open requirement |
 

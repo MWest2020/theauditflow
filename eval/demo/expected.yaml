@@ -82,7 +82,7 @@ injection_document: N7
 
 topics_with_statements: [access_review, backup_retention, incident_reporting, password_rules, security_awareness,
                          complaint_handling, quality_objectives, competence, customer_satisfaction]
-silent_topics: [cryptography, logging, continuity, secure_development, nonconforming_output]
+silent_topics: [cryptography, logging, continuity, secure_development, nonconforming_output, personal_data, data_location, vulnerability_management]
 
 interview_question_for: ["iso27001-2022:A.5.30", "iso27001-2022:A.8.15", "iso27001-2022:A.8.24", "iso27001-2022:A.8.28"]
 resolve_action_for: [C1, C2, C3, C4, C5]

@@ -23,7 +23,7 @@ from theauditflow.analysis.preparation import action_type
 from theauditflow.analysis.priority import Facts, Item, priority
 from theauditflow.analysis.quotes import verify_quote
 from theauditflow.analysis.states import PRIORITY_ORDER, ActionType, Basis, Priority, State
-from theauditflow.analysis.topics import ROLES, TOPICS
+from theauditflow.analysis.topics import ROLES, TOPICS, topic_label
 from theauditflow.api import schemas as s
 from theauditflow.decisions import DecisionLog, Row, TargetType, evidence_fingerprint
 from theauditflow.packs.loader import OWN_PREFIX, Pack
@@ -194,7 +194,7 @@ def build_overview_from(
             s.Contradiction(
                 id=c["id"],
                 topic_key=c["topic"],
-                topic_label=TOPICS[c["topic"]],
+                topic_label=topic_label(c["topic"]),
                 explanation=c["explanation"],
                 status=status,
                 a=quote(c["a"]),

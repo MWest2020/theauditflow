@@ -365,7 +365,8 @@ export function contradictionView(ctx: Ctx, id: string): HTMLElement {
           { class: "card" },
           h("h2", {}, t.rec.linked),
           h("h3", {}, t.rec.topic),
-          h("ul", { class: "links" }, h("li", { class: "link-item" }, h("a", { href: href(["topic", c.topic_key]) }, c.topic_label))),
+          // "Other subjects" (claims that fit no topic) has no topic page: the label without a link.
+          h("ul", { class: "links" }, h("li", { class: "link-item" }, ctx.ix.topic.has(c.topic_key) ? h("a", { href: href(["topic", c.topic_key]) }, c.topic_label) : c.topic_label)),
           c.requirement_keys.length ? h("h3", {}, t.rec.affected) : null,
           c.requirement_keys.length ? h("ul", { class: "links" }, ...c.requirement_keys.map((k) => reqLinkItem(ctx, k))) : null,
           action ? h("h3", {}, t.rec.actions) : null,

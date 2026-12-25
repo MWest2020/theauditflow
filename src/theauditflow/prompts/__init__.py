@@ -37,6 +37,7 @@ SCHEMAS: dict[Role, dict[str, Any]] = {
                     "required": ["topic", "statement", "passage_id", "quote_text"],
                     "properties": {
                         "topic": {"type": "string", "enum": [*TOPICS, "other"]},
+                        "also_topic": {"type": "string", "enum": [*TOPICS, "none"]},
                         "statement": {"type": "string", "maxLength": 300},
                         "passage_id": PASSAGE_ID,
                         "quote_text": QUOTE,
