@@ -106,7 +106,12 @@ the designers checked text contrast numerically (WCAG AA in both themes).
   next to them, latin subset from Fontsource; about 175 kB together). The screenshots are the running app in sample mode, cropped below the app header
   so the product name is not baked into the image, each in a light and a dark variant.
 - **Quotes are real.** Every quote from a document on the site occurs word for word in the synthetic
-  set (`eval/demo/documents/text/`); Noordwal Demo B.V. is fictitious and the page says so.
+  set (`eval/demo/documents/text/`). The pages call Noordwal Demo B.V. an example and do not say it is
+  made up; that is a name in the sample documents, so it stays the same on every page.
+- **Short, no test detail.** The owner on 25 December: what can go, goes. The pages do not recite how an
+  evaluation was run (runs, thresholds, which made-up organisation a pack was tested on) or how an
+  estimate was derived; that evidence stays in the [claims table](site-claims.md) and the evaluation
+  reports. A standard is "tested", an estimate says "naar schatting" / "by our estimate".
 - **No text of a standard.** Standard names and clause numbers only, with our own wording, as in the
   [norm packs](norm-packs.md).
 - `noindex, nofollow`; light and dark; 390 px and wider; the app's state colours, each paired with a

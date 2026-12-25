@@ -135,20 +135,12 @@ C14:
 - This site tracks nothing.
 C15:
 - 'By Anthropic, each for its own work: Claude Haiku 5.5 reads every document, summarises, looks for contradictions and picks the passages that matter for each requirement; Claude Sonnet 5.6 assesses each requirement on those passages.'
-- 'Die verdeling is gekozen na evaluaties op het voorbeeld, elk met twee onafhankelijke runs tegen dezelfde drempels: het kleinere model las net zo goed, alleen het beoordelen vroeg het grotere.'
 - 'Modellen van Anthropic, elk voor het werk waar het goed in is: Claude Haiku 5.5 leest elk document, vat samen, zoekt tegenstrijdigheden en kiest per eis de passages die ertoe doen; Claude Sonnet 5.6 beoordeelt elke eis op die passages.'
 - 'Models by Anthropic, each for the work it does well: Claude Haiku 5.5 reads every document, summarises, looks for contradictions and picks the passages that matter for each requirement; Claude Sonnet 5.6 assesses each requirement on those passages.'
-- 'That split was chosen after evaluations on the example, each with two independent runs against the same thresholds: the smaller model read just as well; only the assessing needed the larger one.'
 - 'Van Anthropic, elk voor zijn eigen werk: Claude Haiku 5.5 leest elk document, vat samen, zoekt tegenstrijdigheden en kiest per eis de passages die ertoe doen; Claude Sonnet 5.6 beoordeelt elke eis op die passages.'
 C16:
-- Die route is nooit voor klanten.
-- Die route is voor ontwikkeling en wordt nooit gebruikt voor documenten van klanten.
-- During development the model runs on the founder’s own subscription, on the made-up example documents only.
-- Het model draait via het eigen abonnement van de oprichter, alleen op de verzonnen documenten van het voorbeeld.
-- That route is for development and is never used for client documents.
-- That route is never for clients.
-- The model runs on the founder’s own subscription, on the made-up documents of the example only.
-- Tijdens de ontwikkeling draait het model op het eigen abonnement van de oprichter, alleen op de verzonnen voorbeelddocumenten.
+- Het model leest alleen de documenten van het voorbeeld, nooit documenten van klanten.
+- The model reads only the documents of the example, never client documents.
 C17:
 - An EU region for the model is a plan.
 - Dezelfde modellen via een EU-regio van een cloudaanbieder, zonder dat de aanbieder de tekst bewaart.
@@ -163,8 +155,6 @@ C17:
 C18:
 - 'Dit staat wel vast: we scannen geen echte documenten van klanten voordat beide in een verwerkersovereenkomst staan.'
 - 'This is settled: we do not scan real client documents until both are written into a data processing agreement.'
-- Tot die tijd draait alles op het verzonnen voorbeeld.
-- Until then, everything runs on the made-up example.
 - 'Wat wel vaststaat: we scannen geen echte documenten van klanten voordat EU-verwerking en geen training in een verwerkersovereenkomst staan.'
 - 'What is settled: we do not scan real client documents until EU processing and no training are written into a data processing agreement.'
 C19:
@@ -204,26 +194,24 @@ C21:
 - The auditor decides No certificate, no text of the standards.
 C22:
 - De formulering is nog niet naast een licentie-exemplaar gelegd.
-- ISO 9001 and ISO/IEC 27001 have every requirement in the pack; the evaluation tested 12 and 15 of them.
-- ISO 9001 en ISO/IEC 27001 staan met elke eis in het pakket; de evaluatie toetste er 12 en 15.
 - The wording has not yet been checked against a licensed copy.
 C23:
 - A selection in our own words, not official; {{DISPLAY_NAME}} is independent of VNG and the ENSIA programme.
-- 'Any standard or framework as a standard pack; tested on sample documents: ISO 9001, ISO/IEC 27001 and NEN 7510; also ENSIA (BIO2 selection, DigiD, Suwinet), BIO 1.04 and SOC 2'
-- 'Any standard or framework; tested on sample documents: ISO 9001, ISO/IEC 27001 and NEN 7510; also ENSIA (BIO2 selection, DigiD, Suwinet), BIO 1.04 and SOC 2'
+- 'Any standard or framework as a standard pack; tested: ISO 9001, ISO/IEC 27001 and NEN 7510; also ENSIA (BIO2 selection, DigiD, Suwinet), BIO 1.04 and SOC 2'
+- 'Any standard or framework; tested: ISO 9001, ISO/IEC 27001 and NEN 7510; also ENSIA (BIO2 selection, DigiD, Suwinet), BIO 1.04 and SOC 2'
 - ENSIA met een selectie van BIO2, DigiD en Suwinet, BIO 1.04 met 30 van de 138 maatregelen, SOC 2 met alle 61 criteria.
 - ENSIA with a selection of BIO2, DigiD and Suwinet, BIO 1.04 with 30 of its 138 measures, SOC 2 with all 61 criteria.
-- 'ENSIA, BIO 1.04 and SOC 2 Also tested on sample documents, on a made-up municipality and a made-up SaaS company: every pack met every threshold.'
-- 'ENSIA, BIO 1.04 en SOC 2 Ook getest op voorbeelddocumenten, op een verzonnen gemeente en een verzonnen SaaS-bedrijf: elk pakket haalde alle drempels.'
+- ENSIA, BIO 1.04 and SOC 2 Also tested.
+- ENSIA, BIO 1.04 en SOC 2 Ook getest.
 - Een selectie in eigen woorden, niet officieel; {{DISPLAY_NAME}} is onafhankelijk van VNG en het ENSIA-programma.
-- 'Elke norm of elk kader als normpakket; getest op voorbeelddocumenten: ISO 9001, ISO/IEC 27001 en NEN 7510; ook ENSIA (BIO2-selectie, DigiD, Suwinet), BIO 1.04 en SOC 2'
-- 'Elke norm of elk kader; getest op voorbeelddocumenten: ISO 9001, ISO/IEC 27001 en NEN 7510; ook ENSIA (BIO2-selectie, DigiD, Suwinet), BIO 1.04 en SOC 2'
+- 'Elke norm of elk kader als normpakket; getest: ISO 9001, ISO/IEC 27001 en NEN 7510; ook ENSIA (BIO2-selectie, DigiD, Suwinet), BIO 1.04 en SOC 2'
+- 'Elke norm of elk kader; getest: ISO 9001, ISO/IEC 27001 en NEN 7510; ook ENSIA (BIO2-selectie, DigiD, Suwinet), BIO 1.04 en SOC 2'
 - 'Getest op voorbeelddocumenten: ISO 9001, ISO/IEC 27001 en NEN 7510; ook ENSIA (BIO2-selectie, DigiD, Suwinet), BIO 1.04 en SOC 2.'
 - 'Tested on sample documents: ISO 9001, ISO/IEC 27001 and NEN 7510; also ENSIA (BIO2 selection, DigiD, Suwinet), BIO 1.04 and SOC 2.'
 C24:
 - De pakketten volgen de nieuwste edities; de nummering is deels bevestigd uit openbare bronnen.
-- 'ISO/IEC 27017:2026, 27018:2025 and 27701:2025 Tested on sample documents of a made-up SaaS provider: every pack met every threshold, in five of five runs.'
-- 'ISO/IEC 27017:2026, 27018:2025 en 27701:2025 Getest op voorbeelddocumenten van een verzonnen SaaS-leverancier: elk pakket haalde alle drempels, in vijf van de vijf runs.'
+- ISO/IEC 27017:2026, 27018:2025 and 27701:2025 Also tested.
+- ISO/IEC 27017:2026, 27018:2025 en 27701:2025 Ook getest.
 C25:
 - A finding aid, not certification
 - Alleen een geaccrediteerde certificerende instelling certificeert.
@@ -237,11 +225,11 @@ C25:
 - '{{DISPLAY_NAME}} issues no certificate and offers no guarantee that you will pass.'
 C26:
 - A rescan pays only for what is new or changed.
-- 'A rescan reads only what has changed: measured, it cost 13 % of a full scan when 3 of 60 documents had changed.'
+- A rescan reads only what has changed.
 - After that, a rescan reads only what has changed.
 - Daarna leest een herscan alleen wat er veranderd is.
 - Een herscan betaalt alleen voor wat nieuw of gewijzigd is.
-- 'Een herscan leest alleen wat er veranderd is: gemeten kostte die 13 % van een volledige scan toen 3 van de 60 documenten gewijzigd waren.'
+- Een herscan leest alleen wat er veranderd is.
 - 'Herscans na je reparaties, binnen het tegoed: alleen gewijzigde documenten worden opnieuw gelezen'
 - 'Rescans after your fixes, within the allowance: only changed documents are read again'
 C27:
@@ -275,31 +263,29 @@ C30:
 - A framework with 20 requirements costs less than one with 120.
 - A full scan of 1,000 documents takes a few hours by our estimate.
 - 'A full scan of your documents from Nextcloud or Google Drive, read-only: about 250 documents against two standards fits easily, by our estimate'
-- By our estimate a scan of 250 documents takes about an hour and a scan of 1,000 documents a few hours, worked out from a measured scan of 60 documents.
+- By our estimate a scan of 250 documents takes about an hour and a scan of 1,000 documents a few hours.
 - By our estimate enough allowance for a full scan of about 1,000 documents against two standards, every month
-- De scan zelf duurt naar schatting ongeveer een uur bij 250 documenten, doorgerekend uit een gemeten scan van 60 documenten.
+- De scan zelf duurt naar schatting ongeveer een uur bij 250 documenten.
 - Een kader met 20 eisen kost minder dan een met 120.
 - Een volledige scan van 1.000 documenten duurt naar schatting een paar uur.
 - 'Een volledige scan van je documenten uit Nextcloud of Google Drive, alleen-lezen: zo’n 250 documenten tegen twee normen past naar schatting ruim'
-- 'Estimated: worked out from measured scans of a made-up set of 60 documents of realistic size.'
+- Estimated from measured scans.
 - Full scan, 1,000 documents, two standards
 - Full scan, 250 documents, ISO/IEC 27001 and ISO 9001 (173 requirements)
-- 'Geschat: doorgerekend uit gemeten scans van een verzonnen set van 60 documenten van realistische omvang.'
+- Geschat, op basis van gemeten scans.
 - Herscan na een reparatie, 5 van de 100 documenten gewijzigd
 - Lanceeraanbod bij een jaar een gratis adviesdag
 - Lanceeraanbod bij een jaar een gratis halve adviesdag
 - Launch offer a free advice day with a year
 - Launch offer a free half advice day with a year
-- Naar schatting duurt een scan van 250 documenten ongeveer een uur en een scan van 1.000 documenten een paar uur, doorgerekend uit een gemeten scan van 60 documenten.
+- Naar schatting duurt een scan van 250 documenten ongeveer een uur en een scan van 1.000 documenten een paar uur.
 - Naar schatting genoeg tegoed voor een volledige scan van zo’n 1.000 documenten tegen twee normen, elke maand
 - Normen en eisen Elke norm brengt eigen eisen mee, en elke eis wordt apart getoetst.
 - Rescan after a fix, 5 of every 100 documents changed
-- That kept the quality within our thresholds and, by our estimate, made a scan more than five times cheaper than with the larger model for everything.
-- The scan itself takes about an hour at 250 documents by our estimate, worked out from a measured scan of 60 documents.
+- The scan itself takes about an hour at 250 documents by our estimate.
 - Volledige scan, 1.000 documenten, twee normen
 - Volledige scan, 250 documenten, ISO/IEC 27001 en ISO 9001 (173 eisen)
 - What a scan uses depends on how many documents are read, how many requirements you check and what has changed since the last scan.
-- Zo bleef de kwaliteit binnen onze drempels en werd een scan naar schatting ruim vijf keer goedkoper dan met het grotere model voor alles.
 C31:
 - 1,5 miljard tokens per jaar, voor meer normen of meer dan 3.000 documenten, een adviesdag per jaar en een verwerkersovereenkomst op maat.
 - 1.5 billion tokens a year, for more standards or more than 3,000 documents, one advice day a year and a tailored data processing agreement.
@@ -441,7 +427,7 @@ C35:
 - De broncode is open.
 - De broncode is openbaar, onder de EUPL-1.2, de open licentie van de Europese Unie.
 - De broncode staat onder de EUPL-1.2.
-- De koppelingen met Nextcloud en Google Drive, het lezen en citeren, de controle van elk citaat, de regels voor de uitkomsten, de webapp, de evaluatie op het verzonnen voorbeeld en deze site.
+- De koppelingen met Nextcloud en Google Drive, het lezen en citeren, de controle van elk citaat, de regels voor de uitkomsten, de webapp, de evaluaties en deze site.
 - De volledige broncode onder de EUPL-1.2
 - EUPL-1.2, de open licentie van de Europese Unie.
 - EUPL-1.2, the open licence of the European Union.
@@ -450,7 +436,7 @@ C35:
 - Open source The source code under the EUPL-1.2, and running it yourself.
 - 'Open source: de broncode en zelf draaien · {{DISPLAY_NAME}}'
 - Source code under EUPL-1.2
-- The connections to Nextcloud and Google Drive, reading and quoting, the check of every quote, the rules for the outcomes, the web app, the evaluation on the made-up example, and this site.
+- The connections to Nextcloud and Google Drive, reading and quoting, the check of every quote, the rules for the outcomes, the web app, the evaluations, and this site.
 - The full source code under the EUPL-1.2
 - The source code is open.
 - The source code is public, under the EUPL-1.2, the open licence of the European Union.
@@ -597,15 +583,16 @@ S01:
 - 'Beide grote gaps gaan over hetzelfde: er is dit jaar geen interne audit gehouden, voor geen van beide normen.'
 - 'Both major gaps are about the same thing: no internal audit was carried out this year for either standard.'
 - De auditor beslist.Pagina 1 van 4
+- De citaten staan letterlijk in de documenten.
 - De directiebeoordeling meldt zelf dat er dit jaar geen auditresultaten waren.B-02
 - De documenten dekken 13 van de 27 eisen.
 - 'De eerste acht van de 27 eisen in de app, van beide normen in één lijst: de grote gaps bovenaan, dan de kleine.'
 - Dertien van de 18 bestanden van Noordwal Demo B.V.
-- Drie bevindingen uit een fictief voorbeeld, elk met het letterlijke citaat en de vindplaats, en een voorbeeld waarin je zelf besluit.
+- Drie bevindingen uit een voorbeeld, elk met het letterlijke citaat en de vindplaats, en een voorbeeld waarin je zelf besluit.
 - Eigenaar Wat besluit jij voor 8.2.1?
-- Elke zin tussen aanhalingstekens komt letterlijk uit een document van Noordwal Demo B.V., een verzonnen bedrijf.
+- Elke zin tussen aanhalingstekens komt letterlijk uit een document van Noordwal Demo B.V.
 - 'Evaluating suppliers: every year or every two years.C-05'
-- Every sentence in quotation marks comes verbatim from a document of Noordwal Demo B.V., a made-up company.
+- Every sentence in quotation marks comes verbatim from a document of Noordwal Demo B.V.
 - Geen enkel gelezen document gaat over hoe kritieke ICT-diensten doorgaan of herstellen na een verstoring.
 - 'Gereed betekent gedekt zonder open tegenstrijdigheid: 13 eisen zijn gedekt, bij 3 daarvan spreken documenten elkaar tegen.'
 - Google Drive Informatiebeveiligingsbeleid v3.1 heading 4 Toegang
@@ -643,7 +630,6 @@ S01:
 - Nextcloud Procedure klachtenafhandeling v1.2.docx kop 2 Behandeling
 - Nextcloud Procedure toegangsbeheer v2.0.docx heading 2 Herbeoordeling
 - Nextcloud Procedure toegangsbeheer v2.0.docx kop 2 Herbeoordeling
-- Noordwal Demo B.V. bestaat niet; de citaten staan letterlijk in de voorbeelddocumenten.
 - On the left, the sentence from Informatiebeveiligingsbeleid v3.1 on Google Drive; on the right, the sentence from Procedure toegangsbeheer v2.0 on Nextcloud, with a not-equal sign between them.
 - Owner What is your decision on 8.2.1?
 - Perhaps it is already in place and just not written down.
@@ -673,8 +659,8 @@ S01:
 - 'The policy: access rights are reviewed every year.'
 - 'The procedure: a reply within 10 working days.'
 - 'The procedure: access rights are reviewed every two years.'
-- Thirteen of Noordwal Demo B.V.’s 18 files (fictitious, in Dutch).
-- Three findings from a fictional example, each with the exact quote and where it was found, and an example in which you decide.
+- Thirteen of Noordwal Demo B.V.’s 18 files (in Dutch).
+- Three findings from an example, each with the exact quote and where it was found, and an example in which you decide.
 - Tiles for 2 major gaps, 7 minor gaps, 5 to ask and 5 open contradictions, below that what there is to do, the five top blockers with their priority and the two sources, connected and read-only.
 - 'Toegangsrechten beoordelen: elk jaar of elke twee jaar.C-01'
 - Toegangsrechten toekennen, beoordelen en intrekken
@@ -688,7 +674,7 @@ S01:
 - “Toegangsrechten worden elk jaar beoordeeld door de eigenaar van het systeem.”
 - “Vastgesteld door de directie op 14 maart 2025.”
 C43:
+- ISO 9001 and ISO/IEC 27001 with every requirement; NEN 7510, the Dutch standard for information security in healthcare, with 36 requirements, including all 8 healthcare-specific ones.
+- ISO 9001 en ISO/IEC 27001 met elke eis; NEN 7510, voor informatiebeveiliging in de zorg, met 36 eisen, waaronder alle 8 zorgspecifieke.
 - ISO 9001, ISO/IEC 27001 and NEN 7510 Tested on sample documents.
 - ISO 9001, ISO/IEC 27001 en NEN 7510 Getest op voorbeelddocumenten.
-- NEN 7510, the Dutch standard for information security in healthcare, with 36 requirements including all 8 healthcare-specific ones; the evaluation on a made-up care organisation tested 17.
-- NEN 7510, voor informatiebeveiliging in de zorg, met 36 eisen waaronder alle 8 zorgspecifieke; de evaluatie op een verzonnen zorgorganisatie toetste er 17.

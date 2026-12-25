@@ -93,7 +93,7 @@ NL = Lang(
             "proof",
             "Het bewijs",
             "Het bewijs: drie bevindingen en zelf beslissen · {{DISPLAY_NAME}}",
-            "Drie bevindingen uit een fictief voorbeeld, elk met het letterlijke citaat en de vindplaats, "
+            "Drie bevindingen uit een voorbeeld, elk met het letterlijke citaat en de vindplaats, "
             "en een voorbeeld waarin je zelf besluit.",
         ),
         Page(
@@ -172,7 +172,7 @@ EN = Lang(
             "proof",
             "The proof",
             "The proof: three findings and deciding yourself · {{DISPLAY_NAME}}",
-            "Three findings from a fictional example, each with the exact quote and where it was found, "
+            "Three findings from an example, each with the exact quote and where it was found, "
             "and an example in which you decide.",
         ),
         Page(
