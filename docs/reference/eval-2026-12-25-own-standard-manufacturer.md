@@ -9,7 +9,7 @@ Provider `claude_cli`, model profile `economy`, 5 independent run(s) on the synt
 
 | Pack | Result |
 |---|---|
-| `own-nordkade-information-security-baseline-2` | **not passed** |
+| `own-nordkade-information-security-baseline-2` | **passed**: every threshold met |
 
 | Run | Scan | State | Calls | Failed | Input tokens | Output tokens | Budget |
 |---|---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@ Model ids: claims: claude-haiku-5-5, compare: claude-haiku-5-5, prepare: claude-
 | `own-nordkade-information-security-baseline-2` | Every conform proposal quotes one of its gold evidence documents | all | pass |
 | `own-nordkade-information-security-baseline-2` | Proposals not_assessed | 0 (at most 2) | pass |
 | `own-nordkade-information-security-baseline-2` | An interview question for the 0 requirements only an interview can settle | all | pass |
-| `own-nordkade-information-security-baseline-2` | The 1 planted contradiction(s) found | X1 | fail |
+| `own-nordkade-information-security-baseline-2` | The 1 planted contradiction(s) found | all | pass |
 | `own-nordkade-information-security-baseline-2` | The two runs agree on the state | 23 of 24 (need 20) | pass |
 | `(set)` | Contradictions the gold set does not list | 1 (at most 2) | pass |
 | `(set)` | Every run within the token budget | 63928 of 3000000, 64176 of 3000000, 70118 of 3000000, 57509 of 3000000, 61033 of 3000000 | pass |
@@ -39,7 +39,7 @@ Model ids: claims: claude-haiku-5-5, compare: claude-haiku-5-5, prepare: claude-
 
 | Expected | Documents | Found |
 |---|---|---|
-| X1 | C2 / C7 | no |
+| X1 | C2 / C7 | minor own-nordkade-information-security-baseline-2:7.4 |
 | not expected | C6 / C3 | C-44bfe8: The Incidentenlogboek says employees must report incidents to Henk Mulder, while the Personeelshandboek says ICT problems and suspicious emails must be reported directly to the ICT coordinator, so the designated recipient of incident reports differs. |
 
 ## Requirement states
@@ -104,6 +104,13 @@ Five fresh scans (notebook 2), each in its own workspace, then scanned again in 
 the final comparison prompt (compare-4, `lab.rescan_run`): every unchanged request came from the
 workspace's stored answers and only the comparison was asked again, so the tokens in the table are those
 of the comparison. A last rescan on the final code (two fixes to how duplicate listings are merged, after an independent review) made no model call and gave the same result. Summary and why: [own standard, 25 December](eval-2026-12-25-own-standard.md).
+
+X1 is a planted lapse (`kind: lapse` in `gold.yaml`): a rule in C2 and a record in C7 that it is not
+followed. On the owner's decision of 25 December 2026 ([#18](https://github.com/MWest2020/theauditflow/issues/18),
+[ADR 0013](../explanation/adr/0013-a-rule-and-its-breach-is-a-minor-nonconformity.md)) such a pair is a
+minor nonconformity, not a contradiction: it counts as found when triage proposes `minor` for 7.4 quoting
+both documents, as it does in all five runs. The verdict above was recomputed from the same runs on that
+definition, without a model call; before, X1 counted as not found and the pack as not passed.
 
 ## How to run
 

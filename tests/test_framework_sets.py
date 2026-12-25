@@ -128,3 +128,13 @@ def test_a_conform_on_a_must_not_be_conform_requirement_fails_the_pack(
     out = tmp_path / "report.md"
     assert evaluate(settings, 1, out) == 1
     assert f"| `{pack}` | **not passed**" in out.read_text(encoding="utf-8")
+
+
+def test_a_lapse_is_found_only_as_a_minor_quoting_both_documents() -> None:
+    from theauditflow.framework_eval import lapse_hit
+
+    want = {"kind": "lapse", "documents": ["C2", "C7"], "requirements": ["own:7.4"]}
+    assert lapse_hit(want, {"own:7.4": ("minor", {"C2", "C7", "C1"})}) == "minor own:7.4"
+    assert lapse_hit(want, {"own:7.4": ("minor", {"C2"})}) is None
+    assert lapse_hit(want, {"own:7.4": ("major", {"C2", "C7"})}) is None
+    assert lapse_hit({**want, "kind": None}, {"own:7.4": ("minor", {"C2", "C7"})}) is None

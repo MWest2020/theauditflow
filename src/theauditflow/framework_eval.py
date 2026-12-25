@@ -46,18 +46,40 @@ def _docs_of(run: Run, quotes: Sequence[Any]) -> set[str]:
     return {run.gold_of.get(q.document_id, "?") for q in quotes}
 
 
+LAPSE = "lapse"  # a planted rule plus a record that it is not followed (ADR 0013)
+
+
+def lapse_hit(want: dict[str, Any], requirements: dict[str, tuple[str, set[str]]]) -> str | None:
+    """For a planted lapse (`kind: lapse`): the first of its requirements proposed `minor` with quotes
+    from both of its documents, as `minor <key>`; otherwise None. `requirements` maps a requirement key
+    to its proposed state and the gold ids of the documents it quotes."""
+    if want.get("kind") != LAPSE:
+        return None
+    docs = set(want["documents"])
+    for key in want.get("requirements", []):
+        state, quoted = requirements.get(key, ("", set()))
+        if state == "minor" and docs <= quoted:
+            return f"minor {key}"
+    return None
+
+
 def contradiction_hits(run: Run, expected: dict[str, Any]) -> tuple[dict[str, str | None], list[str]]:
-    """Expected contradiction id -> found id (same pair of documents), and the ids nobody expected."""
+    """Expected contradiction id -> found id (same pair of documents), and the ids nobody expected.
+
+    A planted lapse (`kind: lapse`: a rule in one document, a record in another that it is not
+    followed) is also found when triage proposes `minor` for one of its requirements, quoting both
+    documents (ADR 0013); a listing with its pair of documents still counts first."""
     pairs = {
         c.id: frozenset({run.gold_of.get(c.a.document_id, "?"), run.gold_of.get(c.b.document_id, "?")})
         for c in run.overview.contradictions
     }
+    reqs = {r.key: (str(r.proposed_state), _docs_of(run, r.quotes)) for r in run.overview.triage.requirements}
     hits: dict[str, str | None] = {}
     used: set[str] = set()
     for cid, want in (expected.get("contradictions") or {}).items():
         docs = frozenset(want["documents"])
         match = next((k for k, d in pairs.items() if d == docs and k not in used), None)
-        hits[cid] = match
+        hits[cid] = match or lapse_hit(want, reqs)
         if match:
             used.add(match)
     return hits, [k for k in pairs if k not in used]

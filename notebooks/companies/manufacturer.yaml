@@ -46,6 +46,8 @@ plan:
 contradictions:
   X1:
     topic: access_review
+    # A rule and a record that it is not followed: a minor nonconformity on 7.4, quoting both (ADR 0013).
+    kind: lapse
     requirements: ["7.4"]
     a: {doc: C2, text: "Beheerdersrechten hebben alleen de ICT-coördinator en twee medewerkers van Twentse ICT Partners, elk met een apart beheerdersaccount dat niet voor dagelijks werk wordt gebruikt."}
     b: {doc: C7, text: "De productieleider werkt dagelijks met een beheerdersaccount, ook voor e-mail."}

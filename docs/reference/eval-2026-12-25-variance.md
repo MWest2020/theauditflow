@@ -20,9 +20,11 @@ Sonnet 5.6 judges). Prompt versions: claims claims-2, summarize summarize-1, com
 - **Every framework pack passes, and every one of its five runs passes on its own** (every threshold
   but the agreement one, which needs two runs; the set's limit on unexpected contradictions included).
 - **Every planted contradiction of the framework sets is found in every run**: ten over five sets,
-  50 of 50. In the lab 20 of 25: Fjordline and Ommerwold 2 of 2 in every run; Brakel's one is never
-  listed, because the comparison calls it a gap, which triage reports in every run
-  ([issue #18](https://github.com/MWest2020/theauditflow/issues/18)).
+  50 of 50. In the lab 25 of 25: Fjordline and Ommerwold 2 of 2 in every run; Brakel's one, a rule
+  and a record that it is not followed, is never listed as a contradiction but is a `minor` on 7.4
+  quoting both documents in every run, which since the owner's decision counts as found
+  ([issue #18](https://github.com/MWest2020/theauditflow/issues/18),
+  [ADR 0013](../explanation/adr/0013-a-rule-and-its-breach-is-a-minor-nonconformity.md)).
 - **Requirement states are mostly identical across runs**, not all: 100 of 112 framework requirements
   and 65 of 72 lab requirements get the same state in all five runs (per pack 75 % to 100 %). Of the 19
   that vary, 12 vary between minor and conform and 3 between unclear and minor; 12 of the 19 stay within
@@ -54,7 +56,7 @@ Sonnet 5.6 judges). Prompt versions: claims claims-2, summarize summarize-1, com
 | soc2 | `soc2-tsc-2017` | 5 | 14 of 18 | 93% | 89% | 5 of 5 | X1 5/5, X2 5/5 |
 | own-standard-saas-40 | `own` | 5 | 23 of 24 | 99% | 98% | 5 of 5 | X1 5/5, X2 5/5 |
 | own-standard-municipality | `own` | 5 | 20 of 24 | 93% | 90% | 5 of 5 | X1 5/5, X2 5/5 |
-| own-standard-manufacturer | `own` | 5 | 22 of 24 | 98% | 96% | 0 of 5 | X1 0/5 |
+| own-standard-manufacturer | `own` | 5 | 22 of 24 | 98% | 96% | 5 of 5 | X1 5/5 (as a minor on 7.4) |
 
 "Runs passing on their own": every threshold of the [framework evaluation](framework-evals.md) met by that run alone (all but the agreement threshold, which needs two runs), the set's limit of two unexpected contradictions included. Every framework set also passed its formal evaluation (run 1, agreement of runs 1 and 2), and two of the three lab companies: reports for [ISO 27017/27018/27701](eval-2026-12-25-iso-cloud-privacy.md), [NEN 7510](eval-2026-12-25-nen7510.md), [BIO 1.04](eval-2026-12-25-bio104.md), [ENSIA](eval-2026-12-25-ensia.md), [SOC 2](eval-2026-12-25-soc2.md), the [lab](eval-2026-12-25-own-standard.md); the demo set for ISO 27001 and 9001 (two runs, its own thresholds): [passed](eval-2026-12-25.md).
 
@@ -103,7 +105,7 @@ was measured, and three were dropped:
 | 2 | a second topic per claim, compared under both; one claim against two passages of one document listed once | ISO and NEN pass, every run on its own; but the code rule let A.6.2 and A.2.2.5 become `major` on neighbouring quotes in 3 of 10 runs. Dropped |
 | 3 | triage-4: a passage that says something is not done is basis `quote`; `absence` carries no quotes; the decided absence rule unchanged | ISO and NEN pass; A.11.3 `major` in 5 of 5, A.6.2 `unclear_interview` in 5 of 5; **BIO 1.04 fails**: 3 unexpected contradictions in 3 of 5 runs (a general rule against a narrower rule for one case; one conflict listed twice) |
 | 4 | compare-3: a general rule against a narrower rule for one case, and different roles for different steps, are not contradictions; one listing per two documents and topic | every framework set passes, every run on its own; **but the lab's Fjordline loses X2** (backups 35 days in the policy, 14 days in the backup standard "for the database and the file storage") in 3 of 5 runs: the model read the more detailed standard as a narrower case. Dropped |
-| 5 (final) | compare-4: the narrower-case exception is only about who does something; two different periods, intervals, deadlines or numbers for the same thing stay a contradiction, also when one document names the systems they apply to | every framework set passes, every run on its own; lab: Fjordline and Ommerwold 5 of 5, Brakel 0 of 5 for the definition question ([#18](https://github.com/MWest2020/theauditflow/issues/18)) |
+| 5 (final) | compare-4: the narrower-case exception is only about who does something; two different periods, intervals, deadlines or numbers for the same thing stay a contradiction, also when one document names the systems they apply to | every framework set passes, every run on its own; lab: Fjordline and Ommerwold 5 of 5, Brakel 0 of 5 for the definition question, 5 of 5 after the owner's decision that it is a minor nonconformity ([#18](https://github.com/MWest2020/theauditflow/issues/18)) |
 
 Versions 4 and 5 were measured on the five runs of version 3 for every framework set and every lab company,
 scanned again with the same cache salt (`theauditflow eval --salt`) or in the same workspace
@@ -383,11 +385,11 @@ Requirements whose state differs between runs:
 
 | Pack | Requirements | Same state in all runs | Modal agreement | Pairwise agreement | Runs passing on their own |
 |---|---|---|---|---|---|
-| `own` | 24 | 22 of 24 | 98% | 96% | 0 of 5 |
+| `own` | 24 | 22 of 24 | 98% | 96% | 5 of 5 |
 
 | Planted contradiction | Found in |
 |---|---|
-| X1 | 0 of 5 runs |
+| X1 | 5 of 5 runs |
 
 Contradictions the gold set does not list, per run: 1, 1, 0, 0, 0.
 

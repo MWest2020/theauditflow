@@ -19,7 +19,7 @@ recognised by `kind: framework` in its `expected.yaml` and evaluated by
 | `eval/frameworks/bio104/` | `bio-1-04` (the ENSIA set's documents, its own scope and gold) | [2026-12-25](eval-2026-12-25-bio104.md): passed, five runs, each on its own |
 | `eval/frameworks/nen7510/` | `nen7510-2024` | [2026-12-25](eval-2026-12-25-nen7510.md): passed, five runs, each on its own |
 | `eval/frameworks/soc2/` | `soc2-tsc-2017` | [2026-12-25](eval-2026-12-25-soc2.md): passed, five runs, each on its own; before: [2026-12-24](eval-2026-12-24-soc2.md), passed |
-| `notebooks/generated/<company>/` (own standard) | a workspace's own standard (Nordkade 2.1, fictional) | [2026-12-25](eval-2026-12-25-own-standard.md): two of three companies passed, five runs each, every run on its own; the third misses one planted contradiction that the comparison calls a gap ([#18](https://github.com/MWest2020/theauditflow/issues/18)); before: [2026-12-24](eval-2026-12-24-own-standard.md) |
+| `notebooks/generated/<company>/` (own standard) | a workspace's own standard (Nordkade 2.1, fictional) | [2026-12-25](eval-2026-12-25-own-standard.md): all three companies passed, five runs each, every run on its own (the third's planted contradiction is a rule and its breach, found as a minor nonconformity: [ADR 0013](../explanation/adr/0013-a-rule-and-its-breach-is-a-minor-nonconformity.md)); before: [2026-12-24](eval-2026-12-24-own-standard.md) |
 
 The latest result per pack, with a link to its report, is in the table of [norm packs](norm-packs.md).
 
@@ -56,6 +56,12 @@ must_not_be_conform:
   ensia-bio2: ["8.13.01"]
 thresholds: {}     # defaults below; a set may only make them stricter
 ```
+
+A planted contradiction with `kind: lapse` is a rule in one document and a record in another that it
+is not followed. The product does not list that as a contradiction but as a minor nonconformity
+([ADR 0013](../explanation/adr/0013-a-rule-and-its-breach-is-a-minor-nonconformity.md)), so it counts
+as found when there is a listing with its pair of documents, or when triage proposes `minor` for one of
+its `requirements` with quotes from both of its documents.
 
 ## Thresholds, per pack
 

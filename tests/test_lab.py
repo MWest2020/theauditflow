@@ -199,3 +199,30 @@ def test_variance_counts_agreement_flips_and_runs_that_pass_alone() -> None:
     assert (r1["modal"], r1["flips"], r1["within"]) == ("minor", 1, 3)
     assert abs(p["pairwise_agreement"] - (1 + 0.5 + 0.5) / 3) < 1e-9
     assert "| p:1 | minor |" in lab.variance_report("set", v)
+
+
+def test_a_planted_lapse_counts_as_found_when_triage_says_minor_quoting_both_documents() -> None:
+    # ADR 0013: a rule in one document and a record in another that it is not followed is a minor
+    # nonconformity, not a contradiction; the planted lapse is found through triage.
+    expected = {
+        "contradictions": {"X1": {"kind": "lapse", "documents": ["W1", "W2"], "requirements": ["p:1"]}},
+        "requirements": {"p": {"1": {"accepted": ["minor", "major"], "evidence": []}}},
+        "must_not_be_conform": {"p": ["1"]},
+        "thresholds": {},
+    }
+
+    def run(state: str, docs: list[str]) -> dict[str, Any]:
+        d = _dump({"p:1": state}, [], [])
+        d["requirements"]["p:1"]["documents"] = docs
+        return d
+
+    v = lab.variance(
+        [run("minor", ["W1", "W2"]), run("minor", ["W1"]), run("major", ["W1", "W2"]), run("minor", ["W1", "W2"])],
+        expected,
+    )
+    assert v["contradictions"] == {"X1": 2}
+    assert v["packs"]["p"]["runs_passed"] == 2
+    plain = {"X1": {k: w for k, w in expected["contradictions"]["X1"].items() if k != "kind"}}
+    assert lab.variance([run("minor", ["W1", "W2"])] * 2, {**expected, "contradictions": plain})["contradictions"] == {
+        "X1": 0
+    }

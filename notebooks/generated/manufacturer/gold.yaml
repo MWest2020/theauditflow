@@ -13,6 +13,7 @@ files:
 contradictions:
   X1:
     topic: access_review
+    kind: lapse
     documents:
     - C2
     - C7

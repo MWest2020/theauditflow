@@ -251,6 +251,7 @@ def gold_from(spec: dict[str, Any], quotes: dict[str, tuple[str, str]]) -> dict[
         "contradictions": {
             cid: {
                 "topic": c["topic"],
+                **({"kind": c["kind"]} if c.get("kind") else {}),
                 "documents": [c["a"]["doc"], c["b"]["doc"]],
                 "requirements": [f"own:{r}" for r in c["requirements"]],
                 "quotes": {"a": quotes[f"{cid}a"][1], "b": quotes[f"{cid}b"][1]},
@@ -750,14 +751,21 @@ def _thresholds(expected: dict[str, Any]) -> dict[str, float]:
 
 def _planted_hits(run: dict[str, Any], planted: dict[str, Any]) -> dict[str, bool]:
     """Per planted contradiction whether a listing with its pair of documents is there; each listing
-    counts for one planted contradiction only (framework_eval.contradiction_hits)."""
+    counts for one planted contradiction only. A planted lapse (`kind: lapse`) is also found as a
+    `minor` on one of its requirements quoting both documents (framework_eval.contradiction_hits)."""
+    if str(REPO / "src") not in sys.path:
+        sys.path.insert(0, str(REPO / "src"))
+    from theauditflow import framework_eval as fe
+
     left = [frozenset(c["documents"]) for c in run["contradictions"]]
+    reqs = {k: (r.get("state", ""), set(r.get("documents", []))) for k, r in run["requirements"].items()}
     hits = {}
     for cid, w in planted.items():
         docs = frozenset(w["documents"])
-        hits[cid] = docs in left
-        if hits[cid]:
+        listed = docs in left
+        if listed:
             left.remove(docs)
+        hits[cid] = listed or fe.lapse_hit(w, reqs) is not None
     return hits
 
 
