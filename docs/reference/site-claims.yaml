@@ -194,11 +194,13 @@ C21:
 - De auditor beslist Geen certificaat, geen normtekst.
 - Geen tekst van de normen.
 - 'In onze eigen normpakketten staat geen tekst van een norm: we verwijzen naar clausulenummers en gebruiken eigen vragen.'
-- In onze eigen pakketten staat nooit tekst van een norm.
+- 'In onze eigen pakketten staat nooit tekst van een norm: het zijn startpakketten, onze eigen vragenlijsten, waarmee je {{DISPLAY_NAME}} kunt proberen voordat je je eigen gelicentieerde norm laadt.'
 - No text of the standards
 - No text of the standards.
-- Our own packs never hold text of a standard.
+- 'Our own packs never hold text of a standard: they are starter packs, our own question lists that let you try {{DISPLAY_NAME}} before loading your own licensed standard.'
 - 'Our own standard packs hold no text of a standard: we refer to clause numbers and use our own questions.'
+- Starter packs are our own question lists (not the standard’s text) that let you try {{DISPLAY_NAME}} before loading your own licensed standard.
+- Startpakketten zijn onze eigen vragenlijsten (niet de tekst van de norm), waarmee je {{DISPLAY_NAME}} kunt proberen voordat je je eigen gelicentieerde norm laadt.
 - The auditor decides No certificate, no text of the standards.
 C22:
 - De formulering is nog niet naast een licentie-exemplaar van de norm gelegd.
@@ -307,7 +309,7 @@ C31:
 - 'Advies: een losse adviesdag is € 1.150'
 - Als dienst, met of zonder modelgebruik in de prijs, en desgewenst met uren van de oprichter of een partner.
 - 'Als dienst: wij draaien het, met login en updates, en het modelgebruik betaal je zelf met je eigen sleutel of het zit in de prijs.'
-- An advice day is eight hours with an auditor or consultant, online or on site; a half day is four hours.
+- An advice day is eight hours with an auditor or consultant, a half day four hours.
 - An hour to go through the result together.
 - As a service, with or without model use in the price, and with hours from the founder or a partner if you want.
 - 'As a service: we run it, with login and updates, and you pay for model use yourself with your own API key, or it is included in the price.'
@@ -319,10 +321,9 @@ C31:
 - 'De adviesdag is iets anders: acht uur met een auditor of consultant, de oprichter of een partner die je vooraf kent.'
 - 'De audit-prep scan (software) plus acht uur met een auditor of consultant: de oprichter of een partner die je vooraf kent.'
 - De audit-prep scan kost € 595, eenmalig, met 75 miljoen tokens.
-- De eerste 10 klanten die een jaar Audit-klaar Plus nemen, krijgen een gratis adviesdag; een jaar Audit-klaar geeft een halve dag.
 - De scan is software, geen adviesdag.
 - Die dag kost € 1.150, los of samen met de scan (€ 1.745).
-- Een adviesdag is acht uur met een auditor of consultant, online of op locatie; een halve dag vier uur.
+- Een adviesdag is acht uur met een auditor of consultant, een halve dag vier uur.
 - Een uur om de uitkomst samen door te nemen.
 - 'Eight hours with an auditor or consultant: the founder or a partner you know beforehand.'
 - Er werkt geen adviseur aan je scan; bij de losse scan hoort wel één uur online om de uitkomst samen door te nemen.
@@ -336,7 +337,11 @@ C31:
 - 'Gepland: back-ups met een geteste terugzetprocedure, 30 dagen bewaard bij elk abonnement; wie ze langer wil bewaren, kiest 90 dagen of een jaar.'
 - If you want a person with you, see the advice day (8 hours)
 - Lanceeraanbod De eerste 10 klanten die een jaar Audit-klaar Plus nemen, krijgen een gratis adviesdag; een jaar Audit-klaar geeft een halve dag.
+- 'Lanceeraanbod: bij een jaar een gratis adviesdag'
+- 'Lanceeraanbod: bij een jaar een gratis halve adviesdag'
 - Launch offer The first 10 customers who take a 1-year Audit-ready Plus get a free advice day; a 1-year Audit-ready gets a half day.
+- 'Launch offer: a free advice day with a year'
+- 'Launch offer: a free half advice day with a year'
 - Longer backup retention Planned
 - 'Meer tegoed: bij te kopen, of kies Audit-klaar Plus'
 - 'Meer tegoed: bij te kopen, zie hieronder'
@@ -346,16 +351,21 @@ C31:
 - No consultant works on your scan; the one-off scan does come with one hour online to go through the outcome together.
 - No consultant works on your scan; you and your auditor decide.
 - 'Not in any offer: writing or rewriting documents, attending the audit, a certificate.'
+- 'Of een jaar: € 1.788 (12 × € 149)'
+- 'Of een jaar: € 828 (12 × € 69)'
 - Om mee te beginnen
 - One hour online each quarter to go through where you stand
 - One hour online to go through the outcome together
+- 'Or a year: €1,788 (12 × €149)'
+- 'Or a year: €828 (12 × €69)'
 - 'Planned: backups with a tested restore procedure, kept for 30 days with every subscription; to keep them longer, choose 90 days or a year.'
+- 'Scan met adviesdag: € 1.745'
+- 'Scan with an advice day: €1,745'
 - That day costs €1,150, on its own or together with the scan (€1,745).
 - The advice day is eight hours with an auditor or consultant.
 - 'The advice day is something else: eight hours with an auditor or consultant, the founder or a partner you know beforehand, who goes through the gaps with you, sets the order and prepares the conversations with the auditor.'
 - 'The audit-prep scan (software) plus eight hours with an auditor or consultant: the founder or a partner you know beforehand.'
 - The audit-prep scan costs €595, one-off, with 75 million tokens.
-- The first 10 customers who take a 1-year Audit-ready Plus get a free advice day; a 1-year Audit-ready gets a half day.
 - The one-off scan comes with one hour online to go through the outcome together.
 - Twee jaar toegang tot de app, met je uitkomsten, besluiten en auditlog
 - Two years of access to the app, with your outcomes, decisions and audit log
@@ -363,23 +373,21 @@ C31:
 - Voor organisaties met veel documenten of meer normen tegelijk, of die elke maand alles opnieuw willen laten lezen.
 - 'Voor wie het hele jaar wil zien waar het staat: na elke wijziging een herscan, niet vier keer per jaar.'
 - Wil je iemand erbij, zie de adviesdag (8 uur)
-- € 0 bij een jaarcontract
 - € 1.150 per dag
 - € 1.150 per dag, los of samen met de scan.
-- € 149 per maand, maandelijks opzegbaar 100 miljoen tokens per maand
+- € 149 per maand, maandelijks opzegbaar 100 miljoen tokens per maand.
 - € 29 per 20 miljoen tokens
 - € 3.450 per jaar
 - € 39 per maand, maandelijks opzegbaar
 - € 595 eenmalig 75 miljoen tokens, zes maanden geldig
-- € 69 per maand, maandelijks opzegbaar 40 miljoen tokens per maand
+- € 69 per maand, maandelijks opzegbaar 40 miljoen tokens per maand.
 - € 9 per maand voor 90 dagen, € 19 voor een jaar
-- €0 with a one-year contract
 - €1,150 per day, on its own or together with the scan.
-- €149 per month, cancel monthly 100 million tokens a month
+- €149 per month, cancel monthly 100 million tokens a month.
 - €29 per 20 million tokens
 - €39 per month, cancel monthly
 - €595 one-off 75 million tokens, valid for six months
-- €69 per month, cancel monthly 40 million tokens a month
+- €69 per month, cancel monthly 40 million tokens a month.
 - €9 a month for 90 days, €19 for a year
 C32:
 - Gepland De eerste scan binnen één werkdag na de leestoegang.

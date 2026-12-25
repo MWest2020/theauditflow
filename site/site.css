@@ -181,14 +181,14 @@ h3 { line-height: 1.3; font: 600 1.25rem/1.25 var(--serif); letter-spacing: 0; w
 @media (min-width: 1100px) {
   .hero { padding-top: clamp(56px, 6vw, 88px); }
   .hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); gap: clamp(40px, 4.6vw, 72px); align-items: center; }
-  .hero-copy h1 { font-size: clamp(3rem, 0.6rem + 3.6vw, 3.75rem); }
+  .hero-copy h1 { font-size: clamp(2.75rem, 0.6rem + 3.1vw, 3.375rem); }
   .hero-sheet .sheet-body { padding-block: 22px; }
   .hero-sheet .versus { gap: 8px; margin-top: 16px; }
   .hero-sheet .quote { padding-block: 13px; }
   .hero-sheet .quote blockquote { font-size: 1.1875rem; }
   .hero-sheet .stand { margin-top: 18px; padding-top: 16px; }
   .hero-sheet > figcaption { padding-block: 12px; }
-  .hero-sheet::before { inset: -40px -50vw -40px 16%; border-radius: 48px 0 0 48px; border: 0; }
+  .hero-sheet::before { inset: -40px calc(var(--edge) - var(--pad)) -40px 16%; border-radius: 48px; border: 0; }
 }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px clamp(18px, 3vw, 28px); border-bottom: 1px solid var(--line); background: var(--inset); }
 .sheet-org { white-space: nowrap; font: 600 1.0625rem/1.2 var(--serif); letter-spacing: 0; }
@@ -297,6 +297,8 @@ h3 { line-height: 1.3; font: 600 1.25rem/1.25 var(--serif); letter-spacing: 0; w
 .col > .lede, .sec-head .lede { margin-top: 18px; }
 .col > p:not([class]) { max-width: 44em; color: var(--ink-2); }
 .col > h2 ~ *:not(.lede), .col > h1 ~ *:not(.lede), .sec-head ~ * { margin-top: var(--gap-block); }
+.starter { margin-top: 18px; padding: 14px 18px; border-left: 3px solid var(--clay); border-radius: 0 var(--r) var(--r) 0; background: var(--bg-soft); font-size: 1rem; line-height: 1.55; color: var(--ink-2); max-width: 46em; }
+.starter b { color: var(--ink); }
 .col > h2 + p:not([class]) { margin-top: 18px; font: 400 clamp(1.1875rem, 1.08rem + 0.5vw, 1.4375rem)/1.45 var(--serif); }
 .grid > .shot { margin-top: var(--gap-block); }
 
@@ -370,6 +372,12 @@ h3 { line-height: 1.3; font: 600 1.25rem/1.25 var(--serif); letter-spacing: 0; w
 .drivers-not { margin-top: var(--gap-card) !important; padding: 16px 22px; border-radius: var(--r); border: 1px dashed var(--line-2); color: var(--ink-2); max-width: none; font-size: 0.9375rem; }
 @media (min-width: 620px) { .who-line, .pledges { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 760px) { .feat, .drivers, .nots { grid-template-columns: repeat(3, 1fr); } }
+/* five cards: three on top, two wider ones below, so no slot stays empty */
+@media (min-width: 760px) {
+  .drivers:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+  .drivers:has(> li:nth-child(5):last-child) > li { grid-column: span 2; }
+  .drivers:has(> li:nth-child(5):last-child) > li:nth-child(n+4) { grid-column: span 3; }
+}
 @media (min-width: 1040px) { .who-line, .pledges { grid-template-columns: repeat(4, 1fr); } }
 
 /* read on: one tight row of links; the one-line descriptions stay for screen readers */
@@ -442,7 +450,7 @@ h3 { line-height: 1.3; font: 600 1.25rem/1.25 var(--serif); letter-spacing: 0; w
 .tabs input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
 .tabs { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; }
 .tabs label { white-space: nowrap; flex: none; font-size: 0.9375rem; font-weight: 500; }
-@media (max-width: 519px) { .tabs { gap: 2px; padding: 4px; } .tabs label { gap: 6px; padding: 0 9px; font-size: 0.8125rem; } }
+@media (max-width: 519px) { .tabs { flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: 24px; overflow-x: visible; } .tabs label { gap: 6px; padding: 0 10px; font-size: 0.8125rem; } }
 .proof-sheet { margin-top: 18px; box-shadow: var(--shadow-m); }
 .panel { padding: clamp(20px, 3vw, 32px) clamp(18px, 3vw, 28px); }
 .panel + .panel { border-top: 1px solid var(--line); }
@@ -490,6 +498,7 @@ h3 { line-height: 1.3; font: 600 1.25rem/1.25 var(--serif); letter-spacing: 0; w
 @media (min-width: 1100px) { .steps-tight { grid-template-columns: repeat(4, 1fr); } }
 .steps .plan-pill { margin-left: 0; margin-top: 6px; vertical-align: 2px; }
 .os-note { color: var(--ink-2); max-width: 46em; font-size: 0.9375rem; }
+.os-note code { white-space: nowrap; }
 .os-note code, .repo { padding: 3px 8px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); color: var(--ink); overflow-wrap: anywhere; font: 500 0.875em var(--mono); }
 .repo { display: inline-block; max-width: 100%; margin-right: 6px; white-space: nowrap; overflow-x: auto; vertical-align: middle; overflow-wrap: normal; }
 
@@ -649,9 +658,14 @@ a.ref { color: var(--accent-text); padding: 12px 0 12px 8px; margin: -12px 0; te
 /* ---------- price ---------- */
 .price-note { display: inline-flex; margin-top: 26px; padding: 9px 16px; border-radius: 999px; background: var(--clay-soft); color: var(--clay-text); text-wrap: balance; font: 500 0.75rem/1.5 var(--mono); letter-spacing: 0.06em; }
 /* the launch offer, stated once under the page head, and the difference between the scan (software) and the advice day (a person) */
-.launch { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 14px; max-width: 46em; padding: 14px 20px; border: 1px solid var(--accent-line); border-radius: var(--r); background: var(--accent-soft); font-size: 1rem; line-height: 1.5; color: var(--ink); }
-.launch-k { flex: none; font: 500 0.75rem/1.3 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); }
+.launch { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-top: 26px; padding: 18px 24px; border-radius: var(--r-l); background: var(--feature-bg); border: 1px solid var(--feature-line); box-shadow: var(--shadow-m); font: 500 1.125rem/1.45 var(--serif); color: var(--band-ink); }
+.launch small { display: block; margin-top: 4px; font: 400 0.9375rem/1.5 var(--sans); color: var(--band-ink-2); }
+.launch-k { flex: none; font: 500 0.75rem/1.3 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--band-accent); }
 .launch > span:last-child { flex: 1 1 22em; }
+.page-head .launch + .price-note { display: block; margin-top: 12px; padding: 0; background: none; border-radius: 0; color: var(--ink-3); }
+.plan-launch { margin-top: 10px; display: inline-flex; align-self: start; width: fit-content; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font: 500 0.75rem/1.4 var(--mono); letter-spacing: 0.04em; }
+.kind-more { margin-top: 8px; }
+.kind-day .tlink { color: var(--clay-text); }
 .sec-kinds { padding-top: 0; padding-bottom: var(--gap-card); }
 .kinds { display: grid; gap: var(--gap-card); }
 @media (min-width: 760px) { .kinds { grid-template-columns: 1fr 1fr; } }
@@ -662,7 +676,7 @@ a.ref { color: var(--accent-text); padding: 12px 0 12px 8px; margin: -12px 0; te
 .kind-k .ic { width: 18px; height: 18px; }
 .kind h3 { margin-top: 12px; font: 500 clamp(1.375rem, 1.15rem + 0.7vw, 1.625rem)/1.2 var(--serif); letter-spacing: -0.012em; }
 .kind p:not(.kind-k) { margin-top: 10px; font-size: 1rem; line-height: 1.55; color: var(--ink-2); max-width: 40em; }
-@media (max-width: 559px) { .price-note { display: block; border-radius: var(--r); line-height: 1.45; text-wrap: wrap; } }
+@media (max-width: 559px) { .price-note { display: block; border-radius: var(--r); line-height: 1.45; text-wrap: wrap; } .launch { padding: 16px 18px; } }
 .plan-pill { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 10px; border-radius: 999px; background: var(--st-minor-bg); color: var(--st-minor); text-transform: uppercase; white-space: nowrap; font: 500 0.75rem/1.3 var(--mono); letter-spacing: 0.04em; }
 .sec-offers { padding-top: 0; }
 /* three cards, one anatomy: who, price, button, what you get, what you do not, how long */
@@ -677,6 +691,7 @@ a.ref { color: var(--accent-text); padding: 12px 0 12px 8px; margin: -12px 0; te
 .plan-main .btn { background: var(--band-btn); color: #123a2e; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
 .plan-main .btn:hover { background: var(--band-btn-hover); }
 .plan-main a:not(.btn) { color: var(--ink); }
+.plan-main .plan-pill { background: rgba(243, 197, 108, 0.2); color: #f7dc9c; box-shadow: inset 0 0 0 1px rgba(243, 197, 108, 0.45); }
 /* three offers, one row each: who, price, button and lead time on the left, what you get on the right */
 @media (min-width: 900px) {
   .plan { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(28px, 3.6vw, 56px); padding: clamp(28px, 3.2vw, 40px) clamp(28px, 3.4vw, 44px); }
@@ -696,6 +711,7 @@ a.ref { color: var(--accent-text); padding: 12px 0 12px 8px; margin: -12px 0; te
   .plan:not(.plan-main) > .plan-list { padding-bottom: 26px !important; }
   .plan:not(.plan-main) > .plan-list { margin-top: 24px; padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .plan:not(.plan-main) .plan-top { min-height: 8.25rem; }
+  .plan:not(.plan-main) > .plan-time { min-height: 6.75rem; }
   .plan:not(.plan-main) .inc, .plan:not(.plan-main) .exc { font-size: 0.9375rem; gap: 9px; }
 }
 .plan-tag, .plan-kind { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 28px; text-transform: uppercase; color: var(--ink-3); font: 500 0.75rem/1.2 var(--mono); letter-spacing: 0.1em; }
@@ -786,6 +802,7 @@ a.ref { color: var(--accent-text); padding: 12px 0 12px 8px; margin: -12px 0; te
 .faq details[open] summary::after { transform: rotate(225deg); margin-top: -2px; }
 .faq summary:hover { color: var(--accent-text); }
 .faq summary:focus-visible { border-radius: var(--r-l); }
+.faq > details:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .faq .a { padding: 0 24px 24px 24px; color: var(--ink-2); max-width: 48em; }
 .faq .a p + p, .faq .a p + ol, .faq .a ol + p { margin-top: 12px; }
 .a-list { list-style: decimal; padding-left: 1.3em; display: grid; gap: 6px; }
@@ -852,7 +869,7 @@ a.ref { color: var(--accent-text); padding: 12px 0 12px 8px; margin: -12px 0; te
 .foot-links a { display: inline-flex; align-items: center; min-height: 38px; color: var(--ink); font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
 .foot-links a:hover { color: var(--accent-text); text-decoration: underline; }
 .foot-note { margin-top: 12px; color: var(--ink-3); max-width: 24em; font-size: 0.8125rem; }
-@media (min-width: 760px) { .foot-in { grid-template-columns: 1.5fr 0.7fr 1fr; gap: 48px; } }
+@media (min-width: 760px) { .foot-in { grid-template-columns: 1.6fr 1fr auto; gap: 48px; } }
 
 /* ---------- moved: old anchors of the single page ---------- */
 .moved-n { display: none; }
