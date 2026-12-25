@@ -129,8 +129,8 @@ operator grants tokens with `theauditflow allowance` (see [configuration](config
 | Offer | Price (excl. VAT) | Tokens | What that is in scans | Model cost if every token is used: full scans / rescans only | Margin on model use |
 |---|---|---|---|---|---|
 | Audit-prep scan | EUR 595 one-off | 75 M, six months | one full scan of 250 documents against two standards (36 M) and about nine rescans | EUR 25 / 47 | 96 % / 92 % |
-| Audit-ready | EUR 69 a month, cancel monthly | 40 M a month, two months roll-over | a full scan of 250 documents every month, plus rescans | EUR 13 / 25 | 81 % / 64 % |
-| Audit-ready Plus | EUR 149 a month, cancel monthly | 100 M a month, two months roll-over | a full scan of 1,000 documents (66 M) every month, plus rescans; an hour's review each quarter | EUR 33 / 62 | 78 % / 58 % |
+| Audit-ready | EUR 69 a month, cancel monthly; or EUR 690 a year (10 × 69, two months free) | 40 M a month, two months roll-over | a full scan of 250 documents every month, plus rescans | EUR 13 / 25 | 81 % / 64 % |
+| Audit-ready Plus | EUR 149 a month, cancel monthly; or EUR 1,490 a year (10 × 149, two months free) | 100 M a month, two months roll-over | a full scan of 1,000 documents (66 M) every month, plus rescans; an hour's review each quarter | EUR 33 / 62 | 78 % / 58 % |
 | Top-up | EUR 29 | 20 M, twelve months | about five rescans of 250 documents | EUR 7 / 12 | 77 % / 57 % |
 | Scan with an advice day | EUR 1,745 | as the audit-prep scan | the scan plus EUR 1,150 for the day | as the scan | the day in the lower half of the market's EUR 800 to 1,500 |
 | Allowance for consultants | EUR 2,450 one-off | 750 M, two years | about twenty full scans of 250 documents, spread over clients | EUR 251 / 468 | 90 % / 81 % |
@@ -159,7 +159,7 @@ features or upsell, for example backups kept longer than the standard period. Th
 | Offer | Market (Dutch figures, December 2026, [brief](../how-to/site-and-pricing-brief.md)) | Before | Now |
 |---|---|---|---|
 | Subscription, entry | ISMS tools EUR 49 to 109 a month | EUR 99 (top) | EUR 69 (lower middle) |
-| Subscription, larger | full ISMS tools EUR 1,850 to 4,250 a year | EUR 199 a month (EUR 2,388 a year) | EUR 149 a month (EUR 1,788 a year), and Large at EUR 3,450 a year |
+| Subscription, larger | full ISMS tools EUR 1,850 to 4,250 a year | EUR 199 a month (EUR 2,388 a year) | EUR 149 a month (EUR 1,490 a year, two months free), and Large at EUR 3,450 a year |
 | One-off scan | cheap fixed-price baselines EUR 795 to 1,450 (with a consultant), gap analyses EUR 2,500 to 7,500 | EUR 750 | EUR 595: under the baselines, because it is the tool, not a consultant |
 | Advice day | consultant EUR 800 to 1,500 a day | EUR 1,400 | EUR 1,150 |
 
@@ -181,12 +181,15 @@ day four hours). Decided by the owner on 25 December 2026.
 
 | Subscription, one year | Revenue | Model use if every token is used: full scans / rescans only | Hosting | The hours at list price | Left in year one |
 |---|---|---|---|---|---|
-| Audit-ready | EUR 828 | EUR 161 / 299 | EUR 60 | 4 hours, EUR 575 | EUR -106 to 32 |
-| Audit-ready Plus | EUR 1,788 | EUR 401 / 749 | EUR 60 | 8 hours, EUR 1,150 | EUR -171 to 177 |
+| Audit-ready | EUR 690 | EUR 161 / 299 | EUR 60 | 4 hours, EUR 575 | EUR -244 to -106 |
+| Audit-ready Plus | EUR 1,490 | EUR 401 / 749 | EUR 60 | 8 hours, EUR 1,150 | EUR -469 to -121 |
 
-Even if a customer used every token in rescans, the first year about breaks even with the founder's hours
-valued at list price; from the second year the subscription keeps its margin. A customer who uses a
-quarter of the allowance leaves EUR 400 to 900 more. Ten customers is ten days of the founder's time;
+A year costs ten months: two months free (the owner, 25 December 2026, [#17](https://github.com/MWest2020/theauditflow/issues/17):
+"Ja, jaarprijs mag 2 maanden eraf"; before, a year was 12 × the monthly price, EUR 828 and EUR 1,788).
+With the launch offer, a customer who uses every token makes the first year cost EUR 106 to 469 more
+than it brings in, with the founder's hours valued at list price. A customer who uses a quarter of the
+allowance leaves EUR -20 to 15 (Audit-ready) and EUR 93 to 180 (Plus). From the second year, without the
+hours, a year leaves EUR 331 to 469 (Audit-ready) and EUR 681 to 1,029 (Plus) even if every token is used. Ten customers is ten days of the founder's time;
 fifty would be fifty days, about a quarter of a working year, so the offer stops at ten (or turns into
 half days from customer eleven).
 

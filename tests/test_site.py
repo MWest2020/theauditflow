@@ -222,6 +222,10 @@ def test_prices_are_concrete(client: WsClient) -> None:
         nl = "prijs" in path
         for price in ("595", "1.745" if nl else "1,745", "1.150" if nl else "1,150", "69", "149"):
             assert price in html, (path, price)
+        # a year is ten months, two months free (owner, 25 Dec, #17)
+        for price in ("690", "1.490" if nl else "1,490"):
+            assert price in html, (path, price)
+        assert "828" not in html and ("1.788" if nl else "1,788") not in html, path
 
 
 def _site_claims() -> Any:

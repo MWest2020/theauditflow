@@ -127,3 +127,8 @@ Changed on 25 December: the owner accepted the prices, so the label "Prijsvoorst
 gone and C13 and C31 are `decided`; the price page states the launch offer once under its head, and
 says in two cards and a question that the scan is software and the advice day is eight hours with a
 person.
+
+Changed on 25 December, later: a year of Audit-klaar costs EUR 690 and of Audit-klaar Plus EUR 1,490,
+ten times the monthly price (two months free; the owner on
+[#17](https://github.com/MWest2020/theauditflow/issues/17): "Ja, jaarprijs mag 2 maanden eraf"), under C31;
+`tests/test_site.py::test_prices_are_concrete` checks both and that the old year prices are gone.
