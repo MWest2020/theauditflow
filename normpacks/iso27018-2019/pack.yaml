@@ -1,3 +1,4 @@
+# Previous edition, kept for workspaces that are still certified against it.
 # Norm pack for ISO/IEC 27018:2019 by clause number, in our own words; no text of the standard is included.
 # Covers the additional controls in Annex A for public-cloud providers that process PII on behalf of
 # customers. The guidance this edition adds to ISO/IEC 27002 controls is not in this pack.
@@ -10,7 +11,7 @@ licence: "EUPL-1.2 (our wording only; the standard itself is not included)"
 reviewer:
   name: "pending"
   checked_against_licensed_copy: false
-  note: "Annex A numbering follows the 2019 edition, which is one higher in the first digit than the 2014 edition (A.2.1 in 2019 was A.1.1 in 2014; A.12.x was A.11.x). Checked against one public overview of the 2019 edition (25 controls, A.2.1 to A.12.2), not against a licensed copy. The guidance on ISO/IEC 27002 controls is left out. ISO/IEC 27018:2025 (third edition, aligned with ISO/IEC 27002:2022) has replaced the 2019 edition; this pack stays on 2019. Every label and question is the pack author's reading of the subject, not the clause text."
+  note: "Annex A numbering follows the 2019 edition, which is one higher in the first digit than the 2014 edition (A.2.1 in 2019 was A.1.1 in 2014; A.12.x was A.11.x). Checked against one public overview of the 2019 edition (25 controls, A.2.1 to A.12.2), not against a licensed copy. The guidance on ISO/IEC 27002 controls is left out. ISO/IEC 27018:2025 (third edition, aligned with ISO/IEC 27002:2022) has replaced the 2019 edition; this pack is kept as the previous edition; the current one is iso27018-2025. Every label and question is the pack author's reading of the subject, not the clause text."
 requirements:
   - clause: "A.2.1"
     theme: "Rights of the people in the data"

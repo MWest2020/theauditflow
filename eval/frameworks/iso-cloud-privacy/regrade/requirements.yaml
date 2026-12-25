@@ -1,0 +1,153 @@
+- pack: iso27017-2026
+  framework: ISO/IEC 27017:2026, the four cloud-specific controls and cloud guidance on a selection of ISO/IEC 27002:2022 controls (numbering partly verified from public sources)
+  requirements:
+  - clause: CLD.5.38
+    label: Who does what in security, customer or provider
+    question: Is it written down, per security task, whether the cloud customer or the provider is responsible, and do both parties know it?
+    documented_information_required: true
+  - clause: '5.11'
+    label: Customer data handed back or removed when the contract ends
+    question: Is it stated how and within what period the customer's data and other assets are returned or removed when the service ends?
+    documented_information_required: false
+  - clause: CLD.8.35
+    label: Tenants kept apart in a shared environment
+    question: Does the provider keep one customer's environment and data separated from other customers and outsiders, and is that separation tested?
+    documented_information_required: false
+  - clause: '8.9'
+    label: Virtual machines set up with a hardened baseline
+    question: Are virtual machines built from a hardened configuration, with unneeded ports, services and accounts switched off?
+    documented_information_required: false
+  - clause: '8.16'
+    label: Customers can watch activity in their own cloud service
+    question: Can the customer see or obtain the activity in its own part of the service, such as sign-ins and changes, and is that in place today?
+    documented_information_required: false
+  - clause: '8.20'
+    label: Virtual and physical network security kept in line
+    question: Is the security configuration of virtual networks kept consistent with the rules for the physical network underneath?
+    documented_information_required: false
+  - clause: '8.24'
+    label: Encryption of customer data, and who holds the keys
+    question: Is customer data encrypted in transit and at rest, including copies such as backups, is it clear who manages the keys, and are customers told what is encrypted?
+    documented_information_required: false
+  - clause: '8.6'
+    label: Capacity of the shared service watched and planned
+    question: Is the capacity of the service monitored, with limits that trigger action and a regular look ahead?
+    documented_information_required: false
+  - clause: '8.13'
+    label: Backups of the service, and what customers can expect
+    question: Are backups made and restore-tested, and are customers told what the backup covers, how often and how long copies are kept?
+    documented_information_required: false
+  - clause: '8.15'
+    label: Security events of the service logged and kept
+    question: Are security-relevant events of the service logged, protected and kept for a set period, and is it clear what the customer gets?
+    documented_information_required: false
+  - clause: '6.8'
+    label: Incidents reported both ways, within a set time
+    question: Can customers report incidents to the provider, and does the provider tell customers about incidents within a stated, consistent time?
+    documented_information_required: false
+  - clause: '5.28'
+    label: Evidence after an incident kept for the customer
+    question: Is it agreed how evidence about an incident is secured, and how the customer can get it?
+    documented_information_required: false
+- pack: iso27018-2025
+  framework: ISO/IEC 27018:2025, the Annex A extended controls for public-cloud PII processors (numbering partly verified from public sources)
+  requirements:
+  - clause: A.2.1
+    label: Helping customers answer requests from data subjects
+    question: Does the provider give customers the means or the help to handle access, correction and deletion requests from the people in their data?
+    documented_information_required: false
+  - clause: A.3.2
+    label: No marketing use of customer personal data
+    question: Is it stated that customer personal data is not used for marketing or advertising without the express consent required?
+    documented_information_required: false
+  - clause: A.5.1
+    label: Temporary copies cleaned up on a schedule
+    question: Are temporary files and copies that hold personal data removed within a set period, and is that checked?
+    documented_information_required: false
+  - clause: A.6.1
+    label: Customer told of binding requests for its data
+    question: Does the provider tell the customer when an authority legally requires access to its personal data, unless the law forbids telling?
+    documented_information_required: false
+  - clause: A.6.2
+    label: A record of every disclosure to third parties
+    question: Does the provider keep a record of each disclosure of customer personal data to a third party, with what, to whom and when?
+    documented_information_required: true
+  - clause: A.8.1
+    label: Customers know every subprocessor before it is used
+    question: Are customers told which subprocessors are used and where, before they process data, and is that list current?
+    documented_information_required: false
+  - clause: A.10.1
+    label: Customers told promptly about a breach of their data
+    question: Does the provider notify the customer without delay of a breach involving its personal data, within one stated time in all documents?
+    documented_information_required: false
+  - clause: A.10.3
+    label: Return, transfer and deletion of data at the end
+    question: Is there a written way to return, transfer or delete customer personal data, with one period, when the contract ends?
+    documented_information_required: true
+  - clause: A.11.3
+    label: Restores of data logged
+    question: Is each restore of customer data recorded, with who did it, what was restored and why?
+    documented_information_required: false
+  - clause: A.11.6
+    label: Personal data encrypted over public networks
+    question: Is customer personal data encrypted whenever it travels over public networks?
+    documented_information_required: false
+  - clause: A.11.13
+    label: Reused storage space wiped before another customer gets it
+    question: Is storage space that held one customer's data cleared before it is assigned to another customer?
+    documented_information_required: false
+  - clause: A.12.1
+    label: Countries where personal data may be stored
+    question: Does the provider tell customers in which countries their personal data may be stored or processed, including by subprocessors?
+    documented_information_required: false
+- pack: iso27701-2025
+  framework: ISO/IEC 27701:2025, Annex A tables A.1 (PII controllers) and A.2 (PII processors) (numbering from public overviews)
+  requirements:
+  - clause: A.1.2.2
+    label: A written purpose for each processing
+    question: Is the purpose of every processing of personal data written down?
+    documented_information_required: true
+  - clause: A.1.2.3
+    label: A legal ground chosen for each processing
+    question: Is a lawful basis recorded for every processing, with the reasoning where the basis is legitimate interest?
+    documented_information_required: true
+  - clause: A.1.2.6
+    label: Privacy risks assessed before risky processing
+    question: Is a privacy impact assessment done before new or changed processing that may carry high risk for the people concerned?
+    documented_information_required: true
+  - clause: A.1.3.4
+    label: Clear privacy information given to people
+    question: Do people get clear, easy-to-find information on purposes, legal ground, retention, their rights and whom to contact?
+    documented_information_required: true
+  - clause: A.1.3.11
+    label: Decisions made by machines alone
+    question: Where decisions about people are made only by automated means, are people told and can they ask for human review?
+    documented_information_required: false
+  - clause: A.1.4.8
+    label: A retention period for each kind of data
+    question: Is a retention period set for every category of personal data, and is data not kept longer?
+    documented_information_required: true
+  - clause: A.1.5.2
+    label: Grounds for sending data to other countries
+    question: For each transfer of personal data outside its own jurisdiction, has the organisation recorded the legal ground it relies on?
+    documented_information_required: true
+  - clause: A.2.2.2
+    label: A contract with each customer on the processing
+    question: Does a contract with each customer set out what the processor does with the data and how it helps the customer meet its duties?
+    documented_information_required: true
+  - clause: A.2.2.5
+    label: Warning the customer about an unlawful instruction
+    question: Is it agreed that the processor tells the customer when it believes an instruction from the customer breaks privacy law?
+    documented_information_required: false
+  - clause: A.2.2.7
+    label: A record of processing done for customers
+    question: Does the processor keep a record of the processing it carries out on behalf of each customer?
+    documented_information_required: true
+  - clause: A.2.4.3
+    label: Data returned or deleted when the work ends
+    question: Is it stated how and within what period customer personal data is returned, transferred or deleted at the end, and do the documents agree?
+    documented_information_required: true
+  - clause: A.2.5.9
+    label: Customers can object to a change of subprocessor
+    question: Are customers told of an added or replaced subprocessor in time to object?
+    documented_information_required: false

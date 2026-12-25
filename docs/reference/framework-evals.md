@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 ---
 
 # Framework evaluations
@@ -15,7 +15,9 @@ recognised by `kind: framework` in its `expected.yaml` and evaluated by
 | Set | Packs in scope | Report |
 |---|---|---|
 | `eval/frameworks/ensia/` | `ensia-bio2`, `ensia-digid`, `ensia-suwinet` | [2026-12-24](eval-2026-12-24-ensia.md): all three passed |
-| `eval/frameworks/iso-cloud-privacy/` | `iso27017-2015`, `iso27018-2019`, `iso27701-2019` | [2026-12-24](eval-2026-12-24-iso-cloud-privacy.md): none passed |
+| `eval/frameworks/iso-cloud-privacy/` | `iso27017-2026`, `iso27018-2025`, `iso27701-2025` (gold re-graded blind, see below) | [2026-12-25](eval-2026-12-25-iso-cloud-privacy.md): none passed (every threshold except contradiction X2); on the previous editions and gold: [2026-12-24](eval-2026-12-24-iso-cloud-privacy.md), none passed |
+| `eval/frameworks/bio104/` | `bio-1-04` (the ENSIA set's documents, its own scope and gold) | [2026-12-25](eval-2026-12-25-bio104.md): passed |
+| `eval/frameworks/nen7510/` | `nen7510-2024` | [2026-12-25](eval-2026-12-25-nen7510.md): passed |
 | `eval/frameworks/soc2/` | `soc2-tsc-2017` | [2026-12-24](eval-2026-12-24-soc2.md): passed |
 | `notebooks/generated/<company>/` (own standard) | a workspace's own standard (Nordkade 2.1, fictional) | [2026-12-24](eval-2026-12-24-own-standard.md): two of three companies passed |
 
@@ -83,6 +85,26 @@ LLM_PROVIDER=claude_cli LLM_MODEL_PROFILE=economy DATABASE_URL=<database> DATA_M
 ```
 
 The command prints PASS or FAIL per threshold and pack and writes the report.
+
+## Blind re-grade of a gold set
+
+A gold set is not changed after seeing the model's answers. When the owner decides that a gold set
+should be checked anyway (25 December 2026, for `iso-cloud-privacy`, after the reading check of
+24 December suggested some gold answers were stricter than the documents), it is graded again **blind**
+by an independent model, and that grade becomes the gold:
+
+- The grader (Gemini through `agy -p`, read-only, run from a folder outside the repository) gets only the
+  synthetic documents, the in-scope requirements of the packs (clause, label, question,
+  documented-information flag), the state definitions with the absence rule, and the output format:
+  `eval/frameworks/<set>/regrade/instructions.md` and `requirements.yaml`. It sees no model output, no
+  evaluation report and not the previous gold.
+- Its answer is kept as it came (`regrade/blind-grade-<date>.yaml`). Every quote is checked literally
+  against its document; the conversion into `sample.yaml` and `expected.yaml` is mechanical
+  (`scripts/framework_regrade_to_gold.py`): accepted = the gold state, the neighbour state the grader
+  named as defensible, and for a minor or major gold state the other of the two
+  ([ADR 0006](../explanation/adr/0006-triage-states-and-auditor-authority.md)); must-not-be-conform =
+  every requirement whose accepted states do not include conform.
+- Then the set is evaluated once. The report lists where the blind gold differs from the previous one.
 
 ## Rules for the packs and sets
 

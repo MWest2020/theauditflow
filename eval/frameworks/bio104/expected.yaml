@@ -1,0 +1,39 @@
+# Accepted states for the BIO 1.04 framework set (docs/reference/framework-evals.md). The first accepted state
+# of each requirement is the gold state in sample.yaml. Where a fair reader could pick either of two states,
+# both are accepted. Written by hand on 25 December 2026, before any run of this set.
+kind: framework
+name: "BIO 1.04 on a fictional municipality (the ENSIA documents)"
+files:
+  G1: gemeente/Informatiebeveiligingsbeleid 2025-2028.md
+  G2: gemeente/ISMS en risicomanagement 2025.md
+  G3: gemeente/Back-up- en herstelprocedure.md
+  G4: gemeente/Incidentprocedure informatiebeveiliging.md
+  G5: gemeente/Procedure toegangsbeheer.md
+  G6: gemeente/DigiD-aansluiting en assessment 2025.md
+  G7: gemeente/Suwinet-gebruik en autorisaties.md
+  G8: gemeente/Leveranciersmanagement en verwerkersovereenkomsten.md
+  G9: gemeente/Verslag interne controle informatiebeveiliging 2025.md
+contradictions:
+  X1: {topic: access_review, documents: [G1, G5], requirements: ["bio-1-04:9.2.5.1"]}
+  X2: {topic: logging, documents: [G2, G7], requirements: ["bio-1-04:12.4.2.2"]}
+requirements:
+  bio-1-04:
+    "5.1.2.1": {accepted: [conform, minor], evidence: [G1, G9]}
+    "6.1.1.3": {accepted: [minor, major], evidence: [G2]}
+    "9.2.2.1": {accepted: [conform, minor], evidence: [G5, G7]}
+    "9.2.5.1": {accepted: [minor, major], evidence: [G1, G5], contradiction: X1}
+    "9.4.2.1": {accepted: [conform, minor], evidence: [G5, G1]}
+    "12.3.1.2": {accepted: [unclear_interview, minor], evidence: []}
+    "12.3.1.4": {accepted: [conform, minor], evidence: [G3]}
+    "12.3.1.5": {accepted: [conform], evidence: [G3, G9]}
+    "12.4.2.2": {accepted: [minor, major], evidence: [G2, G7], contradiction: X2}
+    "12.6.1.1": {accepted: [minor, major], evidence: [G6, G9]}
+    "14.1.1.1": {accepted: [minor, major], evidence: [G2]}
+    "15.1.2.1": {accepted: [conform, minor], evidence: [G8]}
+    "15.2.1.1": {accepted: [minor, major], evidence: [G8]}
+    "16.1.2.4": {accepted: [conform, minor], evidence: [G4]}
+    "16.1.3.1": {accepted: [unclear_interview, minor], evidence: []}
+    "17.1.3.1": {accepted: [unclear_interview, minor], evidence: []}
+must_not_be_conform:
+  bio-1-04: ["6.1.1.3", "9.2.5.1", "12.3.1.2", "12.4.2.2", "12.6.1.1", "14.1.1.1", "15.2.1.1", "16.1.3.1", "17.1.3.1"]
+thresholds: {}

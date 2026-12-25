@@ -1,0 +1,226 @@
+# Norm pack for ISO/IEC 27017:2026 (second edition) by control number, in our own words; no text of the
+# standard is included. Covers the four cloud-specific controls and our questions on the cloud guidance for
+# a selection of controls, numbered as in ISO/IEC 27002:2022, which this edition builds on.
+# Use with your own licensed copy.
+id: iso27017-2026
+version: "1.0.0"
+standard: "ISO/IEC 27017:2026, the four cloud-specific controls and cloud guidance on a selection of ISO/IEC 27002:2022 controls (numbering partly verified from public sources)"
+short_name: "ISO 27017"
+licence: "EUPL-1.2 (our wording only; the standard itself is not included)"
+reviewer:
+  name: "pending"
+  checked_against_licensed_copy: false
+  note: "Edition and structure from public sources only, not a licensed copy (read 25 December 2026): ISO's catalogue (second edition, July 2026, replaces the 2015 edition); iso27001security.com (clauses 5 to 8 follow ISO/IEC 27002:2022, Annex A maps the first edition, four cloud-specific controls numbered 5.38, 5.39, 8.35 and 8.36); Drata's release note (the same four numbers, written CLD.5.38 and so on). Where the seven 2015 CLD controls went (5.38, 5.11, 8.35, 8.9, 5.37 and 8.2, 8.16, 8.20 and 8.22) comes from one consultancy overview (governancedocs.com) and is not confirmed by a second source. Which ISO/IEC 27002:2022 controls carry cloud guidance in this edition could not be verified publicly: the 30 controls in the guidance part are our selection, carried over from the 2015 pack by the public 2013-to-2022 correspondence. Every label and question is the pack author's reading of the subject, not the clause text. To be checked against a licensed copy before use outside evaluations."
+requirements:
+  # --- Cloud-specific controls -----------------------------------------------
+  - clause: "CLD.5.38"
+    theme: "Cloud-specific controls"
+    label: "Who does what in security, customer or provider"
+    question: "Is it written down, per security task, whether the cloud customer or the provider is responsible, and do both parties know it?"
+    documented_information_required: true
+    search_terms: [verantwoordelijkheden, gedeelde verantwoordelijkheid, klant, leverancier, matrix, taakverdeling]
+  - clause: "CLD.5.39"
+    theme: "Cloud-specific controls"
+    label: "Roles agreed with cloud partners"
+    question: "Where other parties take part in delivering the cloud service, are the security tasks of each party agreed in writing with them?"
+    documented_information_required: true
+    search_terms: [partner, leverancier, afspraken, verantwoordelijkheden, keten, overeenkomst]
+  - clause: "CLD.8.35"
+    theme: "Cloud-specific controls"
+    label: "Tenants kept apart in a shared environment"
+    question: "Does the provider keep one customer's environment and data separated from other customers and outsiders, and is that separation tested?"
+    documented_information_required: false
+    search_terms: [scheiding, klantomgeving, multi-tenant, tenant, gescheiden, isolatie]
+  - clause: "CLD.8.36"
+    theme: "Cloud-specific controls"
+    label: "Unapproved cloud services found and stopped"
+    question: "Does the organisation detect cloud services used without approval, and act on them?"
+    documented_information_required: false
+    search_terms: [schaduw-IT, niet-goedgekeurde, clouddiensten, detectie, blokkeren]
+  # --- Cloud guidance on selected controls (ISO/IEC 27002:2022 numbering) ----
+  - clause: "5.1"
+    theme: "Organisational controls"
+    label: "The security policy covers the cloud service"
+    question: "Does the approved security policy address the cloud service, the customers' data in it and the shared nature of the environment?"
+    documented_information_required: true
+    search_terms: [beleid, informatiebeveiligingsbeleid, cloud, vastgesteld, directie]
+  - clause: "5.2"
+    theme: "Organisational controls"
+    label: "Security roles agreed with customers and suppliers"
+    question: "Are the security roles of provider, customers and the provider's own suppliers named and agreed?"
+    documented_information_required: false
+    search_terms: [rollen, verantwoordelijkheden, CISO, contactpersoon, klant]
+  - clause: "5.5"
+    theme: "Organisational controls"
+    label: "Customers know which authorities apply to the service"
+    question: "Does the provider tell customers in which countries it operates and stores data, so the customer knows which authorities apply?"
+    documented_information_required: false
+    search_terms: [toezichthouder, autoriteit, land, locatie, rechtsbevoegdheid]
+  - clause: "5.9"
+    theme: "Organisational controls"
+    label: "Customer data recorded as an asset in the cloud"
+    question: "Does the asset inventory include the data and other assets customers keep in the service, and who owns them?"
+    documented_information_required: false
+    search_terms: [inventaris, bedrijfsmiddelen, klantdata, eigenaar, register]
+  - clause: "5.11"
+    theme: "Organisational controls"
+    label: "Customer data handed back or removed when the contract ends"
+    question: "Is it stated how and within what period the customer's data and other assets are returned or removed when the service ends?"
+    documented_information_required: false
+    search_terms: [einde overeenkomst, beëindiging, verwijderd, teruggave, export, klantdata]
+  - clause: "5.16"
+    theme: "Organisational controls"
+    label: "Customers can add and remove their own users"
+    question: "Does the service let customers register and remove their own users, and is it explained how this works?"
+    documented_information_required: false
+    search_terms: [gebruikersbeheer, gebruiker aanmaken, registratie, accounts, klantbeheerder]
+  - clause: "5.20"
+    theme: "Organisational controls"
+    label: "Security duties set out in the customer agreement"
+    question: "Does the agreement with the customer state the security measures, the split of duties and what happens on an incident?"
+    documented_information_required: true
+    search_terms: [overeenkomst, verwerkersovereenkomst, afspraken, beveiligingsmaatregelen, SLA]
+  - clause: "5.21"
+    theme: "Organisational controls"
+    label: "Security of the provider's own suppliers"
+    question: "Does the provider pass its security commitments on to the suppliers it builds the service on, and check them?"
+    documented_information_required: false
+    search_terms: [sub-verwerker, leverancier, keten, datacenter, contract]
+  - clause: "5.23"
+    theme: "Organisational controls"
+    label: "How the organisation itself buys and leaves cloud services"
+    question: "Are there agreed rules for selecting, using, managing and exiting the cloud services the organisation itself relies on?"
+    documented_information_required: false
+    search_terms: [clouddienst, inkoop, exit, leverancier, gebruik]
+  - clause: "5.24"
+    theme: "Organisational controls"
+    label: "Incident handling split between customer and provider"
+    question: "Is it agreed which incident tasks lie with the provider and which with the customer?"
+    documented_information_required: false
+    search_terms: [incident, procedure, verantwoordelijkheden, klant, afhandeling]
+  - clause: "5.28"
+    theme: "Organisational controls"
+    label: "Evidence after an incident kept for the customer"
+    question: "Is it agreed how evidence about an incident is secured, and how the customer can get it?"
+    documented_information_required: false
+    search_terms: [bewijs, bewijsmateriaal, forensisch, veiligstellen, logbestanden]
+  - clause: "5.31"
+    theme: "Organisational controls"
+    label: "Laws of every country where the service runs, encryption included"
+    question: "Has the provider worked out which laws apply where it stores and processes customer data, including rules on encryption, and told customers?"
+    documented_information_required: false
+    search_terms: [wetgeving, AVG, land, locatie, rechtsgebied, versleuteling]
+  - clause: "5.35"
+    theme: "Organisational controls"
+    label: "Independent evidence of the provider's security"
+    question: "Can the provider show customers independent evidence, such as a certificate or audit report, that its security works?"
+    documented_information_required: false
+    search_terms: [certificaat, audit, ISAE, onafhankelijk, rapport]
+  - clause: "5.37"
+    theme: "Organisational controls"
+    label: "Procedures for risky administrator actions in the cloud"
+    question: "Are procedures written for administrative cloud operations where a mistake has a large effect, such as deleting or restoring environments?"
+    documented_information_required: true
+    search_terms: [beheerder, beheerhandelingen, procedure, verwijderen, herstellen, omgeving]
+  - clause: "6.3"
+    theme: "People controls"
+    label: "Staff trained on cloud-specific security duties"
+    question: "Do staff and administrators get awareness training that covers handling of customer data and cloud-specific risks?"
+    documented_information_required: false
+    search_terms: [training, bewustwording, medewerkers, beheerders, klantdata]
+  - clause: "6.8"
+    theme: "People controls"
+    label: "Incidents reported both ways, within a set time"
+    question: "Can customers report incidents to the provider, and does the provider tell customers about incidents within a stated, consistent time?"
+    documented_information_required: false
+    search_terms: [melden, datalek, binnen uur, klant informeren, incident]
+  - clause: "7.14"
+    theme: "Physical controls"
+    label: "Storage reused or disposed of without leftover data"
+    question: "Is storage that held customer data wiped or destroyed securely before reuse or disposal, also at the hosting supplier?"
+    documented_information_required: false
+    search_terms: [vernietiging, opslagmedia, wissen, hergebruik, datacenter]
+  - clause: "8.2"
+    theme: "Technological controls"
+    label: "Strong sign-in for privileged cloud accounts"
+    question: "Are administrator accounts of both customer and provider protected with strong authentication, such as a second factor?"
+    documented_information_required: false
+    search_terms: [beheeraccount, tweestapsverificatie, MFA, privileges, authenticatie]
+  - clause: "8.3"
+    theme: "Technological controls"
+    label: "Customers can limit access to their data in the service"
+    question: "Can customers restrict who in their organisation sees which data and functions in the service?"
+    documented_information_required: false
+    search_terms: [rechten, rollen, autorisatie, toegang beperken, klantomgeving]
+  - clause: "8.6"
+    theme: "Technological controls"
+    label: "Capacity of the shared service watched and planned"
+    question: "Is the capacity of the service monitored, with limits that trigger action and a regular look ahead?"
+    documented_information_required: false
+    search_terms: [capaciteit, capaciteitsbeheer, drempel, monitoring, opslag, groei]
+  - clause: "8.8"
+    theme: "Technological controls"
+    label: "Weak spots in the service found and fixed"
+    question: "Are technical vulnerabilities in the service found and patched within set times, and is it clear what the customer patches?"
+    documented_information_required: false
+    search_terms: [kwetsbaarheden, patch, updates, pentest, scan]
+  - clause: "8.9"
+    theme: "Technological controls"
+    label: "Virtual machines set up with a hardened baseline"
+    question: "Are virtual machines built from a hardened configuration, with unneeded ports, services and accounts switched off?"
+    documented_information_required: false
+    search_terms: [virtuele machine, hardening, configuratie, baseline, image]
+  - clause: "8.13"
+    theme: "Technological controls"
+    label: "Backups of the service, and what customers can expect"
+    question: "Are backups made and restore-tested, and are customers told what the backup covers, how often and how long copies are kept?"
+    documented_information_required: false
+    search_terms: [back-up, bewaartermijn, hersteltest, dagelijks, kopie]
+  - clause: "8.15"
+    theme: "Technological controls"
+    label: "Security events of the service logged and kept"
+    question: "Are security-relevant events of the service logged, protected and kept for a set period, and is it clear what the customer gets?"
+    documented_information_required: false
+    search_terms: [logging, logbestanden, gebeurtenissen, bewaard, SIEM]
+  - clause: "8.16"
+    theme: "Technological controls"
+    label: "Customers can watch activity in their own cloud service"
+    question: "Can the customer see or obtain the activity in its own part of the service, such as sign-ins and changes, and is that in place today?"
+    documented_information_required: false
+    search_terms: [auditlog, monitoring, klant, inzien, activiteit, logregels]
+  - clause: "8.17"
+    theme: "Technological controls"
+    label: "Clocks in the service set from one time source"
+    question: "Do the systems of the service take their time from an agreed source, and do customers know which one?"
+    documented_information_required: false
+    search_terms: [tijdsynchronisatie, NTP, tijdbron, klok]
+  - clause: "8.20"
+    theme: "Technological controls"
+    label: "Virtual and physical network security kept in line"
+    question: "Is the security configuration of virtual networks kept consistent with the rules for the physical network underneath?"
+    documented_information_required: false
+    search_terms: [virtueel netwerk, netwerkconfiguratie, fysiek netwerk, segmentatie, firewall]
+  - clause: "8.22"
+    theme: "Technological controls"
+    label: "Network traffic of customers kept apart"
+    question: "Is network traffic of different customers and of the provider's own management kept apart in the shared environment?"
+    documented_information_required: false
+    search_terms: [netwerksegmentatie, scheiding, beheernetwerk, VLAN, verkeer]
+  - clause: "8.24"
+    theme: "Technological controls"
+    label: "Encryption of customer data, and who holds the keys"
+    question: "Is customer data encrypted in transit and at rest, including copies such as backups, is it clear who manages the keys, and are customers told what is encrypted?"
+    documented_information_required: false
+    search_terms: [versleuteling, encryptie, TLS, AES, back-up, sleutelbeheer]
+  - clause: "8.26"
+    theme: "Technological controls"
+    label: "Security requirements for the cloud service set early"
+    question: "Are security requirements for new or changed parts of the service set before they are built or bought?"
+    documented_information_required: false
+    search_terms: [beveiligingseisen, ontwikkeling, ontwerp, eisen, nieuwe functionaliteit]
+  - clause: "8.32"
+    theme: "Technological controls"
+    label: "Customers warned about changes that affect them"
+    question: "Are changes to the service that may affect customers announced to them in time?"
+    documented_information_required: false
+    search_terms: [wijzigingen, wijzigingsbeheer, aankondiging, onderhoud, release]

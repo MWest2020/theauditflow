@@ -1,3 +1,4 @@
+# Previous edition, kept for workspaces that are still certified against it.
 # Norm pack for ISO/IEC 27017:2015 by clause number, in our own words; no text of the standard is included.
 # Covers the seven cloud-specific additional controls (CLD numbering) and our questions on the cloud
 # guidance for a selection of controls, numbered as in ISO/IEC 27002:2013, which this edition builds on.
@@ -10,7 +11,7 @@ licence: "EUPL-1.2 (our wording only; the standard itself is not included)"
 reviewer:
   name: "pending"
   checked_against_licensed_copy: false
-  note: "Clause numbers checked against public overviews only (certification bodies and consultancies); every label and question is the pack author's reading of the subject, not the clause text. The guidance part is a selection of 26 controls, numbered as in ISO/IEC 27002:2013. A second edition, ISO/IEC 27017:2026, builds on ISO/IEC 27002:2022 and is expected to renumber; this pack stays on the 2015 edition. To be checked against a licensed copy before use outside evaluations."
+  note: "Clause numbers checked against public overviews only (certification bodies and consultancies); every label and question is the pack author's reading of the subject, not the clause text. The guidance part is a selection of 26 controls, numbered as in ISO/IEC 27002:2013. A second edition, ISO/IEC 27017:2026, builds on ISO/IEC 27002:2022 and is expected to renumber; this pack is kept as the previous edition; the current one is iso27017-2026. To be checked against a licensed copy before use outside evaluations."
 requirements:
   # --- Cloud-specific additional controls ------------------------------------
   - clause: "CLD.6.3.1"

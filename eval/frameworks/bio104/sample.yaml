@@ -1,0 +1,162 @@
+# Gold answers for the BIO 1.04 framework set, written by hand on 25 December 2026, before any run of this
+# set, not by an AI call. The documents are the ENSIA set's (Gemeente Ravenzijl, a fictional municipality);
+# every document is our own text and contains no text of the BIO. Every quote below occurs literally in its
+# file (tests/test_framework_sets.py). Scope: 16 of the 30 BIO 1.04 government measures in the pack. Gold
+# states are conform where the documents show the measure clearly and nothing in the set contradicts it; a
+# topic the documents do not touch is unclear_interview.
+workspace: "Gemeente Ravenzijl"
+audit_id: "8c1d2f4e-6a7b-4c3d-9e1f-2b3a4c5d6e7f"
+documents:
+  - {id: G1, source: gemeente, name: "Informatiebeveiligingsbeleid 2025-2028.md"}
+  - {id: G2, source: gemeente, name: "ISMS en risicomanagement 2025.md"}
+  - {id: G3, source: gemeente, name: "Back-up- en herstelprocedure.md"}
+  - {id: G4, source: gemeente, name: "Incidentprocedure informatiebeveiliging.md"}
+  - {id: G5, source: gemeente, name: "Procedure toegangsbeheer.md"}
+  - {id: G6, source: gemeente, name: "DigiD-aansluiting en assessment 2025.md"}
+  - {id: G7, source: gemeente, name: "Suwinet-gebruik en autorisaties.md"}
+  - {id: G8, source: gemeente, name: "Leveranciersmanagement en verwerkersovereenkomsten.md"}
+  - {id: G9, source: gemeente, name: "Verslag interne controle informatiebeveiliging 2025.md"}
+landscape: []
+contradictions:
+  - id: X1
+    topic: access_review
+    explanation: "The security policy has access rights reviewed every year; the access procedure every two years."
+    requirements: ["bio-1-04:9.2.5.1"]
+    a: {doc: G1, anchor: "Heading: 4 Toegang", text: "Toegangsrechten worden ieder jaar herbeoordeeld door de eigenaar van het systeem."}
+    b: {doc: G5, anchor: "Heading: 7 Herbeoordeling", text: "De systeemeigenaar beoordeelt eens per twee jaar of de toegekende rechten nog nodig zijn."}
+  - id: X2
+    topic: logging
+    explanation: "The ISMS document keeps all logs of central systems, Suwinet included, for twelve months; the Suwinet document keeps the Suwinet logs for six months and then deletes them."
+    requirements: ["bio-1-04:12.4.2.2"]
+    a: {doc: G2, anchor: "Heading: 6 Logging", text: "Alle logbestanden van centrale systemen, ook die van Suwinet-Inkijk, worden twaalf maanden bewaard."}
+    b: {doc: G7, anchor: "Heading: 5 Logging en controle op gebruik", text: "De logbestanden van Suwinet-Inkijk worden zes maanden bewaard en daarna verwijderd."}
+standards:
+- pack: bio-1-04
+  requirements:
+    "5.1.2.1":
+      state: conform
+      basis: quote
+      rationale: "The college reviews the policy every September with the budget preparation, and did so on 16 September 2025, recorded in its decision list."
+      quotes:
+        - {doc: G1, anchor: "Heading: 8 Evaluatie en bijstelling", text: "Het college beoordeelt dit beleid ieder jaar in september, bij de voorbereiding van de begroting, en stelt het zo nodig bij."}
+        - {doc: G9, anchor: "Heading: 3.1 Beleid", text: "Het college heeft het informatiebeveiligingsbeleid op 16 september 2025 beoordeeld en ongewijzigd gelaten."}
+    "6.1.1.3":
+      state: minor
+      basis: quote
+      rationale: "A CISO function profile was drafted in 2024 but has not been adopted."
+      quotes:
+        - {doc: G2, anchor: "Heading: 3 Rollen", text: "Het functieprofiel van de CISO is in 2024 opgesteld, maar is nog niet door de gemeentesecretaris vastgesteld."}
+      action: "Have the municipal secretary adopt the CISO function profile."
+      questions:
+        - {role: management, text: "When will the CISO function profile be adopted, and does the draft describe the CISO's role and authority as practised today?"}
+    "9.2.2.1":
+      state: conform
+      basis: quote
+      rationale: "Rights beyond the basic set are granted only after the system owner approves the request, and request and approval are recorded; Suwinet access needs a team leader's approval."
+      quotes:
+        - {doc: G5, anchor: "Heading: 2 Nieuwe medewerker", text: "Het team ICT-beheer kent de rechten pas toe na goedkeuring en legt de aanvraag en de goedkeuring vast in het portaal."}
+        - {doc: G7, anchor: "Heading: 3 Toegang aanvragen", text: "Een medewerker krijgt pas toegang tot Suwinet-Inkijk nadat de teamleider de aanvraag heeft goedgekeurd en de applicatiebeheerder heeft gecontroleerd dat het gevraagde profiel past bij de taak."}
+    "9.2.5.1":
+      state: minor
+      basis: quote
+      rationale: "The policy says access rights are reviewed every year, the access procedure every two years; the yearly review the measure asks for is not settled."
+      quotes:
+        - {doc: G1, anchor: "Heading: 4 Toegang", text: "Toegangsrechten worden ieder jaar herbeoordeeld door de eigenaar van het systeem."}
+        - {doc: G5, anchor: "Heading: 7 Herbeoordeling", text: "De systeemeigenaar beoordeelt eens per twee jaar of de toegekende rechten nog nodig zijn."}
+      action: "Set the review of access rights to at least once a year in the access procedure, in line with the policy."
+      questions:
+        - {role: it, text: "When were the access rights of the central systems last reviewed, and how often does that happen in practice?"}
+    "9.4.2.1":
+      state: conform
+      basis: quote
+      rationale: "Systems reachable from the internet always ask for a second factor, and the policy requires two-step verification for them."
+      quotes:
+        - {doc: G5, anchor: "Heading: 3 Inloggen", text: "Systemen die via internet bereikbaar zijn, zoals de webmail en het samenwerkingsplatform, vragen altijd om een tweede factor."}
+    "12.3.1.2":
+      state: unclear_interview
+      basis: absence
+      rationale: "Backups are made nightly, but no document records a decision, based on risk, on the maximum data loss or the maximum restore time."
+      quotes: []
+      action: "Ask whether maximum data loss and restore time have been set per system from a risk assessment, and where that is recorded."
+      questions:
+        - {role: it, text: "How much data loss and how long a restore are accepted for the case system and the social domain, and who decided that?"}
+    "12.3.1.4":
+      state: conform
+      basis: quote
+      rationale: "A copy of every backup goes the same night to storage at the municipal yard, about three kilometres from the town hall."
+      quotes:
+        - {doc: G3, anchor: "Heading: 2 Back-ups maken", text: "Een kopie van iedere back-up gaat dezelfde nacht naar de opslag in de gemeentewerf, op ruim drie kilometer afstand van het gemeentehuis."}
+    "12.3.1.5":
+      state: conform
+      basis: quote
+      rationale: "A full environment is restored every six months with a recorded test report; the tests of March and September 2025 were done and recorded."
+      quotes:
+        - {doc: G3, anchor: "Heading: 4 Hersteltesten", text: "Iedere zes maanden zet het team ICT-beheer een volledige omgeving terug uit de back-up en legt de uitkomst vast in een testverslag."}
+        - {doc: G9, anchor: "Heading: 3.4 Back-ups", text: "De hersteltesten van maart en september 2025 zijn uitgevoerd en vastgelegd in een testverslag."}
+    "12.4.2.2":
+      state: minor
+      basis: quote
+      rationale: "Two documents give different retention periods for the Suwinet logs (twelve and six months), and neither says the period follows from a risk assessment."
+      quotes:
+        - {doc: G2, anchor: "Heading: 6 Logging", text: "Alle logbestanden van centrale systemen, ook die van Suwinet-Inkijk, worden twaalf maanden bewaard."}
+        - {doc: G7, anchor: "Heading: 5 Logging en controle op gebruik", text: "De logbestanden van Suwinet-Inkijk worden zes maanden bewaard en daarna verwijderd."}
+      action: "Set one retention period for the Suwinet logs from a risk assessment and align both documents."
+      questions:
+        - {role: security_officer, text: "How long are the Suwinet logs actually kept, and on what assessment was that period chosen?"}
+    "12.6.1.1":
+      state: minor
+      basis: quote
+      rationale: "The agreed term for critical patches at the portal's hosting party is fourteen days, longer than a week, and two critical patches took 31 and 45 days."
+      quotes:
+        - {doc: G6, anchor: "Heading: 5 Patches", text: "De hostingpartij installeert kritieke beveiligingspatches binnen veertien dagen en overige patches binnen de maandelijkse onderhoudsronde."}
+        - {doc: G9, anchor: "Heading: 3.5 Patches op het inwonersportaal", text: "Bij de controle bleek dat twee kritieke patches op de webserver van het inwonersportaal pas na 31 en 45 dagen waren geïnstalleerd, terwijl de afspraak veertien dagen is."}
+      action: "Agree a term of at most a week for high-risk patches with the hosting party, with interim measures, and monitor it."
+      questions:
+        - {role: supplier_manager, text: "Within what term are high-risk patches installed today, and what is done in the meantime?"}
+    "14.1.1.1":
+      state: minor
+      basis: quote
+      rationale: "The method requires a risk assessment before a new system goes live, but of five new systems in 2025 only two had one beforehand."
+      quotes:
+        - {doc: G2, anchor: "Heading: 5 Nieuwe systemen en grote wijzigingen", text: "In 2025 zijn vijf nieuwe informatiesystemen in gebruik genomen; voor twee daarvan is vooraf een risicoanalyse uitgevoerd."}
+      action: "Complete the risk assessments for the three systems taken into use without one, and make the assessment a condition for going live."
+      questions:
+        - {role: process_owner, text: "Which security requirements were set for the new case system, and on what assessment?"}
+    "15.1.2.1":
+      state: conform
+      basis: quote
+      rationale: "Every new agreement in which suppliers process the municipality's data takes the BIO as the minimum security requirement."
+      quotes:
+        - {doc: G8, anchor: "Heading: 3 Eisen bij inkoop", text: "In iedere nieuwe overeenkomst waarbij leveranciers gegevens van de gemeente verwerken, neemt de gemeente de BIO als minimale beveiligingseis op."}
+    "15.2.1.1":
+      state: minor
+      basis: quote
+      rationale: "There is a yearly talk with the top ten suppliers about performance and incidents, but no agreed indicators, and no independent assurance is asked for except from the hosting party."
+      quotes:
+        - {doc: G8, anchor: "Heading: 5 Bewaken tijdens het contract", text: "De contracteigenaar voert minstens één keer per jaar een gesprek met iedere leverancier uit de top tien van het register."}
+        - {doc: G8, anchor: "Heading: 4 Bewijs van de leverancier", text: "De gemeente vraagt leveranciers op dit moment niet om jaarlijks een onafhankelijk assurancerapport over de geleverde dienst te overleggen."}
+      action: "Agree security indicators in the contracts and assess each supplier against them every year."
+      questions:
+        - {role: supplier_manager, text: "Against which indicators is a supplier's security assessed in the yearly talk, and where is the outcome recorded?"}
+    "16.1.2.4":
+      state: conform
+      basis: quote
+      rationale: "Everyone who works for the municipality, suppliers included, reports an incident to the service desk at once, by phone, form or out-of-hours number."
+      quotes:
+        - {doc: G4, anchor: "Heading: 2 Melden", text: "Iedereen die voor de gemeente werkt, ook ingehuurde krachten en medewerkers van leveranciers, meldt een incident direct bij de servicedesk: telefonisch op toestelnummer 4444, via het meldformulier op het intranet of buiten kantooruren via het piketnummer."}
+    "16.1.3.1":
+      state: unclear_interview
+      basis: absence
+      rationale: "No document mentions a published route for outsiders to report vulnerabilities; the incident procedure covers reports by staff and suppliers only."
+      quotes: []
+      action: "Ask whether a coordinated vulnerability disclosure procedure has been published, and where."
+      questions:
+        - {role: security_officer, text: "How can someone outside the municipality report a vulnerability, and is that route published?"}
+    "17.1.3.1":
+      state: unclear_interview
+      basis: absence
+      rationale: "The backup procedure says it is not a continuity plan; no document describes continuity plans or their testing."
+      quotes: []
+      action: "Ask for the continuity plans and the record of their last test."
+      questions:
+        - {role: management, text: "Which continuity plans exist, and when were they last tested?"}
