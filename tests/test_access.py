@@ -122,6 +122,8 @@ def _calls(c: WsClient, target: str) -> list[tuple[str, str, str, dict[str, Any]
             {"licence_confirmed": True, "revision": 1},
         ),
         ("DELETE", "{W}/standards/{standard_id}", f"{ws}/standards/own-none", None),
+        ("GET", "{W}/norm-text-access", f"{ws}/norm-text-access", None),
+        ("PUT", "{W}/norm-text-access", f"{ws}/norm-text-access", {"readers": "editors"}),
         ("GET", "{W}/scope", f"{ws}/scope", None),
         ("PUT", "{W}/scope", f"{ws}/scope", {"items": [{"pack": "iso27001-2022", "clauses": ["A.5.18", "5.2"]}]}),
     ]

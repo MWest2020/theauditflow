@@ -8,6 +8,7 @@
 - [x] 1.4 Own standards in the scan, the scope and the overview of their workspace only; a deleted standard leaves the scope and the overview
 - [x] 1.5 API, permission rules, audit-log events, CLI, Standards page
 - [x] 1.6 Tests: import formats, the API flow end to end, isolation between workspaces, deletion
+- [x] 1.7 Who reads the full text: a workspace setting the owner changes (default owner and consultant), enforced in every answer that carries the text; tests
 
 ## 2. Mock-company lab
 

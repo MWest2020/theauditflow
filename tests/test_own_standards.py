@@ -356,3 +356,159 @@ def test_only_the_owner_confirms_the_licence(roles: dict[str, WsClient]) -> None
     assert r.status_code == 403
     r = roles["owner"].post(f"/v1/standards/{sid}/activation", json={"licence_confirmed": True, "revision": 1})
     assert r.status_code == 200 and r.json()["licence_confirmed_by"] == "owner@example.org"
+
+
+# --- who reads the full text: the owner's choice ------------------------------------------------------
+
+TEXT = "Backups of critical systems shall be made daily"
+
+
+def _active(owner: WsClient) -> str:
+    sid = upload(owner)["id"]
+    r = owner.post(f"/v1/standards/{sid}/activation", json={"licence_confirmed": True, "revision": 1})
+    assert r.status_code == 200, r.text
+    return sid
+
+
+def _text_of(detail: dict, clause: str) -> str:  # type: ignore[type-arg]
+    return next(str(r["text"]) for r in detail["requirements"] if r["clause"] == clause)
+
+
+def test_read_only_roles_see_number_and_title_until_the_owner_opens_the_text(
+    roles: dict[str, WsClient], as_user: Callable[..., WsClient]
+) -> None:
+    sid = _active(roles["owner"])
+    for who in ("owner", "consultant"):
+        got = roles[who].get(f"/v1/standards/{sid}").json()
+        assert not got["text_hidden"] and _text_of(got, "8.1").startswith(TEXT), who
+    for who in ("auditor", "viewer"):
+        got = roles[who].get(f"/v1/standards/{sid}").json()
+        assert got["text_hidden"] and {r["text"] for r in got["requirements"]} == {""}, who
+        assert next(r for r in got["requirements"] if r["clause"] == "8.1")["label"] == "Backup"
+        assert TEXT not in roles[who].get(f"/v1/standards/{sid}").text
+        access = roles[who].get("/v1/norm-text-access").json()
+        assert access == {"readers": "editors", "you_see_text": False}, who
+
+    # Only the owner changes it; a refused change is logged.
+    for who in ("consultant", "auditor", "viewer"):
+        r = roles[who].put("/v1/norm-text-access", json={"readers": "all_members"})
+        assert r.status_code == 403, who
+    assert roles["viewer"].get(f"/v1/standards/{sid}").json()["text_hidden"]
+    bad = roles["owner"].put("/v1/norm-text-access", json={"readers": "everyone"})
+    assert bad.status_code == 422
+    ok = roles["owner"].put("/v1/norm-text-access", json={"readers": "all_members"})
+    assert ok.status_code == 200 and ok.json() == {"readers": "all_members", "you_see_text": True}
+    for who in ("auditor", "viewer"):
+        got = roles[who].get(f"/v1/standards/{sid}").json()
+        assert not got["text_hidden"] and _text_of(got, "8.1").startswith(TEXT), who
+    events = roles["owner"].get("/v1/events", params={"action": "standard.text_access"}).json()["events"]
+    assert {e["outcome"] for e in events} == {"ok", "denied"}
+
+    # Back to the default; the setting is this workspace's only.
+    roles["owner"].put("/v1/norm-text-access", json={"readers": "editors"})
+    assert roles["auditor"].get(f"/v1/standards/{sid}").json()["text_hidden"]
+    b = roles["consultant"].post("/v1/workspaces", json={"name": "Second client B.V."}).json()["id"]
+    in_b = as_user("consultant@example.org")
+    in_b.ws = b
+    assert in_b.get("/v1/norm-text-access").json() == {"readers": "editors", "you_see_text": True}
+    roles["owner"].put("/v1/norm-text-access", json={"readers": "all_members"})
+    outsider = as_user("outsider@example.org")
+    assert outsider.get(f"/v1/workspaces/{DEMO_WORKSPACE}/norm-text-access").status_code == 404
+    assert (
+        outsider.put(f"/v1/workspaces/{DEMO_WORKSPACE}/norm-text-access", json={"readers": "editors"}).status_code
+        == 404
+    )
+
+
+@pytest.fixture
+def scan_roles(
+    make_settings: Callable[..., Settings], issuer: object, tmp_path: Path, db: Database
+) -> tuple[dict[str, WsClient], Settings]:
+    """The four roles signed in to an instance that scans the demo files (OIDC, as in `roles`)."""
+    from tests.conftest import ALLOWED, CLIENT_ID, ISSUER
+
+    shutil.copytree(FILES, tmp_path / "files")
+    settings = make_settings(
+        data_mode="scan",
+        folder_source_enabled=True,
+        folder_source_path=f"{tmp_path / 'files' / 'nextcloud'},{tmp_path / 'files' / 'drive'}",
+        auth_mode="oidc",
+        oidc_issuer=ISSUER,
+        oidc_client_id=CLIENT_ID,
+        oidc_jwks_url=issuer.jwks_url,  # type: ignore[attr-defined]
+        allowed_users=ALLOWED,
+        demo_workspace_owners="owner@example.org",
+        demo_password=None,
+        session_secret=None,
+    )
+    app = create_app(settings)
+
+    def make(email: str) -> WsClient:
+        c = WsClient(app, base_url="https://testserver")
+        c.headers["Authorization"] = f"Bearer {issuer.token(email)}"  # type: ignore[attr-defined]
+        return c
+
+    owner = make("owner@example.org")
+    assert owner.get("/v1/me").status_code == 200
+    for role in ("consultant", "auditor", "viewer"):
+        assert owner.post("/v1/members", json={"email": f"{role}@example.org", "role": role}).status_code == 201
+    return {r: make(f"{r}@example.org") for r in ("owner", "consultant", "auditor", "viewer")}, settings
+
+
+def test_overview_export_and_confirmations_hide_the_text_from_read_only_roles(
+    scan_roles: tuple[dict[str, WsClient], Settings], db: Database
+) -> None:
+    roles, settings = scan_roles
+    owner = roles["owner"]
+    sid = _active(owner)
+    assert owner.put("/v1/scope", json={"items": [{"pack": sid}, {"pack": "iso27001-2022"}]}).status_code == 200
+    scan_id = uuid.UUID(owner.post("/v1/scans").json()["id"])
+    drain(
+        db,
+        settings,
+        provider_from_settings(settings),
+        load_packs(settings.normpack_dir),
+        configured_sources(settings),
+        "test",
+    )
+    assert queue.wait_idle(db, DEMO_WORKSPACE, scan_id, 5) in ("succeeded", "partial")
+    key = f"{sid}:8.1"
+
+    def reqs(who: str) -> dict[str, dict]:  # type: ignore[type-arg]
+        return {r["key"]: r for r in roles[who].get("/v1/overview").json()["triage"]["requirements"]}
+
+    def workbook_text(who: str) -> str:
+        o = roles[who].get("/v1/overview").json()
+        r = roles[who].get(f"/v1/audits/{o['audit_id']}/export.xlsx")
+        assert r.status_code == 200
+        wb = openpyxl.load_workbook(io.BytesIO(r.content))
+        return "\n".join(str(c) for ws in wb.worksheets for row in ws.iter_rows(values_only=True) for c in row if c)
+
+    for who in ("owner", "consultant"):
+        got = reqs(who)[key]
+        assert got["question"].startswith(TEXT) and not got["question_hidden"], who
+    assert TEXT in workbook_text("consultant")
+    for who in ("auditor", "viewer"):
+        got = reqs(who)
+        assert got[key]["question"] == "" and got[key]["question_hidden"] and got[key]["label"] == "Backup", who
+        assert got["iso27001-2022:5.2"]["question"] and not got["iso27001-2022:5.2"]["question_hidden"]  # our own
+        assert TEXT not in roles[who].get("/v1/overview").text, who
+        assert TEXT not in workbook_text(who), who
+
+    # An auditor's confirmation answers with the requirement: also without the text.
+    o = owner.get("/v1/overview").json()
+    owner.post(f"/v1/audits/{o['audit_id']}/requirements/{key}/decisions", json={"state": "minor", "note": "Checked."})
+    r = roles["auditor"].post(
+        f"/v1/audits/{o['audit_id']}/requirements/{key}/confirmations", json={"verdict": "confirmed", "note": ""}
+    )
+    assert r.status_code == 200, r.text
+    assert r.json()["question"] == "" and r.json()["question_hidden"]
+    d = owner.post(
+        f"/v1/audits/{o['audit_id']}/requirements/{key}/decisions", json={"state": "minor", "note": "Again."}
+    )
+    assert d.status_code == 200, d.text
+    assert d.json()["question"].startswith(TEXT)
+
+    # The owner opens it: the read-only roles see it too, in the overview and the export.
+    owner.put("/v1/norm-text-access", json={"readers": "all_members"})
+    assert reqs("viewer")[key]["question"].startswith(TEXT) and TEXT in workbook_text("auditor")

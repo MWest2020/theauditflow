@@ -8,6 +8,11 @@ the scope and the overview of that workspace see it next to the starter packs on
 workspace can read it (forced row-level security on both tables), and it is deleted with the workspace.
 
 The uploaded file is not kept (ADR 0004); only the reviewed list and a hash of the upload.
+
+Who reads the text is the customer's choice, because it depends on their licence: by default only the
+roles that edit the workspace (owner and consultant) see a requirement's full text; the owner can open it
+to every member (`set_text_readers`). The other roles get number and title, in every answer of the API
+(`sees_text` is checked where the text leaves the server).
 """
 
 from __future__ import annotations
@@ -20,6 +25,7 @@ from datetime import datetime
 from typing import Any
 
 from theauditflow.db import Database, Tx, jsonb
+from theauditflow.identity import Role
 from theauditflow.packs.importer import (
     MAX_CLAUSE,
     MAX_LABEL,
@@ -32,6 +38,30 @@ from theauditflow.packs.importer import (
 from theauditflow.packs.loader import OWN_PREFIX, OwnRequirement, Pack, Reviewer
 
 LICENCE = "The organisation's own licensed copy, kept in this workspace only"
+
+
+# Who may read the full text of the workspace's own standards: the editing roles only (the default), or
+# every member. Stored in workspace.norm_text_readers (migration 0009).
+TEXT_READERS = ("editors", "all_members")
+TEXT_EDITORS = frozenset({Role.OWNER, Role.CONSULTANT})
+
+
+def text_readers(tx: Tx) -> str:
+    row = tx.one("select norm_text_readers from workspace where id = %(ws)s")
+    value = str(row["norm_text_readers"]) if row else "editors"
+    return value if value in TEXT_READERS else "editors"
+
+
+def set_text_readers(db: Database, ws: uuid.UUID, readers: str) -> None:
+    if readers not in TEXT_READERS:
+        raise ValueError(f"unknown readers setting: {readers}")
+    with db.global_tx() as conn:
+        conn.execute("update workspace set norm_text_readers = %s where id = %s", [readers, ws])
+
+
+def sees_text(role: Role, readers: str) -> bool:
+    """Whether this role may read the full text of the workspace's own standards."""
+    return role in TEXT_EDITORS or readers == "all_members"
 
 
 class OwnStandardError(Exception):

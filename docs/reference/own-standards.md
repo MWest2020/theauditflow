@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 ---
 
 # Own standards: bring your own standard
@@ -39,13 +39,39 @@ scope next to the [starter packs](norm-packs.md); no other workspace can see it.
 
 | What | Where | Who can read it | Deleted |
 |---|---|---|---|
-| Requirement list and text | `own_requirement` | members of that workspace only (forced row-level security) | with the standard, and with the workspace (`theauditflow delete-workspace`) |
+| Requirement list and text | `own_requirement` | members of that workspace only (forced row-level security); the full text only the roles the owner allows (next section) | with the standard, and with the workspace (`theauditflow delete-workspace`) |
 | Name, status, revision, licence confirmation, upload hash | `own_standard` | idem | idem |
 | The uploaded file | nowhere | nobody | never stored |
 | The text in a model request | the model provider, during that workspace's scan | the provider's terms | per the provider's retention (none on the planned EU route) |
 
 Earlier scans keep their answers when a standard is edited or deleted; the overview lists only
 requirements that still exist and are switched on.
+
+## Who reads the full text: the owner's choice
+
+Whether the read-only roles may read a licensed standard's text depends on the customer's licence, so
+the owner decides (owner's decision of 25 December 2026, issue #16). One setting per workspace,
+`workspace.norm_text_readers` (migration `0009_norm_text_access.sql`):
+
+| Setting | Full text for | Everyone else |
+|---|---|---|
+| `editors` (default) | owner and consultant | number, section, title and the flags; the text is an empty string and `text_hidden` / `question_hidden` is true |
+| `all_members` | every member, also auditor and viewer | |
+
+- **Only the owner changes it**: `PUT /v1/workspaces/{id}/norm-text-access` with
+  `{"readers": "editors" | "all_members"}` (permission `manage`; logged as `standard.text_access`, a
+  refused attempt as `denied`). Every member can read it with `GET` (`readers` and `you_see_text`). On
+  screen: the Standards page, card "Who reads the full text".
+- **Enforced in the API, per request**, wherever the text would leave the server: the standard itself
+  (`GET .../standards/{standard_id}`, and the answers of import, save and activation), the overview
+  (`triage.requirements[].question` of an own standard), the xlsx export (built from that overview), and
+  the requirement returned after a decision or a confirmation. The starter packs' questions are our own
+  words and are always shown. The list of standards and the scope carry no text.
+- Not covered: the model's own sentences (rationale, actions, interview questions) are written with the
+  text in view and may paraphrase it. They are shown to every member, as for starter packs.
+- Tests: `tests/test_own_standards.py` (`test_read_only_roles_see_number_and_title_until_the_owner_opens_the_text`,
+  `test_overview_export_and_confirmations_hide_the_text_from_read_only_roles`), and the role matrix in
+  `tests/test_access.py`.
 
 ## Operator CLI
 

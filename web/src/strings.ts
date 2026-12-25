@@ -195,6 +195,14 @@ export const t = {
     notes: "Notes from the import",
     back: "All standards",
     readOnly: "Only the owner and consultants can change standards and the scope.",
+    textAccess: "Who reads the full text",
+    textAccessLead: "Whether auditors and viewers may read the text of your own standards depends on your licence. Owner and consultants always can; the others see number and title only, unless you allow it here.",
+    textAccessAll: "Auditors and viewers may also read the full text of our own standards",
+    textAccessSave: "Save",
+    textAccessSaved: "Saved.",
+    textAccessFailed: "The setting could not be saved.",
+    textAccessNow: (all: boolean) => (all ? "Every member of this organisation can read the full text of its own standards." : "Only the owner and consultants can read the full text of this organisation's own standards; others see number and title."),
+    textHidden: "The owner has not opened the full text of this standard to your role: number and title only.",
   },
 
   style: {
@@ -545,6 +553,8 @@ export const t = {
     notDecided: "proposed, not yet decided",
     decidedBy: "decided by the auditor",
     question: "Our question",
+    questionOwn: "Requirement text",
+    questionHidden: "The owner of this organisation has not opened the text of its own standards to your role.",
     why: "Why",
     evidence: "Evidence",
     noQuote: "No quote: this proposal rests on what was not found.",

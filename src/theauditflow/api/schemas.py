@@ -149,7 +149,10 @@ class Requirement(BaseModel):
     clause: str
     theme: str
     label: str
+    # Our question for a starter pack; the requirement text for a workspace's own standard, empty when the
+    # owner has not opened that text to the caller's role (question_hidden).
     question: str
+    question_hidden: bool = False
     documented_information_required: bool
     proposed_state: State
     effective_state: State
@@ -740,9 +743,34 @@ class OwnStandardInfo(BaseModel):
     updated_at: str
 
 
+class OwnRequirementView(BaseModel):
+    """One requirement as the API returns it. `text` is empty when the caller's role may not read it."""
+
+    clause: str
+    theme: str
+    label: str
+    text: str
+    documented_information_required: bool
+    included: bool
+
+
 class OwnStandardDetail(OwnStandardInfo):
-    requirements: list[OwnRequirementItem]
+    requirements: list[OwnRequirementView]
+    # True when the owner has not opened the full text to the caller's role: number and title only.
+    text_hidden: bool = False
     notes: list[str] = []  # what the import skipped or cut, right after an upload
+
+
+class NormTextAccess(BaseModel):
+    """Who in this workspace may read the full text of its own standards; the owner decides.
+    `editors`: owner and consultant (the default). `all_members`: also auditor and viewer."""
+
+    readers: Literal["editors", "all_members"]
+    you_see_text: bool  # whether the caller's role may read it under this setting
+
+
+class NormTextAccessRequest(BaseModel):
+    readers: Literal["editors", "all_members"]
 
 
 class StarterPack(BaseModel):

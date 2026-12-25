@@ -45,3 +45,20 @@ deleted with the workspace.
 
 - **WHEN** a workspace is deleted on request
 - **THEN** its own standards and requirements are deleted, and those of other workspaces stay
+
+### Requirement: The owner decides who reads the full text
+
+The full text of a workspace's own standards SHALL be returned only to the owner and consultants, unless
+the owner has set the workspace to open it to every member. Auditors and viewers SHALL otherwise get the
+number, section and title without the text, in the standard itself, the overview, the export and every
+other answer that would carry it. Only the owner SHALL change the setting.
+
+#### Scenario: Default
+
+- **WHEN** an auditor or a viewer reads an own standard, the overview or the export
+- **THEN** each own requirement comes with its number and title, its text is empty and marked hidden
+
+#### Scenario: The owner opens it
+
+- **WHEN** the owner sets the workspace to `all_members`
+- **THEN** auditors and viewers read the full text, and a consultant, auditor or viewer trying to change the setting is refused with 403

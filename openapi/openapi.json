@@ -1512,6 +1512,46 @@
         "title": "MemberRequest",
         "type": "object"
       },
+      "NormTextAccess": {
+        "description": "Who in this workspace may read the full text of its own standards; the owner decides.\n`editors`: owner and consultant (the default). `all_members`: also auditor and viewer.",
+        "properties": {
+          "readers": {
+            "enum": [
+              "editors",
+              "all_members"
+            ],
+            "title": "Readers",
+            "type": "string"
+          },
+          "you_see_text": {
+            "title": "You See Text",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "readers",
+          "you_see_text"
+        ],
+        "title": "NormTextAccess",
+        "type": "object"
+      },
+      "NormTextAccessRequest": {
+        "properties": {
+          "readers": {
+            "enum": [
+              "editors",
+              "all_members"
+            ],
+            "title": "Readers",
+            "type": "string"
+          }
+        },
+        "required": [
+          "readers"
+        ],
+        "title": "NormTextAccessRequest",
+        "type": "object"
+      },
       "OpenByPriority": {
         "properties": {
           "count": {
@@ -1861,6 +1901,45 @@
         "title": "OwnRequirementItem",
         "type": "object"
       },
+      "OwnRequirementView": {
+        "description": "One requirement as the API returns it. `text` is empty when the caller's role may not read it.",
+        "properties": {
+          "clause": {
+            "title": "Clause",
+            "type": "string"
+          },
+          "documented_information_required": {
+            "title": "Documented Information Required",
+            "type": "boolean"
+          },
+          "included": {
+            "title": "Included",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "theme": {
+            "title": "Theme",
+            "type": "string"
+          }
+        },
+        "required": [
+          "clause",
+          "theme",
+          "label",
+          "text",
+          "documented_information_required",
+          "included"
+        ],
+        "title": "OwnRequirementView",
+        "type": "object"
+      },
       "OwnStandardActivateRequest": {
         "properties": {
           "licence_confirmed": {
@@ -1925,7 +2004,7 @@
           },
           "requirements": {
             "items": {
-              "$ref": "#/components/schemas/OwnRequirementItem"
+              "$ref": "#/components/schemas/OwnRequirementView"
             },
             "title": "Requirements",
             "type": "array"
@@ -1957,6 +2036,11 @@
             ],
             "title": "Status",
             "type": "string"
+          },
+          "text_hidden": {
+            "default": false,
+            "title": "Text Hidden",
+            "type": "boolean"
           },
           "updated_at": {
             "title": "Updated At",
@@ -2511,6 +2595,11 @@
           "question": {
             "title": "Question",
             "type": "string"
+          },
+          "question_hidden": {
+            "default": false,
+            "title": "Question Hidden",
+            "type": "boolean"
           },
           "quotes": {
             "items": {
@@ -5842,6 +5931,193 @@
         "summary": "Patch Member",
         "tags": [
           "workspaces"
+        ]
+      }
+    },
+    "/v1/workspaces/{workspace_id}/norm-text-access": {
+      "get": {
+        "operationId": "get_norm_text_access_v1_workspaces__workspace_id__norm_text_access_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NormTextAccess"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Norm Text Access",
+        "tags": [
+          "standards"
+        ]
+      },
+      "put": {
+        "operationId": "put_norm_text_access_v1_workspaces__workspace_id__norm_text_access_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NormTextAccessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NormTextAccess"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The request is not valid"
+          }
+        },
+        "summary": "Put Norm Text Access",
+        "tags": [
+          "standards"
         ]
       }
     },
