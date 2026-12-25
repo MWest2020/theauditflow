@@ -203,28 +203,26 @@ C21:
 - Startpakketten zijn onze eigen vragenlijsten (niet de tekst van de norm), waarmee je {{DISPLAY_NAME}} kunt proberen voordat je je eigen gelicentieerde norm laadt.
 - The auditor decides No certificate, no text of the standards.
 C22:
-- De formulering is nog niet naast een licentie-exemplaar van de norm gelegd.
-- 'Getest op voorbeelddocumenten ISO/IEC 27001 en ISO 9001: elke eis staat in het pakket, de evaluatie op een verzonnen set toetste er 15 en 12.'
-- 'Tested on sample documents ISO/IEC 27001 and ISO 9001: every requirement is in the pack, and the evaluation on a made-up set tested 15 and 12 of them.'
-- The wording has not yet been checked against a licensed copy of the standard.
+- De formulering is nog niet naast een licentie-exemplaar gelegd.
+- ISO 9001 and ISO/IEC 27001 have every requirement in the pack; the evaluation tested 12 and 15 of them.
+- ISO 9001 en ISO/IEC 27001 staan met elke eis in het pakket; de evaluatie toetste er 12 en 15.
+- The wording has not yet been checked against a licensed copy.
 C23:
-- Also tested on sample documents ENSIA, with a selection of 35 BIO2 government measures, 15 DigiD norms and 14 Suwinet measures, and SOC 2, with all 61 criteria.
-- 'Any standard or framework as a standard pack; tested on sample documents: ISO/IEC 27001, ISO 9001, ENSIA (BIO2 selection, DigiD, Suwinet) and SOC 2'
-- 'Any standard or framework; tested on sample documents: ISO/IEC 27001, ISO 9001, ENSIA (BIO2 selection, DigiD, Suwinet) and SOC 2'
-- De evaluatie op een verzonnen gemeente en een verzonnen SaaS-bedrijf toetste er 25 en 18, en elk pakket haalde alle drempels.
-- De pakketten zijn een selectie in eigen woorden, niet officieel; {{DISPLAY_NAME}} is onafhankelijk van VNG en het ENSIA-programma.
-- ENSIA 2025 still assesses against BIO 1.04; the BIO part follows BIO2.
-- ENSIA 2025 toetst nog op BIO 1.04; het BIO-deel volgt BIO2.
-- 'Elke norm of elk kader als normpakket; getest op voorbeelddocumenten: ISO/IEC 27001, ISO 9001, ENSIA (BIO2-selectie, DigiD, Suwinet) en SOC 2'
-- 'Elke norm of elk kader; getest op voorbeelddocumenten: ISO/IEC 27001, ISO 9001, ENSIA (BIO2-selectie, DigiD, Suwinet) en SOC 2'
-- 'Getest op voorbeelddocumenten: ISO/IEC 27001, ISO 9001, ENSIA (BIO2-selectie, DigiD, Suwinet) en SOC 2.'
-- Ook getest op voorbeelddocumenten ENSIA, met een selectie van 35 BIO2-overheidsmaatregelen, 15 DigiD-normen en 14 Suwinet-maatregelen, en SOC 2, met alle 61 criteria.
-- 'Tested on sample documents: ISO/IEC 27001, ISO 9001, ENSIA (BIO2 selection, DigiD, Suwinet) and SOC 2.'
-- The evaluation on a made-up municipality and a made-up SaaS company tested 25 and 18 of them, and every pack met every threshold.
-- The packs are a selection in our own words, not official; {{DISPLAY_NAME}} is independent of VNG and the ENSIA programme.
+- A selection in our own words, not official; {{DISPLAY_NAME}} is independent of VNG and the ENSIA programme.
+- 'Any standard or framework as a standard pack; tested on sample documents: ISO 9001, ISO/IEC 27001 and NEN 7510; also ENSIA (BIO2 selection, DigiD, Suwinet), BIO 1.04 and SOC 2'
+- 'Any standard or framework; tested on sample documents: ISO 9001, ISO/IEC 27001 and NEN 7510; also ENSIA (BIO2 selection, DigiD, Suwinet), BIO 1.04 and SOC 2'
+- ENSIA met een selectie van BIO2, DigiD en Suwinet, BIO 1.04 met 30 van de 138 maatregelen, SOC 2 met alle 61 criteria.
+- ENSIA with a selection of BIO2, DigiD and Suwinet, BIO 1.04 with 30 of its 138 measures, SOC 2 with all 61 criteria.
+- 'ENSIA, BIO 1.04 and SOC 2 Also tested on sample documents, on a made-up municipality and a made-up SaaS company: every pack met every threshold.'
+- 'ENSIA, BIO 1.04 en SOC 2 Ook getest op voorbeelddocumenten, op een verzonnen gemeente en een verzonnen SaaS-bedrijf: elk pakket haalde alle drempels.'
+- Een selectie in eigen woorden, niet officieel; {{DISPLAY_NAME}} is onafhankelijk van VNG en het ENSIA-programma.
+- 'Elke norm of elk kader als normpakket; getest op voorbeelddocumenten: ISO 9001, ISO/IEC 27001 en NEN 7510; ook ENSIA (BIO2-selectie, DigiD, Suwinet), BIO 1.04 en SOC 2'
+- 'Elke norm of elk kader; getest op voorbeelddocumenten: ISO 9001, ISO/IEC 27001 en NEN 7510; ook ENSIA (BIO2-selectie, DigiD, Suwinet), BIO 1.04 en SOC 2'
+- 'Getest op voorbeelddocumenten: ISO 9001, ISO/IEC 27001 en NEN 7510; ook ENSIA (BIO2-selectie, DigiD, Suwinet), BIO 1.04 en SOC 2.'
+- 'Tested on sample documents: ISO 9001, ISO/IEC 27001 and NEN 7510; also ENSIA (BIO2 selection, DigiD, Suwinet), BIO 1.04 and SOC 2.'
 C24:
-- Gepland ISO/IEC 27017, 27018 en 27701.
-- Planned ISO/IEC 27017, 27018 and 27701.
+- Gepland ISO/IEC 27017:2026, 27018:2025 en 27701:2025.
+- Planned ISO/IEC 27017:2026, 27018:2025 and 27701:2025.
 C25:
 - A finding aid, not certification
 - Alleen een geaccrediteerde certificerende instelling certificeert.
@@ -287,6 +285,10 @@ C30:
 - Full scan, 250 documents, ISO/IEC 27001 and ISO 9001 (173 requirements)
 - 'Geschat: doorgerekend uit gemeten scans van een verzonnen set van 60 documenten van realistische omvang.'
 - Herscan na een reparatie, 5 van de 100 documenten gewijzigd
+- Lanceeraanbod bij een jaar een gratis adviesdag
+- Lanceeraanbod bij een jaar een gratis halve adviesdag
+- Launch offer a free advice day with a year
+- Launch offer a free half advice day with a year
 - Naar schatting duurt een scan van 250 documenten ongeveer een uur en een scan van 1.000 documenten een paar uur, doorgerekend uit een gemeten scan van 60 documenten.
 - Naar schatting genoeg tegoed voor een volledige scan van zo’n 1.000 documenten tegen twee normen, elke maand
 - Normen en eisen Elke norm brengt eigen eisen mee, en elke eis wordt apart getoetst.
@@ -337,11 +339,7 @@ C31:
 - 'Gepland: back-ups met een geteste terugzetprocedure, 30 dagen bewaard bij elk abonnement; wie ze langer wil bewaren, kiest 90 dagen of een jaar.'
 - If you want a person with you, see the advice day (8 hours)
 - Lanceeraanbod De eerste 10 klanten die een jaar Audit-klaar Plus nemen, krijgen een gratis adviesdag; een jaar Audit-klaar geeft een halve dag.
-- 'Lanceeraanbod: bij een jaar een gratis adviesdag'
-- 'Lanceeraanbod: bij een jaar een gratis halve adviesdag'
 - Launch offer The first 10 customers who take a 1-year Audit-ready Plus get a free advice day; a 1-year Audit-ready gets a half day.
-- 'Launch offer: a free advice day with a year'
-- 'Launch offer: a free half advice day with a year'
 - Longer backup retention Planned
 - 'Meer tegoed: bij te kopen, of kies Audit-klaar Plus'
 - 'Meer tegoed: bij te kopen, zie hieronder'
@@ -688,3 +686,8 @@ S01:
 - '“Resultaten van audits: geen dit jaar.”'
 - “Toegangsrechten worden elk jaar beoordeeld door de eigenaar van het systeem.”
 - “Vastgesteld door de directie op 14 maart 2025.”
+C43:
+- ISO 9001, ISO/IEC 27001 and NEN 7510 Tested on sample documents.
+- ISO 9001, ISO/IEC 27001 en NEN 7510 Getest op voorbeelddocumenten.
+- NEN 7510, the Dutch standard for information security in healthcare, with 36 requirements including all 8 healthcare-specific ones; the evaluation on a made-up care organisation tested 17.
+- NEN 7510, voor informatiebeveiliging in de zorg, met 36 eisen waaronder alle 8 zorgspecifieke; de evaluatie op een verzonnen zorgorganisatie toetste er 17.
