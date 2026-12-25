@@ -1,0 +1,232 @@
+# Norm pack for a selection of NEN 7510-1:2024 (information security in healthcare, the Netherlands), by
+# clause and Annex A control number, in our own words. No text of NEN 7510, ISO/IEC 27001 or ISO/IEC 27002
+# is included. Use with your own licensed copy.
+id: nen7510-2024
+version: "1.0.0"
+standard: "NEN 7510-1:2024, a selection: 8 management system clauses and 28 Annex A controls, all eight healthcare-specific ones included"
+short_name: "NEN 7510"
+licence: "EUPL-1.2 (our wording only; the text of NEN 7510 and the ISO/IEC standards is not included)"
+reviewer:
+  name: "pending"
+  checked_against_licensed_copy: false
+  note: "Structure from public sources only, not a licensed copy (read 25 December 2026). NEN 7510:2024 has two parts: part 1 the requirements, aligned with ISO/IEC 27001:2022 (clauses 4 to 10), part 2 the implementation guidance; Kiwa's notice of the revision gives 93 general and eight healthcare-specific controls in four themes. The healthcare-specific numbers 5.38 to 5.43, 6.9 and 8.35 come from an overview of all 101 controls (nenhulp.nl); 5.42, 5.43, 6.9 and 8.35 are confirmed by a second source (NOREA), 5.43 and 8.35 by a third (a published statement of applicability). The general controls carry the ISO/IEC 27002:2022 numbers. NEN 7510-2 was amended in 2026 (A1:2026); part 1 is unchanged. Clauses 4 to 10 are numbered as in ISO/IEC 27001:2022. Every label and question is the pack author's reading of the subject, not the clause text. To be checked against a licensed copy before use outside evaluations."
+requirements:
+  # --- Management system ------------------------------------------------------
+  - clause: "4.3"
+    theme: "Management system"
+    label: "Scope of the management system set out"
+    question: "Is it written down which care locations, services, systems and suppliers the information security management system covers?"
+    documented_information_required: true
+    search_terms: [reikwijdte, scope, locaties, toepassingsgebied, ISMS]
+  - clause: "5.1"
+    theme: "Management system"
+    label: "The board leads on information security"
+    question: "Does the board of directors visibly lead on information security, with goals, resources and a link to the care organisation's strategy?"
+    documented_information_required: false
+    search_terms: [raad van bestuur, bestuurder, eindverantwoordelijk, doelstellingen, middelen]
+  - clause: "6.1.2"
+    theme: "Management system"
+    label: "A repeatable way to assess risks"
+    question: "Is there a fixed method for assessing information security risks, including risks to clients' care and safety, and is it applied?"
+    documented_information_required: true
+    search_terms: [risicoanalyse, risicobeoordeling, methode, kans, impact, cliëntveiligheid]
+  - clause: "6.1.3"
+    theme: "Management system"
+    label: "Risk treatment and a current statement of applicability"
+    question: "Is there a risk treatment plan and a statement of applicability that lists every control of the current edition with the reason it applies or not?"
+    documented_information_required: true
+    search_terms: [verklaring van toepasselijkheid, risicobehandeling, behandelplan, VvT, beheersmaatregelen]
+  - clause: "7.2"
+    theme: "Management system"
+    label: "People with security tasks are competent"
+    question: "Has the organisation set what skills people with information security tasks need, and does it keep proof that they have them?"
+    documented_information_required: true
+    search_terms: [competenties, opleiding, deskundigheid, certificaat, functie]
+  - clause: "9.2"
+    theme: "Management system"
+    label: "Internal audits on a programme"
+    question: "Are internal audits of the management system carried out on a planned programme, with results reported to management?"
+    documented_information_required: true
+    search_terms: [interne audit, auditprogramma, auditor, bevindingen, rapportage]
+  - clause: "9.3"
+    theme: "Management system"
+    label: "Management review held and recorded"
+    question: "Does top management review the management system at planned intervals, and are the decisions recorded?"
+    documented_information_required: true
+    search_terms: [directiebeoordeling, managementreview, raad van bestuur, besluiten, evaluatie]
+  - clause: "10.2"
+    theme: "Management system"
+    label: "Nonconformities corrected and causes removed"
+    question: "When something does not meet the requirements, is it corrected, its cause looked into and the follow-up recorded?"
+    documented_information_required: true
+    search_terms: [afwijking, verbetermaatregel, oorzaak, corrigerende maatregel, opvolging]
+  # --- Annex A: organisational controls ---------------------------------------
+  - clause: "A.5.1"
+    theme: "Organisational controls"
+    label: "Security policy adopted and made known"
+    question: "Has the board adopted an information security policy, is it published to staff and reviewed at set times?"
+    documented_information_required: true
+    search_terms: [informatiebeveiligingsbeleid, vastgesteld, raad van bestuur, herzien, intranet]
+  - clause: "A.5.2"
+    theme: "Organisational controls"
+    label: "Security roles assigned"
+    question: "Are the roles and responsibilities for information security, such as security officer, data protection officer and system owners, assigned in writing?"
+    documented_information_required: false
+    search_terms: [rollen, security officer, functionaris gegevensbescherming, verantwoordelijkheden, eigenaar]
+  - clause: "A.5.9"
+    theme: "Organisational controls"
+    label: "Inventory of systems holding client data"
+    question: "Is there a current inventory of information and systems, including every system that holds client or patient data, each with an owner?"
+    documented_information_required: false
+    search_terms: [inventaris, systemen, applicaties, eigenaar, cliëntgegevens, register]
+  - clause: "A.5.12"
+    theme: "Organisational controls"
+    label: "Information classified by its sensitivity"
+    question: "Is information classified by how sensitive it is, with health data treated as the most sensitive class?"
+    documented_information_required: false
+    search_terms: [classificatie, gevoeligheid, BIV, gezondheidsgegevens, vertrouwelijk]
+  - clause: "A.5.14"
+    theme: "Organisational controls"
+    label: "Safe exchange of health data with others"
+    question: "Are there rules for sending client data to other care providers, insurers or clients themselves, such as secure mail or an exchange platform?"
+    documented_information_required: false
+    search_terms: [gegevensuitwisseling, beveiligde mail, overdracht, verwijzer, zorgmail]
+  - clause: "A.5.15"
+    theme: "Organisational controls"
+    label: "Access to client records based on role and care relationship"
+    question: "Do access rules give staff access to a client's record only when their role and a care relationship with that client require it?"
+    documented_information_required: true
+    search_terms: [toegang, cliëntdossier, ECD, rol, behandelrelatie, autorisatie]
+  - clause: "A.5.18"
+    theme: "Organisational controls"
+    label: "Access rights reviewed and withdrawn"
+    question: "Are access rights to the client record reviewed at set intervals and withdrawn when someone leaves or changes job?"
+    documented_information_required: false
+    search_terms: [herbeoordeling, autorisaties, intrekken, uit dienst, controle rechten]
+  - clause: "A.5.19"
+    theme: "Organisational controls"
+    label: "Supplier risks for care systems handled"
+    question: "Are the security risks of suppliers of care systems and hosting assessed before and during the contract?"
+    documented_information_required: false
+    search_terms: [leverancier, risico, ECD-leverancier, hosting, beoordeling]
+  - clause: "A.5.20"
+    theme: "Organisational controls"
+    label: "Security terms in supplier agreements"
+    question: "Do agreements with suppliers that process client data set the security requirements and incident reporting, and do the documents agree on them?"
+    documented_information_required: false
+    search_terms: [verwerkersovereenkomst, leverancier, beveiligingseisen, melden, uur]
+  - clause: "A.5.22"
+    theme: "Organisational controls"
+    label: "Supplier security checked over time"
+    question: "Does the organisation check suppliers' security during the contract, for example through yearly assurance reports or certificates?"
+    documented_information_required: false
+    search_terms: [assurancerapport, certificaat, ISAE, jaarlijks, leveranciersgesprek]
+  - clause: "A.5.24"
+    theme: "Organisational controls"
+    label: "Incident handling prepared"
+    question: "Is it set out who handles security incidents and data breaches, and how?"
+    documented_information_required: true
+    search_terms: [incidentprocedure, datalek, melden, afhandeling, incidentteam]
+  - clause: "A.5.30"
+    theme: "Organisational controls"
+    label: "Care can go on when systems are down"
+    question: "Is there a tested way to keep giving care when the client record or other key systems are unavailable?"
+    documented_information_required: false
+    search_terms: [uitval, noodprocedure, continuïteit, papieren, hersteltijd, test]
+  - clause: "A.5.34"
+    theme: "Organisational controls"
+    label: "Privacy of client data protected"
+    question: "Are privacy rules for client data in place, with a data protection officer and a register of processing?"
+    documented_information_required: false
+    search_terms: [privacy, AVG, functionaris gegevensbescherming, verwerkingsregister, cliëntgegevens]
+  - clause: "A.5.38"
+    theme: "Healthcare-specific controls"
+    label: "Security requirements analysed for care systems"
+    question: "Are information security requirements worked out and recorded before a care system is bought, built or changed?"
+    documented_information_required: false
+    search_terms: [eisen, nieuwe applicatie, aanschaf, wijziging, risicoanalyse, beveiligingseisen]
+  - clause: "A.5.39"
+    theme: "Healthcare-specific controls"
+    label: "Clients identified without mix-ups"
+    question: "Is each client identified uniquely and checked before care, medication or recording, so that data does not end up in the wrong record?"
+    documented_information_required: false
+    search_terms: [identificatie, BSN, geboortedatum, verwisseling, controle, polsbandje]
+  - clause: "A.5.40"
+    theme: "Healthcare-specific controls"
+    label: "Shown and printed client data checked"
+    question: "Is it checked that client data shown on screen or printed, such as medication lists, is complete and belongs to the right client?"
+    documented_information_required: false
+    search_terms: [afdruk, medicatielijst, scherm, controle, juistheid, weergave]
+  - clause: "A.5.41"
+    theme: "Healthcare-specific controls"
+    label: "Health information the organisation publishes"
+    question: "Is health information the organisation makes public, for example on its website or app, kept correct and protected against tampering?"
+    documented_information_required: false
+    search_terms: [website, publicatie, voorlichting, app, openbaar]
+  - clause: "A.5.42"
+    theme: "Healthcare-specific controls"
+    label: "Communication in an emergency"
+    question: "Is there a current, practised way to reach staff, partners and authorities when normal systems fail during an emergency?"
+    documented_information_required: false
+    search_terms: [noodcommunicatie, belboom, crisis, bereikbaarheid, oefening, calamiteit]
+  - clause: "A.5.43"
+    theme: "Healthcare-specific controls"
+    label: "Incidents reported to outside bodies"
+    question: "Are significant incidents and data breaches reported to the bodies that must be told, such as the sector CERT, the regulator and the data protection authority, within the set times?"
+    documented_information_required: false
+    search_terms: [Z-CERT, Autoriteit Persoonsgegevens, IGJ, melding, 72 uur, 24 uur]
+  # --- Annex A: people, physical and technological controls -------------------
+  - clause: "A.6.3"
+    theme: "People controls"
+    label: "Security awareness training for care staff"
+    question: "Do care staff and other employees get security and privacy awareness training when they start and at set intervals?"
+    documented_information_required: false
+    search_terms: [bewustwording, e-learning, training, nieuwe medewerkers, privacy]
+  - clause: "A.6.9"
+    theme: "Healthcare-specific controls"
+    label: "Board members trained in security"
+    question: "Do the board and supervisory board members receive training on information security risks and their own role in managing them?"
+    documented_information_required: false
+    search_terms: [raad van bestuur, raad van toezicht, training, bestuurders, sessie]
+  - clause: "A.7.10"
+    theme: "Physical controls"
+    label: "Storage media with client data handled safely"
+    question: "Are USB sticks, laptops and other media holding client data controlled, encrypted and wiped before disposal?"
+    documented_information_required: false
+    search_terms: [USB, gegevensdragers, vernietiging, laptop, versleuteld]
+  - clause: "A.8.5"
+    theme: "Technological controls"
+    label: "Strong sign-in to the client record"
+    question: "Do users sign in to the client record with strong authentication, such as a second factor, certainly from outside the organisation?"
+    documented_information_required: false
+    search_terms: [inloggen, tweestapsverificatie, tweede factor, UZI-pas, authenticatie]
+  - clause: "A.8.13"
+    theme: "Technological controls"
+    label: "Backups made and restores tested"
+    question: "Are backups of the client record and other key systems made, and is restoring them tested at the interval the organisation set?"
+    documented_information_required: false
+    search_terms: [back-up, hersteltest, terugzetten, testverslag, jaarlijks]
+  - clause: "A.8.15"
+    theme: "Technological controls"
+    label: "Access to client records logged and kept"
+    question: "Is every access to a client record logged with who, which client and when, kept for a set period, and do the documents agree on that period?"
+    documented_information_required: false
+    search_terms: [logging, inzage, logbestanden, bewaartermijn, NEN 7513, jaar]
+  - clause: "A.8.16"
+    theme: "Technological controls"
+    label: "Logs checked for improper access"
+    question: "Are the access logs checked regularly for access without a care relationship, and is follow-up recorded?"
+    documented_information_required: false
+    search_terms: [controle, steekproef, logging, onrechtmatige inzage, maandelijks]
+  - clause: "A.8.24"
+    theme: "Technological controls"
+    label: "Client data encrypted"
+    question: "Is client data encrypted when sent and when stored, including on mobile devices?"
+    documented_information_required: false
+    search_terms: [versleuteling, encryptie, TLS, opslag, mobiel]
+  - clause: "A.8.35"
+    theme: "Healthcare-specific controls"
+    label: "No implicit trust inside the network"
+    question: "Does the organisation verify every user, device and connection before granting access, rather than trusting what is already inside its network?"
+    documented_information_required: false
+    search_terms: [zero trust, netwerksegmentatie, apparaat, verificatie, vertrouwen]
