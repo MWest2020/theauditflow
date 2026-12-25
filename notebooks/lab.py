@@ -302,6 +302,19 @@ def scan_run(
         "activate",
     )
     _ok(http.put(f"{base}/scope", json={"items": [{"pack": std["id"]}]}), "scope")
+    return _scan_and_read(http, ws, std["id"], label, wait, timeout_s)
+
+
+def rescan_run(http: Http, workspace: str, standard: str, label: str, timeout_s: int = 3600) -> dict[str, Any]:
+    """A new scan in a workspace of an earlier run, as a customer would start one: every model request
+    that did not change is answered from that workspace's stored answers, a changed prompt asks again."""
+    return _scan_and_read(http, workspace, standard, label, None, timeout_s)
+
+
+def _scan_and_read(
+    http: Http, ws: str, standard: str, label: str, wait: Callable[[], None] | None, timeout_s: int
+) -> dict[str, Any]:
+    base = f"/v1/workspaces/{ws}"
     scan = _ok(http.post(f"{base}/scans"), "start the scan")
     if wait is not None:
         wait()
@@ -314,7 +327,7 @@ def scan_run(
             raise TimeoutError(f"scan {scan['id']} still {status['state']} after {timeout_s}s")
         time.sleep(5)
     overview = _ok(http.get(f"{base}/overview"), "overview")
-    return {"label": label, "workspace": ws, "standard": std["id"], "status": status, "overview": overview}
+    return {"label": label, "workspace": ws, "standard": standard, "status": status, "overview": overview}
 
 
 def free_port() -> int:
@@ -524,7 +537,7 @@ def compare(
 def summary(results: list[dict[str, Any]]) -> str:
     """One Markdown table over the companies: accuracy per run and run-to-run agreement."""
     lines = [
-        "| Company | Requirements | Exact gold state (run 1 / run 2) | Within accepted (run 1 / run 2) | Runs agree "
+        "| Company | Requirements | Exact gold state (per run) | Within accepted (per run) | Runs 1 and 2 agree "
         "| Contradictions found | Not expected | Tokens per run | Passed |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
@@ -539,3 +552,351 @@ def summary(results: list[dict[str, Any]]) -> str:
             f"{tokens} | {'yes' if r['passed'] else 'no'} |"
         )
     return "\n".join(lines)
+
+
+# --- run-to-run variance -------------------------------------------------------------------------
+#
+# Mark, 25 December: "meerdere evals en een check of we systematisch werken vs probabilistisch". The
+# same inputs, the same prompts and model settings, five or more runs, each with its own cache salt (a
+# fresh workspace) so every model call is made again: how often does each requirement get the same
+# state, which planted contradictions are found in every run, and which step varies.
+
+
+def load_dumps(folder: Path) -> list[dict[str, Any]]:
+    """The runs `theauditflow eval --dump <folder>` wrote, in run order."""
+    paths = sorted(folder.glob("run-*.json"), key=lambda p: int(p.stem.split("-")[1]))
+    return [json.loads(p.read_text(encoding="utf-8")) for p in paths]
+
+
+FRAMEWORK_SETS = {
+    "iso-cloud-privacy": "share",
+    "nen7510": "zorg",
+    "bio104": "gemeente",
+    "ensia": "gemeente",
+    "soc2": "drive",
+}
+VARIANCE = REPO / "eval" / "variance"
+
+
+def framework_expected(name: str) -> dict[str, Any]:
+    data: dict[str, Any] = yaml.safe_load(
+        (REPO / "eval" / "frameworks" / name / "expected.yaml").read_text(encoding="utf-8")
+    )
+    return data
+
+
+def eval_runs(name: str, runs: int, server_url: str, out: Path, database: str | None = None) -> Path:
+    """`theauditflow eval --runs <runs> --dump` on the framework set `name`, in a new database on the lab
+    server (the name must not exist yet: nothing is dropped). Returns the folder with run-<n>.json."""
+    from urllib.parse import urlsplit, urlunsplit
+
+    import psycopg
+
+    if name not in FRAMEWORK_SETS:
+        raise ValueError(f"unknown framework set {name!r}; known: {', '.join(FRAMEWORK_SETS)}")
+    db = database or f"lab_var_{name.replace('-', '_')}_{datetime.now(UTC):%Y%m%d%H%M}"
+    if not re.fullmatch(r"lab_[a-z0-9_]{1,50}", db):
+        raise ValueError("database names here start with lab_ and use a-z, 0-9 and _")
+    with psycopg.connect(server_url, autocommit=True) as conn:
+        conn.execute(f"create database {db}")
+    p = urlsplit(server_url)
+    target = out / name
+    env = {
+        **os.environ,
+        "DATABASE_URL": urlunsplit((p.scheme, p.netloc, f"/{db}", p.query, "")),
+        "DATA_MODE": "scan",
+        "DATA_CLASS": "synthetic",
+        "DEMO_PASSWORD": "lab-" + hashlib.sha256(os.urandom(16)).hexdigest()[:16],
+        "SESSION_SECRET": hashlib.sha256(os.urandom(16)).hexdigest(),
+        "SAMPLE_DIR": f"eval/frameworks/{name}",
+        "FOLDER_SOURCE_ENABLED": "1",
+        "FOLDER_SOURCE_PATH": f"eval/frameworks/{name}/documents/files/{FRAMEWORK_SETS[name]}",
+        "LLM_PROVIDER": "claude_cli",
+        "LLM_MODEL_PROFILE": "economy",
+    }
+    uv = shutil.which("uv") or "uv"
+    subprocess.run([uv, "run", "theauditflow", "migrate"], cwd=REPO, env=env, check=True, capture_output=True)
+    cmd = [
+        uv,
+        "run",
+        "theauditflow",
+        "eval",
+        "--runs",
+        str(runs),
+        "--dump",
+        str(target),
+        "--out",
+        str(target / "report.md"),
+    ]
+    subprocess.run(cmd, cwd=REPO, env=env, check=False)
+    return target
+
+
+def lab_run_as_dump(run: dict[str, Any], files: dict[str, str]) -> dict[str, Any]:
+    """A run saved by notebook 2 (overview and status) in the shape of an eval dump. Each run imported the
+    standard into its own workspace, under its own id; requirement keys get the prefix `own:` instead."""
+    r = _as_run(run, files)
+    g = r.gold_of
+    o = r.overview
+
+    def own(key: str) -> str:
+        return "own:" + key.split(":", 1)[1]
+
+    return {
+        "scan_id": r.scan_id,
+        "tokens_in": r.tokens_in,
+        "tokens_out": r.tokens_out,
+        "requirements": {
+            own(q.key): {
+                "state": str(q.proposed_state),
+                "basis": str(q.basis),
+                "documents": sorted({g.get(x.document_id, "?") for x in q.quotes}),
+            }
+            for q in o.triage.requirements
+        },
+        "contradictions": [
+            {"documents": sorted([g.get(c.a.document_id, "?"), g.get(c.b.document_id, "?")]), "topic": c.topic_key}
+            for c in o.contradictions
+        ],
+        "claims": [],
+        "asked": sorted({own(q.requirement_key) for grp in o.preparation.questions_by_role for q in grp.questions}),
+    }
+
+
+def lab_expected(company: str) -> dict[str, Any]:
+    """A company's gold.yaml as a framework expected file, its standard under the pack id `own`."""
+    data: dict[str, Any] = yaml.safe_load((GENERATED / company / "gold.yaml").read_text(encoding="utf-8"))
+    return data
+
+
+def lab_dumps(company: str, runs_dir: Path | None = None) -> list[dict[str, Any]]:
+    """The runs notebook 2 saved for `company`, as eval dumps."""
+    files = lab_expected(company)["files"]
+    paths = sorted(((runs_dir or RUNS) / company).glob("run-*.json"), key=lambda p: int(p.stem.split("-")[1]))
+    return [lab_run_as_dump(json.loads(p.read_text(encoding="utf-8")), files) for p in paths]
+
+
+def save_dumps(dumps: list[dict[str, Any]], folder: Path) -> Path:
+    folder.mkdir(parents=True, exist_ok=True)
+    for i, d in enumerate(dumps, 1):
+        (folder / f"run-{i}.json").write_text(
+            json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8"
+        )
+    return folder
+
+
+def _pairs(n: int) -> list[tuple[int, int]]:
+    return [(i, j) for i in range(n) for j in range(i + 1, n)]
+
+
+def _jaccard(a: set[Any], b: set[Any]) -> float:
+    return len(a & b) / len(a | b) if a | b else 1.0
+
+
+def _single_run_checks(run: dict[str, Any], pack: str, rr: dict[str, Any], expected: dict[str, Any]) -> dict[str, Any]:
+    """The framework-evaluation thresholds that one run can meet on its own (all but the agreement)."""
+    import math
+
+    th = _thresholds(expected)
+    reqs = run["requirements"]
+    keys = {f"{pack}:{c}": r for c, r in rr.items()}
+    n = len(keys)
+    state = {k: reqs.get(k, {}).get("state") for k in keys}
+    within = sum(1 for k, r in keys.items() if state[k] in r["accepted"])
+    must_not = [f"{pack}:{c}" for c in (expected.get("must_not_be_conform") or {}).get(pack, [])]
+    bad_conform = [k for k in must_not if state.get(k) == "conform"]
+    wrong_source = [
+        k
+        for k, r in keys.items()
+        if state[k] == "conform" and r.get("evidence") and not set(reqs[k]["documents"]) & set(r["evidence"])
+    ]
+    na = sum(1 for k in keys if state[k] == "not_assessed")
+    interview = [k for k, r in keys.items() if r["accepted"] == ["unclear_interview"]]
+    no_q = [k for k in interview if k not in set(run.get("asked", []))]
+    hits = _planted_hits(run, expected.get("contradictions") or {})
+    mine = {
+        cid: w
+        for cid, w in (expected.get("contradictions") or {}).items()
+        if any(x.startswith(pack + ":") for x in w.get("requirements", []))
+    }
+    missed = [cid for cid in mine if not hits[cid]]
+    ok = (
+        within >= math.ceil(th["within_accepted"] * n)
+        and not bad_conform
+        and not wrong_source
+        and na <= math.floor(th["max_not_assessed"] * n)
+        and not no_q
+        and not missed
+    )
+    return {
+        "within": within,
+        "exact": sum(1 for k, r in keys.items() if state[k] == r["accepted"][0]),
+        "bad_conform": len(bad_conform),
+        "wrong_source": len(wrong_source),
+        "not_assessed": na,
+        "no_question": len(no_q),
+        "missed": missed,
+        "passed": ok,
+    }
+
+
+def _thresholds(expected: dict[str, Any]) -> dict[str, float]:
+    if str(REPO / "src") not in sys.path:
+        sys.path.insert(0, str(REPO / "src"))
+    from theauditflow import framework_eval as fe
+
+    return fe.thresholds(expected)
+
+
+def _planted_hits(run: dict[str, Any], planted: dict[str, Any]) -> dict[str, bool]:
+    """Per planted contradiction whether a listing with its pair of documents is there; each listing
+    counts for one planted contradiction only (framework_eval.contradiction_hits)."""
+    left = [frozenset(c["documents"]) for c in run["contradictions"]]
+    hits = {}
+    for cid, w in planted.items():
+        docs = frozenset(w["documents"])
+        hits[cid] = docs in left
+        if hits[cid]:
+            left.remove(docs)
+    return hits
+
+
+def _unexpected(run: dict[str, Any], planted: dict[str, Any]) -> int:
+    """Listed contradictions that no planted one accounts for, counted as the evaluation does: each
+    planted contradiction takes one listing with its pair of documents (framework_eval.contradiction_hits)."""
+    left = [frozenset(c["documents"]) for c in run["contradictions"]]
+    for w in planted.values():
+        docs = frozenset(w["documents"])
+        if docs in left:
+            left.remove(docs)
+    return len(left)
+
+
+def variance(runs: list[dict[str, Any]], expected: dict[str, Any]) -> dict[str, Any]:
+    """Run-to-run variance of N runs on the same inputs, per pack and per pipeline step."""
+    from collections import Counter
+
+    n = len(runs)
+    if n < 2:
+        raise ValueError("variance needs at least two runs")
+    planted = expected.get("contradictions") or {}
+    out: dict[str, Any] = {"runs": n, "packs": {}, "requirements": [], "contradictions": {}, "steps": {}}
+    all_keys: list[str] = []
+    for pack, rr in expected["requirements"].items():
+        keys = [f"{pack}:{c}" for c in rr]
+        all_keys += keys
+        unanimous, modal_hits, pair_agree = 0, 0, []
+        for k in keys:
+            states = [r["requirements"].get(k, {}).get("state", "missing") for r in runs]
+            bases = [r["requirements"].get(k, {}).get("basis", "missing") for r in runs]
+            counts = Counter(states)
+            modal, m = counts.most_common(1)[0]
+            unanimous += m == n
+            modal_hits += m
+            accepted = rr[k.split(":", 1)[1]]["accepted"]
+            out["requirements"].append(
+                {
+                    "key": k,
+                    "gold": accepted[0],
+                    "accepted": accepted,
+                    "states": states,
+                    "modal": modal,
+                    "agreement": m / n,
+                    "flips": n - m,
+                    "within": sum(1 for x in states if x in accepted),
+                    "basis_same": len(set(bases)) == 1,
+                    "documents_same": len({tuple(r["requirements"].get(k, {}).get("documents", [])) for r in runs})
+                    == 1,
+                }
+            )
+        for i, j in _pairs(n):
+            a, b = runs[i]["requirements"], runs[j]["requirements"]
+            pair_agree.append(
+                sum(1 for k in keys if a.get(k, {}).get("state") == b.get(k, {}).get("state")) / len(keys)
+            )
+        per_run = [_single_run_checks(r, pack, rr, expected) for r in runs]
+        out["packs"][pack] = {
+            "requirements": len(keys),
+            "unanimous": unanimous,
+            "modal_agreement": modal_hits / (n * len(keys)),
+            "pairwise_agreement": sum(pair_agree) / len(pair_agree),
+            "runs_passed": sum(1 for x in per_run if x["passed"]),
+            "per_run": per_run,
+        }
+    run_hits = [_planted_hits(r, planted) for r in runs]
+    for cid in planted:
+        out["contradictions"][cid] = sum(1 for h in run_hits if h[cid])
+    found_sets = [frozenset(frozenset(c["documents"]) for c in r["contradictions"]) for r in runs]
+    out["unexpected_per_run"] = [_unexpected(r, planted) for r in runs]
+    max_extra = int(_thresholds(expected)["max_unexpected_contradictions"])
+    for p in out["packs"].values():  # a run passes only when the set's own threshold holds too
+        p["runs_passed"] = sum(
+            1
+            for x, extra in zip(p["per_run"], out["unexpected_per_run"], strict=True)
+            if x["passed"] and extra <= max_extra
+        )
+    steps: dict[str, Any] = {}
+    claims = [r.get("claims") or [] for r in runs]
+    if all(claims):
+        qsets = [{(c["document"], _norm(c["quote"])) for c in cl} for cl in claims]
+        steps["claims: same quotes (mean pairwise Jaccard)"] = sum(
+            _jaccard(qsets[i], qsets[j]) for i, j in _pairs(n)
+        ) / len(_pairs(n))
+        topic_of = [{(c["document"], _norm(c["quote"])): c["topic"] for c in cl} for cl in claims]
+        shared = [q for q in set.intersection(*qsets)]
+        steps["claims: quotes found in every run"] = len(shared)
+        steps["claims: same topic for a quote found in every run"] = (
+            sum(1 for q in shared if len({t[q] for t in topic_of}) == 1) / len(shared) if shared else 1.0
+        )
+        steps["claims: share labelled other (mean)"] = (
+            sum(sum(1 for c in cl if c["topic"] == "other") / len(cl) for cl in claims) / n
+        )
+    steps["compare: identical set of contradictions (pairs of runs)"] = sum(
+        1 for i, j in _pairs(n) if found_sets[i] == found_sets[j]
+    ) / len(_pairs(n))
+    reqs = [x for x in out["requirements"]]
+    steps["triage: state identical in every run"] = sum(1 for x in reqs if x["flips"] == 0) / len(reqs)
+    steps["triage: basis identical in every run"] = sum(1 for x in reqs if x["basis_same"]) / len(reqs)
+    steps["triage and select: same quoted documents in every run"] = sum(1 for x in reqs if x["documents_same"]) / len(
+        reqs
+    )
+    out["steps"] = steps
+    out["tokens"] = [r["tokens_in"] + r["tokens_out"] for r in runs]
+    return out
+
+
+def variance_report(name: str, v: dict[str, Any]) -> str:
+    """Markdown tables for one set: per pack, the planted contradictions, the steps, the requirements that flip."""
+    n = v["runs"]
+    lines = [
+        f"### {name} ({n} runs)",
+        "",
+        "| Pack | Requirements | Same state in all runs | Modal agreement | Pairwise agreement "
+        "| Runs passing on their own |",
+        "|---|---|---|---|---|---|",
+    ]
+    for pack, p in v["packs"].items():
+        lines.append(
+            f"| `{pack}` | {p['requirements']} | {p['unanimous']} of {p['requirements']} | "
+            f"{p['modal_agreement']:.0%} | {p['pairwise_agreement']:.0%} | {p['runs_passed']} of {n} |"
+        )
+    if v["contradictions"]:
+        lines += ["", "| Planted contradiction | Found in |", "|---|---|"]
+        lines += [f"| {cid} | {k} of {n} runs |" for cid, k in v["contradictions"].items()]
+    lines += [
+        "",
+        f"Contradictions the gold set does not list, per run: {', '.join(map(str, v['unexpected_per_run']))}.",
+    ]
+    lines += ["", "| Step | Measure |", "|---|---|"]
+    for k, x in v["steps"].items():
+        lines.append(f"| {k} | {x:.0%} |" if isinstance(x, float) else f"| {k} | {x} |")
+    flips = [r for r in v["requirements"] if r["flips"]]
+    if flips:
+        lines += ["", "Requirements whose state differs between runs:", ""]
+        lines += ["| Requirement | Gold | Accepted | States per run | Within accepted |", "|---|---|---|---|---|"]
+        for r in flips:
+            lines.append(
+                f"| {r['key']} | {r['gold']} | {', '.join(r['accepted'])} | {', '.join(r['states'])} | "
+                f"{r['within']} of {n} |"
+            )
+    return "\n".join(lines) + "\n"

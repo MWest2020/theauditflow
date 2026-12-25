@@ -1,0 +1,1424 @@
+{
+ "asked": [
+  "bio-1-04:12.3.1.2",
+  "bio-1-04:12.4.2.2",
+  "bio-1-04:12.6.1.1",
+  "bio-1-04:14.1.1.1",
+  "bio-1-04:15.2.1.1",
+  "bio-1-04:16.1.3.1",
+  "bio-1-04:17.1.3.1",
+  "bio-1-04:6.1.1.3",
+  "bio-1-04:9.2.5.1"
+ ],
+ "cached_calls": 65,
+ "calls": 0,
+ "claims": [
+  {
+   "document": "G1",
+   "quote": "Bij vertrek of functiewissel worden rechten die niet meer nodig zijn ingetrokken.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G1",
+   "quote": "Een leidinggevende vraagt toegang aan en de eigenaar van het systeem keurt die goed.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G1",
+   "quote": "Systeemeigenaren beheren per systeem de toegang en de afspraken met leveranciers.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G1",
+   "quote": "Toegangsrechten worden ieder jaar herbeoordeeld door de eigenaar van het systeem.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G1",
+   "quote": "Voor het inloggen op de werkplek en op systemen die via internet bereikbaar zijn, gebruikt de gemeente tweestapsverificatie.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G1",
+   "quote": "Het team ICT-beheer voert de technische maatregelen uit, zoals back-ups, het beheer van accounts en het installeren van updates.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G1",
+   "quote": "Dit beleid staat op het intranet en is besproken in het directieoverleg van 4 maart 2025.",
+   "topic": "document_control"
+  },
+  {
+   "document": "G1",
+   "quote": "Versie 1.0 · Eigenaar: gemeentesecretaris · Opgesteld door: CISO",
+   "topic": "document_control"
+  },
+  {
+   "document": "G1",
+   "quote": "De uitwerking staat in de incidentprocedure informatiebeveiliging.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G1",
+   "quote": "Iedere medewerker die een beveiligingsincident of een mogelijk datalek opmerkt, meldt dit direct bij de servicedesk.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G1",
+   "quote": "coördineert de jaarlijkse verantwoording via ENSIA",
+   "topic": "management_review"
+  },
+  {
+   "document": "G1",
+   "quote": "stelt ieder kwartaal een rapportage op over de stand van zaken.",
+   "topic": "management_review"
+  },
+  {
+   "document": "G1",
+   "quote": "De CISO staat buiten de lijn van de afdeling ICT.",
+   "topic": "other"
+  },
+  {
+   "document": "G1",
+   "quote": "De gemeente hanteert de Baseline Informatiebeveiliging Overheid als normenkader.",
+   "topic": "other"
+  },
+  {
+   "document": "G1",
+   "quote": "Het beleid geldt voor alle medewerkers, ingehuurde krachten, stagiairs en leveranciers die met informatie van de gemeente werken.",
+   "topic": "other"
+  },
+  {
+   "document": "G1",
+   "quote": "Het college is eindverantwoordelijk voor informatiebeveiliging.",
+   "topic": "other"
+  },
+  {
+   "document": "G1",
+   "quote": "Voor DigiD en Suwinet gelden daarnaast de eisen van de toezichthouders Logius en BKWI.",
+   "topic": "other"
+  },
+  {
+   "document": "G1",
+   "quote": "Beveiliging en privacy worden in samenhang bekeken; de privacyadviseur en de CISO werken nauw samen.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "G1",
+   "quote": "De CISO bereidt de beoordeling voor en legt de uitkomst vast.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "G1",
+   "quote": "Grote wijzigingen in wetgeving, zoals de komst van de Cyberbeveiligingswet, zijn ook aanleiding voor een tussentijdse herziening.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "G1",
+   "quote": "Het college beoordeelt dit beleid ieder jaar in september, bij de voorbereiding van de begroting, en stelt het zo nodig bij.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "G1",
+   "quote": "heeft dit beleid vastgesteld op 11 februari 2025.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "G1",
+   "quote": "Maatregelen volgen uit een risicoafweging.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G1",
+   "quote": "Zij bepalen per proces welke risico's acceptabel zijn, laten maatregelen treffen en leggen daarover verantwoording af aan de gemeentesecretaris.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G1",
+   "quote": "De CISO organiseert ieder jaar een bewustwordingscampagne voor alle medewerkers.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "G1",
+   "quote": "Het college krijgt jaarlijks een sessie over digitale dreigingen en de rol van bestuurders daarbij.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "G1",
+   "quote": "Leidinggevenden bespreken informatiebeveiliging minstens één keer per jaar in het werkoverleg.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "G1",
+   "quote": "Nieuwe medewerkers ontvangen een verwijzing naar het beleid in hun welkomstpakket.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "G1",
+   "quote": "De afdeling Inkoop houdt het contractregister bij.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G1",
+   "quote": "Leveranciers die gegevens van de gemeente verwerken, sluiten een verwerkersovereenkomst en houden zich aan dezelfde beveiligingseisen als de gemeente zelf.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G2",
+   "quote": "Procedure toegangsbeheer",
+   "topic": "access_review"
+  },
+  {
+   "document": "G2",
+   "quote": "De CISO is aangesteld per 1 maart 2023 en rapporteert rechtstreeks aan de gemeentesecretaris.",
+   "topic": "competence"
+  },
+  {
+   "document": "G2",
+   "quote": "Het functieprofiel van de CISO is in 2024 opgesteld, maar is nog niet door de gemeentesecretaris vastgesteld.",
+   "topic": "competence"
+  },
+  {
+   "document": "G2",
+   "quote": "Back-up- en herstelprocedure",
+   "topic": "continuity"
+  },
+  {
+   "document": "G2",
+   "quote": "Incidentprocedure informatiebeveiliging",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G2",
+   "quote": "**Controleren** (juli tot en met december): de ENSIA-zelfevaluatie en de interne controle door de concerncontroller.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "G2",
+   "quote": "Alle logbestanden van centrale systemen, ook die van Suwinet-Inkijk, worden twaalf maanden bewaard.",
+   "topic": "logging"
+  },
+  {
+   "document": "G2",
+   "quote": "Alleen de beheerders van de logserver kunnen de bestanden inzien; zij kunnen ze niet wijzigen.",
+   "topic": "logging"
+  },
+  {
+   "document": "G2",
+   "quote": "Het team ICT-beheer verzamelt de logbestanden van de centrale systemen op één logserver.",
+   "topic": "logging"
+  },
+  {
+   "document": "G2",
+   "quote": "De CISO stelt ieder kwartaal een rapportage op voor de gemeentesecretaris met de stand van het jaarplan, de belangrijkste risico's en de incidenten van dat kwartaal.",
+   "topic": "management_review"
+  },
+  {
+   "document": "G2",
+   "quote": "De rapportage van het vierde kwartaal is de basis voor de paragraaf over informatiebeveiliging in het jaarverslag.",
+   "topic": "management_review"
+  },
+  {
+   "document": "G2",
+   "quote": "De CISO heeft het recht om zelfstandig en zonder tussenkomst van de lijn het college te adviseren en aan het college te rapporteren.",
+   "topic": "other"
+  },
+  {
+   "document": "G2",
+   "quote": "De privacyadviseur beoordeelt de privacyrisico's en adviseert over gegevensbeschermingseffectbeoordelingen.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "G2",
+   "quote": "Gemeente Ravenzijl · Eigenaar: CISO · Versie 2.1, 30 mei 2025",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "G2",
+   "quote": "**Plannen** (januari tot en met maart): de CISO stelt met de proceseigenaren het jaarplan informatiebeveiliging op",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G2",
+   "quote": "Alle risico's staan in het risicoregister, dat de CISO beheert.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G2",
+   "quote": "De proceseigenaren zijn verantwoordelijk voor de risico's van hun processen en de systemen die daarbij horen.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G2",
+   "quote": "In 2025 zijn vijf nieuwe informatiesystemen in gebruik genomen; voor twee daarvan is vooraf een risicoanalyse uitgevoerd.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G2",
+   "quote": "Kans en gevolg samen geven een risicoscore van 1 tot 25.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G2",
+   "quote": "Risico's met een score van 15 of hoger worden niet geaccepteerd zonder een besluit van de gemeentesecretaris.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G2",
+   "quote": "Sinds april 2024 gebruikt de gemeente één vastgestelde methode voor risicoanalyses, gebaseerd op een impactclassificatie in drie niveaus.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G2",
+   "quote": "Voor de andere drie, waaronder het nieuwe zaaksysteem, is de analyse achteraf gepland in het eerste kwartaal van 2026.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G2",
+   "quote": "Voordat een nieuw systeem in gebruik gaat of een bestaand systeem ingrijpend verandert, voert de proceseigenaar een risicoanalyse uit",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G2",
+   "quote": "| 1-6 | laag | proceseigenaar |",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G2",
+   "quote": "| 15-25 | hoog | gemeentesecretaris |",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G2",
+   "quote": "| 8-12 | midden | proceseigenaar, na advies van de CISO |",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G2",
+   "quote": "Leveranciersmanagement en verwerkersovereenkomsten",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G3",
+   "quote": "Beheerders loggen daar in met een apart account met tweestapsverificatie, dat zij niet voor ander werk gebruiken.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G3",
+   "quote": "De back-upomgeving staat in een apart netwerksegment.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G3",
+   "quote": "De beheerder zet het bestand terug als de aanvraag van de medewerker zelf of van diens leidinggevende komt.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G3",
+   "quote": "De dagelijkse back-ups worden 35 dagen bewaard.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G3",
+   "quote": "De dienstdoende beheerder controleert die melding voor 10.00 uur en start een mislukte back-up opnieuw.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G3",
+   "quote": "De wekelijkse onveranderbare kopieën worden 13 weken bewaard.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G3",
+   "quote": "Een kopie van iedere back-up gaat dezelfde nacht naar de opslag in de gemeentewerf, op ruim drie kilometer afstand van het gemeentehuis.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G3",
+   "quote": "Eenmaal per week wordt daarnaast een kopie gemaakt die na het schrijven niet meer gewijzigd of verwijderd kan worden, ook niet door een beheerder.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G3",
+   "quote": "Het team ICT-beheer maakt iedere nacht een back-up van alle servers en databases.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G3",
+   "quote": "Het terugzetten van een volledige database gebeurt alleen na akkoord van de systeemeigenaar.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G3",
+   "quote": "Systemen die een leverancier als dienst levert, vallen er niet onder",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G3",
+   "quote": "maakt en controleert de back-ups, voert de hersteltesten uit.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G3",
+   "quote": "De laatste hersteltesten zijn uitgevoerd op 18 maart 2025 en 23 september 2025; beide zijn geslaagd.",
+   "topic": "continuity"
+  },
+  {
+   "document": "G3",
+   "quote": "De test wordt afwisselend gedaan voor het zaaksysteem en voor de omgeving van het sociaal domein.",
+   "topic": "continuity"
+  },
+  {
+   "document": "G3",
+   "quote": "Deze procedure is geen continuïteitsplan",
+   "topic": "continuity"
+  },
+  {
+   "document": "G3",
+   "quote": "Iedere zes maanden zet het team ICT-beheer een volledige omgeving terug uit de back-up en legt de uitkomst vast in een testverslag.",
+   "topic": "continuity"
+  },
+  {
+   "document": "G3",
+   "quote": "Na een grote wijziging in de back-upomgeving, zoals een nieuwe versie van de back-upsoftware, voert het team binnen een maand een extra hersteltest uit.",
+   "topic": "continuity"
+  },
+  {
+   "document": "G3",
+   "quote": "duurde het terugzetten van de database van het sociaal domein twee uur langer dan verwacht",
+   "topic": "continuity"
+  },
+  {
+   "document": "G3",
+   "quote": "De back-upsoftware meldt iedere ochtend per systeem of de back-up gelukt is.",
+   "topic": "logging"
+  },
+  {
+   "document": "G3",
+   "quote": "krijgt een kopie van de testverslagen en neemt afwijkingen op in de kwartaalrapportage.",
+   "topic": "management_review"
+  },
+  {
+   "document": "G3",
+   "quote": "stelt deze procedure vast en ontvangt de testverslagen.",
+   "topic": "management_review"
+  },
+  {
+   "document": "G3",
+   "quote": "Het team ICT-beheer bekijkt deze procedure ieder jaar in het voorjaar en past haar aan als de omgeving verandert.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "G3",
+   "quote": "Versie 3.0, 2 april 2025 · Vastgesteld door het hoofd Bedrijfsvoering",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "G4",
+   "quote": "Het incidentregister en de evaluaties worden vijf jaar bewaard.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G4",
+   "quote": "Als de dienstverlening langer dan een dag stil dreigt te liggen, besluit de gemeentesecretaris of het crisisteam wordt ingeschakeld.",
+   "topic": "continuity"
+  },
+  {
+   "document": "G4",
+   "quote": "Eigenaar: CISO · Versie 2.0, 6 mei 2025",
+   "topic": "document_control"
+  },
+  {
+   "document": "G4",
+   "quote": "Bij een incident in de klasse hoog roept de CISO het incidentteam bij elkaar en informeert de gemeentesecretaris.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "Bij een incident met DigiD of Suwinet informeert de CISO daarnaast Logius of BKWI",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "De CISO beoordeelt binnen vier uur na de melding hoe ernstig het incident is.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "De CISO meldt een significant incident binnen 24 uur na ontdekking als vroegtijdige waarschuwing bij het CSIRT",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "De behandelaar houdt in het incidentregister bij welke stappen zijn gezet.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "De communicatieadviseur stelt het bericht op; de proceseigenaar keurt het goed.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "De proceseigenaar is verantwoordelijk voor het oplossen van het incident en wijst een behandelaar aan.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "De servicedesk registreert iedere melding in het incidentregister en informeert de CISO.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "De servicedesk sluit een melding pas af als de proceseigenaar daarmee akkoord is.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "Een datalek is een incident waarbij persoonsgegevens betrokken zijn.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "Een datalek meldt de privacyadviseur binnen 72 uur bij de Autoriteit Persoonsgegevens, tenzij het lek waarschijnlijk geen risico voor de betrokkenen oplevert.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "binnen 72 uur volgt een volledige melding.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "maakt de behandelaar binnen vier weken een korte evaluatie met de oorzaak en de verbetermaatregelen.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "meldt een incident direct bij de servicedesk",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "neemt ze op in de kwartaalrapportage aan de gemeentesecretaris.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G4",
+   "quote": "informeert de gemeente hen zonder onnodige vertraging en binnen de termijn die de wet stelt.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "G4",
+   "quote": "beoordeelt de CISO binnen één werkdag en neemt hij op in de risicobehandeling.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "G4",
+   "quote": "vraagt de CISO het team ICT-beheer of de leverancier om een termijn voor herstel.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "G5",
+   "quote": "Alle medewerkers loggen in op de werkplek met een wachtwoord en een tweede factor via de authenticatie-app op hun telefoon.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Beheerders hebben naast hun gewone account een apart beheeraccount.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "De nieuwe leidinggevende vraagt de rechten aan die bij de nieuwe functie horen.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "De oude afdelingsrechten vervallen dan automatisch na vijf werkdagen.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "De systeemeigenaar beoordeelt de aanvraag en keurt die goed of af.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "De systeemeigenaar beoordeelt eens per twee jaar of de toegekende rechten nog nodig zijn.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "De systeemeigenaar geeft binnen vier weken door welke rechten moeten vervallen",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Gedeelde accounts zijn niet toegestaan, behalve voor de noodaccounts die in een kluis liggen",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "HR legt de nieuwe medewerker vast in het personeelssysteem, met functie, afdeling, begindatum en, bij tijdelijke inzet, de einddatum.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Het hoofd ICT keurt ieder nieuw beheeraccount goed.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Het personeelssysteem maakt automatisch een werkplekaccount aan met de basisrechten die bij de afdeling horen.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Het team ICT-beheer kent de rechten pas toe na goedkeuring en legt de aanvraag en de goedkeuring vast in het portaal.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Het team ICT-beheer levert daarvoor per systeem een overzicht van alle accounts en hun rechten.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Het team ICT-beheer verwijdert binnen tien werkdagen alle overige rechten en neemt laptop en telefoon in.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Ingehuurde krachten krijgen een account met een einddatum die gelijk is aan het einde van hun opdracht.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Op de laatste werkdag zet het personeelssysteem het werkplekaccount automatisch uit.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Systemen die via internet bereikbaar zijn, zoals de webmail en het samenwerkingsplatform, vragen altijd om een tweede factor.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Voor Suwinet gelden aanvullende afspraken, die staan in het document Suwinet-gebruik en autorisaties.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Voor beheeraccounts gebruikt het team ICT-beheer een fysieke beveiligingssleutel.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Voor ieder systeem buiten die basisrechten dient de leidinggevende een aanvraag in via het selfserviceportaal.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Zij geldt voor alle systemen die het team ICT-beheer beheert en voor de systemen van leveranciers waarvoor de gemeente zelf de accounts uitgeeft.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "het team ICT-beheer verwijdert die en legt de uitkomst vast.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "legt in-, door- en uitstroom vast in het personeelssysteem.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G5",
+   "quote": "Versie 1.4, 12 november 2024",
+   "topic": "document_control"
+  },
+  {
+   "document": "G5",
+   "quote": "controleert steekproefsgewijs of de procedure wordt gevolgd.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "G5",
+   "quote": "het gebruik daarvan wordt geregistreerd.",
+   "topic": "logging"
+  },
+  {
+   "document": "G5",
+   "quote": "De gemeente stelt een wachtwoordmanager beschikbaar aan alle medewerkers.",
+   "topic": "password_rules"
+  },
+  {
+   "document": "G5",
+   "quote": "Wachtwoorden hebben minimaal 14 tekens.",
+   "topic": "password_rules"
+  },
+  {
+   "document": "G6",
+   "quote": "Alleen de twee functioneel beheerders van Publiekszaken en hun vervanger kunnen de inrichting van het portaal wijzigen.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G6",
+   "quote": "Medewerkers die aanvragen afhandelen, hebben een account zonder beheerrechten.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G6",
+   "quote": "Zij hebben een persoonlijk beheeraccount met een fysieke beveiligingssleutel.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G6",
+   "quote": "de koppeling met het zaaksysteem en het beheer van de accounts van medewerkers die aanvragen afhandelen.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G6",
+   "quote": "Eigenaar: afdelingshoofd Publiekszaken · Opgesteld door: CISO en functioneel beheer · 8 oktober 2025",
+   "topic": "document_control"
+  },
+  {
+   "document": "G6",
+   "quote": "Het rapport van de IT-auditor wordt samen met de collegeverklaring voor 1 mei 2026 aangeleverd.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "G6",
+   "quote": "| Bewijsstukken verzamelen | functioneel beheer | november 2025 |",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "G6",
+   "quote": "| Rapport en collegeverklaring | CISO, college | april 2026 |",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "G6",
+   "quote": "| Veldwerk IT-auditor | IT-auditor | januari 2026 |",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "G6",
+   "quote": "Beveiligingsvragen gaan naar de CISO.",
+   "topic": "other"
+  },
+  {
+   "document": "G6",
+   "quote": "Per maand loggen gemiddeld ruim 6.000 inwoners in.",
+   "topic": "other"
+  },
+  {
+   "document": "G6",
+   "quote": "Het informatiebeveiligingsbeleid van de gemeente bevat nog geen afzonderlijke paragraaf over webapplicaties zoals de DigiD-aansluiting.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "G6",
+   "quote": "Een tweede beheerder controleert de wijziging voordat die in productie gaat.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "G6",
+   "quote": "Wijzigingen in de inrichting worden eerst in een testomgeving uitgeprobeerd.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "G6",
+   "quote": "laat de gemeente na iedere nieuwe versie van het portaal een beperkte test uitvoeren op de onderdelen die zijn gewijzigd.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "G6",
+   "quote": "De hostingpartij levert ieder jaar voor 1 november een eigen verklaring van een IT-auditor aan over het deel van de eisen dat bij haar ligt.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G6",
+   "quote": "De verdeling staat in een bijlage bij de overeenkomst.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G6",
+   "quote": "Fictief Webhosting B.V. host het portaal en beheert de webservers, de databaseservers en het netwerk daaromheen.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G6",
+   "quote": "de gemeentesecretaris heeft de overeenkomst op 3 juni 2024 ondertekend.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G6",
+   "quote": "| Verklaring hostingpartij ontvangen | CISO | uiterlijk 1 november 2025 |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G6",
+   "quote": "De hostingpartij installeert kritieke beveiligingspatches binnen veertien dagen",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "G6",
+   "quote": "De laatste test was op 14 mei 2025;",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "G6",
+   "quote": "Een onafhankelijk securitybedrijf voert ieder jaar een penetratietest uit op de webapplicatie en de onderliggende infrastructuur.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "G6",
+   "quote": "Er waren geen bevindingen met een hoog risico.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "G6",
+   "quote": "Het functioneel beheer legt het overzicht ter informatie voor aan de CISO.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "G6",
+   "quote": "Iedere maand stuurt de hostingpartij een overzicht van de geïnstalleerde patches aan het functioneel beheer.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "G6",
+   "quote": "de twee bevindingen met een gemiddeld risico zijn opgelost en op 30 juni 2025 met een hertest gecontroleerd.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "G6",
+   "quote": "overige patches binnen de maandelijkse onderhoudsronde.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "G7",
+   "quote": "Bij de controle van juni zijn twee accounts geblokkeerd van medewerkers die naar een andere afdeling waren overgestapt.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G7",
+   "quote": "De applicatiebeheerder legt de aanvraag, de goedkeuring en het toegekende profiel vast in het autorisatieregister.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G7",
+   "quote": "Een medewerker krijgt pas toegang tot Suwinet-Inkijk nadat de teamleider de aanvraag heeft goedgekeurd en de applicatiebeheerder heeft gecontroleerd dat het gevraagde profiel past bij de taak.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G7",
+   "quote": "Ieder kwartaal controleert de applicatiebeheerder samen met de teamleiders alle Suwinet-autorisaties en legt de uitkomst vast in een controleverslag.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G7",
+   "quote": "Iedere functie heeft een vast profiel met de gegevens die een medewerker voor die functie mag inzien. De profielen staan in de autorisatiematrix, die het afdelingshoofd Werk en Inkomen heeft vastgesteld.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G7",
+   "quote": "In 2025 zijn de controles uitgevoerd in maart, juni en september; de controle van december staat gepland voor 15 december 2025.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G7",
+   "quote": "In de matrix staat ook wie aanvragen voor Suwinet mag goedkeuren: alleen de drie teamleiders van de afdeling.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G7",
+   "quote": "Op dit moment hebben 38 medewerkers een account: consulenten, handhavers, medewerkers van de schuldhulpverlening en twee applicatiebeheerders.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G7",
+   "quote": "of er accounts zijn die drie maanden niet zijn gebruikt. Ongebruikte accounts worden geblokkeerd.",
+   "topic": "access_review"
+  },
+  {
+   "document": "G7",
+   "quote": "Een vermoeden van misbruik meldt u bij de servicedesk, volgens de incidentprocedure informatiebeveiliging.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G7",
+   "quote": "Over 2025 onderzoekt een IT-auditor of de maatregelen per 31 december 2025 zijn opgezet en bestaan.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "G7",
+   "quote": "De logbestanden van Suwinet-Inkijk worden zes maanden bewaard en daarna verwijderd.",
+   "topic": "logging"
+  },
+  {
+   "document": "G7",
+   "quote": "Iedere maand trekt de applicatiebeheerder een steekproef van twintig raadplegingen.",
+   "topic": "logging"
+  },
+  {
+   "document": "G7",
+   "quote": "Iedere raadpleging in Suwinet-Inkijk wordt vastgelegd met het account van de medewerker, het burgerservicenummer dat is geraadpleegd, de gegevensbron en het tijdstip.",
+   "topic": "logging"
+  },
+  {
+   "document": "G7",
+   "quote": "Raadplegingen zonder verklaring worden gemeld bij de CISO.",
+   "topic": "logging"
+  },
+  {
+   "document": "G7",
+   "quote": "De gemeente legt over Suwinet verantwoording af via ENSIA.",
+   "topic": "other"
+  },
+  {
+   "document": "G7",
+   "quote": "Raadplegen voor andere doelen, ook uit nieuwsgierigheid naar bekenden, is niet toegestaan en wordt behandeld als beveiligingsincident.",
+   "topic": "other"
+  },
+  {
+   "document": "G7",
+   "quote": "Eigenaar: afdelingshoofd Werk en Inkomen · Versie 2.2, 1 juli 2025",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "G8",
+   "quote": "Bij het einde van een contract regelt de contracteigenaar dat de leverancier de gegevens teruggeeft in een bruikbaar formaat en daarna verwijdert.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G8",
+   "quote": "De leverancier bevestigt de verwijdering schriftelijk.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G8",
+   "quote": "Gemeente Ravenzijl · Afdeling Inkoop en CISO · Versie 1.1, 20 maart 2025",
+   "topic": "document_control"
+  },
+  {
+   "document": "G8",
+   "quote": "Uittreksel van het contractregister, stand 1 maart 2025:",
+   "topic": "document_control"
+  },
+  {
+   "document": "G8",
+   "quote": "Dit staat in iedere verwerkersovereenkomst.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G8",
+   "quote": "Leveranciers melden een beveiligingsincident of datalek binnen 24 uur bij de servicedesk van de gemeente.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G8",
+   "quote": "**Privacyadviseur**: beoordeelt de verwerkersovereenkomsten.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "G8",
+   "quote": "Die eisen volgen uit de risicoanalyse van het systeem.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G8",
+   "quote": "**Afdeling Inkoop**: beheert het contractregister en de aanbestedingen.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "**CISO**: adviseert over beveiligingseisen en beoordeelt de vragenlijsten.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "**Contracteigenaar**: stelt eisen op, voert het jaarlijkse gesprek, bewaakt de afspraken.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "Alleen Fictief Webhosting B.V. levert een verklaring van een IT-auditor aan, omdat dat voor de DigiD-aansluiting nodig is.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "Bij iedere aanbesteding waarbij informatie een rol speelt, stelt de contracteigenaar met de CISO de beveiligingseisen op.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "Daarin komen de prestaties, de incidenten en de wijzigingen in de dienst aan de orde. Van het gesprek wordt een kort verslag gemaakt.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "De CISO wil vanaf 2026 voor de leveranciers van het zaaksysteem en de applicatie sociaal domein ook een jaarlijks rapport van een onafhankelijke auditor eisen.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "De afdeling Inkoop houdt het contractregister bij.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "De andere leveranciers vullen bij de start van het contract een vragenlijst over hun beveiliging in.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "De contracteigenaar voert minstens één keer per jaar een gesprek met iedere leverancier uit de top tien van het register.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "De gemeente gebruikt daarbij de modelverwerkersovereenkomst van de VNG.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "De gemeente vraagt leveranciers op dit moment niet om jaarlijks een onafhankelijk assurancerapport over de geleverde dienst te overleggen.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "Dit document beschrijft hoe de gemeente leveranciers kiest, welke beveiligingsafspraken zij maakt en hoe zij die afspraken bewaakt.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "Het register wordt ieder kwartaal bijgewerkt met nieuwe en beëindigde contracten.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "Het volledige register telt 41 leveranciers; voor 33 daarvan is een verwerkersovereenkomst nodig en aanwezig.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "Voor de hosting van het inwonersportaal bevat de overeenkomst met Fictief Webhosting B.V. ook de beveiligingseisen voor de DigiD-aansluiting en een verdeling van taken tussen gemeente en leverancier.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "neemt de gemeente de BIO als minimale beveiligingseis op.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "| Fictief Sociaal B.V. | applicatie sociaal domein | Werk en Inkomen | 30-09-2027 | ja, 01-10-2022 |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "| Fictief Webhosting B.V. | hosting inwonersportaal (DigiD) | Publiekszaken | 31-05-2028 | ja, 03-06-2024 |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "| Fictief Werkplek B.V. | beheer werkplek | ICT | 31-12-2026 | ja, 19-12-2021 |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G8",
+   "quote": "| Fictief Zaaksoftware B.V. | zaaksysteem als dienst | Bedrijfsvoering | 31-12-2029 | ja, 14-01-2025 |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G9",
+   "quote": "De hersteltesten van maart en september 2025 zijn uitgevoerd en vastgelegd in een testverslag.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G9",
+   "quote": "De vertraging bij de test van september is verklaard en opgelost.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "G9",
+   "quote": "24 april 2026 · Voor: gemeentesecretaris en college",
+   "topic": "document_control"
+  },
+  {
+   "document": "G9",
+   "quote": "De evaluatie van dat incident heeft geleid tot extra controle op doorstuurregels in de mailbox.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G9",
+   "quote": "Drie datalekken zijn gemeld bij de Autoriteit Persoonsgegevens, alle drie binnen 72 uur.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G9",
+   "quote": "Er was één incident in de klasse hoog: een phishingaanval op een account van een medewerker, die binnen twee uur is ingedamd.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G9",
+   "quote": "In 2025 zijn 64 beveiligingsincidenten gemeld, waarvan 9 datalekken.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "G9",
+   "quote": "Bij elf vragen heeft de gemeente aangegeven dat zij nog niet volledig voldoet; die vragen zijn als actie opgenomen in het jaarplan informatiebeveiliging 2026.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "G9",
+   "quote": "De ENSIA-coördinator heeft de zelfevaluatie op 12 december 2025 afgerond, ruim voor de uiterste datum.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "G9",
+   "quote": "De IT-auditor heeft in januari en februari 2026 het onderzoek naar de DigiD-aansluiting en naar Suwinet uitgevoerd.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "G9",
+   "quote": "De gemeente heeft de verantwoording over 2025 op tijd en volledig afgerond.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "G9",
+   "quote": "De verklaring en de rapporten van de IT-auditor zijn op 22 april 2026 aangeleverd bij Logius en BKWI.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "G9",
+   "quote": "Het college heeft op 14 april 2026 de collegeverklaring over DigiD en Suwinet vastgesteld",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "G9",
+   "quote": "Ieder jaar controleert de concerncontroller samen met de CISO of de afspraken uit het informatiebeveiligingsbeleid worden nageleefd.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "G9",
+   "quote": "De CISO coördineert het opstellen van die paragraaf.",
+   "topic": "management_review"
+  },
+  {
+   "document": "G9",
+   "quote": "De concerncontroller rapporteert in oktober 2026 over de voortgang van de verbeterpunten.",
+   "topic": "management_review"
+  },
+  {
+   "document": "G9",
+   "quote": "legt het college ieder jaar verantwoording af in de paragraaf bedrijfsvoering van het jaarverslag, op basis van de ENSIA-zelfevaluatie en de kwartaalrapportages van de CISO.",
+   "topic": "management_review"
+  },
+  {
+   "document": "G9",
+   "quote": "Het college heeft daarbij gevraagd om bij de volgende beoordeling de gevolgen van de Cyberbeveiligingswet mee te nemen.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "G9",
+   "quote": "Het college heeft het informatiebeveiligingsbeleid op 16 september 2025 beoordeeld en ongewijzigd gelaten.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "G9",
+   "quote": "het vastleggen van risicoanalyses voor nieuwe systemen.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "G9",
+   "quote": "Het functioneel beheer bespreekt de maandoverzichten voortaan in het maandelijkse overleg met de hostingpartij.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "G9",
+   "quote": "De maandoverzichten van de hostingpartij lieten dit zien, maar zijn niet tijdig beoordeeld.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "G9",
+   "quote": "twee kritieke patches op de webserver van het inwonersportaal pas na 31 en 45 dagen waren geïnstalleerd, terwijl de afspraak veertien dagen is.",
+   "topic": "vulnerability_management"
+  }
+ ],
+ "contradictions": [
+  {
+   "documents": [
+    "G1",
+    "G5"
+   ],
+   "explanation": "The information security policy requires the system owner to review access rights every year, while the access management procedure sets the review interval at once every two years.",
+   "id": "C-b642ba",
+   "requirement_keys": [
+    "bio-1-04:9.2.5.1"
+   ],
+   "topic": "access_review"
+  },
+  {
+   "documents": [
+    "G4",
+    "G8"
+   ],
+   "explanation": "The incident procedure requires supplier staff to report incidents immediately to the service desk, while the supplier management document allows suppliers to report a security incident or data breach within 24 hours.",
+   "id": "C-242633",
+   "requirement_keys": [
+    "bio-1-04:16.1.2.4"
+   ],
+   "topic": "incident_reporting"
+  },
+  {
+   "documents": [
+    "G2",
+    "G7"
+   ],
+   "explanation": "The ISMS document sets log retention for central systems including Suwinet-Inkijk at twelve months, while the Suwinet usage document sets retention of Suwinet-Inkijk log files at six months before deletion.",
+   "id": "C-2d1a02",
+   "requirement_keys": [
+    "bio-1-04:12.4.2.2"
+   ],
+   "topic": "logging"
+  }
+ ],
+ "failed": 0,
+ "models": {
+  "claims": "claude-haiku-5-5",
+  "compare": "claude-haiku-5-5",
+  "prepare": "claude-haiku-5-5",
+  "summarize": "claude-haiku-5-5",
+  "triage": "claude-sonnet-5-6"
+ },
+ "prompts": {
+  "claims": "claims-2",
+  "compare": "compare-4",
+  "prepare": "prepare-1",
+  "select": "select-1",
+  "summarize": "summarize-1",
+  "triage": "triage-4"
+ },
+ "requirements": {
+  "bio-1-04:12.3.1.2": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage states a maximum accepted data loss or restore time, or a risk-based decision on either, so the auditor should ask whether this has been decided. Only neighbouring material exists: backup frequency and retention (p2), restore tests with an unspecified expected duration (p3, p6), a scope note that this is not a continuity plan (p1), and a general risk analysis method and its application that do not mention these limits (p4, p5).",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "bio-1-04:12.3.1.4": {
+   "basis": "quote",
+   "documents": [
+    "G3"
+   ],
+   "quotes": [
+    "Een kopie van iedere back-up gaat dezelfde nacht naar de opslag in de gemeentewerf, op ruim drie kilometer afstand van het gemeentehuis.",
+    "Eenmaal per week wordt daarnaast een kopie gemaakt die na het schrijven niet meer gewijzigd of verwijderd kan worden, ook niet door een beheerder."
+   ],
+   "rationale": "The backup procedure shows that a copy of every backup goes the same night to storage at the municipal yard, more than three kilometres from the town hall. A weekly immutable copy additionally protects against ransomware, so the separate-location element is covered.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "bio-1-04:12.3.1.5": {
+   "basis": "quote",
+   "documents": [
+    "G3",
+    "G9"
+   ],
+   "quotes": [
+    "Iedere zes maanden zet het team ICT-beheer een volledige omgeving terug uit de back-up en legt de uitkomst vast in een testverslag.",
+    "De laatste hersteltesten zijn uitgevoerd op 18 maart 2025 en 23 september 2025; beide zijn geslaagd.",
+    "De hersteltesten van maart en september 2025 zijn uitgevoerd en vastgelegd in een testverslag."
+   ],
+   "rationale": "The procedure sets a six-monthly restore test with a test report recording duration, completeness and problems, plus an extra test after major changes. It and the internal control report show that the March and September 2025 tests were carried out and recorded.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "bio-1-04:12.4.2.2": {
+   "basis": "quote",
+   "documents": [
+    "G2",
+    "G7"
+   ],
+   "quotes": [
+    "Alle logbestanden van centrale systemen, ook die van Suwinet-Inkijk, worden twaalf maanden bewaard.",
+    "De logbestanden van Suwinet-Inkijk worden zes maanden bewaard en daarna verwijderd."
+   ],
+   "rationale": "A retention period of twelve months is set for central system logs, but no document shows it follows from an explicit risk assessment; the general risk method (p1) and risk-based principle (p4) do not mention log retention. The documents also contradict each other on Suwinet-Inkijk logs: twelve months in one, deletion after six months in another, so availability for the whole period is unsettled.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "bio-1-04:12.6.1.1": {
+   "basis": "quote",
+   "documents": [
+    "G6",
+    "G9"
+   ],
+   "quotes": [
+    "De hostingpartij installeert kritieke beveiligingspatches binnen veertien dagen en overige patches binnen de maandelijkse onderhoudsronde.",
+    "Bij de controle bleek dat twee kritieke patches op de webserver van het inwonersportaal pas na 31 en 45 dagen waren geïnstalleerd, terwijl de afspraak veertien dagen is."
+   ],
+   "rationale": "Patching of the resident portal is arranged, but the hosting provider's term for critical patches is fourteen days rather than a week, and two critical patches took 31 and 45 days. No passage describes interim measures until a patch is installed, or a one-week term for systems managed by the ICT team.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "bio-1-04:14.1.1.1": {
+   "basis": "quote",
+   "documents": [
+    "G2",
+    "G9"
+   ],
+   "quotes": [
+    "Voordat een nieuw systeem in gebruik gaat of een bestaand systeem ingrijpend verandert, voert de proceseigenaar een risicoanalyse uit volgens de methode in paragraaf 4.",
+    "In 2025 zijn vijf nieuwe informatiesystemen in gebruik genomen; voor twee daarvan is vooraf een risicoanalyse uitgevoerd.",
+    "De belangrijkste verbeterpunten zijn de bewaking van de patchtermijnen bij de hostingpartij en het vastleggen van risicoanalyses voor nieuwe systemen."
+   ],
+   "rationale": "The documents require a risk analysis before a new system goes live or changes substantially, and the outcome sets the security requirements. In practice this lapsed: in 2025 only two of five new systems had a prior analysis, with the other three, including the new case management system, planned afterwards in Q1 2026.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "bio-1-04:15.1.2.1": {
+   "basis": "quote",
+   "documents": [
+    "G2",
+    "G8"
+   ],
+   "quotes": [
+    "De uitkomst bepaalt welke beveiligingseisen in de aanbesteding en het contract komen.",
+    "In iedere nieuwe overeenkomst waarbij leveranciers gegevens van de gemeente verwerken, neemt de gemeente de BIO als minimale beveiligingseis op.",
+    "Voor de hosting van het inwonersportaal bevat de overeenkomst met Fictief Webhosting B.V. ook de beveiligingseisen voor de DigiD-aansluiting en een verdeling van taken tussen gemeente en leverancier."
+   ],
+   "rationale": "The documents set out that risk-based security requirements go into both the tender and the contract, that new agreements with data-processing suppliers include the BIO as a minimum, and that the hosting contract contains the DigiD requirements. Point for the audit: p2 reports that the risk analysis for the new case management system was not done beforehand, so check which specific requirements its contract contains; this does not itself show that tender requirements were left out of a contract.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "bio-1-04:15.2.1.1": {
+   "basis": "quote",
+   "documents": [
+    "G8"
+   ],
+   "quotes": [
+    "De contracteigenaar voert minstens één keer per jaar een gesprek met iedere leverancier uit de top tien van het register. Daarin komen de prestaties, de incidenten en de wijzigingen in de dienst aan de orde.",
+    "De gemeente vraagt leveranciers op dit moment niet om jaarlijks een onafhankelijk assurancerapport over de geleverde dienst te overleggen."
+   ],
+   "rationale": "Contract owners hold at least one yearly talk on performance, incidents and changes, but only with the top-ten suppliers, and no security indicators agreed in contracts are shown against which performance is assessed. Annual independent assurance is not requested except from the hosting provider.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "bio-1-04:16.1.2.4": {
+   "basis": "quote",
+   "documents": [
+    "G1",
+    "G4",
+    "G8"
+   ],
+   "quotes": [
+    "Iedereen die voor de gemeente werkt, ook ingehuurde krachten en medewerkers van leveranciers, meldt een incident direct bij de servicedesk: telefonisch op toestelnummer 4444, via het meldformulier op het intranet of buiten kantooruren via het piketnummer.",
+    "Iedere medewerker die een beveiligingsincident of een mogelijk datalek opmerkt, meldt dit direct bij de servicedesk.",
+    "Leveranciers melden een beveiligingsincident of datalek binnen 24 uur bij de servicedesk van de gemeente. Dit staat in iedere verwerkersovereenkomst."
+   ],
+   "rationale": "The incident procedure and policy require everyone, including hired staff and supplier employees, to report incidents immediately to the service desk, with an out-of-hours route; immediate reporting is stricter than a 24-hour limit. Suppliers are also bound to report within 24 hours, although the internal staff rule does not name a 24-hour figure.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "bio-1-04:16.1.3.1": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses a published route through which outsiders can report a vulnerability (coordinated vulnerability disclosure). The neighbouring passages cover only incident reporting by staff, hired workers and suppliers (p1) and handling of IBD warnings (p2), so the auditor should ask whether such a route exists, for example on the public website.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "bio-1-04:17.1.3.1": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses continuity plans or a yearly test of them. The neighbouring passages cover only back-up restore tests (p2, p3, p4), and p1 states that the back-up procedure is not a continuity plan, so the auditor should ask whether continuity plans exist and how they are tested.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "bio-1-04:5.1.2.1": {
+   "basis": "quote",
+   "documents": [
+    "G1",
+    "G9"
+   ],
+   "quotes": [
+    "Het college beoordeelt dit beleid ieder jaar in september, bij de voorbereiding van de begroting, en stelt het zo nodig bij. Grote wijzigingen in wetgeving, zoals de komst van de Cyberbeveiligingswet, zijn ook aanleiding voor een tussentijdse herziening.",
+    "Het college heeft het informatiebeveiligingsbeleid op 16 september 2025 beoordeeld en ongewijzigd gelaten. Het besluit staat in de besluitenlijst van die vergadering."
+   ],
+   "rationale": "The policy sets an annual college review in September tied to budget preparation, with adjustment where needed and interim revision on major legislative changes. An internal control report shows the review was held on 16 September 2025, the policy left unchanged, and the Cyberbeveiligingswet flagged for the next review.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "bio-1-04:6.1.1.3": {
+   "basis": "quote",
+   "documents": [
+    "G1",
+    "G2"
+   ],
+   "quotes": [
+    "Het functieprofiel van de CISO is in 2024 opgesteld, maar is nog niet door de gemeentesecretaris vastgesteld.",
+    "De CISO adviseert het college en de directie gevraagd en ongevraagd, coördineert de jaarlijkse verantwoording via ENSIA en stelt ieder kwartaal een rapportage op over de stand van zaken."
+   ],
+   "rationale": "A CISO function profile was drawn up in 2024, and the policy describes some CISO duties. The documents state that the profile has not yet been adopted by the municipal secretary, so the adoption element is missing.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "bio-1-04:9.2.2.1": {
+   "basis": "quote",
+   "documents": [
+    "G5",
+    "G7"
+   ],
+   "quotes": [
+    "Het team ICT-beheer kent de rechten pas toe na goedkeuring en legt de aanvraag en de goedkeuring vast in het portaal.",
+    "De systeemeigenaar beoordeelt de aanvraag en keurt die goed of af.",
+    "De applicatiebeheerder legt de aanvraag, de goedkeuring en het toegekende profiel vast in het autorisatieregister."
+   ],
+   "rationale": "The documents show that access beyond the departmental base rights is granted only after the system owner approves it, and that the request and approval are recorded in the portal; Suwinet and admin accounts also require prior approval. Base rights are assigned automatically by department, which the auditor may wish to check. The differing review frequency (yearly versus every two years) does not concern this question.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "bio-1-04:9.2.5.1": {
+   "basis": "quote",
+   "documents": [
+    "G1",
+    "G5",
+    "G7"
+   ],
+   "quotes": [
+    "Toegangsrechten worden ieder jaar herbeoordeeld door de eigenaar van het systeem.",
+    "De systeemeigenaar beoordeelt eens per twee jaar of de toegekende rechten nog nodig zijn.",
+    "Ieder kwartaal controleert de applicatiebeheerder samen met de teamleiders alle Suwinet-autorisaties en legt de uitkomst vast in een controleverslag."
+   ],
+   "rationale": "The policy sets a yearly review of access rights by the system owner, but the access management procedure has the system owner review only once every two years, so the documents contradict each other on the frequency and yearly review of all rights is not settled. Only Suwinet has a more frequent (quarterly) check.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "bio-1-04:9.4.2.1": {
+   "basis": "quote",
+   "documents": [
+    "G1",
+    "G5"
+   ],
+   "quotes": [
+    "Voor het inloggen op de werkplek en op systemen die via internet bereikbaar zijn, gebruikt de gemeente tweestapsverificatie.",
+    "Systemen die via internet bereikbaar zijn, zoals de webmail en het samenwerkingsplatform, vragen altijd om een tweede factor."
+   ],
+   "rationale": "The policy requires two-step verification for logging in to systems reachable via the internet, and the access procedure states that such systems always ask for a second factor. No passage shows an exception or a lapse.",
+   "reason_code": null,
+   "state": "conform"
+  }
+ },
+ "scan_id": "d2ea2dc1-b551-4767-b75b-bca17ad33b73",
+ "state": "succeeded",
+ "tokens_in": 0,
+ "tokens_out": 0
+}

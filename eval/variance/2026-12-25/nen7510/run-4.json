@@ -1,0 +1,990 @@
+{
+ "asked": [
+  "nen7510-2024:6.1.3",
+  "nen7510-2024:A.5.20",
+  "nen7510-2024:A.5.30",
+  "nen7510-2024:A.5.40",
+  "nen7510-2024:A.5.42",
+  "nen7510-2024:A.6.9",
+  "nen7510-2024:A.8.13",
+  "nen7510-2024:A.8.15",
+  "nen7510-2024:A.8.35"
+ ],
+ "cached_calls": 62,
+ "calls": 0,
+ "claims": [
+  {
+   "document": "Z1",
+   "quote": "Iedere applicatie heeft een applicatie-eigenaar, die beslist over de toegang en de afspraken met de leverancier.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z1",
+   "quote": "Toegang tot het elektronisch cliëntdossier (ECD) volgt uit de rol van de medewerker en de zorgrelatie met de cliënt.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z1",
+   "quote": "De security officer houdt een overzicht bij van deze documenten.",
+   "topic": "document_control"
+  },
+  {
+   "document": "Z1",
+   "quote": "Dit beleid wordt uitgewerkt in procedures, onder meer voor de toegang tot het ECD, logging en controle, de identificatie van cliënten, incidenten en datalekken, leveranciers en continuïteit.",
+   "topic": "document_control"
+  },
+  {
+   "document": "Z1",
+   "quote": "Versie 2.0 · Eigenaar: raad van bestuur · Opgesteld door: security officer",
+   "topic": "document_control"
+  },
+  {
+   "document": "Z1",
+   "quote": "De raad van bestuur is eindverantwoordelijk voor informatiebeveiliging. De bestuurder bedrijfsvoering is namens de raad van bestuur portefeuillehouder.",
+   "topic": "other"
+  },
+  {
+   "document": "Z1",
+   "quote": "Het geldt voor alle medewerkers, vrijwilligers, stagiairs, ingehuurde krachten en leveranciers die met informatie van Lindehoeve werken.",
+   "topic": "other"
+  },
+  {
+   "document": "Z1",
+   "quote": "Wij hanteren NEN 7510 als normenkader voor informatiebeveiliging.",
+   "topic": "other"
+  },
+  {
+   "document": "Z1",
+   "quote": "Wij werken iedere dag met gegevens over de gezondheid van ruim 2.400 cliënten.",
+   "topic": "other"
+  },
+  {
+   "document": "Z1",
+   "quote": "De functionaris gegevensbescherming (FG) houdt toezicht op de verwerking van persoonsgegevens en rapporteert rechtstreeks aan de raad van bestuur.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "Z1",
+   "quote": "De laatste beoordeling was op 9 december 2025; het beleid is toen ongewijzigd gelaten.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "Z1",
+   "quote": "De raad van bestuur beoordeelt dit beleid ieder jaar in het vierde kwartaal en stelt het zo nodig bij.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "Z1",
+   "quote": "De raad van bestuur van Zorggroep Lindehoeve heeft dit beleid vastgesteld op 20 januari 2025.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "Z1",
+   "quote": "De raad van toezicht is op 3 februari 2025 over het beleid geïnformeerd.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "Z1",
+   "quote": "Het beleid staat op het intranet. Nieuwe medewerkers krijgen het bij hun indiensttreding en bevestigen in het personeelssysteem dat zij het hebben gelezen.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "Z1",
+   "quote": "De security officer coördineert informatiebeveiliging, beheert het risicoregister en rapporteert ieder kwartaal aan de bestuurder bedrijfsvoering.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z1",
+   "quote": "Maatregelen volgen uit een risicoafweging, waarbij de veiligheid van de cliënt zwaarder weegt dan gemak.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z2",
+   "quote": "Zorggroep Lindehoeve · Eigenaar: security officer · Versie 1.3, 14 oktober 2025",
+   "topic": "document_control"
+  },
+  {
+   "document": "Z2",
+   "quote": "Alle risico's staan in het risicoregister.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z2",
+   "quote": "De laatste verklaring dateert van maart 2023 en volgt de beheersmaatregelen van de vorige versie van de norm.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z2",
+   "quote": "De risicoanalyse over 2025 is afgerond op 30 september 2025 voor alle elf applicaties in het overzicht.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z2",
+   "quote": "De security officer plant de nieuwe verklaring voor het tweede kwartaal van 2026.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z2",
+   "quote": "De security officer volgt de maatregelen en neemt de achterstanden op in de kwartaalrapportage.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z2",
+   "quote": "De verklaring van toepasselijkheid voor NEN 7510:2024 is nog niet opgesteld.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z2",
+   "quote": "Een risico met een score van 15 of hoger legt de security officer voor aan de bestuurder bedrijfsvoering, die besluit over de behandeling.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z2",
+   "quote": "Iedere applicatie-eigenaar bepaalt eens per jaar samen met de security officer de risico's voor zijn applicatie.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z2",
+   "quote": "Per risico schatten zij de kans en de gevolgen in, elk op een schaal van 1 tot 5.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z2",
+   "quote": "Voor ieder risico boven de 8 staat in het risicoregister een maatregel, een eigenaar en een datum.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z2",
+   "quote": "Voordat een nieuwe applicatie wordt aangeschaft, stelt de applicatie-eigenaar met de security officer een risicoanalyse op.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z2",
+   "quote": "de risicoanalyse daarvan is gelijk met de aanschaf gemaakt.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z2",
+   "quote": "| Medicatiesysteem | apotheker | 22 september 2025 |",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z2",
+   "quote": "| Planningsapp wijkverpleging | manager wijkverpleging | 12 mei 2025 |",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "Z3",
+   "quote": "Bij een overstap naar een ander team past de applicatiebeheerder de zorgrelatie binnen twee werkdagen aan.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z3",
+   "quote": "Bij vertrek zet het personeelssysteem het account op de laatste werkdag automatisch uit.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z3",
+   "quote": "De applicatiebeheerder kent de rol pas toe nadat de manager zorgadministratie de aanvraag heeft goedgekeurd.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z3",
+   "quote": "De autorisatiematrix met alle rollen is vastgesteld door de manager zorgadministratie.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z3",
+   "quote": "De herbeoordelingen van 2025 zijn uitgevoerd in maart en september.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z3",
+   "quote": "De teamleider geeft binnen drie weken door welke rechten moeten vervallen",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z3",
+   "quote": "De teamleider vraagt de toegang aan via het selfserviceportaal.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z3",
+   "quote": "Een medewerker ziet alleen de dossiers van cliënten met wie hij of zij een zorgrelatie heeft",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z3",
+   "quote": "Gedeelde accounts zijn niet toegestaan.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z3",
+   "quote": "Ieder half jaar levert de applicatiebeheerder per team een overzicht van alle accounts en rollen aan de teamleider.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z3",
+   "quote": "Iedere noodtoegang wordt de volgende werkdag door de applicatiebeheerder gecontroleerd en met de teamleider besproken.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z3",
+   "quote": "In een acute situatie kan een zorgverlener het dossier openen van een cliënt met wie geen zorgrelatie bestaat.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z3",
+   "quote": "Eigenaar: manager zorgadministratie · Versie 3.1, 2 juni 2025",
+   "topic": "document_control"
+  },
+  {
+   "document": "Z3",
+   "quote": "De controle op de logbestanden staat in het document Logging en controle op inzage.",
+   "topic": "logging"
+  },
+  {
+   "document": "Z3",
+   "quote": "De logbestanden van het ECD worden vijf jaar bewaard.",
+   "topic": "logging"
+  },
+  {
+   "document": "Z3",
+   "quote": "Het ECD legt iedere inzage en wijziging vast met het account van de medewerker, de cliënt, het onderdeel van het dossier en het tijdstip.",
+   "topic": "logging"
+  },
+  {
+   "document": "Z3",
+   "quote": "Medewerkers loggen in het ECD in met hun persoonlijke account en een tweede factor via de authenticatie-app.",
+   "topic": "password_rules"
+  },
+  {
+   "document": "Z4",
+   "quote": "Alleen twee medewerkers van ICT en de security officer kunnen de logserver inzien; niemand kan de bestanden daar wijzigen.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z4",
+   "quote": "Daarnaast zoekt de security officer iedere maand naar inzages in dossiers van cliënten die zelf bij Lindehoeve werken en naar dossiers van bekende Nederlanders.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z4",
+   "quote": "De teamleider van de betrokken medewerker gaat na of er bij iedere inzage een zorgrelatie of een andere goede reden was.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z4",
+   "quote": "In 2025 zijn bij de steekproeven drie inzages zonder verklaring gevonden; alle drie zijn als incident afgehandeld.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z4",
+   "quote": "Eigenaar: security officer · Versie 1.2, 8 september 2025",
+   "topic": "document_control"
+  },
+  {
+   "document": "Z4",
+   "quote": "Bij een vermoeden van opzet informeert de security officer de manager HR en de FG.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z4",
+   "quote": "Een inzage zonder verklaring behandelt de security officer als beveiligingsincident.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z4",
+   "quote": "De security officer legt de uitkomst van iedere steekproef vast in een controleverslag.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "Z4",
+   "quote": "Iedere maand trekt de security officer een steekproef van 25 inzages in het ECD, verdeeld over de locaties en de wijkteams.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "Z4",
+   "quote": "Alle logbestanden op de logserver, ook die van het ECD, worden twaalf maanden bewaard en daarna automatisch verwijderd.",
+   "topic": "logging"
+  },
+  {
+   "document": "Z4",
+   "quote": "De afdeling ICT verzamelt de logbestanden van het ECD, het medicatiesysteem, de werkplekken en de netwerkapparatuur op een centrale logserver.",
+   "topic": "logging"
+  },
+  {
+   "document": "Z4",
+   "quote": "Dit document beschrijft welke logbestanden Lindehoeve bewaart, hoe lang, en hoe wordt gecontroleerd",
+   "topic": "logging"
+  },
+  {
+   "document": "Z4",
+   "quote": "Een logbestand dat nodig is voor het onderzoek naar een incident, wordt apart bewaard tot het onderzoek is afgesloten.",
+   "topic": "logging"
+  },
+  {
+   "document": "Z4",
+   "quote": "De uitkomsten van de steekproeven staan in de kwartaalrapportage van de security officer aan de bestuurder bedrijfsvoering.",
+   "topic": "management_review"
+  },
+  {
+   "document": "Z5",
+   "quote": "Eigenaar: manager zorgadministratie · Versie 2.0, 15 april 2025",
+   "topic": "document_control"
+  },
+  {
+   "document": "Z5",
+   "quote": "De manager zorgadministratie beoordeelt iedere melding binnen een week.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z5",
+   "quote": "Een verwisseling of een bijna-verwisseling meldt de medewerker als incident in het meldsysteem.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z5",
+   "quote": "Iedere cliënt krijgt één dossier in het ECD. Voordat een nieuw dossier wordt aangemaakt, zoekt de medewerker",
+   "topic": "other"
+  },
+  {
+   "document": "Z5",
+   "quote": "cliënten met dementie een polsbandje met naam en geboortedatum",
+   "topic": "other"
+  },
+  {
+   "document": "Z5",
+   "quote": "controleert hij of zij ten minste twee gegevens van de cliënt: de volledige naam en de geboortedatum",
+   "topic": "other"
+  },
+  {
+   "document": "Z5",
+   "quote": "plaatst de teamleider een waarschuwing in beide dossiers",
+   "topic": "other"
+  },
+  {
+   "document": "Z5",
+   "quote": "Een cliënt mag nooit worden verwisseld. Deze procedure beschrijft hoe Lindehoeve de identiteit van een cliënt vaststelt",
+   "topic": "personal_data"
+  },
+  {
+   "document": "Z5",
+   "quote": "stelt bij de inschrijving de identiteit van de cliënt vast aan de hand van een geldig identiteitsbewijs en controleert het burgerservicenummer via de landelijke voorziening",
+   "topic": "personal_data"
+  },
+  {
+   "document": "Z6",
+   "quote": "Het incidentregister en de meldingen aan externe instanties worden vijf jaar bewaard.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "Z6",
+   "quote": "Zorggroep Lindehoeve · Eigenaar: security officer · Versie 2.3, 10 maart 2025",
+   "topic": "document_control"
+  },
+  {
+   "document": "Z6",
+   "quote": "Bij een ernstig incident roept de security officer het incidentteam bijeen, met de bestuurder bedrijfsvoering, de manager ICT en de FG.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z6",
+   "quote": "Buiten kantooruren meldt de medewerker het incident bij de dienstdoende manager.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z6",
+   "quote": "De security officer beoordeelt iedere melding binnen vier uur op werkdagen.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z6",
+   "quote": "Een datalek is een incident waarbij persoonsgegevens betrokken zijn.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z6",
+   "quote": "Een datalek meldt de FG binnen 72 uur na ontdekking bij de Autoriteit Persoonsgegevens",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z6",
+   "quote": "Iedere medewerker meldt een incident direct bij de servicedesk ICT, via het meldformulier op het intranet of telefonisch.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z6",
+   "quote": "Leveranciers melden een incident of datalek bij Lindehoeve binnen 24 uur na ontdekking.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z6",
+   "quote": "Na ieder ernstig incident maakt de security officer binnen vier weken een evaluatie met de oorzaak en de verbetermaatregelen.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z6",
+   "quote": "beoordeelt de bestuurder zorg of er sprake is van een calamiteit die bij de Inspectie Gezondheidszorg en Jeugd moet worden gemeld.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z6",
+   "quote": "binnen 24 uur na ontdekking als vroege waarschuwing bij Z-CERT",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z6",
+   "quote": "binnen 72 uur volgt een volledige melding.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z6",
+   "quote": "de servicedesk houdt in het incidentregister bij welke stappen zijn gezet.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z6",
+   "quote": "tenzij het lek waarschijnlijk geen risico voor de betrokkenen oplevert.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z6",
+   "quote": "informeert Lindehoeve de betrokken cliënten of hun vertegenwoordigers zonder onnodige vertraging.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "Z7",
+   "quote": "Bij het einde van een overeenkomst zorgt de applicatie-eigenaar dat de leverancier de gegevens teruggeeft en daarna verwijdert.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "Z7",
+   "quote": "De leverancier bevestigt de verwijdering schriftelijk.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "Z7",
+   "quote": "waar de gegevens worden opgeslagen en hoe de leverancier helpt bij verzoeken van cliënten",
+   "topic": "data_location"
+  },
+  {
+   "document": "Z7",
+   "quote": "Eigenaar: manager inkoop · Versie 1.4, 22 mei 2025",
+   "topic": "document_control"
+  },
+  {
+   "document": "Z7",
+   "quote": "meldt een leverancier een beveiligingsincident of datalek binnen 48 uur na ontdekking bij de servicedesk van Lindehoeve.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "Z7",
+   "quote": "hoe de leverancier helpt bij verzoeken van cliënten",
+   "topic": "personal_data"
+  },
+  {
+   "document": "Z7",
+   "quote": "Daarin staat dat de leverancier voldoet aan NEN 7510 of aan een vergelijkbaar normenkader",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "Z7",
+   "quote": "De FG beoordeelt iedere verwerkersovereenkomst voordat die wordt getekend.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "Z7",
+   "quote": "De manager inkoop vraagt de leveranciers van het ECD, het medicatiesysteem en de hosting ieder jaar om hun geldige certificaat of assurancerapport.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "Z7",
+   "quote": "De security officer beoordeelt die stukken en bespreekt de bevindingen in het jaarlijkse leveranciersgesprek.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "Z7",
+   "quote": "Lindehoeve gebruikt voor het ECD, het medicatiesysteem, de hosting en het werkplekbeheer diensten van leveranciers.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "Z7",
+   "quote": "Met iedere leverancier die gegevens van cliënten verwerkt, sluit Lindehoeve een verwerkersovereenkomst.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "Z7",
+   "quote": "| Fictief Hosting B.V. | hosting overige applicaties | ja, 3 maart 2022 | ISO 27001-certificaat |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "Z7",
+   "quote": "| Fictief Medicatie B.V. | medicatiesysteem | ja, 15 juni 2023 | ISAE 3402 type II-rapport |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "Z7",
+   "quote": "| Fictief Werkplek B.V. | werkplekbeheer | ja, 9 januari 2025 | geen |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "Z7",
+   "quote": "| Fictief Zorgsoftware B.V. | ECD als dienst | ja, 1 februari 2024 | NEN 7510-certificaat |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "Z8",
+   "quote": "De afdeling ICT maakt iedere nacht een back-up van de overige systemen die Lindehoeve zelf beheert.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "Z8",
+   "quote": "De leverancier van het ECD maakt iedere nacht een back-up van het ECD in een tweede datacenter.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "Z8",
+   "quote": "**Dienstdoende manager**: start de belboom bij een calamiteit.",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "**Locatiemanagers**: de noodmappen en de oefening op hun locatie.",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "**Manager ICT**: back-ups, hersteltest en de afspraken met de ECD-leverancier.",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "De belboom is voor het laatst bijgewerkt in maart 2022.",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "De laatste hersteltest van de eigen systemen is uitgevoerd in november 2023",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "De oefening is geslaagd; de verbeterpunten staan in het oefenverslag.",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "De zorg gaat door, ook als het ECD of een ander systeem niet beschikbaar is.",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "Het gebruik van de belboom is nog niet geoefend.",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "Het medicatiesysteem drukt iedere ochtend om 7.00 uur per afdeling een actuele medicatielijst af",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "Iedere afdeling heeft een noodmap met een papieren overzicht van de cliënten en hun zorgplan.",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "In oktober 2025 is op twee locaties een uitval van het ECD van vier uur geoefend.",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "Met de leverancier van het ECD is afgesproken dat het ECD bij een storing binnen vier uur weer beschikbaar is.",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "Na herstel legt de zorgverlener de op papier vastgelegde gegevens binnen een dag in het ECD vast.",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "Volgens deze procedure test de afdeling ICT ieder jaar of een volledige omgeving uit de back-up kan worden teruggezet.",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "de test voor 2024 en 2025 is uitgesteld vanwege de verhuizing van de serverruimte.",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "gebruikt Lindehoeve een belboom op papier met de mobiele nummers van de managers",
+   "topic": "continuity"
+  },
+  {
+   "document": "Z8",
+   "quote": "Eigenaar: manager ICT · Versie 2.1, 30 juni 2025",
+   "topic": "document_control"
+  },
+  {
+   "document": "Z9",
+   "quote": "Zonder afgeronde e-learning houdt het account van de medewerker na zes weken alleen leesrechten.",
+   "topic": "access_review"
+  },
+  {
+   "document": "Z9",
+   "quote": "De certificaten staan in het personeelsdossier.",
+   "topic": "competence"
+  },
+  {
+   "document": "Z9",
+   "quote": "De security officer en de twee medewerkers van ICT met toegang tot de logserver volgen ieder jaar een vakopleiding.",
+   "topic": "competence"
+  },
+  {
+   "document": "Z9",
+   "quote": "In 2025 heeft geen van beide raden een opleiding of sessie over informatiebeveiliging gevolgd.",
+   "topic": "competence"
+  },
+  {
+   "document": "Z9",
+   "quote": "Voor de raad van bestuur en de raad van toezicht is een sessie over informatiebeveiliging en hun eigen rol daarin gepland in het tweede kwartaal van 2026.",
+   "topic": "competence"
+  },
+  {
+   "document": "Z9",
+   "quote": "Alle medewerkers volgen ieder jaar een korte herhaling van de e-learning.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "Z9",
+   "quote": "Daarnaast is in mei en november een phishingoefening gehouden.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "Z9",
+   "quote": "Dit verslag beschrijft welke opleiding en bewustwording Lindehoeve in 2025 heeft georganiseerd op het gebied van informatiebeveiliging en privacy",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "Z9",
+   "quote": "Eigenaar: security officer en manager HR · 12 januari 2026",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "Z9",
+   "quote": "Iedere nieuwe medewerker volgt in de eerste maand na indiensttreding de e-learning informatiebeveiliging en privacy in de zorg.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "Z9",
+   "quote": "In 2025 hebben alle 214 nieuwe medewerkers de e-learning binnen zes weken afgerond.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "Z9",
+   "quote": "In 2025 heeft 91 procent van de medewerkers de herhaling afgerond; de teamleiders spreken de anderen aan.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "Z9",
+   "quote": "In 2026 voegt Lindehoeve een module over het veilig delen van gegevens met andere zorgverleners aan de e-learning toe.",
+   "topic": "security_awareness"
+  }
+ ],
+ "contradictions": [
+  {
+   "documents": [
+    "Z5",
+    "Z6"
+   ],
+   "explanation": "The incident procedure requires the security officer to assess every incident report within four hours on working days, while the identification procedure requires the manager of care administration to assess mix-up incident reports within one week.",
+   "id": "C-2fd603",
+   "requirement_keys": [
+    "nen7510-2024:A.5.39"
+   ],
+   "topic": "incident_reporting"
+  },
+  {
+   "documents": [
+    "Z6",
+    "Z7"
+   ],
+   "explanation": "The incident procedure requires suppliers to report incidents or data breaches within 24 hours of discovery, while the supplier agreements require the same reports within 48 hours of discovery.",
+   "id": "C-68dac0",
+   "requirement_keys": [
+    "nen7510-2024:A.5.20"
+   ],
+   "topic": "incident_reporting"
+  },
+  {
+   "documents": [
+    "Z3",
+    "Z4"
+   ],
+   "explanation": "The logging document says ECD logs are kept for twelve months and then automatically deleted, while the ECD access procedure says the same ECD log files are kept for five years.",
+   "id": "C-1eac4a",
+   "requirement_keys": [
+    "nen7510-2024:A.8.15"
+   ],
+   "topic": "logging"
+  }
+ ],
+ "failed": 0,
+ "models": {
+  "claims": "claude-haiku-5-5",
+  "compare": "claude-haiku-5-5",
+  "prepare": "claude-haiku-5-5",
+  "summarize": "claude-haiku-5-5",
+  "triage": "claude-sonnet-5-6"
+ },
+ "prompts": {
+  "claims": "claims-2",
+  "compare": "compare-4",
+  "prepare": "prepare-1",
+  "select": "select-1",
+  "summarize": "summarize-1",
+  "triage": "triage-4"
+ },
+ "requirements": {
+  "nen7510-2024:6.1.3": {
+   "basis": "quote",
+   "documents": [
+    "Z2"
+   ],
+   "quotes": [
+    "De verklaring van toepasselijkheid voor NEN 7510:2024 is nog niet opgesteld. De laatste verklaring dateert van maart 2023 en volgt de beheersmaatregelen van de vorige versie van de norm.",
+    "Voor ieder risico boven de 8 staat in het risicoregister een maatregel, een eigenaar en een datum."
+   ],
+   "rationale": "Risk treatment is partly covered: risks scoring above 8 get a measure, owner and date in the risk register, and follow-up is reported quarterly. The statement of applicability for the current edition (NEN 7510:2024) is stated as not yet drawn up; the last one dates from March 2023, follows the previous edition's controls, and the new one is only planned for Q2 2026.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "nen7510-2024:A.5.1": {
+   "basis": "quote",
+   "documents": [
+    "Z1"
+   ],
+   "quotes": [
+    "De raad van bestuur van Zorggroep Lindehoeve heeft dit beleid vastgesteld op 20 januari 2025.",
+    "Het beleid staat op het intranet. Nieuwe medewerkers krijgen het bij hun indiensttreding en bevestigen in het personeelssysteem dat zij het hebben gelezen.",
+    "De raad van bestuur beoordeelt dit beleid ieder jaar in het vierde kwartaal en stelt het zo nodig bij. De laatste beoordeling was op 9 december 2025"
+   ],
+   "rationale": "The policy was adopted by the board on 20 January 2025, is published on the intranet with new staff confirming they have read it, and is reviewed by the board every year in Q4, last on 9 December 2025.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "nen7510-2024:A.5.15": {
+   "basis": "quote",
+   "documents": [
+    "Z1",
+    "Z3"
+   ],
+   "quotes": [
+    "Toegang tot het elektronisch cliëntdossier (ECD) volgt uit de rol van de medewerker en de zorgrelatie met de cliënt.",
+    "Een medewerker ziet alleen de dossiers van cliënten met wie hij of zij een zorgrelatie heeft: de cliënten van de eigen afdeling of het eigen wijkteam.",
+    "In een acute situatie kan een zorgverlener het dossier openen van een cliënt met wie geen zorgrelatie bestaat. Het ECD vraagt dan om een reden."
+   ],
+   "rationale": "The documented policy and access procedure limit record access by fixed role and by care relationship (own department or district team), with approval, withdrawal, reasoned and reviewed emergency access, and half-yearly recertification. Monthly sampling of record views checks that a care relationship or other good reason existed.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "nen7510-2024:A.5.18": {
+   "basis": "quote",
+   "documents": [
+    "Z3"
+   ],
+   "quotes": [
+    "Ieder half jaar levert de applicatiebeheerder per team een overzicht van alle accounts en rollen aan de teamleider. De teamleider geeft binnen drie weken door welke rechten moeten vervallen; de applicatiebeheerder verwijdert die en legt de uitkomst vast.",
+    "Bij vertrek zet het personeelssysteem het account op de laatste werkdag automatisch uit. Bij een overstap naar een ander team past de applicatiebeheerder de zorgrelatie binnen twee werkdagen aan.",
+    "De herbeoordelingen van 2025 zijn uitgevoerd in maart en september."
+   ],
+   "rationale": "The documents set a half-yearly review of all ECD accounts and roles, with removal and recording of the outcome, and report that the 2025 reviews were done in March and September. Accounts are disabled automatically on the last working day on departure, and the care relationship is adjusted within two working days on a team transfer.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "nen7510-2024:A.5.20": {
+   "basis": "quote",
+   "documents": [
+    "Z6",
+    "Z7"
+   ],
+   "quotes": [
+    "Daarin staat dat de leverancier voldoet aan NEN 7510 of aan een vergelijkbaar normenkader, waar de gegevens worden opgeslagen en hoe de leverancier helpt bij verzoeken van cliënten.",
+    "Volgens de verwerkersovereenkomsten meldt een leverancier een beveiligingsincident of datalek binnen 48 uur na ontdekking bij de servicedesk van Lindehoeve.",
+    "Leveranciers melden een incident of datalek bij Lindehoeve binnen 24 uur na ontdekking."
+   ],
+   "rationale": "Processor agreements with suppliers handling client data set security requirements (NEN 7510 or comparable, storage location) and incident reporting. The documents contradict each other on the reporting deadline: the incident procedure says suppliers report within 24 hours, while the supplier document says the agreements specify 48 hours to the service desk.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "nen7510-2024:A.5.30": {
+   "basis": "quote",
+   "documents": [
+    "Z8"
+   ],
+   "quotes": [
+    "In oktober 2025 is op twee locaties een uitval van het ECD van vier uur geoefend. De oefening is geslaagd; de verbeterpunten staan in het oefenverslag.",
+    "De laatste hersteltest van de eigen systemen is uitgevoerd in november 2023; de test voor 2024 en 2025 is uitgesteld vanwege de verhuizing van de serverruimte.",
+    "De belboom is voor het laatst bijgewerkt in maart 2022. Het gebruik van de belboom is nog niet geoefend."
+   ],
+   "rationale": "There is a fallback procedure for ECD outages (emergency folders, printed medication lists), exercised successfully at two locations in October 2025. For other key systems the testing lapses: the restore test of self-managed systems was postponed for 2024 and 2025, and the call tree for telephone or e-mail failure has not been exercised and was last updated in March 2022.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "nen7510-2024:A.5.39": {
+   "basis": "quote",
+   "documents": [
+    "Z5"
+   ],
+   "quotes": [
+    "Iedere cliënt krijgt één dossier in het ECD. Voordat een nieuw dossier wordt aangemaakt, zoekt de medewerker of er al een dossier bestaat, zodat er geen dubbele dossiers ontstaan.",
+    "Voordat een medewerker medicatie geeft, een handeling uitvoert of iets in het dossier vastlegt, controleert hij of zij ten minste twee gegevens van de cliënt: de volledige naam en de geboortedatum.",
+    "De medewerker zorgadministratie stelt bij de inschrijving de identiteit van de cliënt vast aan de hand van een geldig identiteitsbewijs en controleert het burgerservicenummer via de landelijke voorziening."
+   ],
+   "rationale": "The identification procedure sets unique identity verification at registration, one record per client with a duplicate search, a two-identifier check before medication, care actions or recording, warnings for similar names, and incident reporting of mix-ups. All main elements of the question are covered.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "nen7510-2024:A.5.40": {
+   "basis": "quote",
+   "documents": [
+    "Z5",
+    "Z8"
+   ],
+   "quotes": [
+    "In de wijk vergelijkt de medewerker de gegevens op de planningsapp met de gegevens die de cliënt of diens naaste noemt.",
+    "Het medicatiesysteem drukt iedere ochtend om 7.00 uur per afdeling een actuele medicatielijst af voor het geval het systeem uitvalt."
+   ],
+   "rationale": "Staff verify the client's identity before care or recording, including comparing planning app data with what the client or a relative states, which partly covers whether data belongs to the right client. No passage describes a check that data shown or printed, such as the daily printed medication lists, is complete and matches the right client.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "nen7510-2024:A.5.42": {
+   "basis": "quote",
+   "documents": [
+    "Z8"
+   ],
+   "quotes": [
+    "Bij een calamiteit waarbij telefonie of e-mail niet werkt, gebruikt Lindehoeve een belboom op papier met de mobiele nummers van de managers, de dienstdoende managers en de contactpersonen bij de gemeente en de huisartsenpost.",
+    "De belboom is voor het laatst bijgewerkt in maart 2022. Het gebruik van de belboom is nog niet geoefend."
+   ],
+   "rationale": "A paper phone tree with mobile numbers for managers, the municipality and the GP out-of-hours service covers communication when telephony or e-mail fails, with the duty manager starting it. However, it was last updated in March 2022 and has never been practised; the October 2025 exercise concerned EPD outage, not communication.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "nen7510-2024:A.5.43": {
+   "basis": "quote",
+   "documents": [
+    "Z6"
+   ],
+   "quotes": [
+    "Een significant incident meldt de security officer binnen 24 uur na ontdekking als vroege waarschuwing bij Z-CERT; binnen 72 uur volgt een volledige melding.",
+    "Een datalek meldt de FG binnen 72 uur na ontdekking bij de Autoriteit Persoonsgegevens, tenzij het lek waarschijnlijk geen risico voor de betrokkenen oplevert.",
+    "beoordeelt de bestuurder zorg of er sprake is van een calamiteit die bij de Inspectie Gezondheidszorg en Jeugd moet worden gemeld."
+   ],
+   "rationale": "The incident procedure assigns reporting of significant incidents to Z-CERT (24-hour early warning, 72-hour full report) and data breaches to the Autoriteit Persoonsgegevens (72 hours), and has possible calamities assessed for notification to the IGJ, although it states no time limit for the IGJ. The differing supplier deadlines (p1: 24 hours, p6: 48 hours) concern reporting to the organisation, not to outside bodies, and are left to the contradiction check.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "nen7510-2024:A.6.3": {
+   "basis": "quote",
+   "documents": [
+    "Z9"
+   ],
+   "quotes": [
+    "Iedere nieuwe medewerker volgt in de eerste maand na indiensttreding de e-learning informatiebeveiliging en privacy in de zorg.",
+    "Alle medewerkers volgen ieder jaar een korte herhaling van de e-learning. In 2025 heeft 91 procent van de medewerkers de herhaling afgerond; de teamleiders spreken de anderen aan."
+   ],
+   "rationale": "The 2025 report shows that new staff complete a security and privacy e-learning in their first month and that all staff repeat it yearly, with completion figures and follow-up of those who have not finished. The lack of board and supervisory board training in 2025 concerns those bodies rather than care staff and employees, and a session is planned for Q2 2026.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "nen7510-2024:A.6.9": {
+   "basis": "quote",
+   "documents": [
+    "Z9"
+   ],
+   "quotes": [
+    "In 2025 heeft geen van beide raden een opleiding of sessie over informatiebeveiliging gevolgd.",
+    "Voor de raad van bestuur en de raad van toezicht is een sessie over informatiebeveiliging en hun eigen rol daarin gepland in het tweede kwartaal van 2026."
+   ],
+   "rationale": "The training document states that neither the board of directors nor the supervisory board followed any information security training or session in 2025. A session on information security and their own role is only planned for Q2 2026, and nothing shows it or any earlier training has taken place.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "nen7510-2024:A.8.13": {
+   "basis": "quote",
+   "documents": [
+    "Z8"
+   ],
+   "quotes": [
+    "Volgens deze procedure test de afdeling ICT ieder jaar of een volledige omgeving uit de back-up kan worden teruggezet.",
+    "De laatste hersteltest van de eigen systemen is uitgevoerd in november 2023; de test voor 2024 en 2025 is uitgesteld vanwege de verhuizing van de serverruimte.",
+    "De leverancier van het ECD maakt iedere nacht een back-up van het ECD in een tweede datacenter."
+   ],
+   "rationale": "Nightly backups of the ECD (by the supplier) and of the self-managed systems (by ICT) are described, with a yearly restore test set for a full environment. The document states that the last restore test of the own systems was in November 2023 and that the 2024 and 2025 tests were postponed, so the set interval is not met; no restore test of the ECD backup is mentioned.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "nen7510-2024:A.8.15": {
+   "basis": "quote",
+   "documents": [
+    "Z3",
+    "Z4"
+   ],
+   "quotes": [
+    "Het ECD legt iedere inzage en wijziging vast met het account van de medewerker, de cliënt, het onderdeel van het dossier en het tijdstip. De logbestanden van het ECD worden vijf jaar bewaard.",
+    "Alle logbestanden op de logserver, ook die van het ECD, worden twaalf maanden bewaard en daarna automatisch verwijderd."
+   ],
+   "rationale": "The ECD logs every view and change with the staff account, client, record section and time, so the logging itself is covered. The documents contradict each other on retention: the access procedure says ECD logs are kept five years, while the logging document says all logs, including the ECD's, are deleted after twelve months.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "nen7510-2024:A.8.16": {
+   "basis": "quote",
+   "documents": [
+    "Z4"
+   ],
+   "quotes": [
+    "Iedere maand trekt de security officer een steekproef van 25 inzages in het ECD, verdeeld over de locaties en de wijkteams. De teamleider van de betrokken medewerker gaat na of er bij iedere inzage een zorgrelatie of een andere goede reden was.",
+    "De security officer legt de uitkomst van iedere steekproef vast in een controleverslag.",
+    "Een inzage zonder verklaring behandelt de security officer als beveiligingsincident. Bij een vermoeden van opzet informeert de security officer de manager HR en de FG."
+   ],
+   "rationale": "A monthly sample of ECD accesses is checked for a care relationship, the outcome is recorded in a control report, and unexplained accesses are handled as incidents, with three such cases reported for 2025. The documents conflict on ECD log retention (12 months in p3, five years in p9), but that does not concern the checking or follow-up asked about.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "nen7510-2024:A.8.35": {
+   "basis": "quote",
+   "documents": [
+    "Z3"
+   ],
+   "quotes": [
+    "Medewerkers loggen in het ECD in met hun persoonlijke account en een tweede factor via de authenticatie-app.",
+    "Een medewerker ziet alleen de dossiers van cliënten met wie hij of zij een zorgrelatie heeft: de cliënten van de eigen afdeling of het eigen wijkteam."
+   ],
+   "rationale": "The documents show that users of the ECD are verified with a personal account and second factor, with access limited by role and care relationship (p3, p5). Nothing addresses verifying devices or network connections, or states that being inside the network gives no trust by itself, and the authentication shown covers only the ECD.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "nen7510-2024:A.8.5": {
+   "basis": "quote",
+   "documents": [
+    "Z3"
+   ],
+   "quotes": [
+    "Medewerkers loggen in het ECD in met hun persoonlijke account en een tweede factor via de authenticatie-app. Wie buiten de locaties werkt, zoals de wijkverpleging, logt altijd in met die tweede factor."
+   ],
+   "rationale": "The access procedure states that staff sign in to the electronic client record with a personal account and a second factor via an authentication app, including those working outside the locations. Shared accounts are prohibited.",
+   "reason_code": null,
+   "state": "conform"
+  }
+ },
+ "scan_id": "8875d818-2b93-4bc0-a98e-65fc46edbbb3",
+ "state": "succeeded",
+ "tokens_in": 0,
+ "tokens_out": 0
+}

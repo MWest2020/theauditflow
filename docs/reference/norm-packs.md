@@ -42,20 +42,21 @@ organisation's own framework is one more directory in the same format.
 ## Tested on sample documents
 
 A pack may be named on the site as tested only after it passed a
-[framework evaluation](framework-evals.md) (the demo packs: the [demo evaluation](eval-2026-12-24.md)).
-Economy profile, two independent runs each, 24 and 25 December 2026:
+[framework evaluation](framework-evals.md) (the demo packs: the [demo evaluation](eval-2026-12-25.md)).
+Economy profile, 24 and 25 December 2026; two independent runs each, five for the packs evaluated on
+the final prompts of 25 December (claims-2, compare-3, triage-4; [variance report](eval-2026-12-25-variance.md)):
 
 | Pack | Set | In scope | Within accepted (run 1) | Runs agree | Result |
 |---|---|---|---|---|---|
-| `ensia-bio2` | [ensia](eval-2026-12-24-ensia.md) | 13 | 13 | 13 | **passed** |
-| `ensia-digid` | [ensia](eval-2026-12-24-ensia.md) | 6 | 6 | 6 | **passed** |
-| `ensia-suwinet` | [ensia](eval-2026-12-24-ensia.md) | 6 | 6 | 6 | **passed** |
-| `soc2-tsc-2017` | [soc2](eval-2026-12-24-soc2.md) | 18 | 16 | 15 | **passed** |
-| `bio-1-04` | [bio104](eval-2026-12-25-bio104.md) | 16 | 16 | 15 | **passed** |
-| `nen7510-2024` | [nen7510](eval-2026-12-25-nen7510.md) | 17 | 16 | 17 | **passed** |
-| `iso27017-2026` | [iso-cloud-privacy](eval-2026-12-25-iso-cloud-privacy.md) | 12 | 11 | 11 | not passed: contradiction X2 not listed |
-| `iso27018-2025` | [iso-cloud-privacy](eval-2026-12-25-iso-cloud-privacy.md) | 12 | 10 | 12 | not passed: contradiction X2 not listed |
-| `iso27701-2025` | [iso-cloud-privacy](eval-2026-12-25-iso-cloud-privacy.md) | 12 | 12 | 12 | not passed: contradiction X2 not listed |
+| `ensia-bio2` | [ensia](eval-2026-12-25-ensia.md) | 13 | 13 | 13 | **passed** (5 of 5 runs on their own) |
+| `ensia-digid` | [ensia](eval-2026-12-25-ensia.md) | 6 | 6 | 6 | **passed** (5 of 5 runs on their own) |
+| `ensia-suwinet` | [ensia](eval-2026-12-25-ensia.md) | 6 | 6 | 6 | **passed** (5 of 5 runs on their own) |
+| `soc2-tsc-2017` | [soc2](eval-2026-12-25-soc2.md) | 18 | 16 | 16 | **passed** (5 of 5 runs on their own) |
+| `bio-1-04` | [bio104](eval-2026-12-25-bio104.md) | 16 | 16 | 16 | **passed** (5 of 5 runs on their own) |
+| `nen7510-2024` | [nen7510](eval-2026-12-25-nen7510.md) | 17 | 17 | 17 | **passed** (5 of 5 runs on their own) |
+| `iso27017-2026` | [iso-cloud-privacy](eval-2026-12-25-iso-cloud-privacy.md) | 12 | 11 | 12 | **passed** (5 of 5 runs on their own) |
+| `iso27018-2025` | [iso-cloud-privacy](eval-2026-12-25-iso-cloud-privacy.md) | 12 | 11 | 12 | **passed** (5 of 5 runs on their own) |
+| `iso27701-2025` | [iso-cloud-privacy](eval-2026-12-25-iso-cloud-privacy.md) | 12 | 12 | 10 | **passed** (5 of 5 runs on their own) |
 | `iso27017-2015` | [iso-cloud-privacy, 24 Dec](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 10 | 12 | not passed (previous edition and gold) |
 | `iso27018-2019` | [iso-cloud-privacy, 24 Dec](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 9 (need 10) | 12 | not passed (previous edition and gold) |
 | `iso27701-2019` | [iso-cloud-privacy, 24 Dec](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 11 | 12 | not passed (previous edition and gold) |
@@ -74,11 +75,13 @@ For the ISO cloud and privacy set the reading check of 24 December suggested som
 stricter than the documents. On the owner's decision (25 December) the packs moved to the newest
 editions and the gold was **re-graded blind** by an independent model that saw no model output
 ([procedure](framework-evals.md#blind-re-grade-of-a-gold-set)); 15 of 36 accepted-state sets changed,
-three gold states went from conform to minor. On the new gold every threshold passes except one, for all
-three packs: the planted contradiction X2 (deletion within 30 days in the processing agreement against
-90 days in the procedure) is not listed as a contradiction, although the triage rationale of all three
-affected requirements names it. That is a gap in the compare step, not in the packs. The site names the
-passed packs as tested on sample documents, the others as planned ([claims](site-claims.md)).
+three gold states went from conform to minor. On the new gold the first run of 25 December passed every
+threshold except one, for all three packs: the planted contradiction X2 (deletion within 30 days in the
+processing agreement against 90 days in the procedure) was not listed, because the two claims had
+different topic labels and one of them was never compared. With the comparison fixed (claims-2 and
+compare-3, packs and gold unchanged) all three pass, in each of five runs
+([report](eval-2026-12-25-iso-cloud-privacy.md)). The site names the passed packs as tested on sample
+documents ([claims](site-claims.md)).
 
 ## Licence and edition notes for the framework packs
 

@@ -4,3 +4,4 @@ chapters:
   - file: 01-generate
   - file: 02-scan-via-api
   - file: 03-compare
+  - file: 04-variance

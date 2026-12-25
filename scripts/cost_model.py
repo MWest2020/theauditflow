@@ -129,6 +129,16 @@ RESCAN_SHARE = {
 # Before the selection memory (rescan 2548344a): select 2,110,520 and triage 449,324 tokens (24 of 27
 # requirements judged again), because a model choosing again chooses a little differently each time.
 
+# --- Claims prompt claims-2 and the wider comparison (25 December 2026), measured ---------------------
+# The scans above ran claims-1. claims-2 gives each claim an optional second topic, three topics were
+# added, and the claims that fit no topic are compared as one more group. Measured on the ISO cloud and
+# privacy set (9 documents), one claims-1 scan (a8cae4de) against the mean of five claims-2 scans: claims
+# output 30,072 -> 38,915 tokens; summarize + compare 114,260 -> 141,612 in, 26,119 -> 36,458 out. The
+# other roles did not change. Applied as factors to the shapes above.
+CLAIMS2_OUT = 38_915 / 30_072
+LANDSCAPE2_IN = 141_612 / 114_260
+LANDSCAPE2_OUT = 36_458 / 26_119
+
 # --- Extrapolated ------------------------------------------------------------------------------------
 TOPICS = 20  # summarize and compare: one call per topic with statements (20 of 28 on this set)
 PREPARE_SHARE = 21 / 27  # requirements not conform, measured on the demo scope
@@ -196,10 +206,11 @@ def scan(
         for r in roles
     }
     doc_tokens = DOC_CHARS[docs] / CHARS_PER_TOKEN
-    t["claims"].add(
-        docs * (doc_tokens + CLAIMS_FIXED), docs * min(doc_tokens * sh.claims_out_share, sh.claims_out_max), docs
+    claims_out = min(doc_tokens * sh.claims_out_share, sh.claims_out_max) * CLAIMS2_OUT
+    t["claims"].add(docs * (doc_tokens + CLAIMS_FIXED), docs * claims_out, docs)
+    t["landscape"].add(
+        docs * sh.landscape_in_per_doc * LANDSCAPE2_IN, docs * sh.landscape_out_per_doc * LANDSCAPE2_OUT, 2 * TOPICS + 1
     )
-    t["landscape"].add(docs * sh.landscape_in_per_doc, docs * sh.landscape_out_per_doc, 2 * TOPICS)
     sent = SENT_CHARS[(docs, scope)][max_passages]
     if "select" in models and max_passages > SELECT_KEEP:
         chunks = -(-sent // SELECT_CHUNK_CHARS)

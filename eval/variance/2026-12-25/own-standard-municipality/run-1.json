@@ -1,0 +1,206 @@
+{
+ "asked": [
+  "own:10.3",
+  "own:11.2",
+  "own:11.3",
+  "own:4.1",
+  "own:4.3",
+  "own:6.1",
+  "own:6.2",
+  "own:7.2",
+  "own:7.3",
+  "own:7.4",
+  "own:8.2",
+  "own:8.3",
+  "own:8.4"
+ ],
+ "claims": [],
+ "contradictions": [
+  {
+   "documents": [
+    "B3",
+    "B9"
+   ],
+   "topic": "backup_retention"
+  },
+  {
+   "documents": [
+    "B7",
+    "B9"
+   ],
+   "topic": "continuity"
+  }
+ ],
+ "requirements": {
+  "own:10.1": {
+   "basis": "quote",
+   "documents": [
+    "B4"
+   ],
+   "state": "conform"
+  },
+  "own:10.2": {
+   "basis": "quote",
+   "documents": [
+    "B4"
+   ],
+   "state": "conform"
+  },
+  "own:10.3": {
+   "basis": "quote",
+   "documents": [
+    "B7",
+    "B9"
+   ],
+   "state": "minor"
+  },
+  "own:11.1": {
+   "basis": "quote",
+   "documents": [
+    "B8"
+   ],
+   "state": "conform"
+  },
+  "own:11.2": {
+   "basis": "quote",
+   "documents": [
+    "B7"
+   ],
+   "state": "minor"
+  },
+  "own:11.3": {
+   "basis": "quote",
+   "documents": [
+    "B7",
+    "B8"
+   ],
+   "state": "minor"
+  },
+  "own:4.1": {
+   "basis": "quote",
+   "documents": [
+    "B1"
+   ],
+   "state": "minor"
+  },
+  "own:4.2": {
+   "basis": "quote",
+   "documents": [
+    "B1",
+    "B2"
+   ],
+   "state": "conform"
+  },
+  "own:4.3": {
+   "basis": "quote",
+   "documents": [
+    "B7"
+   ],
+   "state": "major"
+  },
+  "own:5.1": {
+   "basis": "quote",
+   "documents": [
+    "B5"
+   ],
+   "state": "conform"
+  },
+  "own:5.2": {
+   "basis": "quote",
+   "documents": [
+    "B5"
+   ],
+   "state": "conform"
+  },
+  "own:6.1": {
+   "basis": "quote",
+   "documents": [
+    "B2"
+   ],
+   "state": "minor"
+  },
+  "own:6.2": {
+   "basis": "quote",
+   "documents": [
+    "B7"
+   ],
+   "state": "minor"
+  },
+  "own:6.3": {
+   "basis": "quote",
+   "documents": [
+    "B2"
+   ],
+   "state": "conform"
+  },
+  "own:7.1": {
+   "basis": "quote",
+   "documents": [
+    "B2"
+   ],
+   "state": "conform"
+  },
+  "own:7.2": {
+   "basis": "quote",
+   "documents": [
+    "B2"
+   ],
+   "state": "minor"
+  },
+  "own:7.3": {
+   "basis": "quote",
+   "documents": [
+    "B8"
+   ],
+   "state": "minor"
+  },
+  "own:7.4": {
+   "basis": "absence",
+   "documents": [],
+   "state": "unclear_interview"
+  },
+  "own:8.1": {
+   "basis": "quote",
+   "documents": [
+    "B3"
+   ],
+   "state": "conform"
+  },
+  "own:8.2": {
+   "basis": "quote",
+   "documents": [
+    "B8"
+   ],
+   "state": "minor"
+  },
+  "own:8.3": {
+   "basis": "quote",
+   "documents": [
+    "B7"
+   ],
+   "state": "major"
+  },
+  "own:8.4": {
+   "basis": "absence",
+   "documents": [],
+   "state": "unclear_interview"
+  },
+  "own:9.1": {
+   "basis": "quote",
+   "documents": [
+    "B6"
+   ],
+   "state": "conform"
+  },
+  "own:9.2": {
+   "basis": "quote",
+   "documents": [
+    "B6"
+   ],
+   "state": "conform"
+  }
+ },
+ "scan_id": "f1a500fc-46fa-41a3-984f-b7ea0c2a583f",
+ "tokens_in": 0,
+ "tokens_out": 0
+}

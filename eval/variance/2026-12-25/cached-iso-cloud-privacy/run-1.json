@@ -1,0 +1,1526 @@
+{
+ "asked": [
+  "iso27017-2026:5.11",
+  "iso27017-2026:5.28",
+  "iso27017-2026:6.8",
+  "iso27017-2026:8.20",
+  "iso27017-2026:8.24",
+  "iso27017-2026:8.9",
+  "iso27018-2025:A.10.1",
+  "iso27018-2025:A.10.3",
+  "iso27018-2025:A.11.13",
+  "iso27018-2025:A.11.3",
+  "iso27018-2025:A.11.6",
+  "iso27018-2025:A.12.1",
+  "iso27018-2025:A.5.1",
+  "iso27018-2025:A.6.2",
+  "iso27018-2025:A.8.1",
+  "iso27701-2025:A.1.2.3",
+  "iso27701-2025:A.1.2.6",
+  "iso27701-2025:A.1.3.11",
+  "iso27701-2025:A.1.3.4",
+  "iso27701-2025:A.1.4.8",
+  "iso27701-2025:A.2.2.5",
+  "iso27701-2025:A.2.2.7",
+  "iso27701-2025:A.2.4.3"
+ ],
+ "cached_calls": 0,
+ "calls": 135,
+ "claims": [
+  {
+   "document": "W9",
+   "quote": "Versie 1.1, 12 mei 2026. Eigenaar: FG. Vastgesteld door de directie.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "W9",
+   "quote": "Klantdata van Wolkenveld HR wordt uitsluitend opgeslagen en verwerkt in Nederland en Duitsland.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W9",
+   "quote": "De productieomgeving staat in Amsterdam, de externe back-upkopie in Frankfurt en de systeemmails worden verstuurd vanuit Eindhoven.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W9",
+   "quote": "De supportsoftware, waarin tickets van gebruikers staan, wordt gehost in Nederland.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W9",
+   "quote": "Medewerkers van Wolkenveld werken vanuit Nederland en hebben geen toegang tot klantdata vanuit landen buiten de EER.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W9",
+   "quote": "Wolkenveld vermeldt deze landen in de verwerkersovereenkomst en op de Lijst sub-verwerkers",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W9",
+   "quote": "Een wijziging van land wordt vooraf aan klanten gemeld, zoals afgesproken in de verwerkersovereenkomst.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W9",
+   "quote": "Op de verwerking van klantdata zijn de AVG en de Nederlandse en Duitse uitvoeringswetgeving van toepassing.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W9",
+   "quote": "De FG houdt bij of er in deze landen wetgeving bijkomt die gevolgen heeft voor de dienst, en bespreekt dit elk jaar met de directie.",
+   "topic": "management_review"
+  },
+  {
+   "document": "W9",
+   "quote": "Voor gegevens waarvoor Wolkenveld zelf verwerkingsverantwoordelijke is, geldt hetzelfde uitgangspunt: opslag in de EER.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W9",
+   "quote": "Er is één uitzondering: de nieuwsbriefdienst wordt geleverd door een leverancier in de Verenigde Staten, die naam en e-mailadres van abonnees verwerkt.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W9",
+   "quote": "Deze doorgifte steunt op het EU-VS Data Privacy Framework, waarvoor de leverancier is gecertificeerd",
+   "topic": "data_location"
+  },
+  {
+   "document": "W9",
+   "quote": "de FG heeft de certificering op 12 mei 2026 gecontroleerd en legt die controle elk jaar opnieuw vast.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W9",
+   "quote": "Als aanvullende waarborg zijn de standaardcontractbepalingen van de Europese Commissie in het contract met de leverancier opgenomen.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W9",
+   "quote": "Een nieuwe doorgifte van persoonsgegevens naar een land buiten de EER is alleen toegestaan na schriftelijk akkoord van de FG.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W9",
+   "quote": "De FG legt bij iedere doorgifte vast op welke grondslag deze steunt, welke gegevens het betreft en welke aanvullende maatregelen zijn genomen.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W9",
+   "quote": "Voor klantdata is doorgifte buiten de EER niet toegestaan.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W9",
+   "quote": "De FG herziet dit beleid elk jaar en bij elke nieuwe leverancier buiten de EER.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "W1",
+   "quote": "Vastgesteld door de directie op 9 september 2026.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "W1",
+   "quote": "Eigenaar: Chief Information Security Officer (CISO).",
+   "topic": "document_control"
+  },
+  {
+   "document": "W1",
+   "quote": "De dienst draait voor alle klanten op dezelfde gedeelde omgeving",
+   "topic": "other"
+  },
+  {
+   "document": "W1",
+   "quote": "Voor klantdata is Wolkenveld verwerker; de klant is verwerkingsverantwoordelijke.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W1",
+   "quote": "Beveiliging is een gedeelde verantwoordelijkheid van Wolkenveld en de klant; de verdeling staat in de Matrix gedeelde verantwoordelijkheden.",
+   "topic": "other"
+  },
+  {
+   "document": "W1",
+   "quote": "Maatregelen volgen uit de risicoanalyse, die de CISO elk jaar bijwerkt.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "W1",
+   "quote": "Medewerkers krijgen alleen toegang tot klantdata als hun taak dat vereist.",
+   "topic": "access_review"
+  },
+  {
+   "document": "W1",
+   "quote": "De directie stelt dit beleid vast en draagt de eindverantwoordelijkheid voor informatiebeveiliging.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "W1",
+   "quote": "De CISO onderhoudt het beleid, rapporteert elk kwartaal aan de directie en is aanspreekpunt voor klanten over beveiliging.",
+   "topic": "management_review"
+  },
+  {
+   "document": "W1",
+   "quote": "De functionaris gegevensbescherming (FG) ziet toe op de omgang met persoonsgegevens en is aanspreekpunt voor privacyvragen.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W1",
+   "quote": "Het team Operations beheert de productieomgeving, de back-ups en de monitoring.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W1",
+   "quote": "Iedere klant heeft een eigen database-schema en een eigen versleutelingssleutel;",
+   "topic": "cryptography"
+  },
+  {
+   "document": "W1",
+   "quote": "Een extern bureau voert elk jaar een penetratietest uit waarin de scheiding tussen klanten expliciet wordt getest;",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "W1",
+   "quote": "de laatste test in mei 2026 vond geen doorbraak.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "W1",
+   "quote": "Bevindingen uit de penetratietest worden binnen dertig dagen opgelost of als risico geaccepteerd door de CISO.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "W1",
+   "quote": "Al het verkeer tussen gebruikers en Wolkenveld HR loopt via TLS 1.2 of hoger; onversleutelde verbindingen worden geweigerd.",
+   "topic": "cryptography"
+  },
+  {
+   "document": "W1",
+   "quote": "Klantdata in de productiedatabases en in de bestandsopslag is versleuteld met AES-256.",
+   "topic": "cryptography"
+  },
+  {
+   "document": "W1",
+   "quote": "De externe kopie van de back-ups wordt nog niet versleuteld; dit wordt in het tweede kwartaal van 2027 ingevoerd.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W1",
+   "quote": "Klanten krijgen op hun verzoek een beschrijving van de versleuteling die Wolkenveld toepast.",
+   "topic": "cryptography"
+  },
+  {
+   "document": "W1",
+   "quote": "Medewerkers van Operations werken met een persoonlijk beheeraccount en tweestapsverificatie.",
+   "topic": "access_review"
+  },
+  {
+   "document": "W1",
+   "quote": "Toegang tot de productieomgeving wordt elk kwartaal herbeoordeeld door de CISO.",
+   "topic": "access_review"
+  },
+  {
+   "document": "W1",
+   "quote": "Wie uit dienst gaat, verliest op de laatste werkdag alle toegang.",
+   "topic": "access_review"
+  },
+  {
+   "document": "W1",
+   "quote": "Wolkenveld bouwt de dienst op diensten van een beperkt aantal leveranciers.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W1",
+   "quote": "Leveranciers die klantdata verwerken staan op de Lijst sub-verwerkers en tekenen een overeenkomst met dezelfde verplichtingen",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W1",
+   "quote": "Beveiligingsincidenten en datalekken worden behandeld volgens de Procedure datalekken.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W1",
+   "quote": "Iedere medewerker meldt een vermoed incident direct bij de CISO.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W1",
+   "quote": "Dit beleid is bekendgemaakt aan alle medewerkers en staat op het intranet.",
+   "topic": "document_control"
+  },
+  {
+   "document": "W1",
+   "quote": "De directie herziet het beleid elk jaar, of eerder bij een grote wijziging van de dienst.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "W6",
+   "quote": "Laatst bijgewerkt: 14 maart 2023. Eigenaar: FG.",
+   "topic": "document_control"
+  },
+  {
+   "document": "W6",
+   "quote": "Deze lijst noemt de partijen die in opdracht van Wolkenveld persoonsgegevens van klanten verwerken voor de dienst Wolkenveld HR.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "De lijst staat in het klantportaal en hoort bij de verwerkersovereenkomst.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "Leveranciers die alleen gegevens verwerken waarvoor Wolkenveld zelf verantwoordelijk is, zoals de nieuwsbriefdienst, staan niet op deze lijst.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "Dienst: hosting van de productieomgeving van Wolkenveld HR (servers, databases en bestandsopslag).",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "Locatie van de gegevens: Amsterdam, Nederland.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W6",
+   "quote": "het datacenter heeft een certificaat voor informatiebeveiliging en stuurt jaarlijks een auditrapport.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "sub-verwerkersovereenkomst getekend op 1 februari 2022.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "Dienst: opslag van de externe kopie van de back-ups.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W6",
+   "quote": "Locatie van de gegevens: Frankfurt, Duitsland.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W6",
+   "quote": "Gegevens: alle klantdata, als back-up.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W6",
+   "quote": "de leverancier heeft een certificaat voor informatiebeveiliging.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "sub-verwerkersovereenkomst getekend op 10 januari 2023.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "Locatie van de gegevens: Eindhoven, Nederland.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W6",
+   "quote": "Gegevens: naam en e-mailadres van gebruikers, onderwerp van de melding.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W6",
+   "quote": "Zekerheid: ingevulde beveiligingsvragenlijst uit 2023.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "sub-verwerkersovereenkomst getekend op 3 maart 2023.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "Leverancier van de supportsoftware (in gebruik sinds januari 2025); de gegevens over dienst, locatie en overeenkomst worden nog aangevuld.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "De FG en de CISO beoordelen bij de keuze van een nieuwe sub-verwerker of deze voldoende waarborgen biedt voor beveiliging en privacy.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "Dat gebeurt met een vaste vragenlijst, het opvragen van certificaten of auditrapporten en een controle van de sub-verwerkersovereenkomst.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "Bestaande sub-verwerkers worden elk jaar opnieuw beoordeeld op basis van hun nieuwste certificaat of auditrapport.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "Klanten worden vooraf geïnformeerd over een nieuwe of vervangen sub-verwerker, zoals afgesproken in de verwerkersovereenkomst.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W6",
+   "quote": "Vragen over deze lijst kunnen klanten stellen aan de FG via privacy@wolkenveld.example.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W8",
+   "quote": "Versie 1.3, 30 juni 2026. Eigenaar: hoofd Operations. Goedgekeurd door de CISO.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "W3",
+   "quote": "een jaarlijkse penetratietest",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "W8",
+   "quote": "welke gebeurtenissen in Wolkenveld HR worden vastgelegd",
+   "topic": "other"
+  },
+  {
+   "document": "W8",
+   "quote": "De applicatie logt inlogpogingen, geslaagd en mislukt, wijzigingen van rechten, het aanmaken en verwijderen van gebruikers, exports van gegevens en alle handelingen van beheerders van Wolkenveld.",
+   "topic": "logging"
+  },
+  {
+   "document": "W8",
+   "quote": "De servers en databases loggen beheerderssessies, configuratiewijzigingen en foutmeldingen.",
+   "topic": "logging"
+  },
+  {
+   "document": "W8",
+   "quote": "Elke logregel bevat het tijdstip, de gebruiker of het systeem, de klant waarop de handeling betrekking had en de uitkomst.",
+   "topic": "logging"
+  },
+  {
+   "document": "W8",
+   "quote": "Alle logregels worden direct doorgestuurd naar een centraal logplatform dat los staat van de productieomgeving.",
+   "topic": "logging"
+  },
+  {
+   "document": "W8",
+   "quote": "Logregels kunnen op het logplatform niet worden gewijzigd of verwijderd; alleen de CISO en twee aangewezen engineers van Operations hebben leesrechten.",
+   "topic": "logging"
+  },
+  {
+   "document": "W8",
+   "quote": "Logregels worden twaalf maanden bewaard en daarna automatisch verwijderd.",
+   "topic": "logging"
+  },
+  {
+   "document": "W8",
+   "quote": "Het logplatform geeft automatisch een alarm bij afwijkende patronen, zoals veel mislukte inlogpogingen op één account of een export van uitzonderlijk veel gegevens.",
+   "topic": "logging"
+  },
+  {
+   "document": "W8",
+   "quote": "De dienstdoende engineer beoordeelt alarmen binnen een uur, ook buiten kantoortijd.",
+   "topic": "logging"
+  },
+  {
+   "document": "W8",
+   "quote": "Elke werkdag kijkt een engineer van Operations het overzicht van de alarmen van de afgelopen dag na en legt vast wat ermee is gedaan.",
+   "topic": "logging"
+  },
+  {
+   "document": "W8",
+   "quote": "Een alarm dat op een beveiligingsincident wijst, wordt behandeld volgens de Procedure datalekken.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W8",
+   "quote": "Een auditlog dat klanten zelf in de applicatie kunnen inzien, is gepland maar nog niet beschikbaar.",
+   "topic": "logging"
+  },
+  {
+   "document": "W8",
+   "quote": "Tot die tijd levert Wolkenveld op verzoek van de beheerder van een klant een export van de logregels van die klant over een opgegeven periode.",
+   "topic": "logging"
+  },
+  {
+   "document": "W8",
+   "quote": "In 2026 is zo'n export vier keer aangevraagd.",
+   "topic": "logging"
+  },
+  {
+   "document": "W8",
+   "quote": "Operations bewaakt continu het gebruik van rekenkracht, geheugen, databaseverbindingen en opslag van de productieomgeving.",
+   "topic": "continuity"
+  },
+  {
+   "document": "W8",
+   "quote": "Bij een gebruik van 75 procent maakt het monitoringsysteem automatisch een ticket aan voor Operations; bij 90 procent volgt een alarm aan de dienstdoende engineer.",
+   "topic": "continuity"
+  },
+  {
+   "document": "W8",
+   "quote": "Elke maand bespreekt de hoofd Operations de capaciteit in het operationeel overleg, met een verwachting voor de komende zes maanden op basis van de groei van het aantal klanten.",
+   "topic": "continuity"
+  },
+  {
+   "document": "W8",
+   "quote": "De uitkomst en de besloten uitbreidingen worden vastgelegd in het verslag van dat overleg.",
+   "topic": "continuity"
+  },
+  {
+   "document": "W8",
+   "quote": "De beschikbaarheid van de dienst wordt elke minuut van buitenaf gemeten; klanten zien de actuele status op de statuspagina.",
+   "topic": "continuity"
+  },
+  {
+   "document": "W8",
+   "quote": "Dit document wordt elk jaar herzien door de hoofd Operations.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "W2",
+   "quote": "Versie 1.4, 2 juni 2026. Eigenaar: CISO.",
+   "topic": "document_control"
+  },
+  {
+   "document": "W2",
+   "quote": "Gedeeld met alle klanten als bijlage bij de overeenkomst en te vinden in het klantportaal.",
+   "topic": "document_control"
+  },
+  {
+   "document": "W2",
+   "quote": "De matrix hoort bij de overeenkomst en bij de verwerkersovereenkomst; bij strijdigheid gaat de verwerkersovereenkomst voor.",
+   "topic": "document_control"
+  },
+  {
+   "document": "W2",
+   "quote": "Klanten ontvangen een nieuwe versie van de matrix per e-mail aan hun beheerder, met de wijzigingen gemarkeerd.",
+   "topic": "document_control"
+  },
+  {
+   "document": "W2",
+   "quote": "Wolkenveld is verantwoordelijk voor de servers, opslag en netwerken waarop Wolkenveld HR draait, ook als die bij een hostingleverancier staan.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W2",
+   "quote": "Wolkenveld is verantwoordelijk voor de fysieke beveiliging via de afspraken met de datacenters.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W2",
+   "quote": "Wolkenveld is verantwoordelijk voor de beveiliging van de applicatie, voor updates en voor het oplossen van kwetsbaarheden in de dienst.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "W2",
+   "quote": "De klant bepaalt welke gegevens in Wolkenveld HR worden vastgelegd en blijft eigenaar van die gegevens.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W2",
+   "quote": "De klant is verantwoordelijk voor de juistheid van de gegevens die zijn gebruikers invoeren.",
+   "topic": "other"
+  },
+  {
+   "document": "W2",
+   "quote": "Wolkenveld is verantwoordelijk voor de vertrouwelijkheid, beschikbaarheid en integriteit van de opgeslagen gegevens.",
+   "topic": "other"
+  },
+  {
+   "document": "W2",
+   "quote": "Wolkenveld maakt de back-ups; de klant kan zelf op elk moment een export maken van zijn gegevens.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W2",
+   "quote": "De klant is verantwoordelijk voor de beveiliging van de apparaten en netwerken waarmee zijn gebruikers de dienst gebruiken.",
+   "topic": "other"
+  },
+  {
+   "document": "W2",
+   "quote": "Wolkenveld detecteert en behandelt incidenten in de dienst en informeert de klant volgens de verwerkersovereenkomst.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W2",
+   "quote": "De klant meldt een vermoed incident bij Wolkenveld via het klantportaal of via security@wolkenveld.example.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W2",
+   "quote": "De klant beoordeelt zelf of een datalek gemeld moet worden bij de Autoriteit Persoonsgegevens en bij zijn medewerkers; Wolkenveld levert de informatie die de klant daarvoor nodig heeft.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W2",
+   "quote": "De klant beantwoordt verzoeken van zijn medewerkers om inzage, correctie of verwijdering.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W2",
+   "quote": "Wolkenveld ondersteunt de klant daarbij met functies in de applicatie en, waar nodig, met hulp van de servicedesk.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W2",
+   "quote": "Wolkenveld laat de beveiliging van de dienst elk jaar toetsen door een externe partij en deelt de samenvatting van het rapport met klanten die daarom vragen.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "W2",
+   "quote": "deelt de samenvatting van het rapport met klanten die daarom vragen.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "W2",
+   "quote": "De klant is verantwoordelijk voor zijn eigen naleving van de AVG als verwerkingsverantwoordelijke.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W2",
+   "quote": "De matrix is besproken in het managementoverleg van 2 juni 2026 en goedgekeurd door de directie.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "W3",
+   "quote": "Versie 3.0, vastgesteld door de directie op 14 april 2026.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "W3",
+   "quote": "Dit model wordt met iedere klant gesloten voordat de klant persoonsgegevens in Wolkenveld HR invoert.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W3",
+   "quote": "Wolkenveld is verwerker en verwerkt deze persoonsgegevens uitsluitend in opdracht van de klant.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W3",
+   "quote": "De betrokkenen zijn de medewerkers, sollicitanten en oud-medewerkers van de klant.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W3",
+   "quote": "Wolkenveld gebruikt persoonsgegevens van klanten niet voor eigen marketing- of advertentiedoeleinden.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W3",
+   "quote": "Wolkenveld neemt de technische en organisatorische maatregelen die zijn beschreven in bijlage 1 (Beveiligingsmaatregelen) en in het Informatiebeveiligingsbeleid cloud.",
+   "topic": "other"
+  },
+  {
+   "document": "W3",
+   "quote": "De verdeling van beveiligingstaken tussen partijen staat in de Matrix gedeelde verantwoordelijkheden.",
+   "topic": "other"
+  },
+  {
+   "document": "W3",
+   "quote": "Medewerkers van Wolkenveld die toegang hebben tot klantdata hebben een geheimhoudingsverklaring getekend.",
+   "topic": "access_review"
+  },
+  {
+   "document": "W3",
+   "quote": "De klant geeft Wolkenveld algemene toestemming om de sub-verwerkers in te schakelen die op de Lijst sub-verwerkers staan.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W3",
+   "quote": "Wolkenveld informeert de klant ten minste 30 dagen voordat een nieuwe sub-verwerker wordt ingeschakeld of een bestaande wordt vervangen.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W3",
+   "quote": "De klant kan binnen die 30 dagen gemotiveerd bezwaar maken; komen partijen er niet uit, dan mag de klant de overeenkomst kosteloos opzeggen.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W3",
+   "quote": "Wolkenveld legt aan iedere sub-verwerker ten minste dezelfde verplichtingen op als in deze verwerkersovereenkomst.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "W3",
+   "quote": "Wolkenveld biedt in de applicatie functies waarmee de klant gegevens van een betrokkene kan inzien, exporteren, corrigeren en verwijderen.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W3",
+   "quote": "stuurt Wolkenveld dit binnen 2 werkdagen door aan de klant en beantwoordt het verzoek niet zelf.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W3",
+   "quote": "Heeft de klant meer hulp nodig bij een verzoek, dan levert de servicedesk die binnen 5 werkdagen.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W3",
+   "quote": "informeert de klant zonder onredelijke vertraging en uiterlijk binnen 24 uur na ontdekking van een datalek",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W3",
+   "quote": "De melding bevat in ieder geval de aard van het lek, de betrokken categorieën gegevens en betrokkenen, de waarschijnlijke gevolgen en de genomen maatregelen.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W3",
+   "quote": "De klant beslist over een melding aan de Autoriteit Persoonsgegevens en aan betrokkenen.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W3",
+   "quote": "informeert Wolkenveld de klant direct, tenzij de wet dat verbiedt.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W3",
+   "quote": "Wolkenveld verstrekt geen gegevens op een verzoek dat niet wettelijk bindend is.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W3",
+   "quote": "Wolkenveld verwerkt de persoonsgegevens van de klant alleen in de landen die zijn genoemd in het Beleid locatie van gegevens.",
+   "topic": "data_location"
+  },
+  {
+   "document": "W3",
+   "quote": "De klant kan eenmaal per jaar informatie opvragen waaruit blijkt dat Wolkenveld deze verwerkersovereenkomst naleeft",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "W3",
+   "quote": "kan de klant gedurende de looptijd van de opzegtermijn een volledige export van zijn gegevens maken.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W3",
+   "quote": "Wolkenveld verwijdert alle persoonsgegevens van de klant binnen 30 dagen na het einde van de overeenkomst en bevestigt dit schriftelijk aan de klant.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W3",
+   "quote": "Versleuteling van verkeer met TLS 1.2 of hoger, versleuteling van opgeslagen klantdata",
+   "topic": "cryptography"
+  },
+  {
+   "document": "W3",
+   "quote": "scheiding tussen klanten per database-schema",
+   "topic": "other"
+  },
+  {
+   "document": "W3",
+   "quote": "tweestapsverificatie voor beheerders",
+   "topic": "access_review"
+  },
+  {
+   "document": "W3",
+   "quote": "logging van beheerhandelingen",
+   "topic": "logging"
+  },
+  {
+   "document": "W4",
+   "quote": "Versie 2026-1, bijgewerkt op 3 maart 2026 door de functionaris gegevensbescherming (FG).",
+   "topic": "document_control"
+  },
+  {
+   "document": "W4",
+   "quote": "Voor de gegevens die klanten zelf in Wolkenveld HR vastleggen is de klant verantwoordelijk",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W4",
+   "quote": "U kunt ons vragen om inzage in uw gegevens, om correctie, om verwijdering of om beperking van de verwerking, en u kunt bezwaar maken.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W4",
+   "quote": "Wij beantwoorden uw verzoek binnen een maand.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W4",
+   "quote": "U kunt zich voor de nieuwsbrief op elk moment afmelden via de link onderaan iedere nieuwsbrief.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W4",
+   "quote": "kunt u een klacht indienen bij de Autoriteit Persoonsgegevens.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W4",
+   "quote": "Vragen en verzoeken over privacy stuurt u aan onze functionaris gegevensbescherming via privacy@wolkenveld.example.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W4",
+   "quote": "Onze nieuwsbrief wordt verstuurd met de dienst van een leverancier in de Verenigde Staten",
+   "topic": "data_location"
+  },
+  {
+   "document": "W4",
+   "quote": "Een register van de verwerkingen die Wolkenveld als verwerker in opdracht van klanten uitvoert, is nog niet opgesteld.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W4",
+   "quote": "zeven jaar na het einde van de overeenkomst voor factuurgegevens",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W4",
+   "quote": "twee jaar voor overige contactgegevens.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W4",
+   "quote": "Bewaartermijn: nog niet vastgesteld.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W4",
+   "quote": "Grondslag: nog te bepalen (toestemming of gerechtvaardigd belang).",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W4",
+   "quote": "Bewaartermijn: tot afmelding.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W4",
+   "quote": "de afweging is vastgelegd in notitie FG-2025-04.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W4",
+   "quote": "Bewaartermijn: drie maanden na afhandeling van de vraag.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W4",
+   "quote": "vier weken na afronding van de procedure, of een jaar met toestemming van de sollicitant.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W4",
+   "quote": "controleert het geheel elk jaar in maart.",
+   "topic": "document_control"
+  },
+  {
+   "document": "W7",
+   "quote": "Versie 2.0, 15 januari 2026. Eigenaar: hoofd Operations. Goedgekeurd door de CISO.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "W7",
+   "quote": "Van alle databases en de bestandsopslag van Wolkenveld HR wordt elke nacht om 02:00 uur een volledige back-up gemaakt.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W7",
+   "quote": "de transactielogs van de databases elke vijftien minuten veiliggesteld, zodat bij een storing hooguit vijftien minuten aan gegevens verloren gaat.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W7",
+   "quote": "Back-ups worden 35 dagen bewaard en daarna automatisch verwijderd.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W7",
+   "quote": "De back-up wordt eerst opgeslagen in het datacenter in Amsterdam en daarna gekopieerd naar de externe opslag in Frankfurt.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W7",
+   "quote": "Het back-upsysteem stuurt na elke run een rapport naar Operations; een mislukte back-up geeft een melding aan de dienstdoende engineer.",
+   "topic": "logging"
+  },
+  {
+   "document": "W7",
+   "quote": "Klanten vinden in het klantportaal een beschrijving van wat de back-up omvat, hoe vaak deze wordt gemaakt en hoe lang de kopieën worden bewaard.",
+   "topic": "customer_satisfaction"
+  },
+  {
+   "document": "W7",
+   "quote": "Operations voert elk kwartaal een hersteltest uit, waarbij een volledige back-up wordt teruggezet in een afgeschermde testomgeving.",
+   "topic": "continuity"
+  },
+  {
+   "document": "W7",
+   "quote": "De uitkomst van iedere hersteltest wordt vastgelegd in het testverslag, met de duur van het herstel en eventuele afwijkingen.",
+   "topic": "continuity"
+  },
+  {
+   "document": "W7",
+   "quote": "De laatste hersteltest op 7 oktober 2026 was geslaagd; het herstel duurde 2 uur en 10 minuten.",
+   "topic": "continuity"
+  },
+  {
+   "document": "W7",
+   "quote": "Herstel op verzoek van een klant wordt uitgevoerd door de dienstdoende engineer, na akkoord van de beheerder van de klant.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W7",
+   "quote": "Er wordt geen vastlegging gemaakt van herstelacties op verzoek van klanten, omdat dit volgens Operations weinig voorkomt.",
+   "topic": "logging"
+  },
+  {
+   "document": "W7",
+   "quote": "Bij het einde van de overeenkomst blokkeert Operations de toegang van de klant tot Wolkenveld HR op de einddatum.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W7",
+   "quote": "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W7",
+   "quote": "Daarna verdwijnen de gegevens vanzelf uit de back-ups, zodra de laatste back-up met deze gegevens is verlopen.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W7",
+   "quote": "De hoofd Operations stuurt de klant een bevestiging zodra de klantdata uit de productieomgeving is verwijderd.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W7",
+   "quote": "Verwijdert een klant zelf gegevens in de applicatie, dan zijn die direct uit de productieomgeving verdwenen en na het verlopen van de back-ups ook daaruit.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "W7",
+   "quote": "Deze procedure wordt elk jaar herzien door de hoofd Operations en na elke mislukte hersteltest.",
+   "topic": "document_control"
+  },
+  {
+   "document": "W5",
+   "quote": "Versie 1.2, 20 november 2025. Eigenaar: CISO, in overleg met de FG.",
+   "topic": "document_control"
+  },
+  {
+   "document": "W5",
+   "quote": "Eigenaar: CISO, in overleg met de FG.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "W5",
+   "quote": "De procedure geldt voor incidenten in Wolkenveld HR en voor incidenten in de eigen bedrijfsvoering van Wolkenveld.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W5",
+   "quote": "Een datalek is een beveiligingsincident waarbij persoonsgegevens verloren gaan, onbedoeld worden gewijzigd of in handen komen van iemand die er geen toegang toe mag hebben.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W5",
+   "quote": "Iedere medewerker die een incident vermoedt, meldt dit direct bij de CISO via het interne meldkanaal",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W5",
+   "quote": "de servicedesk zet zo'n melding binnen een uur door naar de CISO.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W5",
+   "quote": "De CISO registreert iedere melding in het incidentregister en stelt vast of er sprake is van een datalek.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W5",
+   "quote": "Bij een datalek bepaalt de CISO samen met de FG welke klanten en welke categorieën persoonsgegevens zijn geraakt.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W5",
+   "quote": "De CISO wijst een behandelaar aan die de maatregelen coördineert",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W5",
+   "quote": "Wolkenveld informeert getroffen klanten binnen 48 uur na ontdekking van een datalek dat hun persoonsgegevens betreft.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W5",
+   "quote": "De melding gaat per e-mail naar de beheerder van de klant en bevat wat er is gebeurd, welke gegevens zijn geraakt",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W5",
+   "quote": "Als nog niet alle informatie bekend is, stuurt Wolkenveld een eerste melding en vult deze later aan.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W5",
+   "quote": "De klant beslist zelf of hij het lek meldt bij de Autoriteit Persoonsgegevens en bij zijn medewerkers.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W5",
+   "quote": "zoals gegevens van contactpersonen of sollicitanten",
+   "topic": "personal_data"
+  },
+  {
+   "document": "W5",
+   "quote": "dan beslist de FG over een melding aan de Autoriteit Persoonsgegevens binnen 72 uur.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W5",
+   "quote": "Na afloop schrijft de behandelaar een korte evaluatie met de oorzaak en de verbetermaatregelen.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W5",
+   "quote": "De CISO bespreekt alle datalekken van het afgelopen kwartaal in het kwartaaloverleg met de directie.",
+   "topic": "management_review"
+  },
+  {
+   "document": "W5",
+   "quote": "In 2025 zijn drie incidenten geregistreerd, waarvan één datalek bij één klant; de klant is daarover geïnformeerd.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "W5",
+   "quote": "Deze procedure wordt elk jaar herzien door de CISO.",
+   "topic": "policy_approval"
+  }
+ ],
+ "contradictions": [
+  {
+   "documents": [
+    "W3",
+    "W7"
+   ],
+   "explanation": "The data processing agreement requires deletion of all customer personal data within 30 days after contract end, while the back-up and deletion procedure allows up to 90 days before deletion from production.",
+   "id": "C-87830e",
+   "requirement_keys": [
+    "iso27018-2025:A.10.3",
+    "iso27017-2026:5.11",
+    "iso27701-2025:A.2.4.3"
+   ],
+   "topic": "backup_retention"
+  },
+  {
+   "documents": [
+    "W3",
+    "W5"
+   ],
+   "explanation": "The processor agreement requires notifying the customer of a personal data breach within 24 hours of discovery, while the data breach procedure allows 48 hours after discovery, so both deadlines cannot be met at once.",
+   "id": "C-a746f8",
+   "requirement_keys": [
+    "iso27018-2025:A.10.1",
+    "iso27017-2026:6.8"
+   ],
+   "topic": "incident_reporting"
+  }
+ ],
+ "failed": 0,
+ "models": {
+  "claims": "claude-haiku-5-5",
+  "compare": "claude-haiku-5-5",
+  "prepare": "claude-haiku-5-5",
+  "select": "claude-haiku-5-5",
+  "summarize": "claude-haiku-5-5",
+  "triage": "claude-sonnet-5-6"
+ },
+ "prompts": {
+  "claims": "claims-2",
+  "compare": "compare-3",
+  "prepare": "prepare-1",
+  "select": "select-1",
+  "summarize": "summarize-1",
+  "triage": "triage-4"
+ },
+ "requirements": {
+  "iso27017-2026:5.11": {
+   "basis": "quote",
+   "documents": [
+    "W3",
+    "W7"
+   ],
+   "quotes": [
+    "Wolkenveld verwijdert alle persoonsgegevens van de klant binnen 30 dagen na het einde van de overeenkomst en bevestigt dit schriftelijk aan de klant.",
+    "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving.",
+    "Bij het einde van de overeenkomst kan de klant gedurende de looptijd van de opzegtermijn een volledige export van zijn gegevens maken."
+   ],
+   "rationale": "Return by customer export during the notice period and removal by blocking access, deleting from production and letting back-ups expire (35 days) are described. However, the deletion period is contradictory: the processing agreement model (p2) promises deletion of all personal data within 30 days of contract end, while the procedure (p4) allows up to 90 days for removal from production.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27017-2026:5.28": {
+   "basis": "quote",
+   "documents": [
+    "W2",
+    "W8"
+   ],
+   "quotes": [
+    "Logregels kunnen op het logplatform niet worden gewijzigd of verwijderd; alleen de CISO en twee aangewezen engineers van Operations hebben leesrechten.",
+    "Tot die tijd levert Wolkenveld op verzoek van de beheerder van een klant een export van de logregels van die klant over een opgegeven periode.",
+    "Wolkenveld levert de informatie die de klant daarvoor nodig heeft."
+   ],
+   "rationale": "Logs are protected against change, kept for twelve months, and a customer administrator can request an export of the customer's own log lines. No passage, including the data breach procedure, sets out how evidence about a specific incident is collected and preserved (for instance beyond log retention, or for sources other than logs), or how the customer obtains that incident evidence.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27017-2026:6.8": {
+   "basis": "quote",
+   "documents": [
+    "W2",
+    "W3",
+    "W5"
+   ],
+   "quotes": [
+    "Wolkenveld informeert de klant zonder onredelijke vertraging en uiterlijk binnen 24 uur na ontdekking van een datalek dat persoonsgegevens van de klant betreft.",
+    "Wolkenveld informeert getroffen klanten binnen 48 uur na ontdekking van een datalek dat hun persoonsgegevens betreft.",
+    "De klant meldt een vermoed incident bij Wolkenveld via het klantportaal of via security@wolkenveld.example."
+   ],
+   "rationale": "Customers can report incidents through the portal or a security mailbox (p3, p5), but the time for informing customers is inconsistent: the processor agreement says within 24 hours and the data breach procedure says within 48 hours. Both time limits also cover only personal data breaches, and no time is stated for informing customers of other security incidents in the service.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27017-2026:8.13": {
+   "basis": "quote",
+   "documents": [
+    "W7"
+   ],
+   "quotes": [
+    "Klanten vinden in het klantportaal een beschrijving van wat de back-up omvat, hoe vaak deze wordt gemaakt en hoe lang de kopieën worden bewaard.",
+    "Operations voert elk kwartaal een hersteltest uit, waarbij een volledige back-up wordt teruggezet in een afgeschermde testomgeving.",
+    "Van alle databases en de bestandsopslag van Wolkenveld HR wordt elke nacht om 02:00 uur een volledige back-up gemaakt."
+   ],
+   "rationale": "The backup procedure sets out nightly full backups with 35-day retention, quarterly restore tests with a successful test on 7 October 2026, and a description in the customer portal of what the backup covers, its frequency and retention. The unlogged customer-requested restores and the not-yet-encrypted external copy fall outside what the question asks.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27017-2026:8.15": {
+   "basis": "quote",
+   "documents": [
+    "W8"
+   ],
+   "quotes": [
+    "De applicatie logt inlogpogingen, geslaagd en mislukt, wijzigingen van rechten, het aanmaken en verwijderen van gebruikers, exports van gegevens en alle handelingen van beheerders van Wolkenveld.",
+    "Logregels kunnen op het logplatform niet worden gewijzigd of verwijderd; alleen de CISO en twee aangewezen engineers van Operations hebben leesrechten.\nLogregels worden twaalf maanden bewaard en daarna automatisch verwijderd.",
+    "Tot die tijd levert Wolkenveld op verzoek van de beheerder van een klant een export van de logregels van die klant over een opgegeven periode."
+   ],
+   "rationale": "The logging document states which security-relevant events are logged, that log lines cannot be altered or deleted and have restricted read access, and that they are kept for twelve months. It also states what customers get: an export of their own log lines on request, with a self-service audit log planned but not yet available.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27017-2026:8.16": {
+   "basis": "quote",
+   "documents": [
+    "W8"
+   ],
+   "quotes": [
+    "Tot die tijd levert Wolkenveld op verzoek van de beheerder van een klant een export van de logregels van die klant over een opgegeven periode.",
+    "De applicatie logt inlogpogingen, geslaagd en mislukt, wijzigingen van rechten, het aanmaken en verwijderen van gebruikers, exports van gegevens en alle handelingen van beheerders van Wolkenveld.",
+    "Een auditlog dat klanten zelf in de applicatie kunnen inzien, is gepland maar nog niet beschikbaar."
+   ],
+   "rationale": "A customer's administrator can obtain an export of that customer's log lines for a chosen period on request, and this is in use today (four requests in 2026). The logs cover sign-in attempts, permission changes and user creation or deletion, and record which customer each action concerned; a self-service audit log is only planned, but the question also allows obtaining the activity.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27017-2026:8.20": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses virtual network configuration or how it is aligned with rules for the physical network. The neighbouring passages only cover tenant separation by database schema, encryption key and application checks (p1) and Wolkenveld's responsibility for networks and physical security (p2). The auditor should establish whether virtual networks are used and how their configuration is kept consistent.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27017-2026:8.24": {
+   "basis": "quote",
+   "documents": [
+    "W1",
+    "W3"
+   ],
+   "quotes": [
+    "De externe kopie van de back-ups wordt nog niet versleuteld; dit wordt in het tweede kwartaal van 2027 ingevoerd.",
+    "Iedere klant heeft een eigen database-schema en een eigen versleutelingssleutel",
+    "Versleuteling van verkeer met TLS 1.2 of hoger, versleuteling van opgeslagen klantdata"
+   ],
+   "rationale": "Traffic (TLS 1.2+) and production data and file storage (AES-256) are encrypted, but the external backup copy is stated to be unencrypted until Q2 2027, while the model processing agreement (p5) tells customers that stored customer data is encrypted. No passage says who manages the encryption keys, although p1 mentions a key per customer, and a description of the encryption is given to customers only on request.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27017-2026:8.6": {
+   "basis": "quote",
+   "documents": [
+    "W8"
+   ],
+   "quotes": [
+    "Operations bewaakt continu het gebruik van rekenkracht, geheugen, databaseverbindingen en opslag van de productieomgeving.",
+    "Bij een gebruik van 75 procent maakt het monitoringsysteem automatisch een ticket aan voor Operations; bij 90 procent volgt een alarm aan de dienstdoende engineer.",
+    "Elke maand bespreekt de hoofd Operations de capaciteit in het operationeel overleg, met een verwachting voor de komende zes maanden op basis van de groei van het aantal klanten."
+   ],
+   "rationale": "The documents show continuous monitoring of compute, memory, database connections and storage of the production environment, with thresholds at 75% (ticket) and 90% (alarm to the on-call engineer). A monthly capacity review with a six-month forecast and recorded decisions on expansions provides the regular look ahead.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27017-2026:8.9": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses how virtual machines are built or hardened, or whether unneeded ports, services and accounts are disabled. The neighbouring passages only cover personal admin accounts and access review (p1) and responsibility for servers and infrastructure (p2), so the auditor should ask whether and how VMs are used and hardened.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27017-2026:CLD.5.38": {
+   "basis": "quote",
+   "documents": [
+    "W2"
+   ],
+   "quotes": [
+    "Deze matrix legt per beveiligingstaak vast of Wolkenveld of de klant verantwoordelijk is.\nWaar beide partijen een rol hebben, staat beschreven wie wat doet.",
+    "Gedeeld met alle klanten als bijlage bij de overeenkomst en te vinden in het klantportaal.",
+    "Klanten ontvangen een nieuwe versie van de matrix per e-mail aan hun beheerder, met de wijzigingen gemarkeerd."
+   ],
+   "rationale": "A versioned, approved responsibility matrix assigns security tasks per area to Wolkenveld or the customer, describing both roles where shared. It is shared with all customers as a contract annex and in the portal, with changes e-mailed to their administrators, and the policy and processing agreement refer to it.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27017-2026:CLD.8.35": {
+   "basis": "quote",
+   "documents": [
+    "W1"
+   ],
+   "quotes": [
+    "Iedere klant heeft een eigen database-schema en een eigen versleutelingssleutel; de applicatie controleert bij elk verzoek of de gebruiker bij de juiste klant hoort.",
+    "Een extern bureau voert elk jaar een penetratietest uit waarin de scheiding tussen klanten expliciet wordt getest; de laatste test in mei 2026 vond geen doorbraak."
+   ],
+   "rationale": "The documents describe customer separation through a separate database schema and encryption key per customer, plus a per-request tenant check in the application. An external firm tests the separation explicitly in an annual penetration test, most recently in May 2026 with no breach.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27018-2025:A.10.1": {
+   "basis": "quote",
+   "documents": [
+    "W3",
+    "W5"
+   ],
+   "quotes": [
+    "Wolkenveld informeert de klant zonder onredelijke vertraging en uiterlijk binnen 24 uur na ontdekking van een datalek dat persoonsgegevens van de klant betreft.",
+    "Wolkenveld informeert getroffen klanten binnen 48 uur na ontdekking van een datalek dat hun persoonsgegevens betreft."
+   ],
+   "rationale": "The documents commit the provider to informing customers of a breach of their personal data, but state different deadlines: the model processing agreement says within 24 hours of discovery, while the breach procedure says within 48 hours. The single stated time the question asks for is therefore unsettled.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27018-2025:A.10.3": {
+   "basis": "quote",
+   "documents": [
+    "W3",
+    "W7"
+   ],
+   "quotes": [
+    "Wolkenveld verwijdert alle persoonsgegevens van de klant binnen 30 dagen na het einde van de overeenkomst en bevestigt dit schriftelijk aan de klant.",
+    "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving.",
+    "Daarna verdwijnen de gegevens vanzelf uit de back-ups, zodra de laatste back-up met deze gegevens is verlopen."
+   ],
+   "rationale": "Export during the notice period and deletion at contract end with written confirmation are documented, but the periods conflict. The model processing agreement promises deletion of all personal data within 30 days, while the procedure allows 90 days for production and the data then stays in backups until they expire (kept 35 days).",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27018-2025:A.11.13": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage says whether storage space that held one customer's data is cleared before it is assigned to another. The neighbouring passages cover logical separation between customers (p1) and deletion of customer data at contract end and through backup expiry (p2, p3), not reuse of freed storage; the auditor should ask how this is handled, including by any hosting provider.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27018-2025:A.11.3": {
+   "basis": "quote",
+   "documents": [
+    "W7"
+   ],
+   "quotes": [
+    "Er wordt geen vastlegging gemaakt van herstelacties op verzoek van klanten, omdat dit volgens Operations weinig voorkomt."
+   ],
+   "rationale": "The procedure states outright that restores requested by customers are not recorded, so who performed them, what was restored and why is not captured. The general application and server logging does not list restore actions, and the test report covers only quarterly restore tests, not restores of customer data on request.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27018-2025:A.11.6": {
+   "basis": "quote",
+   "documents": [
+    "W1",
+    "W7"
+   ],
+   "quotes": [
+    "Al het verkeer tussen gebruikers en Wolkenveld HR loopt via TLS 1.2 of hoger; onversleutelde verbindingen worden geweigerd.",
+    "De externe kopie van de back-ups wordt nog niet versleuteld; dit wordt in het tweede kwartaal van 2027 ingevoerd.",
+    "De back-up wordt eerst opgeslagen in het datacenter in Amsterdam en daarna gekopieerd naar de externe opslag in Frankfurt."
+   ],
+   "rationale": "Traffic between users and the service is covered by mandatory TLS 1.2 or higher, with unencrypted connections refused. However, the off-site backup copy is stated to be not yet encrypted (planned for Q2 2027) and is copied from Amsterdam to Frankfurt, and no document says whether that transfer uses a public network or is encrypted in transit.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27018-2025:A.12.1": {
+   "basis": "quote",
+   "documents": [
+    "W3",
+    "W6",
+    "W9"
+   ],
+   "quotes": [
+    "Leverancier van de supportsoftware (in gebruik sinds januari 2025); de gegevens over dienst, locatie en overeenkomst worden nog aangevuld.",
+    "Wolkenveld verwerkt de persoonsgegevens van de klant alleen in de landen die zijn genoemd in het Beleid locatie van gegevens.",
+    "Wolkenveld vermeldt deze landen in de verwerkersovereenkomst en op de Lijst sub-verwerkers, zodat de klant weet waar zijn gegevens zich bevinden."
+   ],
+   "rationale": "The customer-facing subprocessor list gives locations for hosting, back-up and system mail, but the support software supplier, in use since January 2025, still has no location there, although the location policy says it is hosted in the Netherlands. The policy also says the countries are stated in the processing agreement, but the model agreement only refers to the policy and names no country, and no passage shows that customers receive that policy.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27018-2025:A.2.1": {
+   "basis": "quote",
+   "documents": [
+    "W2",
+    "W3"
+   ],
+   "quotes": [
+    "Wolkenveld biedt in de applicatie functies waarmee de klant gegevens van een betrokkene kan inzien, exporteren, corrigeren en verwijderen.",
+    "Heeft de klant meer hulp nodig bij een verzoek, dan levert de servicedesk die binnen 5 werkdagen.",
+    "Wolkenveld ondersteunt de klant daarbij met functies in de applicatie en, waar nodig, met hulp van de servicedesk."
+   ],
+   "rationale": "The documents show that the application lets customers view, export, correct and delete data subjects' data, with service desk help within 5 working days where needed. Requests received directly by the provider are forwarded to the customer within 2 working days.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27018-2025:A.3.2": {
+   "basis": "quote",
+   "documents": [
+    "W3"
+   ],
+   "quotes": [
+    "Wolkenveld gebruikt persoonsgegevens van klanten niet voor eigen marketing- of advertentiedoeleinden."
+   ],
+   "rationale": "The model processing agreement states that customers' personal data is not used for Wolkenveld's own marketing or advertising, an unconditional prohibition that covers the consent condition. The newsletter in the privacy statement (p3, p4) appears to concern Wolkenveld's own contacts and interested parties rather than personal data processed on customers' behalf.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27018-2025:A.5.1": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses temporary files or temporary copies with personal data (such as export files or working copies), their removal period or a check on it. Only neighbouring subjects appear: log retention (p1), back-up retention (p3) and deletion of customer data at contract end or on request (p2, p4, p5), so the auditor should ask whether such temporary files arise and how they are cleaned up and verified.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27018-2025:A.6.1": {
+   "basis": "quote",
+   "documents": [
+    "W3"
+   ],
+   "quotes": [
+    "Ontvangt Wolkenveld een wettelijk bindend verzoek van een overheidsinstantie om persoonsgegevens van de klant te verstrekken, dan informeert Wolkenveld de klant direct, tenzij de wet dat verbiedt."
+   ],
+   "rationale": "The model processing agreement commits the provider to inform the customer directly of a legally binding request from a government body to disclose the customer's personal data, unless the law forbids it. It also states that nothing is disclosed on non-binding requests.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27018-2025:A.6.2": {
+   "basis": "quote",
+   "documents": [
+    "W3",
+    "W4"
+   ],
+   "quotes": [
+    "Een register van de verwerkingen die Wolkenveld als verwerker in opdracht van klanten uitvoert, is nog niet opgesteld.",
+    "Ontvangt Wolkenveld een wettelijk bindend verzoek van een overheidsinstantie om persoonsgegevens van de klant te verstrekken, dan informeert Wolkenveld de klant direct, tenzij de wet dat verbiedt."
+   ],
+   "rationale": "No document provides a record of disclosures of customer personal data to third parties showing what, to whom and when, and the register of processing done on behalf of customers is stated as not yet drawn up. The sub-processor list (p2-p6), the transfer recording for non-EEA transfers (p1), export logging (p8) and notification of authority requests (p10) are neighbouring arrangements that do not record each disclosure.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27018-2025:A.8.1": {
+   "basis": "quote",
+   "documents": [
+    "W3",
+    "W6"
+   ],
+   "quotes": [
+    "Leverancier van de supportsoftware (in gebruik sinds januari 2025); de gegevens over dienst, locatie en overeenkomst worden nog aangevuld.",
+    "Wolkenveld informeert de klant ten minste 30 dagen voordat een nieuwe sub-verwerker wordt ingeschakeld of een bestaande wordt vervangen.",
+    "Laatst bijgewerkt: 14 maart 2023. Eigenaar: FG."
+   ],
+   "rationale": "A subprocessor list with locations is published in the customer portal, and the processing agreement gives 30 days' notice of new or replaced subprocessors. The list is not current: it was last updated on 14 March 2023, and the support software supplier, in use since January 2025, is still listed as to be added, with its details incomplete. The documents do not show that customers were told about this supplier before it was used.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27701-2025:A.1.2.2": {
+   "basis": "quote",
+   "documents": [
+    "W3",
+    "W4"
+   ],
+   "quotes": [
+    "Per verwerking staan het doel, de grondslag en de bewaartermijn in het verwerkingsregister in deel B.",
+    "Wolkenveld verwerkt de persoonsgegevens alleen om de dienst Wolkenveld HR te leveren zoals beschreven in de overeenkomst.",
+    "- Doel: het beantwoorden van vragen via het contactformulier."
+   ],
+   "rationale": "The controller register states a purpose for each of its five processing activities (V1–V5), and the processor agreement limits processing of customer data to delivering the service. The missing processor-side register (p11) concerns record-keeping rather than an unstated purpose; the auditor may check whether V4 also collects website-visit data, as its purpose mentions only the contact form.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27701-2025:A.1.2.3": {
+   "basis": "quote",
+   "documents": [
+    "W4"
+   ],
+   "quotes": [
+    "- Grondslag: nog te bepalen (toestemming of gerechtvaardigd belang).",
+    "- Grondslag: gerechtvaardigd belang; de afweging is vastgelegd in notitie FG-2025-04."
+   ],
+   "rationale": "The controller register records a legal basis for most processing and refers to a balancing note for the legitimate-interest basis in V4, but the basis for the newsletter (V3) is still undetermined. The register of processing done as processor has not been drawn up, though the legal basis there is normally the customer's concern.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27701-2025:A.1.2.6": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses a privacy impact assessment before new or changed high-risk processing. Neighbouring passages only cover approval and recording of new transfers outside the EEA (p1) and assessment of new and existing sub-processors (p2). The auditor should ask whether and how such assessments are done and documented.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27701-2025:A.1.3.11": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses decisions about people made solely by automated means, informing them of such decisions, or asking for human review. Only neighbouring passages on general data subject rights exist (p1, p2), so the auditor needs to establish whether such decisions are made at all.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27701-2025:A.1.3.4": {
+   "basis": "quote",
+   "documents": [
+    "W4"
+   ],
+   "quotes": [
+    "- Grondslag: nog te bepalen (toestemming of gerechtvaardigd belang).",
+    "- Ontvangers: leverancier van de supportsoftware.\n- Bewaartermijn: nog niet vastgesteld.",
+    "Per verwerking staan het doel, de grondslag en de bewaartermijn in het verwerkingsregister in deel B."
+   ],
+   "rationale": "The privacy statement and register give purposes, rights, a complaint route and a privacy contact, with legal ground and retention set out per processing activity. However, the legal ground for the newsletter and the retention period for the service desk are still undetermined, so people cannot be given complete information.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27701-2025:A.1.4.8": {
+   "basis": "quote",
+   "documents": [
+    "W3",
+    "W4",
+    "W7"
+   ],
+   "quotes": [
+    "- Gegevens: naam, e-mailadres, inhoud van het ticket.\n- Ontvangers: leverancier van de supportsoftware.\n- Bewaartermijn: nog niet vastgesteld.",
+    "Wolkenveld verwijdert alle persoonsgegevens van de klant binnen 30 dagen na het einde van de overeenkomst en bevestigt dit schriftelijk aan de klant.",
+    "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving."
+   ],
+   "rationale": "Retention periods are set for several kinds of data (invoicing and contact data, contact form, applications, logs, backups), but none is set for service desk data, and the register for processing done on behalf of customers has not been drawn up. The model processing agreement also promises deletion of customer data within 30 days after the contract ends, while the deletion procedure allows 90 days before removal from production, followed by backup expiry.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27701-2025:A.1.5.2": {
+   "basis": "quote",
+   "documents": [
+    "W9"
+   ],
+   "quotes": [
+    "Deze doorgifte steunt op het EU-VS Data Privacy Framework, waarvoor de leverancier is gecertificeerd; de FG heeft de certificering op 12 mei 2026 gecontroleerd",
+    "De FG legt bij iedere doorgifte vast op welke grondslag deze steunt, welke gegevens het betreft en welke aanvullende maatregelen zijn genomen.",
+    "Klantdata van Wolkenveld HR wordt uitsluitend opgeslagen en verwerkt in Nederland en Duitsland."
+   ],
+   "rationale": "The one transfer outside the EEA that the documents identify (newsletter supplier in the US) has its ground recorded: the EU-US Data Privacy Framework with a dated certification check, plus standard contractual clauses; customer data stays in the Netherlands and Germany, and the DPO must record the ground for any new transfer. The undetermined basis in p7 concerns the newsletter processing itself, not the transfer.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27701-2025:A.2.2.2": {
+   "basis": "quote",
+   "documents": [
+    "W3"
+   ],
+   "quotes": [
+    "Dit model wordt met iedere klant gesloten voordat de klant persoonsgegevens in Wolkenveld HR invoert.",
+    "Wolkenveld verwerkt de persoonsgegevens alleen om de dienst Wolkenveld HR te leveren zoals beschreven in de overeenkomst.",
+    "Wolkenveld biedt in de applicatie functies waarmee de klant gegevens van een betrokkene kan inzien, exporteren, corrigeren en verwijderen."
+   ],
+   "rationale": "The model processing agreement is concluded with every customer before personal data is entered, and sets out purpose and instructions, security, sub-processors, location and end-of-contract handling, plus help with data subject requests, breach notification and audit information. The deletion period in the agreement (30 days) differs from the back-up and deletion procedure (90 days), which should be followed up as a consistency issue.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27701-2025:A.2.2.5": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses whether Wolkenveld tells the customer when it believes an instruction breaks privacy law. Neighbouring passages cover what counts as the customer's instructions (p2) and informing the customer about authority requests (p3), but not this warning.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27701-2025:A.2.2.7": {
+   "basis": "quote",
+   "documents": [
+    "W4"
+   ],
+   "quotes": [
+    "Een register van de verwerkingen die Wolkenveld als verwerker in opdracht van klanten uitvoert, is nog niet opgesteld."
+   ],
+   "rationale": "The documents state that the register of processing carried out by Wolkenveld as processor on behalf of customers has not yet been drawn up; the existing register covers only its controller activities. Application and server logs that record the customer concerned are not a record of processing per customer.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27701-2025:A.2.4.3": {
+   "basis": "quote",
+   "documents": [
+    "W3",
+    "W7"
+   ],
+   "quotes": [
+    "Wolkenveld verwijdert alle persoonsgegevens van de klant binnen 30 dagen na het einde van de overeenkomst en bevestigt dit schriftelijk aan de klant.",
+    "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving.",
+    "Bij het einde van de overeenkomst kan de klant gedurende de looptijd van de opzegtermijn een volledige export van zijn gegevens maken."
+   ],
+   "rationale": "The documents describe export by the customer during the notice period, deletion from production and expiry of back-ups after 35 days. However, the model processing agreement commits to deleting all customer personal data within 30 days after the end, while the deletion procedure allows 90 days for production, plus back-up expiry after that. The documents therefore contradict each other on the deletion period.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27701-2025:A.2.5.9": {
+   "basis": "quote",
+   "documents": [
+    "W3",
+    "W6"
+   ],
+   "quotes": [
+    "Wolkenveld informeert de klant ten minste 30 dagen voordat een nieuwe sub-verwerker wordt ingeschakeld of een bestaande wordt vervangen.",
+    "De klant kan binnen die 30 dagen gemotiveerd bezwaar maken; komen partijen er niet uit, dan mag de klant de overeenkomst kosteloos opzeggen.",
+    "Klanten worden vooraf geïnformeerd over een nieuwe of vervangen sub-verwerker, zoals afgesproken in de verwerkersovereenkomst."
+   ],
+   "rationale": "The model processing agreement commits to informing customers at least 30 days before a subprocessor is added or replaced, with a right to object and to terminate free of charge, and the subprocessor list confirms advance notice. The auditor may want to check that notice was given for the support software supplier in use since January 2025 (p4), whose list entry is incomplete and sits in a list dated March 2023, though no passage says notice was omitted.",
+   "reason_code": null,
+   "state": "conform"
+  }
+ },
+ "scan_id": "f6c02bc7-c8b4-4996-9273-23cb2688d0d9",
+ "state": "succeeded",
+ "tokens_in": 975978,
+ "tokens_out": 134315
+}

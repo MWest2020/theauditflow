@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-25
 ---
 
 # theauditflow
@@ -24,6 +24,8 @@ xlsx export read from it.
 - [API](reference/api.md): endpoints, scans, append-only decisions, writes from a browser
 - [Readiness rule](reference/glance-rule.md): how the overview decides in control, not yet or unknown per standard
 - [Data model](reference/data-model.md): tables, migrations, job queue
+- [Evaluation 2026-12-25](reference/eval-2026-12-25.md): the final prompts of 25 December (claims-2, compare-3, triage-4) against the gold set, every threshold met
+- [Run-to-run variance 2026-12-25](reference/eval-2026-12-25-variance.md): five runs per framework set and per lab company on the same inputs; what is systematic and what varies, per step
 - [Evaluation 2026-12-24](reference/eval-2026-12-24.md): the default model profile (Haiku reads and selects, Sonnet judges) against the gold set, every threshold met
 - [Evaluation 2026-12-22](reference/eval-2026-12-22.md): the pipeline with a real model (Sonnet for every role) against the gold set, every threshold met
 - [Dependencies](reference/dependencies.md): libraries and their licences

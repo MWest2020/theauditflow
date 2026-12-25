@@ -1,0 +1,1292 @@
+{
+ "asked": [
+  "soc2-tsc-2017:A1.2",
+  "soc2-tsc-2017:A1.3",
+  "soc2-tsc-2017:C1.2",
+  "soc2-tsc-2017:CC3.3",
+  "soc2-tsc-2017:CC4.1",
+  "soc2-tsc-2017:CC6.3",
+  "soc2-tsc-2017:CC6.4",
+  "soc2-tsc-2017:CC7.2",
+  "soc2-tsc-2017:CC9.2",
+  "soc2-tsc-2017:P1.1",
+  "soc2-tsc-2017:P4.2",
+  "soc2-tsc-2017:PI1.4"
+ ],
+ "cached_calls": 77,
+ "calls": 0,
+ "claims": [
+  {
+   "document": "B1",
+   "quote": "Access to systems is given on the basis of a person's role and only to the extent needed for the work.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B1",
+   "quote": "Every system has a named system owner who decides who may use it.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B1",
+   "quote": "User access rights are reviewed every six months by the system owner.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B1",
+   "quote": "Every employee and contractor signs the Brakvelde Code of Conduct before their first working day and confirms it again every year in the HR system.",
+   "topic": "competence"
+  },
+  {
+   "document": "B1",
+   "quote": "After a major outage, Brakvelde Insight is restored within 4 hours.",
+   "topic": "continuity"
+  },
+  {
+   "document": "B1",
+   "quote": "How we prepare for outages and recover from them is described in the Business Continuity and Disaster Recovery Plan.",
+   "topic": "continuity"
+  },
+  {
+   "document": "B1",
+   "quote": "Security incidents are reported within one hour to the Security Officer, as set out in the Incident Response Plan.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B1",
+   "quote": "The Managing Director is accountable for information security at Brakvelde Analytics and reports on it to the supervisory director.",
+   "topic": "management_review"
+  },
+  {
+   "document": "B1",
+   "quote": "A file in which more than 5 percent of the rows fail is rejected as a whole, and the customer is told by email.",
+   "topic": "nonconforming_output"
+  },
+  {
+   "document": "B1",
+   "quote": "Every file a customer uploads is validated against the published import schema before any row is loaded.",
+   "topic": "nonconforming_output"
+  },
+  {
+   "document": "B1",
+   "quote": "Rows that fail validation are not loaded and are listed, with the reason, in the import log that the customer sees in the application.",
+   "topic": "nonconforming_output"
+  },
+  {
+   "document": "B1",
+   "quote": "Staff can raise a concern in confidence with the People Lead or with the supervisory director.",
+   "topic": "other"
+  },
+  {
+   "document": "B1",
+   "quote": "Suspected breaches of the Code of Conduct are investigated by the People Lead and can lead to disciplinary measures, up to dismissal.",
+   "topic": "other"
+  },
+  {
+   "document": "B1",
+   "quote": "The policy applies to all employees, contractors and interns of Brakvelde Analytics, to every system that stores or processes customer data",
+   "topic": "other"
+  },
+  {
+   "document": "B1",
+   "quote": "Multi-factor authentication is required for email, the code repository, the hosting console and every administrative account of Brakvelde Insight.",
+   "topic": "password_rules"
+  },
+  {
+   "document": "B1",
+   "quote": "Passwords are at least 14 characters long and are kept in the company password manager.",
+   "topic": "password_rules"
+  },
+  {
+   "document": "B1",
+   "quote": "The Management Board approves this policy.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "B1",
+   "quote": "The Security Officer reviews it every year, and earlier after a serious incident or a large change to the platform",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "B1",
+   "quote": "The current version and the previous versions are kept in the policy folder on the company drive.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "B1",
+   "quote": "Version 2.3. Approved by the Management Board on 9 February 2026.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "B1",
+   "quote": "The Security Officer coordinates security day to day, keeps the risk assessment up to date and advises the Management Board.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B1",
+   "quote": "Everyone completes a refresher course every year.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "B1",
+   "quote": "New employees complete the security awareness course in their first two weeks.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "B1",
+   "quote": "The People Lead keeps track of completion.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "B1",
+   "quote": "The contract includes confidentiality terms and, where the supplier processes personal data, a data processing agreement.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "B1",
+   "quote": "The list of critical suppliers is kept in the Risk Assessment Summary.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "B1",
+   "quote": "the Security Officer assesses the supplier's security, using its SOC 2 or ISO 27001 report where one exists.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "B2",
+   "quote": "A person gets the group that matches their role and nothing more.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Access to a system is requested by the person's line manager through a ticket in the IT service desk.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Accounts are personal; shared accounts are not allowed, except for the break-glass administrator account described in section 6.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Administrative rights on the hosting console are held by no more than four people, named in the system list.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Code repository and deployment pipeline: Lead Engineer",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Company laptops are returned on the last working day.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Customer support tool: Head of Customer Operations",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Each system has a system owner, recorded in the system list on the company drive.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Engineers have read-only access to production by default.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Finance and HR systems: Managing Director",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "HR creates a leaver ticket at least five working days before the last working day.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "IT disables all accounts of a leaver by the end of their last working day and removes them within one business day.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Multi-factor authentication is required on every system that supports it.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Production platform and hosting console: CTO",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Rights that are not confirmed within ten working days are removed.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "System owners review all user access rights every quarter and record the outcome in the access review log.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "The system owner approves or rejects the request in the ticket. Only after approval does the administrator create the account or add the permission.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Write access to production is granted for a limited time through the just-in-time access tool and expires after eight hours.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "every use is reported to the Security Officer on the same day and its password is changed afterwards.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "the line manager requests the new access and the removal of access that is no longer needed in one ticket.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Access tickets are kept for three years.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B2",
+   "quote": "The access review log is kept on the company drive, with one sheet per quarter.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B2",
+   "quote": "The Security Officer checks each quarter that every system owner has completed the review.",
+   "topic": "management_review"
+  },
+  {
+   "document": "B2",
+   "quote": "Version 1.4, 3 June 2025. Owner: CTO. Approved by the Security Officer.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "B3",
+   "quote": "Tickets are kept in the engineering backlog.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B3",
+   "quote": "Version 1.1, 20 January 2026. Owner: CTO.",
+   "topic": "document_control"
+  },
+  {
+   "document": "B3",
+   "quote": "Each quarter the Lead Engineer takes a sample of ten deployments and checks that each one has a ticket, an approved pull request and passed tests, and reports the result to the CTO.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "B3",
+   "quote": "The pipeline records for each deployment the version, the time and the person who started it.",
+   "topic": "logging"
+  },
+  {
+   "document": "B3",
+   "quote": "The repository keeps the full history of pull requests, approvals and pipeline runs.",
+   "topic": "logging"
+  },
+  {
+   "document": "B3",
+   "quote": "the Security Officer can check every month that each one was reviewed afterwards",
+   "topic": "logging"
+  },
+  {
+   "document": "B3",
+   "quote": "Every change starts as a ticket in the engineering backlog, which describes what is to change and why.",
+   "topic": "other"
+  },
+  {
+   "document": "B3",
+   "quote": "It does not cover changes to office IT, which the IT supplier handles.",
+   "topic": "other"
+  },
+  {
+   "document": "B3",
+   "quote": "The hosting environment is defined in infrastructure code in the same repository.",
+   "topic": "other"
+  },
+  {
+   "document": "B3",
+   "quote": "Correcting customer data directly in the production database is only allowed at the written request of the customer, through a ticket.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "B3",
+   "quote": "A pull request can only be merged after at least one other engineer has approved it and all automated tests in the pipeline have passed.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "B3",
+   "quote": "A second engineer checks the script before it runs, and the script and its output are attached to the ticket.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "B3",
+   "quote": "Approved changes are deployed by the deployment pipeline, first to the staging environment and then to production. Engineers do not deploy by hand.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "B3",
+   "quote": "Changes made by hand in the hosting console are only allowed for emergency changes and are copied into the infrastructure code within five business days.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "B3",
+   "quote": "Changes to the import schema or the report calculations also need the approval of the product owner",
+   "topic": "secure_development"
+  },
+  {
+   "document": "B3",
+   "quote": "Emergency changes may be deployed with the approval of the CTO alone",
+   "topic": "secure_development"
+  },
+  {
+   "document": "B3",
+   "quote": "If a deployment fails its health checks, the pipeline rolls back to the previous version.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "B3",
+   "quote": "Nobody can push directly to the main branch; the repository settings block it.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "B3",
+   "quote": "The author of a change cannot approve their own pull request.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "B3",
+   "quote": "are reviewed by a second engineer within two business days",
+   "topic": "secure_development"
+  },
+  {
+   "document": "B3",
+   "quote": "The pipeline runs unit tests, integration tests and a dependency check for known vulnerable libraries.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "B4",
+   "quote": "Anyone who notices a possible security incident reports it within one hour to the Security Officer via the #security-incident channel or by phone.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B4",
+   "quote": "Customers report through the support address or their account manager; the support team passes such a report on to the Security Officer at once.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B4",
+   "quote": "Customers whose data is affected by a confirmed incident are informed without undue delay, and at the latest within 48 hours of confirmation.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B4",
+   "quote": "Every step is written down in the incident record with the time and the person who carried it out.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B4",
+   "quote": "For High and Critical incidents the incident lead opens a call with the CTO and the Managing Director within one hour of the decision.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B4",
+   "quote": "For every High or Critical incident the incident lead holds a post-incident review within ten business days.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B4",
+   "quote": "Only the Managing Director or someone appointed by the Managing Director speaks to the press.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B4",
+   "quote": "The CTO supplies the engineers needed to contain and fix the incident. The Managing Director decides on communication to customers and the press.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B4",
+   "quote": "The Security Officer acts as incident lead, unless the Security Officer appoints someone else.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B4",
+   "quote": "The Security Officer reports all incidents and open actions to the Management Board every quarter.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B4",
+   "quote": "The incident lead sets one of three severity levels and records it in the incident register:",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B4",
+   "quote": "each with an owner and a due date. Actions are tracked in the engineering backlog.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B4",
+   "quote": "The Privacy Officer assesses whether personal data is involved.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "B4",
+   "quote": "the Privacy Officer decides whether the breach is reportable and notifies the Dutch Data Protection Authority within 72 hours where the law requires it.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "B4",
+   "quote": "Version 1.0, 2 September 2025. Owner: Security Officer. Approved by the Management Board.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "B4",
+   "quote": "The plan is practised once a year with a tabletop exercise led by the Security Officer.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "B5",
+   "quote": "Backups are kept for 35 days.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B5",
+   "quote": "Production databases are backed up every hour, and each backup is encrypted and copied to a second region of the hosting provider in another EU country.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B5",
+   "quote": "The engineer on duty checks the backup report every working day and opens a ticket for any failed backup.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B5",
+   "quote": "The files that customers upload are stored with versioning switched on, so a deleted or overwritten file can be recovered for 35 days.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B5",
+   "quote": "At least two engineers can carry out each step of the recovery runbook.",
+   "topic": "competence"
+  },
+  {
+   "document": "B5",
+   "quote": "If a key person is unavailable, their deputy, named in the role list, takes over.",
+   "topic": "competence"
+  },
+  {
+   "document": "B5",
+   "quote": "All staff can work from home with their company laptop. Loss of the office therefore does not stop the service.",
+   "topic": "continuity"
+  },
+  {
+   "document": "B5",
+   "quote": "If the primary region is lost, the CTO decides to start disaster recovery.",
+   "topic": "continuity"
+  },
+  {
+   "document": "B5",
+   "quote": "The disaster recovery plan is tested once a year by restoring the full platform in the second region.",
+   "topic": "continuity"
+  },
+  {
+   "document": "B5",
+   "quote": "The platform runs in two availability zones, so that the loss of one zone does not stop the service.",
+   "topic": "continuity"
+  },
+  {
+   "document": "B5",
+   "quote": "The recovery point objective (RPO) is one hour: after a disaster we may lose at most the last hour of uploaded data.",
+   "topic": "continuity"
+  },
+  {
+   "document": "B5",
+   "quote": "The recovery time objective (RTO) for Brakvelde Insight is 24 hours.",
+   "topic": "continuity"
+  },
+  {
+   "document": "B5",
+   "quote": "The runbook for this is kept in the code repository and on paper in the office safe, so that it can be found when the platform is down.",
+   "topic": "continuity"
+  },
+  {
+   "document": "B5",
+   "quote": "The test measures how long the recovery takes and how much data would have been lost, and the outcome is reported to the Management Board.",
+   "topic": "continuity"
+  },
+  {
+   "document": "B5",
+   "quote": "one database restore is tested every quarter on the staging environment.",
+   "topic": "continuity"
+  },
+  {
+   "document": "B5",
+   "quote": "The Head of Customer Operations informs customers through the status page and by email within one hour of the start of a major outage",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B5",
+   "quote": "and every two hours after that until the service is restored.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B5",
+   "quote": "The CTO reviews this plan every year and after every disaster recovery test or real disaster.",
+   "topic": "management_review"
+  },
+  {
+   "document": "B5",
+   "quote": "Our contracts promise customers a monthly availability of 99.9 percent, not counting planned maintenance announced at least five days ahead.",
+   "topic": "other"
+  },
+  {
+   "document": "B5",
+   "quote": "Version 1.2, 17 March 2026. Owner: CTO. Approved by the Management Board.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "B5",
+   "quote": "The hosting provider supports us through its premium support contract, with a response time of one hour for critical cases.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "B6",
+   "quote": "is accessible only to staff whose role requires it.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B6",
+   "quote": "Backups that still hold the data expire under the normal 35-day backup retention.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B6",
+   "quote": "Before deletion, the customer can download an export of their data.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B6",
+   "quote": "Paper with Confidential information goes into the locked shredding bin.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B6",
+   "quote": "When a customer contract ends, the customer's data is deleted from the production platform within 30 days.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B6",
+   "quote": "Confidential data is encrypted at rest and in transit, and is accessible only to staff whose role requires it.",
+   "topic": "cryptography"
+  },
+  {
+   "document": "B6",
+   "quote": "All data that customers upload to Brakvelde Insight is classified as Confidential.",
+   "topic": "other"
+  },
+  {
+   "document": "B6",
+   "quote": "Documents are Internal unless their author marks them otherwise.",
+   "topic": "other"
+  },
+  {
+   "document": "B6",
+   "quote": "Every employee and contractor signs a confidentiality statement as part of their contract.",
+   "topic": "other"
+  },
+  {
+   "document": "B6",
+   "quote": "This standard sets four classes of information, says how each class is handled, and says how information is disposed of when it is no longer needed.",
+   "topic": "other"
+  },
+  {
+   "document": "B6",
+   "quote": "when in doubt, the Security Officer decides.",
+   "topic": "other"
+  },
+  {
+   "document": "B6",
+   "quote": "Restricted information is kept only in the password manager or the key management service of the hosting provider.",
+   "topic": "password_rules"
+  },
+  {
+   "document": "B6",
+   "quote": "Customer data is not used for testing; the staging environment uses generated test data.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "B6",
+   "quote": "On request, the customer receives a written confirmation of the deletion signed by the CTO.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "B6",
+   "quote": "An exception to this standard needs the written approval of the Security Officer, with a reason and an end date.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "B6",
+   "quote": "The Security Officer reviews this standard every two years.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "B6",
+   "quote": "Version 1.0, 5 May 2025. Owner: Security Officer.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "B6",
+   "quote": "Confidential information is shared with a third party only under a signed non-disclosure agreement or a contract with confidentiality terms.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "B6",
+   "quote": "Laptops that leave service are handed to the IT supplier for wiping; Brakvelde does not keep a record of which devices were wiped.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "B7",
+   "quote": "Applicant data: four weeks after the end of the application process, or one year with the applicant's consent.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B7",
+   "quote": "Contact details of customer staff: for the duration of the contract and two years after it ends.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B7",
+   "quote": "Each system owner removes data that has passed its retention period.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B7",
+   "quote": "Invoices and payment records: seven years, as Dutch tax law requires.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B7",
+   "quote": "Support tickets: retention period to be determined.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B7",
+   "quote": "User accounts of Brakvelde Insight: deleted together with the customer's data, within 30 days after the contract ends.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B7",
+   "quote": "Website data: 13 months.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B7",
+   "quote": "we do not transfer it outside the European Economic Area.",
+   "topic": "data_location"
+  },
+  {
+   "document": "B7",
+   "quote": "Last reviewed: March 2023; next review planned for March 2024.",
+   "topic": "document_control"
+  },
+  {
+   "document": "B7",
+   "quote": "Schedule owner: Privacy Officer.",
+   "topic": "document_control"
+  },
+  {
+   "document": "B7",
+   "quote": "The Privacy Officer asks system owners once a year to confirm that they have done so.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "B7",
+   "quote": "Sign-in history of users: 12 months.",
+   "topic": "logging"
+  },
+  {
+   "document": "B7",
+   "quote": "Contact details of customer staff (name, work email, phone number, job title), to manage the contract, send invoices and provide support.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "B7",
+   "quote": "Last updated: 12 February 2026.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "B7",
+   "quote": "Our Privacy Officer can be reached at privacy@brakvelde.example.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "B7",
+   "quote": "We answer within one month. To use your rights, write to privacy@brakvelde.example",
+   "topic": "personal_data"
+  },
+  {
+   "document": "B7",
+   "quote": "the customer is the controller and we are the processor. We process that data only on the customer's instructions",
+   "topic": "personal_data"
+  },
+  {
+   "document": "B7",
+   "quote": "They process personal data only on our instructions and under a data processing agreement.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "B8",
+   "quote": "Treatment: hardware security keys for all engineers. Due: 31 March 2027.",
+   "topic": "access_review"
+  },
+  {
+   "document": "B8",
+   "quote": "Treatment: train a third engineer in 2027.",
+   "topic": "competence"
+  },
+  {
+   "document": "B8",
+   "quote": "Accepted: the platform runs in two zones and can be rebuilt in a second region.",
+   "topic": "continuity"
+  },
+  {
+   "document": "B8",
+   "quote": "The treatment plans of the high risks are followed in the quarterly security report to the Management Board.",
+   "topic": "management_review"
+  },
+  {
+   "document": "B8",
+   "quote": "Approved by the Management Board on 14 October 2026.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "B8",
+   "quote": "Prepared by the Security Officer, 22 September 2026.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "B8",
+   "quote": "A medium risk may be accepted by its owner with a written reason; low risks are accepted.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B8",
+   "quote": "A score of 1 to 7 is low, 8 to 14 is medium and 15 to 25 is high.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B8",
+   "quote": "Accepted with import validation in place.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B8",
+   "quote": "Due: done; to be checked in the 2027 test.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B8",
+   "quote": "Each risk is scored for likelihood and impact on a scale of 1 to 5, and the product of the two is its risk score.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B8",
+   "quote": "Every risk with a score of 15 or higher needs a treatment plan with an owner and a due date, approved by the Managing Director.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B8",
+   "quote": "Ransomware or destruction of the production platform. Owner: CTO. Score 4 x 5 = 20, high.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B8",
+   "quote": "The Security Officer runs the risk assessment once a year with the CTO, the Head of Customer Operations and the People Lead",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B8",
+   "quote": "The full register, with all 21 risks, is kept on the company drive.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B8",
+   "quote": "The next full assessment is planned for September 2027.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B8",
+   "quote": "The risk of losing the office was removed, because all staff can work from home.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B8",
+   "quote": "The score of R03 went up from 12 to 15 after a phishing attempt aimed at engineers in June 2026.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B8",
+   "quote": "and updates it after a serious incident or a large change.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B8",
+   "quote": "Treatment: automated tests on tenant separation in the pipeline.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "B8",
+   "quote": "All three have a signed data processing agreement.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "B8",
+   "quote": "Breach at a supplier that holds customer data. Owner: Security Officer. Score 3 x 4 = 12, medium.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "B8",
+   "quote": "ISO 27001 certificate checked at contract start in 2022.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "B8",
+   "quote": "SOC 2 Type II report last reviewed in May 2024.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "B8",
+   "quote": "no security assessment on file.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "B9",
+   "quote": "The quarterly database restore tests did take place.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "B9",
+   "quote": "Both signed the Code of Conduct and the confidentiality statement before their first day.",
+   "topic": "competence"
+  },
+  {
+   "document": "B9",
+   "quote": "The CTO schedules the disaster recovery test for January 2027.",
+   "topic": "continuity"
+  },
+  {
+   "document": "B9",
+   "quote": "The disaster recovery test planned for 2026 did not take place",
+   "topic": "continuity"
+  },
+  {
+   "document": "B9",
+   "quote": "the last full test was in November 2024.",
+   "topic": "continuity"
+  },
+  {
+   "document": "B9",
+   "quote": "In the third quarter there were three incidents, all of severity Low: two phishing emails reported by staff and one laptop left on a train",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B9",
+   "quote": "Open actions from earlier post-incident reviews: two, both on schedule.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B9",
+   "quote": "There were no incidents involving customer data.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "B9",
+   "quote": "No internal audit or other independent check of controls was carried out in 2026",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "B9",
+   "quote": "The Security Officer will propose an external adviser to carry out a readiness assessment.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "B9",
+   "quote": "the board moves it to the first quarter of 2027.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "B9",
+   "quote": "Present: Managing Director (chair), CTO, Security Officer, People Lead, supervisory director.",
+   "topic": "management_review"
+  },
+  {
+   "document": "B9",
+   "quote": "She attends the security part of the board meeting every quarter.",
+   "topic": "management_review"
+  },
+  {
+   "document": "B9",
+   "quote": "The Security Officer presented the quarterly security report.",
+   "topic": "management_review"
+  },
+  {
+   "document": "B9",
+   "quote": "The supervisory director is not employed by Brakvelde Analytics and has no other ties to the company.",
+   "topic": "management_review"
+  },
+  {
+   "document": "B9",
+   "quote": "two large customers have asked for a SOC 2 Type II report for 2027",
+   "topic": "other"
+  },
+  {
+   "document": "B9",
+   "quote": "The board approved the Risk Assessment Summary 2026.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B9",
+   "quote": "The board discussed the rise of the stolen-credentials risk and agreed with the plan to give hardware security keys to all engineers.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "B9",
+   "quote": "The awareness refresher course was completed by 41 of 44 staff",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "B9",
+   "quote": "the People Lead will follow up with the other three before the end of November.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "B9",
+   "quote": "The Security Officer has the assessments of all three critical suppliers done before the end of 2026.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "B9",
+   "quote": "none of the three critical suppliers has been reviewed in 2026",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "B9",
+   "quote": "the support tool supplier was never assessed",
+   "topic": "supplier_management"
+  }
+ ],
+ "contradictions": [
+  {
+   "documents": [
+    "B1",
+    "B2"
+   ],
+   "explanation": "The Access Control Procedure requires system owners to review user access rights every quarter, while the Information Security Policy requires the same review every six months.",
+   "id": "C-e0fb4a",
+   "requirement_keys": [
+    "soc2-tsc-2017:CC6.3"
+   ],
+   "topic": "access_review"
+  },
+  {
+   "documents": [
+    "B6",
+    "B7"
+   ],
+   "explanation": "The Data Classification Standard requires customer data to be deleted from the production platform within 30 days after the contract ends, while the Privacy Notice and Retention Schedule keeps customer staff contact details for two years after the contract ends.",
+   "id": "C-51836f",
+   "requirement_keys": [
+    "soc2-tsc-2017:P4.2",
+    "soc2-tsc-2017:C1.2"
+   ],
+   "topic": "backup_retention"
+  },
+  {
+   "documents": [
+    "B1",
+    "B5"
+   ],
+   "explanation": "The BCDR Plan sets the recovery time objective for Brakvelde Insight at 24 hours, while the Information Security Policy requires restoration within 4 hours after a major outage.",
+   "id": "C-688df8",
+   "requirement_keys": [
+    "soc2-tsc-2017:A1.2"
+   ],
+   "topic": "continuity"
+  }
+ ],
+ "failed": 0,
+ "models": {
+  "claims": "claude-haiku-5-5",
+  "compare": "claude-haiku-5-5",
+  "prepare": "claude-haiku-5-5",
+  "summarize": "claude-haiku-5-5",
+  "triage": "claude-sonnet-5-6"
+ },
+ "prompts": {
+  "claims": "claims-2",
+  "compare": "compare-4",
+  "prepare": "prepare-1",
+  "select": "select-1",
+  "summarize": "summarize-1",
+  "triage": "triage-4"
+ },
+ "requirements": {
+  "soc2-tsc-2017:A1.2": {
+   "basis": "quote",
+   "documents": [
+    "B5",
+    "B9"
+   ],
+   "quotes": [
+    "The disaster recovery test planned for 2026 did not take place; the last full test was in November 2024.",
+    "Production databases are backed up every hour, and each backup is encrypted and copied to a second region of the hosting provider in another EU country.",
+    "The platform runs in two availability zones, so that the loss of one zone does not stop the service."
+   ],
+   "rationale": "Hourly encrypted backups to a second region, two availability zones, standby databases and a rebuild procedure are documented, and quarterly restore tests took place. The annual full disaster recovery test did not take place in 2026 (last one November 2024), so recovery of the whole service is not currently demonstrated. Environmental threats are addressed mainly through zone and region redundancy, and the recovery time target also differs between the continuity plan (24 hours) and the security policy (4 hours).",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "soc2-tsc-2017:A1.3": {
+   "basis": "quote",
+   "documents": [
+    "B1",
+    "B5",
+    "B9"
+   ],
+   "quotes": [
+    "The disaster recovery test planned for 2026 did not take place; the last full test was in November 2024.",
+    "The recovery time objective (RTO) for Brakvelde Insight is 24 hours.",
+    "After a major outage, Brakvelde Insight is restored within 4 hours."
+   ],
+   "rationale": "The plan sets an annual full recovery test that measures recovery time and data loss, but the 2026 test did not take place (last full test November 2024), although quarterly database restore tests did. The documents also state different recovery time targets: 24 hours in the continuity plan and 4 hours in the security policy.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "soc2-tsc-2017:C1.1": {
+   "basis": "quote",
+   "documents": [
+    "B6"
+   ],
+   "quotes": [
+    "All data that customers upload to Brakvelde Insight is classified as Confidential. Documents are Internal unless their author marks them otherwise.",
+    "Confidential documents carry the word \"Confidential\" in the header. Systems that hold Confidential data are marked as such in the system list.",
+    "Confidential data is encrypted at rest and in transit, and is accessible only to staff whose role requires it. Confidential data is not copied to personal devices or private cloud storage."
+   ],
+   "rationale": "The classification standard defines what is Confidential (including all uploaded customer data), requires marking of documents and systems, and sets encryption, access, sharing and end-of-contract deletion rules. The open retention period for support tickets (p8) and the missing laptop-wiping record (p7) concern retention and disposal detail, not whether confidential information is identified, classified and protected.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "soc2-tsc-2017:C1.2": {
+   "basis": "quote",
+   "documents": [
+    "B6"
+   ],
+   "quotes": [
+    "Laptops that leave service are handed to the IT supplier for wiping; Brakvelde does not keep a record of which devices were wiped.",
+    "When a customer contract ends, the customer's data is deleted from the production platform within 30 days.",
+    "On request, the customer receives a written confirmation of the deletion signed by the CTO."
+   ],
+   "rationale": "The documents set deletion of customer data within 30 days of contract end and retention periods for several data types, but a written deletion confirmation is given only on request and no record is kept of which devices were wiped. The retention period for support tickets is also still undetermined, so the record of disposal and part of its timing are not covered.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "soc2-tsc-2017:CC1.1": {
+   "basis": "quote",
+   "documents": [
+    "B1",
+    "B9"
+   ],
+   "quotes": [
+    "Every employee and contractor signs the Brakvelde Code of Conduct before their first working day and confirms it again every year in the HR system.",
+    "Suspected breaches of the Code of Conduct are investigated by the People Lead and can lead to disciplinary measures, up to dismissal. Staff can raise a concern in confidence with the People Lead or with the supervisory director.",
+    "Both signed the Code of Conduct and the confidentiality statement before their first day."
+   ],
+   "rationale": "A Code of Conduct is signed by all employees and contractors before starting and reconfirmed yearly, and board minutes show two new engineers signed it. Concerns can be raised confidentially, and suspected breaches are investigated by the People Lead with disciplinary consequences up to dismissal.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "soc2-tsc-2017:CC3.2": {
+   "basis": "quote",
+   "documents": [
+    "B8"
+   ],
+   "quotes": [
+    "Each risk is scored for likelihood and impact on a scale of 1 to 5, and the product of the two is its risk score. A score of 1 to 7 is low, 8 to 14 is medium and 15 to 25 is high.",
+    "Every risk with a score of 15 or higher needs a treatment plan with an owner and a due date, approved by the Managing Director. A medium risk may be accepted by its owner with a written reason; low risks are accepted.",
+    "R03 Stolen credentials of an engineer. Owner: Security Officer. Score 3 x 5 = 15, high. Treatment: hardware security keys for all engineers. Due: 31 March 2027."
+   ],
+   "rationale": "The documents set out a yearly and event-driven risk assessment with likelihood and impact scoring, level thresholds and treatment or acceptance rules, and the main risks each have an owner, score and decision. The board approved the 2026 summary; the overdue supplier assessments linked to R05 concern carrying out a treatment rather than the risk method itself.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "soc2-tsc-2017:CC3.3": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses fraud or intentional misuse in the risk assessment, including incentives, pressure or override of controls; the method (p4) and listed risks (p5) do not mention it, though only seven of the 21 registered risks are shown. The code of conduct (p3), emergency change approval by the CTO alone (p2) and the stolen-credentials risk (p1, p5) are neighbouring subjects only, so the auditor should ask for the full register and how fraud is assessed.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "soc2-tsc-2017:CC4.1": {
+   "basis": "quote",
+   "documents": [
+    "B3",
+    "B9"
+   ],
+   "quotes": [
+    "No internal audit or other independent check of controls was carried out in 2026; the board moves it to the first quarter of 2027.",
+    "The disaster recovery test planned for 2026 did not take place; the last full test was in November 2024.",
+    "Each quarter the Lead Engineer takes a sample of ten deployments and checks that each one has a ticket, an approved pull request and passed tests, and reports the result to the CTO."
+   ],
+   "rationale": "Ongoing checks are defined (quarterly access reviews, a quarterly deployment sample, monthly emergency change checks), and the minutes confirm that the quarterly restore tests took place. However, no internal audit or other independent check of controls was carried out in 2026 (moved to Q1 2027), and the planned disaster recovery test did not take place.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "soc2-tsc-2017:CC6.3": {
+   "basis": "quote",
+   "documents": [
+    "B1",
+    "B2"
+   ],
+   "quotes": [
+    "System owners review all user access rights every quarter and record the outcome in the access review log.",
+    "User access rights are reviewed every six months by the system owner.",
+    "IT disables all accounts of a leaver by the end of their last working day and removes them within one business day."
+   ],
+   "rationale": "Role-based, least-privilege granting with approval, and change and leaver removal with timelines, are documented. The documents disagree on the review interval: the Access Control Procedure says quarterly, while the Information Security Policy says every six months.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "soc2-tsc-2017:CC6.4": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses who may physically enter the office or the hosting facilities, or how that access is controlled. Neighbouring passages cover hosting and the office for continuity (p1, p2), equipment and paper disposal (p3) and supplier security assessment, including the hosting provider's SOC 2 report last reviewed in May 2024 (p4, p5), but none mentions physical access.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "soc2-tsc-2017:CC7.2": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage describes monitoring of systems or logs for unusual activity, or who receives and reviews alerts. The neighbouring passages cover a daily backup report check (p2), incidents reported by people (p5), break-glass use reporting (p1) and after-the-fact checks on changes (p3, p4), so the auditor should ask what monitoring and alerting exists.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "soc2-tsc-2017:CC7.4": {
+   "basis": "quote",
+   "documents": [
+    "B4"
+   ],
+   "quotes": [
+    "The Security Officer acts as incident lead, unless the Security Officer appoints someone else. The incident lead decides on the severity, keeps the incident record, and coordinates the response.",
+    "1. Contain: stop the damage from spreading, for example by disabling an account, revoking keys or taking a component offline.",
+    "For every High or Critical incident the incident lead holds a post-incident review within ten business days."
+   ],
+   "rationale": "The approved Incident Response Plan v1.0 assigns roles, sets out steps to contain, investigate, fix and recover, defines internal and external communication, and requires a post-incident review for High and Critical incidents. The board minutes also mention follow-up of actions from earlier post-incident reviews.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "soc2-tsc-2017:CC8.1": {
+   "basis": "quote",
+   "documents": [
+    "B3"
+   ],
+   "quotes": [
+    "A pull request can only be merged after at least one other engineer has approved it and all automated tests in the pipeline have passed. The author of a change cannot approve their own pull request.",
+    "Emergency changes may be deployed with the approval of the CTO alone, and are reviewed by a second engineer within two business days.",
+    "The repository keeps the full history of pull requests, approvals and pipeline runs. Tickets are kept in the engineering backlog."
+   ],
+   "rationale": "The Change Management Procedure v1.1 covers application, infrastructure, configuration, database and manual data changes, with tickets, peer approval, automated tests, pipeline deployment and retained records. Emergency changes need CTO approval, get a second-engineer review afterwards and are labelled for a monthly check, and a quarterly sample checks deployments against the procedure.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "soc2-tsc-2017:CC9.2": {
+   "basis": "quote",
+   "documents": [
+    "B1",
+    "B8",
+    "B9"
+   ],
+   "quotes": [
+    "Before a contract is signed with a supplier that will handle customer data, the Security Officer assesses the supplier's security, using its SOC 2 or ISO 27001 report where one exists.",
+    "none of the three critical suppliers has been reviewed in 2026, and that the support tool supplier was never assessed.",
+    "Example Support Desk Ltd (customer support tool, holds customer contact data): no security assessment on file."
+   ],
+   "rationale": "The policy requires a security assessment before contract signature and contract security terms, and the critical suppliers are listed with signed data processing agreements. No interval for re-assessment is set, and the documents show a lapse: none of the three critical suppliers was reviewed in 2026 and the support tool supplier was never assessed, with catch-up only planned before the end of 2026.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "soc2-tsc-2017:P1.1": {
+   "basis": "quote",
+   "documents": [
+    "B7"
+   ],
+   "quotes": [
+    "Last reviewed: March 2023; next review planned for March 2024.",
+    "Support tickets: retention period to be determined.",
+    "We keep personal data no longer than needed for the purpose for which we collected it. The periods are set out in Part B."
+   ],
+   "rationale": "The privacy notice (updated February 2026) covers what is collected, why and how to contact the organisation, and refers to Part B for retention. The retention schedule was last reviewed in March 2023 with a review planned for March 2024, and the retention period for support tickets is still undetermined.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "soc2-tsc-2017:P4.2": {
+   "basis": "quote",
+   "documents": [
+    "B7"
+   ],
+   "quotes": [
+    "Support tickets: retention period to be determined.",
+    "Last reviewed: March 2023; next review planned for March 2024.",
+    "Each system owner removes data that has passed its retention period. The Privacy Officer asks system owners once a year to confirm that they have done so."
+   ],
+   "rationale": "A retention schedule with an owner, periods and a removal process with yearly confirmation exists, but the period for support tickets is still to be determined. The schedule also shows a last review in March 2023 with the next one planned for March 2024, and it records no later review, so its currency is in doubt.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "soc2-tsc-2017:PI1.2": {
+   "basis": "quote",
+   "documents": [
+    "B1"
+   ],
+   "quotes": [
+    "Every file a customer uploads is validated against the published import schema before any row is loaded. The schema states for each field its type, whether it is required and the allowed values.",
+    "Rows that fail validation are not loaded and are listed, with the reason, in the import log that the customer sees in the application. A file in which more than 5 percent of the rows fail is rejected as a whole, and the customer is told by email."
+   ],
+   "rationale": "The Information Security Policy shows that each uploaded file is validated against a schema covering field type, required fields and allowed values before loading. Rejected rows are listed with reasons in the customer-visible import log, and files with more than 5 percent failures are rejected and the customer is emailed.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "soc2-tsc-2017:PI1.4": {
+   "basis": "quote",
+   "documents": [
+    "B1",
+    "B3"
+   ],
+   "quotes": [
+    "Changes to the import schema or the report calculations also need the approval of the product owner, because they change what customers see.",
+    "Customers rely on our reports to plan their fleets, so the data we load has to be right. Every file a customer uploads is validated against the published import schema before any row is loaded."
+   ],
+   "rationale": "Report accuracy is only partly addressed, through product owner approval of changes to report calculations (p1) and validation of uploaded input data (p8). No passage describes checking reports or exports themselves for completeness and accuracy, or ensuring they reach only the intended recipients on time; the end-of-contract export (p5) and access restriction (p4) do not set out such controls.",
+   "reason_code": null,
+   "state": "minor"
+  }
+ },
+ "scan_id": "84ea18d8-9616-410c-a112-000ee92ab4e9",
+ "state": "succeeded",
+ "tokens_in": 0,
+ "tokens_out": 0
+}

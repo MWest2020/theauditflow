@@ -1,12 +1,13 @@
 ---
 status: current
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 ---
 
 # Run the mock-company lab (own standards on three fictional companies)
 
 Three notebooks under `notebooks/` test [own standards](../reference/own-standards.md) end to end with
-two independent roles. Everything is synthetic: the companies, their documents, and the standard (the
+two independent roles; a fourth measures how much results vary between runs, for these companies and
+for the framework sets. Everything is synthetic: the companies, their documents, and the standard (the
 fictional Nordkade baseline in `eval/own-standard/`, written as a realistic norm document).
 
 | Role | What it gets | What it does | Where |
@@ -14,7 +15,7 @@ fictional Nordkade baseline in `eval/own-standard/`, written as a realistic norm
 | Plan (by hand) | nothing | per company: profile, documents, per requirement the gold state and the facts that make it so, planted contradictions | `notebooks/companies/<id>.yaml` |
 | Writer (a model) | profile, one document's brief, its facts, the subjects nobody may mention | writes the document and returns a literal quote per fact; quotes are checked, a failing document is written again | prompt `notebooks/prompts/writer.md` (versioned), `lab.write_company` |
 | Scanner (the product) | the documents as a folder source, the norm document | over HTTP only: new workspace, upload, activate, scope, scan, overview; a fresh workspace per run | `lab.scan_run` |
-| Compare | gold answers, the two runs | framework-evaluation checks, exact and accepted states, agreement between runs | `lab.compare` |
+| Compare | gold answers, the runs | framework-evaluation checks, exact and accepted states, agreement between runs | `lab.compare` |
 
 The writer never sees the norm text or the scanner's prompts; the scanner never sees the plan.
 
@@ -34,14 +35,26 @@ export LAB_DATABASE_URL=postgresql://<you>@127.0.0.1:5432/postgres
 cd notebooks && uv run --group lab jupyter lab
 ```
 
+On the agent host the lab server is the private PostgreSQL on port 5442 (see [run it
+locally](run-locally.md)); its role `agent` (may create databases, no superuser) and password are in
+`~/.config/lantri/lab.env` (mode 0600), so there:
+
+```
+set -a; . ~/.config/lantri/lab.env; set +a
+cd notebooks && uv run --group lab jupyter lab
+```
+
 Open and run in order:
 
 1. `01-generate.ipynb`: writes `generated/<company>/` (documents, `gold.yaml`, `writer-log.json`).
    About 25 model calls.
 2. `02-scan-via-api.ipynb`: per company a `lab_<company>` database, the API and one worker on this
-   machine, two runs; each run saved as `runs/<company>/run-<n>.json`.
+   machine, five runs; each run saved as `runs/<company>/run-<n>.json`.
 3. `03-compare.ipynb`: the reports `docs/reference/eval-<date>-own-standard-<company>.md` and one summary
-   table.
+   table (the evaluation's agreement check uses runs 1 and 2).
+4. `04-variance.ipynb`: run-to-run variance of the framework sets and of the three companies, from the
+   runs kept in `eval/variance/<date>/` (no model call), or new runs with `RUN_NEW = True`; the numbers of
+   25 December are in [the variance report](../reference/eval-2026-12-25-variance.md).
 
 As a book: `uv run --group lab jupyter-book build notebooks/` (the notebooks are not executed by the
 build; run them first).

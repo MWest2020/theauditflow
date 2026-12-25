@@ -14,12 +14,12 @@ recognised by `kind: framework` in its `expected.yaml` and evaluated by
 
 | Set | Packs in scope | Report |
 |---|---|---|
-| `eval/frameworks/ensia/` | `ensia-bio2`, `ensia-digid`, `ensia-suwinet` | [2026-12-24](eval-2026-12-24-ensia.md): all three passed |
-| `eval/frameworks/iso-cloud-privacy/` | `iso27017-2026`, `iso27018-2025`, `iso27701-2025` (gold re-graded blind, see below) | [2026-12-25](eval-2026-12-25-iso-cloud-privacy.md): none passed (every threshold except contradiction X2); on the previous editions and gold: [2026-12-24](eval-2026-12-24-iso-cloud-privacy.md), none passed |
-| `eval/frameworks/bio104/` | `bio-1-04` (the ENSIA set's documents, its own scope and gold) | [2026-12-25](eval-2026-12-25-bio104.md): passed |
-| `eval/frameworks/nen7510/` | `nen7510-2024` | [2026-12-25](eval-2026-12-25-nen7510.md): passed |
-| `eval/frameworks/soc2/` | `soc2-tsc-2017` | [2026-12-24](eval-2026-12-24-soc2.md): passed |
-| `notebooks/generated/<company>/` (own standard) | a workspace's own standard (Nordkade 2.1, fictional) | [2026-12-24](eval-2026-12-24-own-standard.md): two of three companies passed |
+| `eval/frameworks/ensia/` | `ensia-bio2`, `ensia-digid`, `ensia-suwinet` | [2026-12-25](eval-2026-12-25-ensia.md): all three passed, five runs, each on its own; before: [2026-12-24](eval-2026-12-24-ensia.md), all three passed |
+| `eval/frameworks/iso-cloud-privacy/` | `iso27017-2026`, `iso27018-2025`, `iso27701-2025` (gold re-graded blind, see below) | [2026-12-25](eval-2026-12-25-iso-cloud-privacy.md): all three passed, five runs, each run meeting every threshold on its own; on the previous editions and gold: [2026-12-24](eval-2026-12-24-iso-cloud-privacy.md), none passed |
+| `eval/frameworks/bio104/` | `bio-1-04` (the ENSIA set's documents, its own scope and gold) | [2026-12-25](eval-2026-12-25-bio104.md): passed, five runs, each on its own |
+| `eval/frameworks/nen7510/` | `nen7510-2024` | [2026-12-25](eval-2026-12-25-nen7510.md): passed, five runs, each on its own |
+| `eval/frameworks/soc2/` | `soc2-tsc-2017` | [2026-12-25](eval-2026-12-25-soc2.md): passed, five runs, each on its own; before: [2026-12-24](eval-2026-12-24-soc2.md), passed |
+| `notebooks/generated/<company>/` (own standard) | a workspace's own standard (Nordkade 2.1, fictional) | [2026-12-25](eval-2026-12-25-own-standard.md): two of three companies passed, five runs each, every run on its own; the third misses one planted contradiction that the comparison calls a gap ([#18](https://github.com/MWest2020/theauditflow/issues/18)); before: [2026-12-24](eval-2026-12-24-own-standard.md) |
 
 The latest result per pack, with a link to its report, is in the table of [norm packs](norm-packs.md).
 
@@ -84,7 +84,19 @@ LLM_PROVIDER=claude_cli LLM_MODEL_PROFILE=economy DATABASE_URL=<database> DATA_M
   uv run theauditflow eval --runs 2 --out docs/reference/eval-<date>-<set>.md
 ```
 
-The command prints PASS or FAIL per threshold and pack and writes the report.
+The command prints PASS or FAIL per threshold and pack and writes the report. The thresholds read
+run 1, and the agreement runs 1 and 2; more runs are listed in the report's table of states.
+
+## Run-to-run variance
+
+On the owner's question whether the results are systematic or probabilistic (25 December 2026), every
+set is also run at least five times on the same inputs: `--runs 5 --dump <folder>` writes each run's
+outcome as `run-<n>.json`, and `notebooks/04-variance.ipynb` (`lab.variance`) computes per pack how many
+requirements keep their state in every run, the agreement with the most common state and between every
+two runs, how many runs meet every threshold on their own (the agreement threshold aside, the set's
+unexpected contradictions included), in how many runs each planted contradiction is found, and per
+step what stays identical. `--cached` gives every run the cache salt of run 1, as a rescan of unchanged
+documents does. The numbers: [variance report](eval-2026-12-25-variance.md).
 
 ## Blind re-grade of a gold set
 
