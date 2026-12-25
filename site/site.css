@@ -691,7 +691,7 @@ a.ref { color: var(--accent-text); padding: 12px 0 12px 8px; margin: -12px 0; te
 .plan-main .btn { background: var(--band-btn); color: #123a2e; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
 .plan-main .btn:hover { background: var(--band-btn-hover); }
 .plan-main a:not(.btn) { color: var(--ink); }
-.plan-main .plan-pill { background: rgba(243, 197, 108, 0.2); color: #f7dc9c; box-shadow: inset 0 0 0 1px rgba(243, 197, 108, 0.45); }
+.plan-main .plan-pill { background: transparent; color: #f7dc9c; box-shadow: inset 0 0 0 1px rgba(247, 220, 156, 0.6); }
 /* three offers, one row each: who, price, button and lead time on the left, what you get on the right */
 @media (min-width: 900px) {
   .plan { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(28px, 3.6vw, 56px); padding: clamp(28px, 3.2vw, 40px) clamp(28px, 3.4vw, 44px); }
