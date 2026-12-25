@@ -219,7 +219,8 @@ def test_prices_are_concrete(client: WsClient) -> None:
     for path, offer in launch.items():
         html = client.get(path).text
         assert offer in html, path
-        for price in ("595", "1.745" if "prijs" in path else "1,745", "1.150" if "prijs" in path else "1,150", "69", "149"):
+        nl = "prijs" in path
+        for price in ("595", "1.745" if nl else "1,745", "1.150" if nl else "1,150", "69", "149"):
             assert price in html, (path, price)
 
 
