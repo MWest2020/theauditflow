@@ -1,7 +1,12 @@
-# Gold answers for the framework set iso-cloud-privacy (docs/reference/framework-evals.md), written by hand.
-# The organisation and every document are synthetic: our own sentences about a fictional Dutch SaaS
-# provider. No text of any standard is included. Every quote must occur literally in its document
-# (tests/test_framework_sets.py checks it).
+# Gold answers for the framework set iso-cloud-privacy (docs/reference/framework-evals.md).
+# Re-graded blind on 25 December 2026, on the owner's decision, by an independent model (Gemini through agy)
+# that saw only the nine synthetic documents, the in-scope requirements of the new-edition packs (clause,
+# label, question, documented-information flag) and the state definitions; it saw no model output, no
+# evaluation report and not the previous gold. States, quotes, rationale, actions and questions are its
+# answer, kept in regrade/ and converted mechanically by scripts/framework_regrade_to_gold.py. The previous gold (24 December, by hand, on
+# the 2015/2019 packs) is in git history. The organisation and every document are synthetic: our own
+# sentences about a fictional Dutch SaaS provider. No text of any standard is included. Every quote must
+# occur literally in its document (tests/test_framework_sets.py checks it).
 workspace: "Wolkenveld Diensten B.V. (fictief)"
 audit_id: "b53da25d-e8fe-4b89-805e-24f02d352c8e"
 documents:
@@ -47,303 +52,320 @@ landscape:
 contradictions:
   - id: X1
     topic: incident_reporting
-    explanation: "The processing agreement promises to inform the customer of a data breach within 24 hours; the breach procedure allows 48 hours."
-    requirements: ["iso27017-2015:16.1.2", "iso27018-2019:A.10.1"]
+    explanation: "The model DPA commits Wolkenveld to notifying customers within 24 hours of discovering a personal data breach, whereas the data breach procedure states a 48-hour notification timeframe."
+    requirements: ["iso27017-2026:6.8", "iso27018-2025:A.10.1"]
     a: {doc: W3, anchor: "Heading: Artikel 6 Datalekken", text: "Wolkenveld informeert de klant zonder onredelijke vertraging en uiterlijk binnen 24 uur na ontdekking van een datalek dat persoonsgegevens van de klant betreft."}
     b: {doc: W5, anchor: "Heading: 5 Klanten informeren", text: "Wolkenveld informeert getroffen klanten binnen 48 uur na ontdekking van een datalek dat hun persoonsgegevens betreft."}
   - id: X2
     topic: backup_retention
-    explanation: "The processing agreement deletes customer data within 30 days after the contract ends; the backup and deletion procedure within 90 days."
-    requirements: ["iso27017-2015:CLD.8.1.5", "iso27018-2019:A.10.3", "iso27701-2019:B.8.4.2"]
+    explanation: "The model DPA requires removing all customer personal data within 30 days after the contract ends, whereas the backup and deletion procedure allows 90 days to remove data from production (followed by backup expiry)."
+    requirements: ["iso27017-2026:5.11", "iso27018-2025:A.10.3", "iso27701-2025:A.2.4.3"]
     a: {doc: W3, anchor: "Heading: Artikel 10 Einde van de overeenkomst", text: "Wolkenveld verwijdert alle persoonsgegevens van de klant binnen 30 dagen na het einde van de overeenkomst en bevestigt dit schriftelijk aan de klant."}
     b: {doc: W7, anchor: "Heading: 6 Verwijdering bij vertrek van een klant", text: "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving."}
 standards:
-- pack: iso27017-2015
+- pack: iso27017-2026
   requirements:
-    "CLD.6.3.1":
+    "CLD.5.38":
       state: conform
       basis: quote
-      rationale: "A responsibility matrix, approved and shared with every customer, says per security task whether Wolkenveld or the customer is responsible."
+      rationale: "Wolkenveld documents the allocation of security responsibilities per task in its management-approved Matrix gedeelde verantwoordelijkheden, referenced by both the cloud security policy and the DPA. Both parties are informed because the matrix is attached to customer agreements, published in the customer portal with emailed updates, and communicated internally via the intranet policy."
       quotes:
         - {doc: W2, anchor: "Heading: Toelichting", text: "Deze matrix legt per beveiligingstaak vast of Wolkenveld of de klant verantwoordelijk is."}
         - {doc: W2, anchor: "Heading: Matrix gedeelde verantwoordelijkheden Wolkenveld HR", text: "Gedeeld met alle klanten als bijlage bij de overeenkomst en te vinden in het klantportaal."}
-    "CLD.8.1.5":
+    "5.11":
       state: minor
       basis: quote
-      rationale: "Export before the end and deletion with confirmation are described, but the deletion period is 30 days in the processing agreement and 90 days in the procedure."
+      rationale: "Although data export during the notice period and deletion with written confirmation are established, the documents directly contradict each other on the deletion timeframe. The model DPA commits to deleting all customer personal data within 30 days, whereas the operational backup and deletion procedure allows 90 days for production removal plus up to 35 days for backup expiry."
       quotes:
         - {doc: W3, anchor: "Heading: Artikel 10 Einde van de overeenkomst", text: "Wolkenveld verwijdert alle persoonsgegevens van de klant binnen 30 dagen na het einde van de overeenkomst en bevestigt dit schriftelijk aan de klant."}
         - {doc: W7, anchor: "Heading: 6 Verwijdering bij vertrek van een klant", text: "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving."}
-      action: "Agree one deletion period after the contract ends, and align the processing agreement and the procedure with it."
+      action: "Align the operational deletion procedure and the model DPA to a single consistent deletion timeframe, and clarify how backups are handled within that period."
       questions:
-        - {role: it, text: "How long after the end of a contract is customer data actually deleted, and where is that recorded per customer?"}
-    "CLD.9.5.1":
+        - {role: security_officer, text: "Which deletion period (30 days or 90 days) does Operations actually follow when a customer offboards, and how do you reconcile backup retention with the contractual 30-day obligation?"}
+    "CLD.8.35":
       state: conform
       basis: quote
-      rationale: "Each customer has its own database schema and key, every request is checked against the customer, and the separation is tested in the yearly penetration test."
+      rationale: "Tenant separation is enforced through per-customer database schemas, per-customer encryption keys, and per-request authorization checks in the application. This separation is explicitly tested every year by an external penetration test, with the May 2026 test finding no breach."
       quotes:
         - {doc: W1, anchor: "Heading: 4 Scheiding tussen klanten", text: "Iedere klant heeft een eigen database-schema en een eigen versleutelingssleutel; de applicatie controleert bij elk verzoek of de gebruiker bij de juiste klant hoort."}
         - {doc: W1, anchor: "Heading: 4 Scheiding tussen klanten", text: "Een extern bureau voert elk jaar een penetratietest uit waarin de scheiding tussen klanten expliciet wordt getest; de laatste test in mei 2026 vond geen doorbraak."}
-    "CLD.9.5.2":
+    "8.9":
       state: unclear_interview
       basis: absence
-      rationale: "No document describes how virtual machines or servers are configured or hardened."
+      rationale: "None of the provided documents address virtual machine hardening baselines or disabling unneeded ports, services, and accounts. Only neighbouring topics such as general infrastructure responsibility and server logging are mentioned, so an interview is needed to establish the actual arrangement."
       quotes: []
-      action: "Ask how servers and virtual machines are built and hardened, and whether a written baseline exists."
+      action: "Document and verify the hardened configuration baselines used to provision virtual machines, including how unneeded ports, services, and accounts are disabled."
       questions:
-        - {role: it, text: "From what baseline are new servers or virtual machines built, and how do you check that unneeded services and accounts are off?"}
-    "CLD.12.4.5":
+        - {role: security_officer, text: "Are virtual machines built from a documented hardened baseline with unnecessary ports, services, and accounts disabled, and how is baseline compliance verified?"}
+    "8.16":
       state: minor
       basis: quote
-      rationale: "Customers cannot yet see activity in their own environment; a customer audit log is planned, and only an export on request is available."
+      rationale: "Customers can currently obtain exports of their activity logs (such as sign-ins and changes) upon manual request, and four such exports were requested in 2026. However, direct customer access to an in-application audit log is still only planned and not yet available, and no turnaround time or proactive monitoring capability is defined for the interim export workaround."
       quotes:
         - {doc: W8, anchor: "Heading: 5 Inzicht voor klanten", text: "Een auditlog dat klanten zelf in de applicatie kunnen inzien, is gepland maar nog niet beschikbaar."}
         - {doc: W8, anchor: "Heading: 5 Inzicht voor klanten", text: "Tot die tijd levert Wolkenveld op verzoek van de beheerder van een klant een export van de logregels van die klant over een opgegeven periode."}
-      action: "Plan a date for the customer audit log and tell customers how to request a log export until then."
+      action: "Complete and release the planned in-application customer audit log, and in the meantime define and communicate an SLA for manual log export requests."
       questions:
-        - {role: management, text: "When will customers be able to see their own audit log, and is that date shared with them?"}
-    "CLD.13.1.4":
+        - {role: security_officer, text: "What is the target delivery date for the self-service customer audit log, and how quickly and in what format are manual log exports currently delivered to customers?"}
+    "8.20":
       state: unclear_interview
       basis: absence
-      rationale: "No document addresses the configuration of virtual networks or how it is kept in line with the physical network."
+      rationale: "The provided documents do not address virtual network security configurations or how they are kept consistent with underlying physical network security rules. Only high-level hosting and network responsibility is mentioned in the shared responsibility matrix."
       quotes: []
-      action: "Ask who configures the virtual networks and how their rules are kept consistent with the hosting supplier's physical network."
+      action: "Document how virtual network security rules are configured and kept aligned with the underlying physical network security controls at the hosting provider."
       questions:
-        - {role: it, text: "Who manages the virtual network and firewall rules of the production environment, and how are they checked against the datacenter's network?"}
-    "10.1.1":
+        - {role: security_officer, text: "How do you ensure that virtual network security configurations remain consistent with the security rules of the underlying physical network at your datacenter provider?"}
+    "8.24":
       state: minor
       basis: quote
-      rationale: "Traffic and stored data are encrypted, but the external backup copy is not encrypted yet; that is planned for the second quarter of 2027."
+      rationale: "Customer data is encrypted in transit with TLS 1.2+ and at rest in production databases and file storage using AES-256, and customers receive a summary in the DPA or a description on request. However, the external backup copies stored off-site are not yet encrypted (planned for Q2 2027), and key management responsibilities are not explicitly documented."
       quotes:
-        - {doc: W1, anchor: "Heading: 5 Versleuteling", text: "De externe kopie van de back-ups wordt nog niet versleuteld; dit wordt in het tweede kwartaal van 2027 ingevoerd."}
         - {doc: W1, anchor: "Heading: 5 Versleuteling", text: "Klantdata in de productiedatabases en in de bestandsopslag is versleuteld met AES-256."}
-      action: "Encrypt the external backup copy, or record the risk acceptance until then, and tell customers what is encrypted."
+        - {doc: W1, anchor: "Heading: 5 Versleuteling", text: "De externe kopie van de back-ups wordt nog niet versleuteld; dit wordt in het tweede kwartaal van 2027 ingevoerd."}
+      action: "Encrypt the external backup copies before the planned Q2 2027 deadline, explicitly document key management responsibilities, and ensure customer-facing encryption descriptions accurately reflect current coverage."
       questions:
-        - {role: security_officer, text: "Who accepted the risk of the unencrypted external backup copy, and is the date for encryption still on track?"}
-    "12.1.3":
+        - {role: security_officer, text: "Why is encryption of external backups deferred until Q2 2027, who manages and has access to customer encryption keys, and are customers informed that off-site backups are currently unencrypted?"}
+    "8.6":
       state: conform
       basis: quote
-      rationale: "Capacity is monitored continuously with thresholds that create a ticket and an alarm, and reviewed monthly with a six-month forecast."
+      rationale: "Operations continuously monitors compute, memory, database connections, and storage with clear automated action thresholds at 75% and 90% utilization. Capacity is also reviewed monthly with a six-month growth forecast and recorded expansion decisions."
       quotes:
         - {doc: W8, anchor: "Heading: 6 Capaciteit en beschikbaarheid", text: "Bij een gebruik van 75 procent maakt het monitoringsysteem automatisch een ticket aan voor Operations; bij 90 procent volgt een alarm aan de dienstdoende engineer."}
         - {doc: W8, anchor: "Heading: 6 Capaciteit en beschikbaarheid", text: "Elke maand bespreekt de hoofd Operations de capaciteit in het operationeel overleg, met een verwachting voor de komende zes maanden op basis van de groei van het aantal klanten."}
-    "12.3.1":
+    "8.13":
       state: conform
       basis: quote
-      rationale: "Nightly backups kept 35 days, a quarterly restore test with a recorded outcome, and a description for customers of what the backup covers."
+      rationale: "Full daily backups and 15-minute transaction logs are taken, retained for 35 days, and restore-tested quarterly with documented results (most recently passing on 7 October 2026). Customers are informed in the customer portal about backup scope, frequency, and retention."
       quotes:
         - {doc: W7, anchor: "Heading: 3 Informatie voor klanten", text: "Klanten vinden in het klantportaal een beschrijving van wat de back-up omvat, hoe vaak deze wordt gemaakt en hoe lang de kopieën worden bewaard."}
-        - {doc: W7, anchor: "Heading: 4 Hersteltest", text: "De uitkomst van iedere hersteltest wordt vastgelegd in het testverslag, met de duur van het herstel en eventuele afwijkingen."}
-    "12.4.1":
+        - {doc: W7, anchor: "Heading: 4 Hersteltest", text: "Operations voert elk kwartaal een hersteltest uit, waarbij een volledige back-up wordt teruggezet in een afgeschermde testomgeving."}
+    "8.15":
       state: conform
       basis: quote
-      rationale: "Security-relevant events are logged centrally, protected against change, kept twelve months and reviewed every working day."
+      rationale: "Security-relevant application, server, and database events are logged, forwarded to an isolated immutable central log platform with restricted read access, and retained for 12 months. The logging document also states what customers receive (log exports on request while an in-app audit log is planned)."
       quotes:
-        - {doc: W8, anchor: "Heading: 2 Welke gebeurtenissen worden gelogd", text: "De applicatie logt inlogpogingen, geslaagd en mislukt, wijzigingen van rechten, het aanmaken en verwijderen van gebruikers, exports van gegevens en alle handelingen van beheerders van Wolkenveld."}
+        - {doc: W8, anchor: "Heading: 3 Opslag en bescherming", text: "Logregels kunnen op het logplatform niet worden gewijzigd of verwijderd; alleen de CISO en twee aangewezen engineers van Operations hebben leesrechten."}
         - {doc: W8, anchor: "Heading: 3 Opslag en bescherming", text: "Logregels worden twaalf maanden bewaard en daarna automatisch verwijderd."}
-    "16.1.2":
+    "6.8":
       state: minor
       basis: quote
-      rationale: "Customers can report incidents and are told about breaches, but the time to inform them is 24 hours in the processing agreement and 48 hours in the procedure."
+      rationale: "Customers have clear channels to report incidents (the customer portal and security@wolkenveld.example), and Wolkenveld has a notification process for customer-affecting incidents. However, the provider notification timeline is inconsistent across documents: 24 hours in the model DPA versus 48 hours in the data breach procedure."
       quotes:
+        - {doc: W3, anchor: "Heading: Artikel 6 Datalekken", text: "Wolkenveld informeert de klant zonder onredelijke vertraging en uiterlijk binnen 24 uur na ontdekking van een datalek dat persoonsgegevens van de klant betreft."}
         - {doc: W5, anchor: "Heading: 5 Klanten informeren", text: "Wolkenveld informeert getroffen klanten binnen 48 uur na ontdekking van een datalek dat hun persoonsgegevens betreft."}
-        - {doc: W2, anchor: "Heading: Incidenten", text: "De klant meldt een vermoed incident bij Wolkenveld via het klantportaal of via security@wolkenveld.example."}
-      action: "Bring the breach procedure in line with the 24 hours promised in the processing agreement."
+      action: "Harmonize the customer notification deadline across the data breach procedure and the model DPA so all documents state one consistent timeframe, and clarify notification rules for non-PII security incidents."
       questions:
-        - {role: security_officer, text: "For the breach in 2025, how many hours after discovery was the customer informed?"}
-    "16.1.7":
+        - {role: security_officer, text: "Which customer notification deadline (24 hours or 48 hours) does the incident team actually target, and how are customers notified of security incidents that do not involve personal data?"}
+    "5.28":
       state: unclear_interview
       basis: absence
-      rationale: "No document says how evidence of an incident is secured or how a customer can obtain it."
+      rationale: "None of the documents address how forensic or incident evidence is secured and preserved after an incident or how customers can obtain such evidence. Only neighbouring topics like breach notification summaries, post-incident evaluations, and general log retention are covered."
       quotes: []
-      action: "Ask how evidence is secured after an incident and what a customer can receive."
+      action: "Define and agree with customers how incident evidence is collected, preserved with integrity, and made available to customers following a security incident."
       questions:
-        - {role: security_officer, text: "After an incident, how do you secure logs and other evidence, and what can a customer get from you for its own investigation?"}
-- pack: iso27018-2019
+        - {role: security_officer, text: "How do you secure and preserve evidence after a security incident, and what is the process for customers to request and receive that evidence?"}
+- pack: iso27018-2025
   requirements:
     "A.2.1":
       state: conform
       basis: quote
-      rationale: "The application lets the customer view, export, correct and delete a person's data; requests that reach Wolkenveld are passed on, and the service desk helps within 5 working days."
+      rationale: "Wolkenveld provides in-application features enabling customers to access, export, correct, and delete data subject records, forwards direct data subject requests within two business days, and commits to service desk assistance within five business days. This arrangement is consistent across the DPA and the shared responsibility matrix."
       quotes:
         - {doc: W3, anchor: "Heading: Artikel 5 Rechten van betrokkenen", text: "Wolkenveld biedt in de applicatie functies waarmee de klant gegevens van een betrokkene kan inzien, exporteren, corrigeren en verwijderen."}
         - {doc: W3, anchor: "Heading: Artikel 5 Rechten van betrokkenen", text: "Heeft de klant meer hulp nodig bij een verzoek, dan levert de servicedesk die binnen 5 werkdagen."}
     "A.3.2":
       state: conform
       basis: quote
-      rationale: "The processing agreement excludes use of customer personal data for Wolkenveld's own marketing or advertising."
+      rationale: "The model DPA explicitly prohibits Wolkenveld from using customer personal data for its own marketing or advertising purposes, and the cloud security policy confirms that customer data is used solely to deliver the service."
       quotes:
         - {doc: W3, anchor: "Heading: Artikel 2 Onderwerp en instructies", text: "Wolkenveld gebruikt persoonsgegevens van klanten niet voor eigen marketing- of advertentiedoeleinden."}
     "A.5.1":
       state: unclear_interview
       basis: absence
-      rationale: "No document addresses temporary files or working copies that hold customer data."
+      rationale: "The documents do not address temporary files or temporary copies containing personal data, nor any cleanup schedule or verification of their removal. Only backup expiration and contract-end deletion are described."
       quotes: []
-      action: "Ask where temporary files and copies arise (imports, exports, reports) and when they are removed."
+      action: "Establish a defined cleanup schedule and periodic verification for temporary files and copies holding personal data."
       questions:
-        - {role: it, text: "Where do temporary files with customer data arise, for example during imports and exports, and when are they removed?"}
+        - {role: security_officer, text: "Where are temporary files or copies holding customer personal data created (such as during exports, support handling, or processing), within what period are they deleted, and how is cleanup verified?"}
     "A.6.1":
       state: conform
       basis: quote
-      rationale: "The processing agreement says the customer is informed at once of a legally binding request from an authority, unless the law forbids it."
+      rationale: "Article 7 of the model DPA explicitly states that Wolkenveld notifies the customer immediately upon receiving a legally binding disclosure request from a government authority unless prohibited by law, and refuses non-binding requests."
       quotes:
         - {doc: W3, anchor: "Heading: Artikel 7 Verzoeken van autoriteiten", text: "Ontvangt Wolkenveld een wettelijk bindend verzoek van een overheidsinstantie om persoonsgegevens van de klant te verstrekken, dan informeert Wolkenveld de klant direct, tenzij de wet dat verbiedt."}
     "A.6.2":
       state: unclear_interview
       basis: absence
-      rationale: "Requests from authorities are covered, but no document says that disclosures to third parties are recorded."
+      rationale: "None of the provided documents address keeping a record of disclosures of customer personal data to third parties detailing what was disclosed, to whom, and when. Although DPA Article 7 covers authority requests and documented information is required, the documents do not prove whether a separate disclosure log exists outside this document set, so an interview is needed."
       quotes: []
-      action: "Ask whether a register of disclosures exists, and whether any disclosure has taken place."
+      action: "Establish and maintain a documented disclosure register recording every disclosure of customer personal data to a third party, including what data was disclosed, to whom, and when."
       questions:
-        - {role: security_officer, text: "Has customer data ever been handed to an authority or other third party, and where would that be recorded?"}
+        - {role: security_officer, text: "Do you maintain a record of third-party disclosures of customer personal data (including authority requests) capturing what was disclosed, to whom, and when, and can you show the register or template?"}
     "A.8.1":
       state: minor
       basis: quote
-      rationale: "A subprocessor list with locations exists, but it dates from March 2023 and the support software supplier in use since January 2025 is still missing."
+      rationale: "Although a subprocessor list exists in the customer portal and the DPA requires 30 days' advance notice, the list has not been updated since 14 March 2023. The support software supplier has been in use since January 2025 without its identity, service, location, and agreement details being added, showing the list is neither current nor complete before processing begins."
       quotes:
-        - {doc: W6, anchor: "Lines 3-4", text: "Laatst bijgewerkt: 14 maart 2023. Eigenaar: FG."}
-        - {doc: W6, anchor: "Section: Nog toe te voegen", text: "Leverancier van de supportsoftware (in gebruik sinds januari 2025); de gegevens over dienst, locatie en overeenkomst worden nog aangevuld."}
-      action: "Complete the subprocessor list with the support software supplier and its location, and tell customers about it."
+        - {doc: W6, anchor: "Line 4", text: "Laatst bijgewerkt: 14 maart 2023."}
+        - {doc: W6, anchor: "Line 43", text: "Leverancier van de supportsoftware (in gebruik sinds januari 2025); de gegevens over dienst, locatie en overeenkomst worden nog aangevuld."}
+      action: "Immediately update Lijst sub-verwerkers with complete details for the support software supplier, verify that a subprocessor agreement and current assurance evidence are in place, and enforce annual list reviews."
       questions:
-        - {role: supplier_manager, text: "Were customers told before the support software supplier started processing their data in January 2025?"}
+        - {role: security_officer, text: "Why has the support software supplier been used since January 2025 without being added to the subprocessor list, and were customers notified before it began processing customer data?"}
     "A.10.1":
       state: minor
       basis: quote
-      rationale: "Customers are informed of breaches, but the stated time differs: 24 hours in the processing agreement and 48 hours in the breach procedure."
+      rationale: "Wolkenveld has a documented personal data breach notification arrangement, but two documents contradict each other on the notification period. The model DPA promises notification without undue delay and within 24 hours, while the data breach procedure states 48 hours."
       quotes:
         - {doc: W3, anchor: "Heading: Artikel 6 Datalekken", text: "Wolkenveld informeert de klant zonder onredelijke vertraging en uiterlijk binnen 24 uur na ontdekking van een datalek dat persoonsgegevens van de klant betreft."}
         - {doc: W5, anchor: "Heading: 5 Klanten informeren", text: "Wolkenveld informeert getroffen klanten binnen 48 uur na ontdekking van een datalek dat hun persoonsgegevens betreft."}
-      action: "Bring the breach procedure in line with the 24 hours promised to customers."
+      action: "Update Procedure datalekken so its customer breach notification timeframe matches the 24-hour maximum and 'without undue delay' commitment in the model DPA."
+      questions:
+        - {role: security_officer, text: "In the 2025 customer data breach referenced in Procedure datalekken, how many hours after discovery was the customer notified, and which timeframe do staff follow today?"}
     "A.10.3":
       state: minor
       basis: quote
-      rationale: "Export, deletion and a written confirmation are described, but the deletion period after the contract ends differs between the agreement (30 days) and the procedure (90 days)."
+      rationale: "Written procedures for exporting and deleting customer personal data at contract end exist, but the documents disagree on the deletion period. The model DPA requires deletion of all personal data within 30 days, whereas the operational procedure specifies 90 days from production followed by 35-day backup expiry."
       quotes:
-        - {doc: W7, anchor: "Heading: 6 Verwijdering bij vertrek van een klant", text: "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving."}
         - {doc: W3, anchor: "Heading: Artikel 10 Einde van de overeenkomst", text: "Wolkenveld verwijdert alle persoonsgegevens van de klant binnen 30 dagen na het einde van de overeenkomst en bevestigt dit schriftelijk aan de klant."}
-      action: "Agree one deletion period and align the processing agreement and the procedure."
+        - {doc: W7, anchor: "Heading: 6 Verwijdering bij vertrek van een klant", text: "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving."}
+      action: "Reconcile the deletion period between the model DPA and Procedure back-up en verwijdering klantdata so one consistent timeline applies to production and backup data."
+      questions:
+        - {role: security_officer, text: "How long does it currently take Operations to delete an offboarding customer's personal data from production and backups, and why does the procedure still state 90 days?"}
     "A.11.3":
       state: major
       basis: quote
-      rationale: "Restores at a customer's request are done by the on-call engineer, and the procedure states that they are not recorded."
+      rationale: "The backup and deletion procedure explicitly states that customer-requested data restores are not recorded at all. Because logging each restore of customer data is central to the requirement and is explicitly not in place, this is a major nonconformity."
       quotes:
         - {doc: W7, anchor: "Heading: 5 Herstel op verzoek van een klant", text: "Er wordt geen vastlegging gemaakt van herstelacties op verzoek van klanten, omdat dit volgens Operations weinig voorkomt."}
-      action: "Record every restore of customer data: who asked, who did it, what was restored and when."
+      action: "Implement mandatory logging for every restore of customer data, recording who performed the restore, what data was restored, when it occurred, the customer approval, and the reason."
       questions:
-        - {role: it, text: "How many restores did customers ask for this year, and how could you show who carried them out?"}
+        - {role: security_officer, text: "How many customer-requested restores have been performed in the past year without records, and how will you enforce logging of who, what, and why for future restores?"}
     "A.11.6":
       state: conform
       basis: quote
-      rationale: "All traffic between users and the service uses TLS 1.2 or higher, and unencrypted connections are refused."
+      rationale: "The cloud information security policy and DPA Annex 1 confirm that traffic is encrypted using TLS 1.2 or higher and unencrypted connections are rejected."
       quotes:
         - {doc: W1, anchor: "Heading: 5 Versleuteling", text: "Al het verkeer tussen gebruikers en Wolkenveld HR loopt via TLS 1.2 of hoger; onversleutelde verbindingen worden geweigerd."}
     "A.11.13":
       state: unclear_interview
       basis: absence
-      rationale: "No document says how storage space that held one customer's data is cleared before it is reused."
+      rationale: "None of the provided documents address clearing or wiping storage space that held one customer's data before it is reused for another customer. Only logical deletion from production and per-tenant database schemas are discussed."
       quotes: []
-      action: "Ask how storage space is cleared before reuse, at Wolkenveld and at the hosting supplier."
+      action: "Document and verify how storage space (including at the hosting provider) is cleared or cryptographically erased before reallocation to another customer."
       questions:
-        - {role: supplier_manager, text: "What has the hosting supplier agreed about clearing disks and storage space before they are given to another customer?"}
+        - {role: security_officer, text: "How do you and your datacenter provider ensure that storage space previously holding one customer's data is wiped or cryptographically cleared before being assigned to another customer?"}
     "A.12.1":
-      state: conform
+      state: minor
       basis: quote
-      rationale: "Customer data is stored and processed only in the Netherlands and Germany; the places are named per subprocessor and customers are told of changes in advance."
+      rationale: "The data location policy states that customer data is stored and processed exclusively in the Netherlands and Germany and is referenced by DPA Article 8. However, the customer-facing subprocessor list omits the location of the active support software subprocessor (in use since January 2025), leaving customer disclosure of subprocessor countries incomplete."
       quotes:
         - {doc: W9, anchor: "Heading: 2 Klantdata", text: "Klantdata van Wolkenveld HR wordt uitsluitend opgeslagen en verwerkt in Nederland en Duitsland."}
-        - {doc: W9, anchor: "Heading: 2 Klantdata", text: "De productieomgeving staat in Amsterdam, de externe back-upkopie in Frankfurt en de systeemmails worden verstuurd vanuit Eindhoven."}
-- pack: iso27701-2019
+        - {doc: W6, anchor: "Line 43", text: "Leverancier van de supportsoftware (in gebruik sinds januari 2025); de gegevens over dienst, locatie en overeenkomst worden nog aangevuld."}
+      action: "Complete the location entry for the support software supplier on Lijst sub-verwerkers and ensure the countries of processing are clearly communicated in customer-facing contractual documents."
+      questions:
+        - {role: security_officer, text: "Do customers receive Beleid locatie van gegevens directly with the DPA, and why is the support software supplier's hosting location still missing from Lijst sub-verwerkers?"}
+- pack: iso27701-2025
   requirements:
-    "A.7.2.1":
+    "A.1.2.2":
       state: conform
       basis: quote
-      rationale: "The record of processing gives a purpose for each of the five processing activities where Wolkenveld is controller."
+      rationale: "Every processing activity where Wolkenveld acts as controller (V1 through V5) has a clearly documented purpose in the processing register in Part B of the privacy notice and register, and the privacy notice summarizes these purposes in Part A."
       quotes:
+        - {doc: W4, anchor: "Heading: Waarom wij uw gegevens gebruiken", text: "Per verwerking staan het doel, de grondslag en de bewaartermijn in het verwerkingsregister in deel B."}
         - {doc: W4, anchor: "Heading: V1 Klantrelatie en facturatie", text: "Doel: het sluiten en uitvoeren van overeenkomsten met klanten en het versturen van facturen."}
-        - {doc: W4, anchor: "Heading: V2 Servicedesk", text: "Doel: het beantwoorden van vragen en storingsmeldingen van gebruikers."}
-    "A.7.2.2":
+    "A.1.2.3":
       state: minor
       basis: quote
-      rationale: "Most processing has a recorded legal ground, but the ground for the newsletter is still undecided."
+      rationale: "Lawful bases are recorded for four of the five controller processing activities, including a documented legitimate-interest balancing assessment (notitie FG-2025-04) for V4. However, the lawful basis for V3 (Newsletter) is explicitly still undecided between consent and legitimate interest."
       quotes:
         - {doc: W4, anchor: "Heading: V3 Nieuwsbrief", text: "Grondslag: nog te bepalen (toestemming of gerechtvaardigd belang)."}
-      action: "Decide the legal ground for the newsletter; with legitimate interest, record the balancing as was done for the contact form."
+        - {doc: W4, anchor: "Heading: V4 Websitebezoek en contactformulier", text: "Grondslag: gerechtvaardigd belang; de afweging is vastgelegd in notitie FG-2025-04."}
+      action: "Determine and document the lawful basis for V3 (Newsletter), and if legitimate interest is chosen, record a legitimate-interest balancing assessment."
       questions:
-        - {role: management, text: "On what ground do you send the newsletter today, and how did subscribers get on the list?"}
-    "A.7.2.5":
+        - {role: security_officer, text: "Which lawful basis is actually relied upon today to send the newsletter (V3), and if consent is used, how is consent captured and recorded?"}
+    "A.1.2.6":
       state: unclear_interview
       basis: absence
-      rationale: "No document addresses privacy impact assessments, although the service holds personnel files of many employers."
+      rationale: "None of the provided documents mention privacy impact assessments (DPIAs) before new or changed high-risk processing; only an annual information security risk analysis and register updates are described. Although documented information is required, the supplied documents do not prove that a DPIA procedure or completed DPIAs do not exist elsewhere, so an interview is required."
       quotes: []
-      action: "Ask whether a privacy impact assessment was done for the service or for new processing, and where it is kept."
+      action: "Establish and document a DPIA procedure defining triggers for high-risk processing and maintain documented DPIA assessments prior to launching or changing high-risk processing."
       questions:
-        - {role: management, text: "Has a privacy impact assessment been done for Wolkenveld HR or the newsletter, and who decides when one is needed?"}
-    "A.7.3.3":
-      state: conform
-      basis: quote
-      rationale: "The privacy statement explains purposes, points to the register for grounds and retention, lists the rights and the contact address of the data protection officer."
-      quotes:
-        - {doc: W4, anchor: "Heading: Uw rechten", text: "U kunt ons vragen om inzage in uw gegevens, om correctie, om verwijdering of om beperking van de verwerking, en u kunt bezwaar maken."}
-        - {doc: W4, anchor: "Heading: Contact", text: "Vragen en verzoeken over privacy stuurt u aan onze functionaris gegevensbescherming via privacy@wolkenveld.example."}
-    "A.7.3.10":
-      state: unclear_interview
-      basis: absence
-      rationale: "No document says whether decisions about people are made by automated means only."
-      quotes: []
-      action: "Ask whether any processing, for example applicant selection, makes decisions without human involvement."
-      questions:
-        - {role: hr, text: "Is any step in the selection of applicants done automatically, without a person looking at it?"}
-    "A.7.4.7":
+        - {role: security_officer, text: "Do you have a documented DPIA process for assessing high-risk processing before launch or major changes, and have any DPIAs been conducted for Wolkenveld HR or internal processing?"}
+    "A.1.3.4":
       state: minor
       basis: quote
-      rationale: "Retention periods are set for four of the five processing activities; for service desk tickets none has been set."
+      rationale: "Part A of the privacy notice clearly informs data subjects about purposes, data subject rights, complaint rights, international transfers, and DPO contact details, and directs them to Part B for per-processing details. However, because Part B is missing the retention period for V2 (Servicedesk) and the legal ground for V3 (Newsletter), the privacy information provided to individuals is incomplete."
+      quotes:
+        - {doc: W4, anchor: "Heading: Waarom wij uw gegevens gebruiken", text: "Per verwerking staan het doel, de grondslag en de bewaartermijn in het verwerkingsregister in deel B."}
+        - {doc: W4, anchor: "Heading: V3 Nieuwsbrief", text: "Grondslag: nog te bepalen (toestemming of gerechtvaardigd belang)."}
+      action: "Complete the missing retention period for V2 and lawful basis for V3 so the privacy notice and linked register give complete information to data subjects."
+      questions:
+        - {role: security_officer, text: "Where is the privacy notice published so data subjects can easily find it, and when will the missing V2 retention period and V3 lawful basis be finalized?"}
+    "A.1.3.11":
+      state: unclear_interview
+      basis: absence
+      rationale: "None of the documents address automated decision-making, whether Wolkenveld makes solely automated decisions about individuals, or how human review could be requested. An interview is needed to determine whether automated decision-making occurs and what safeguards exist."
+      quotes: []
+      action: "Confirm whether any solely automated decision-making takes place and, if so, inform affected individuals and provide a mechanism to request human review (or explicitly state in the privacy notice that none is used)."
+      questions:
+        - {role: security_officer, text: "Does Wolkenveld make any decisions about individuals (such as applicants, users, or contacts) solely by automated means, and if so, how are people informed and enabled to request human review?"}
+    "A.1.4.8":
+      state: minor
+      basis: quote
+      rationale: "Retention periods are defined for four of the five controller processing activities in the register, but V2 (Servicedesk tickets containing name, email, and ticket content) explicitly has no retention period set yet. In addition, the documents do not describe how retention limits for controller data are enforced to prevent keeping data longer than set periods."
       quotes:
         - {doc: W4, anchor: "Heading: V2 Servicedesk", text: "Bewaartermijn: nog niet vastgesteld."}
-        - {doc: W4, anchor: "Heading: V4 Websitebezoek en contactformulier", text: "Bewaartermijn: drie maanden na afhandeling van de vraag."}
-      action: "Set a retention period for service desk tickets and have the support software delete them after it."
-    "A.7.5.1":
+      action: "Set a retention period for V2 (Servicedesk) in the processing register and implement periodic or automated deletion to enforce all defined retention periods."
+      questions:
+        - {role: security_officer, text: "How long are servicedesk tickets currently kept in the support software, and how do you verify that personal data across V1 through V5 is deleted once its retention period expires?"}
+    "A.1.5.2":
       state: conform
       basis: quote
-      rationale: "The one transfer outside the EEA (the newsletter service) has its ground recorded, checked yearly, with standard contractual clauses as extra safeguard; new transfers need the officer's written approval."
+      rationale: "Customer data is prohibited from leaving the EEA, and for the single non-EEA transfer (the US newsletter provider for Wolkenveld's own controller data), the legal ground is recorded: EU-US Data Privacy Framework certification verified by the DPO on 12 May 2026, supplemented by EU Standard Contractual Clauses. The policy also requires the DPO to approve and record the legal ground for any future non-EEA transfer."
       quotes:
         - {doc: W9, anchor: "Heading: 4 Gegevens van Wolkenveld zelf", text: "Deze doorgifte steunt op het EU-VS Data Privacy Framework, waarvoor de leverancier is gecertificeerd; de FG heeft de certificering op 12 mei 2026 gecontroleerd en legt die controle elk jaar opnieuw vast."}
         - {doc: W9, anchor: "Heading: 5 Nieuwe doorgifte", text: "De FG legt bij iedere doorgifte vast op welke grondslag deze steunt, welke gegevens het betreft en welke aanvullende maatregelen zijn genomen."}
-    "B.8.2.1":
+    "A.2.2.2":
       state: conform
       basis: quote
-      rationale: "A model processing agreement is concluded with every customer before data is entered, and sets out roles, instructions, security, help with requests and breaches."
+      rationale: "Wolkenveld concludes its management-approved Model verwerkersovereenkomst v3.0 with every customer before personal data is entered. The contract sets out what Wolkenveld does with customer personal data and how it assists customers with data subject rights, breach notification, security, and audit obligations."
       quotes:
         - {doc: W3, anchor: "Heading: Model verwerkersovereenkomst Wolkenveld HR", text: "Dit model wordt met iedere klant gesloten voordat de klant persoonsgegevens in Wolkenveld HR invoert."}
         - {doc: W3, anchor: "Heading: Artikel 2 Onderwerp en instructies", text: "Wolkenveld verwerkt de persoonsgegevens alleen om de dienst Wolkenveld HR te leveren zoals beschreven in de overeenkomst."}
-    "B.8.2.4":
+    "A.2.2.5":
       state: unclear_interview
       basis: absence
-      rationale: "The processing agreement does not say what Wolkenveld does when a customer instruction appears to break privacy law."
+      rationale: "None of the provided documents address an obligation for Wolkenveld to warn the customer if it believes a customer instruction violates privacy law; DPA Article 2 only covers the neighbouring topic of what constitutes written instructions. Because the main customer agreement is not in the document set and documented information is not strictly required, an interview is needed to clarify whether this is agreed elsewhere."
       quotes: []
-      action: "Ask what happens when a customer gives an instruction that seems unlawful, and consider adding it to the model agreement."
+      action: "Add an explicit clause to Article 2 of the model DPA committing Wolkenveld to inform the customer immediately if it believes an instruction infringes applicable privacy law."
       questions:
-        - {role: management, text: "If a customer asked you to process its employees' data in a way you think breaks privacy law, what would you do, and is that agreed?"}
-    "B.8.2.6":
+        - {role: security_officer, text: "Is there a contractual commitment—either in the main service agreement or elsewhere—requiring Wolkenveld to notify a customer if an instruction appears to breach privacy law, and how would staff handle such a case?"}
+    "A.2.2.7":
       state: major
       basis: quote
-      rationale: "The register covers only processing where Wolkenveld is controller; a record of the processing it does on behalf of customers has not been made."
+      rationale: "The processing register document explicitly states that a record of processing activities carried out by Wolkenveld as a processor on behalf of customers has not yet been drawn up. Because this required record is explicitly missing, this is a major nonconformity."
       quotes:
         - {doc: W4, anchor: "Heading: Deel B Verwerkingsregister (Wolkenveld als verwerkingsverantwoordelijke)", text: "Een register van de verwerkingen die Wolkenveld als verwerker in opdracht van klanten uitvoert, is nog niet opgesteld."}
-      action: "Draw up the record of processing carried out on behalf of customers: per customer category, the processing, the subprocessors, the countries and the security measures."
+      action: "Draw up and maintain a processor record of processing activities covering all processing carried out on behalf of customers, and include it in the DPO's annual review cycle."
       questions:
-        - {role: management, text: "Who will draw up the record of processing on behalf of customers, and by when?"}
-    "B.8.4.2":
+        - {role: security_officer, text: "When will the processor record of processing activities be completed, and who is responsible for maintaining it for each customer?"}
+    "A.2.4.3":
       state: minor
       basis: quote
-      rationale: "Return by export and deletion with confirmation are described, but the deletion period after the contract ends is 30 days in the agreement and 90 days in the procedure."
+      rationale: "While the method for returning (customer export during notice period) and deleting personal data at contract end is stated, the documents disagree on the deletion period. The model DPA requires removal of all customer personal data within 30 days, whereas the backup and deletion procedure allows 90 days for production removal plus 35 days for backup expiry."
       quotes:
-        - {doc: W3, anchor: "Heading: Artikel 10 Einde van de overeenkomst", text: "Bij het einde van de overeenkomst kan de klant gedurende de looptijd van de opzegtermijn een volledige export van zijn gegevens maken."}
+        - {doc: W3, anchor: "Heading: Artikel 10 Einde van de overeenkomst", text: "Wolkenveld verwijdert alle persoonsgegevens van de klant binnen 30 dagen na het einde van de overeenkomst en bevestigt dit schriftelijk aan de klant."}
         - {doc: W7, anchor: "Heading: 6 Verwijdering bij vertrek van een klant", text: "Operations verwijdert de klantdata binnen 90 dagen na het einde van de overeenkomst uit de productieomgeving."}
-      action: "Agree one deletion period and align the processing agreement and the procedure."
-    "B.8.5.8":
-      state: conform
+      action: "Align the deletion timeframe across the model DPA and Procedure back-up en verwijdering klantdata so that contractual commitments and operational practice agree."
+      questions:
+        - {role: security_officer, text: "How will you resolve the contradiction between the 30-day deletion period in the DPA and the 90-day production removal plus backup expiry period in the operational procedure?"}
+    "A.2.5.9":
+      state: minor
       basis: quote
-      rationale: "Customers are told at least 30 days before a subprocessor is added or replaced, may object, and may end the contract if no solution is found."
+      rationale: "Article 4 of the model DPA establishes 30 days' advance notice before adding or replacing a subprocessor, with a right to make a reasoned objection and terminate free of charge. However, the subprocessor list shows the support software supplier has been in use since January 2025 without yet being added with its details, indicating incomplete execution of the advance-notice and objection process."
       quotes:
         - {doc: W3, anchor: "Heading: Artikel 4 Sub-verwerkers", text: "Wolkenveld informeert de klant ten minste 30 dagen voordat een nieuwe sub-verwerker wordt ingeschakeld of een bestaande wordt vervangen."}
-        - {doc: W3, anchor: "Heading: Artikel 4 Sub-verwerkers", text: "De klant kan binnen die 30 dagen gemotiveerd bezwaar maken; komen partijen er niet uit, dan mag de klant de overeenkomst kosteloos opzeggen."}
+        - {doc: W6, anchor: "Line 43", text: "Leverancier van de supportsoftware (in gebruik sinds januari 2025); de gegevens over dienst, locatie en overeenkomst worden nog aangevuld."}
+      action: "Update Lijst sub-verwerkers immediately with the support software supplier's full details and enforce a change gate so no new or replacement subprocessor goes live before the 30-day customer objection period has elapsed."
+      questions:
+        - {role: security_officer, text: "Were customers notified at least 30 days before the support software supplier was introduced in January 2025 and given an opportunity to object, and what process prevents subprocessors from being onboarded before customer notification?"}

@@ -1,0 +1,193 @@
+# Norm pack for a selection of the government measures (overheidsmaatregelen) of the Baseline
+# Informatiebeveiliging Overheid (BIO) version 1.04, by BIO 1.04 measure number, in our own words.
+# No text of the BIO or of the ISO/IEC standards it builds on is included.
+id: bio-1-04
+version: "1.0.0"
+standard: "BIO 1.04 (Baseline Informatiebeveiliging Overheid): a selection of 30 government measures"
+short_name: "BIO 1.04"
+licence: "EUPL-1.2 (our wording only; the text of the BIO and the ISO/IEC standards is not included)"
+reviewer:
+  name: "pending"
+  checked_against_licensed_copy: false
+  note: "Measure numbers checked on 25 December 2026 against the public BIO v1.04zv document (repository.officiele-overheidspublicaties.nl, exb-2024-4985), which lists 138 government measures numbered after the ISO/IEC 27002:2017 control they belong to plus a sequence number (5.1.1.1). This pack is a selection of 30 of them. The BIO contains ISO/NEN text used with NEN's permission, which does not extend to us; numbers only, our own questions. Where the BIO distinguishes basic security levels, the questions do not say which level applies. BIO 1.04 is still the framework of ENSIA 2025; BIO2 replaces it when the Cyberbeveiligingswet takes effect (see the ensia-bio2 pack). Every label and question is the pack author's reading of the subject, not the measure text. Not yet checked by a reviewer."
+requirements:
+  - clause: "5.1.1.1"
+    theme: "Policy"
+    label: "Security policy adopted by management, with its main contents"
+    question: "Has the organisation's management adopted a security policy that covers the starting points, how security is organised and who in the line is responsible?"
+    documented_information_required: true
+    search_terms: [informatiebeveiligingsbeleid, vastgesteld, college, uitgangspunten, verantwoordelijkheden]
+  - clause: "5.1.2.1"
+    theme: "Policy"
+    label: "Policy reviewed in step with the planning cycle"
+    question: "Is the security policy reviewed at set moments that follow the governing body's planning and control cycle and outside developments, and adjusted where needed?"
+    documented_information_required: false
+    search_terms: [beleid, beoordeeld, herzien, begroting, P&C-cyclus, evaluatie]
+  - clause: "6.1.1.1"
+    theme: "Organisation of security"
+    label: "Security roles set by management"
+    question: "Has management written down who holds which roles and responsibilities for information security?"
+    documented_information_required: true
+    search_terms: [rollen, verantwoordelijkheden, CISO, proceseigenaar, systeemeigenaar]
+  - clause: "6.1.1.3"
+    theme: "Organisation of security"
+    label: "The CISO's role written down in a function profile"
+    question: "Are the role and responsibilities of the CISO written down in a function profile, and has that profile been adopted?"
+    documented_information_required: true
+    search_terms: [CISO, functieprofiel, vastgesteld, rol, taken]
+  - clause: "6.1.2.1"
+    theme: "Organisation of security"
+    label: "Conflicting duties kept apart"
+    question: "Are there arrangements that stop one person from both carrying out and approving a sensitive change to information or systems?"
+    documented_information_required: false
+    search_terms: [functiescheiding, scheiding van taken, goedkeuring, vier ogen, akkoord]
+  - clause: "7.2.2.2"
+    theme: "People"
+    label: "Security awareness training soon after joining"
+    question: "Do new staff and contractors who use the systems follow a security awareness training within a few months of starting?"
+    documented_information_required: false
+    search_terms: [bewustwording, training, nieuwe medewerker, e-learning, indiensttreding]
+  - clause: "9.2.2.1"
+    theme: "Access"
+    label: "Access granted only after approval by someone authorised"
+    question: "Is access to a system granted only after an authorised person approved it, and is that approval recorded?"
+    documented_information_required: false
+    search_terms: [toegang, aanvraag, goedkeuring, systeemeigenaar, autorisatie, rechten]
+  - clause: "9.2.3.1"
+    theme: "Access"
+    label: "Administrator accounts handled separately"
+    question: "Do administrators use a separate account for administrative work, and is the issue and use of such accounts controlled?"
+    documented_information_required: false
+    search_terms: [beheeraccount, beheerders, apart account, noodaccount, kluis]
+  - clause: "9.2.5.1"
+    theme: "Access"
+    label: "Access rights reviewed at least once a year"
+    question: "Are all access rights reviewed at least once a year, and do the documents agree on how often that happens?"
+    documented_information_required: false
+    search_terms: [herbeoordeling, toegangsrechten, beoordelen, jaarlijks, controle rechten]
+  - clause: "9.2.6.1"
+    theme: "Access"
+    label: "Rights removed when someone leaves or changes job"
+    question: "Are access rights withdrawn promptly when someone leaves or moves to another job?"
+    documented_information_required: false
+    search_terms: [vertrek, functiewissel, intrekken, uit dienst, account blokkeren]
+  - clause: "9.4.2.1"
+    theme: "Access"
+    label: "A second factor for access from outside"
+    question: "Is two-factor authentication required when someone reaches internal systems from an untrusted network such as the internet?"
+    documented_information_required: false
+    search_terms: [tweestapsverificatie, tweede factor, inloggen, internet, authenticatie]
+  - clause: "10.1.1.1"
+    theme: "Cryptography"
+    label: "A cryptography policy with the expected subjects"
+    question: "Is there a cryptography policy that says when encryption is used, who is responsible for it and for the keys, and which standards apply?"
+    documented_information_required: true
+    search_terms: [cryptografie, versleuteling, sleutelbeheer, encryptie, beleid]
+  - clause: "12.2.1.1"
+    theme: "Operations"
+    label: "Protection against malware"
+    question: "Are systems protected against malicious software, and is that protection kept up to date?"
+    documented_information_required: false
+    search_terms: [malware, virusscanner, gijzelsoftware, ransomware, bescherming]
+  - clause: "12.3.1.1"
+    theme: "Backups"
+    label: "A backup policy with requirements for keeping and protecting copies"
+    question: "Is there an adopted backup policy that sets how backups are kept and protected?"
+    documented_information_required: true
+    search_terms: [back-upbeleid, back-up, bewaren, beschermen, vastgesteld]
+  - clause: "12.3.1.2"
+    theme: "Backups"
+    label: "Accepted data loss and restore time decided on risk"
+    question: "Has the organisation decided, from an explicit risk assessment, how much data loss it accepts and how long a restore may take after an incident?"
+    documented_information_required: false
+    search_terms: [dataverlies, hersteltijd, RPO, RTO, risicoafweging, maximaal]
+  - clause: "12.3.1.4"
+    theme: "Backups"
+    label: "Backups kept at a second, separate location"
+    question: "Are backup copies kept at a location that an incident at the main location cannot also damage?"
+    documented_information_required: false
+    search_terms: [tweede locatie, kopie, afstand, gemeentewerf, uitwijk, back-up]
+  - clause: "12.3.1.5"
+    theme: "Backups"
+    label: "Restores tested on a schedule"
+    question: "Is restoring from backup tested regularly, and are the results recorded?"
+    documented_information_required: false
+    search_terms: [hersteltest, terugzetten, testverslag, restore, herstel]
+  - clause: "12.4.1.1"
+    theme: "Logging"
+    label: "What a log line records"
+    question: "Do log lines record the event, who did it, the device, the result and the date and time?"
+    documented_information_required: false
+    search_terms: [logregel, vastgelegd, account, tijdstip, gebeurtenis, logging]
+  - clause: "12.4.2.2"
+    theme: "Logging"
+    label: "Log retention set on risk and kept available"
+    question: "Has a retention period for logs been set from an explicit risk assessment, and are logs available for that whole period?"
+    documented_information_required: false
+    search_terms: [bewaartermijn, logbestanden, bewaard, maanden, logserver]
+  - clause: "12.6.1.1"
+    theme: "Vulnerabilities"
+    label: "Urgent patches installed within a week"
+    question: "Are patches for vulnerabilities with a high chance of abuse and high expected damage installed within a week, with interim measures until then?"
+    documented_information_required: false
+    search_terms: [patches, kwetsbaarheden, termijn, installeren, kritieke, dagen]
+  - clause: "14.1.1.1"
+    theme: "Acquisition and development"
+    label: "A risk assessment before new or changed systems"
+    question: "Is an explicit risk assessment done before a new system is taken into use or an existing one changes, to set its security requirements?"
+    documented_information_required: false
+    search_terms: [risicoanalyse, nieuw systeem, wijziging, beveiligingseisen, vooraf]
+  - clause: "15.1.1.1"
+    theme: "Suppliers"
+    label: "Security requirements named when buying"
+    question: "When information plays a part in a purchase, are security requirements based on a risk assessment named in the request for tender?"
+    documented_information_required: false
+    search_terms: [aanbesteding, offerteaanvraag, beveiligingseisen, inkoop, risicoanalyse]
+  - clause: "15.1.2.1"
+    theme: "Suppliers"
+    label: "Security requirements put into the contract"
+    question: "Are the security requirements from the tender explicitly included in the contracts where information plays a part?"
+    documented_information_required: false
+    search_terms: [overeenkomst, contract, verwerkersovereenkomst, BIO, beveiligingseisen]
+  - clause: "15.2.1.1"
+    theme: "Suppliers"
+    label: "Supplier security performance assessed each year"
+    question: "Is each supplier's security performance assessed every year against indicators agreed in the contract?"
+    documented_information_required: false
+    search_terms: [leverancier, prestatie-indicatoren, jaarlijks, gesprek, assurancerapport, beoordeling]
+  - clause: "16.1.2.2"
+    theme: "Incidents"
+    label: "A reporting procedure with the desk's tasks"
+    question: "Is there a procedure for reporting incidents that says what the reporting desk does and who is responsible?"
+    documented_information_required: true
+    search_terms: [meldprocedure, servicedesk, melden, incidentregister, meldloket]
+  - clause: "16.1.2.4"
+    theme: "Incidents"
+    label: "Incidents reported internally within a day"
+    question: "Are security incidents reported internally as soon as possible, and in any case within 24 hours of becoming known?"
+    documented_information_required: false
+    search_terms: [melden, direct, binnen 24 uur, servicedesk, incident]
+  - clause: "16.1.3.1"
+    theme: "Incidents"
+    label: "A published route for reporting vulnerabilities"
+    question: "Has the organisation published and set up a coordinated vulnerability disclosure route for outsiders who find a weakness?"
+    documented_information_required: false
+    search_terms: [CVD, responsible disclosure, kwetsbaarheid melden, melders, publicatie]
+  - clause: "17.1.3.1"
+    theme: "Continuity"
+    label: "Continuity plans tested each year"
+    question: "Are continuity plans tested every year for whether they still work and can be used?"
+    documented_information_required: false
+    search_terms: [continuïteitsplan, oefening, test, calamiteit, uitwijk]
+  - clause: "18.1.4.1"
+    theme: "Compliance"
+    label: "A data protection officer with a mandate"
+    question: "Has the organisation appointed a data protection officer with enough mandate to do the job?"
+    documented_information_required: false
+    search_terms: [functionaris gegevensbescherming, FG, privacyadviseur, mandaat, AVG]
+  - clause: "18.2.2.1"
+    theme: "Compliance"
+    label: "Security reported in the planning and control cycle"
+    question: "Is information security reported in the planning and control cycle, leading to a yearly statement by the governing body on information security?"
+    documented_information_required: false
+    search_terms: [verantwoording, jaarverslag, collegeverklaring, ENSIA, paragraaf bedrijfsvoering]
