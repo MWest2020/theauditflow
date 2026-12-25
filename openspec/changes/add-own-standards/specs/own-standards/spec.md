@@ -51,7 +51,10 @@ deleted with the workspace.
 The full text of a workspace's own standards SHALL be returned only to the owner and consultants, unless
 the owner has set the workspace to open it to every member. Auditors and viewers SHALL otherwise get the
 number, section and title without the text, in the standard itself, the overview, the export and every
-other answer that would carry it. Only the owner SHALL change the setting.
+other answer that would carry it. Only the owner SHALL change the setting. The request that writes
+actions and interview questions SHALL NOT carry an own standard's text. The rationale is written with the
+text in view; the model is instructed not to quote or paraphrase it, which no code enforces (accepted
+limitation).
 
 #### Scenario: Default
 
@@ -62,3 +65,8 @@ other answer that would carry it. Only the owner SHALL change the setting.
 
 - **WHEN** the owner sets the workspace to `all_members`
 - **THEN** auditors and viewers read the full text, and a consultant, auditor or viewer trying to change the setting is refused with 403
+
+#### Scenario: Actions and interview questions
+
+- **WHEN** a scan writes the action and interview questions for an own requirement
+- **THEN** the model request names the requirement by number and title, without its text

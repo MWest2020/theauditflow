@@ -67,11 +67,17 @@ the owner decides (owner's decision of 25 December 2026, issue #16). One setting
   (`triage.requirements[].question` of an own standard), the xlsx export (built from that overview), and
   the requirement returned after a decision or a confirmation. The starter packs' questions are our own
   words and are always shown. The list of standards and the scope carry no text.
-- Not covered: the model's own sentences (rationale, actions, interview questions) are written with the
-  text in view and may paraphrase it. They are shown to every member, as for starter packs.
+- **The model's own sentences**, shown to every member:
+  - actions and interview questions: the request that writes them carries the requirement's number and
+    title only, never an own standard's text (`prepare_requirement` in `src/theauditflow/analysis/pipeline.py`);
+  - the rationale is written with the text in view (the triage step needs it); its prompt tells the model
+    not to quote or paraphrase the standard, but no code checks that. This is the accepted limitation: a
+    rationale may echo a few words of the text.
 - Tests: `tests/test_own_standards.py` (`test_read_only_roles_see_number_and_title_until_the_owner_opens_the_text`,
-  `test_overview_export_and_confirmations_hide_the_text_from_read_only_roles`), and the role matrix in
-  `tests/test_access.py`.
+  `test_overview_export_and_confirmations_hide_the_text_from_read_only_roles`,
+  `test_the_roles_that_always_read_the_text_are_the_editing_roles`),
+  `tests/test_pipeline.py::test_the_prepare_request_never_carries_an_own_standards_text`, and the role
+  matrix in `tests/test_access.py`.
 
 ## Operator CLI
 

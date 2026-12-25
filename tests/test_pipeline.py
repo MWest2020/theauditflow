@@ -236,3 +236,25 @@ def test_claims_outside_the_schema_count_as_failed(bad: Any) -> None:
     counters = pl.Counters()
     assert pl.extract_claims(caller(bad), DOCS[:1], counters, 1) == []
     assert counters.failed_calls == 1
+
+
+def test_the_prepare_request_never_carries_an_own_standards_text() -> None:
+    """The action and interview questions are shown to every member, also roles that may not read the text."""
+    from theauditflow.packs.loader import OwnRequirement
+
+    sent: list[str] = []
+
+    def call(p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]:
+        sent.append(content)
+        return {"action": "Write the backup schedule down.", "questions": []}
+
+    text = "Backups of critical systems shall be made daily and kept for thirty days."
+    own = OwnRequirement(
+        clause="8.1", theme="8 Operations", label="Backup", question=text, documented_information_required=True
+    )
+    proposal = pl.Proposal("own-x:8.1", State.MINOR, None, Basis.ABSENCE, "No schedule found.", (), 0, 0)
+    got = pl.prepare_requirement(call, pl.ScopeItem("own-x:8.1", "own-x", "Own 1", own), proposal, {}, pl.Counters())
+    assert got is not None and "8.1, Backup" in sent[0] and text not in sent[0] and "Backups" not in sent[0]
+    ours = item("A.8.13")
+    pl.prepare_requirement(call, ours, proposal, {}, pl.Counters())
+    assert ours.req.question in sent[1]  # a starter pack sends our own question

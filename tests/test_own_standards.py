@@ -404,20 +404,39 @@ def test_read_only_roles_see_number_and_title_until_the_owner_opens_the_text(
     events = roles["owner"].get("/v1/events", params={"action": "standard.text_access"}).json()["events"]
     assert {e["outcome"] for e in events} == {"ok", "denied"}
 
-    # Back to the default; the setting is this workspace's only.
-    roles["owner"].put("/v1/norm-text-access", json={"readers": "editors"})
-    assert roles["auditor"].get(f"/v1/standards/{sid}").json()["text_hidden"]
+    # The setting is this workspace's only: A opened to everyone, B keeps the default.
     b = roles["consultant"].post("/v1/workspaces", json={"name": "Second client B.V."}).json()["id"]
     in_b = as_user("consultant@example.org")
     in_b.ws = b
+    sid_b = upload(in_b)["id"]
+    # The consultant created B, so is its owner; the auditor of A is an auditor in B too.
+    assert in_b.post("/v1/members", json={"email": "auditor@example.org", "role": "auditor"}).status_code == 201
+    in_b.post(f"/v1/standards/{sid_b}/activation", json={"licence_confirmed": True, "revision": 1})
+    auditor_b = as_user("auditor@example.org")
+    auditor_b.ws = b
+    assert roles["owner"].get("/v1/norm-text-access").json()["readers"] == "all_members"
     assert in_b.get("/v1/norm-text-access").json() == {"readers": "editors", "you_see_text": True}
-    roles["owner"].put("/v1/norm-text-access", json={"readers": "all_members"})
+    assert auditor_b.get("/v1/norm-text-access").json() == {"readers": "editors", "you_see_text": False}
+    assert auditor_b.get(f"/v1/standards/{sid_b}").json()["text_hidden"]
+    assert not roles["auditor"].get(f"/v1/standards/{sid}").json()["text_hidden"]  # A still open
+
+    # Back to the default in A; an outsider gets the 404 of a workspace that does not exist.
+    roles["owner"].put("/v1/norm-text-access", json={"readers": "editors"})
+    assert roles["auditor"].get(f"/v1/standards/{sid}").json()["text_hidden"]
     outsider = as_user("outsider@example.org")
     assert outsider.get(f"/v1/workspaces/{DEMO_WORKSPACE}/norm-text-access").status_code == 404
     assert (
         outsider.put(f"/v1/workspaces/{DEMO_WORKSPACE}/norm-text-access", json={"readers": "editors"}).status_code
         == 404
     )
+
+
+def test_the_roles_that_always_read_the_text_are_the_editing_roles() -> None:
+    from theauditflow.identity import PERMISSIONS, Perm, Role
+    from theauditflow.own_standards import TEXT_EDITORS, sees_text
+
+    assert TEXT_EDITORS == {r for r, p in PERMISSIONS.items() if Perm.PLAN in p} == {Role.OWNER, Role.CONSULTANT}
+    assert not sees_text(Role.AUDITOR, "editors") and sees_text(Role.VIEWER, "all_members")
 
 
 @pytest.fixture

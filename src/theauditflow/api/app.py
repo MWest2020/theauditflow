@@ -245,7 +245,9 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
         """A requirement as this caller may see it: an own standard's text only when the owner allows it."""
         if not r.pack_id.startswith(OWN_PREFIX):
             return r
-        if allowed if allowed is not None else may_read_text(m):
+        if allowed is None:
+            allowed = may_read_text(m)
+        if allowed:
             return r
         return r.model_copy(update={"question": "", "question_hidden": True})
 

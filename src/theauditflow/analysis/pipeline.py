@@ -24,7 +24,7 @@ from theauditflow.analysis.quotes import verify_quote
 from theauditflow.analysis.states import Basis, State
 from theauditflow.analysis.topics import ROLES, TOPICS
 from theauditflow.llm.port import LlmError, Role
-from theauditflow.packs.loader import PackRequirement
+from theauditflow.packs.loader import OwnRequirement, PackRequirement
 from theauditflow.prompts import Prompt, prompt
 
 
@@ -559,8 +559,12 @@ def prepare_requirement(
     pr = prompt(Role.PREPARE)
     r = item.req
     quotes = "\n".join(f'<quote document="{_attr(names[q.document_id])}">{q.text}</quote>' for q in proposal.quotes)
+    # A customer's own standard: the action and the interview questions are shown to every member, also the
+    # roles the owner has not opened the norm text to, so this request carries number and title only, never
+    # the text (docs/reference/own-standards.md). Starter packs send our own question.
+    asked = "" if isinstance(r, OwnRequirement) else f"{r.question_heading}: {r.question}\n"
     content = (
-        f"Requirement: {item.standard_short} {r.clause}, {r.label}\n{r.question_heading}: {r.question}\n"
+        f"Requirement: {item.standard_short} {r.clause}, {r.label}\n{asked}"
         f"Proposed state: {proposal.state}\nBasis: {proposal.basis}\nRationale: {proposal.rationale}\n\n"
         f"Roles:\n{ROLE_LIST}\n\nQuotes:\n{quotes or '(none)'}"
     )

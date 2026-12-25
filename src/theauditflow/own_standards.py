@@ -25,7 +25,7 @@ from datetime import datetime
 from typing import Any
 
 from theauditflow.db import Database, Tx, jsonb
-from theauditflow.identity import Role
+from theauditflow.identity import PERMISSIONS, Perm, Role
 from theauditflow.packs.importer import (
     MAX_CLAUSE,
     MAX_LABEL,
@@ -43,7 +43,8 @@ LICENCE = "The organisation's own licensed copy, kept in this workspace only"
 # Who may read the full text of the workspace's own standards: the editing roles only (the default), or
 # every member. Stored in workspace.norm_text_readers (migration 0009).
 TEXT_READERS = ("editors", "all_members")
-TEXT_EDITORS = frozenset({Role.OWNER, Role.CONSULTANT})
+# The editing roles are the ones that may change standards and the scope (Perm.PLAN: owner, consultant).
+TEXT_EDITORS = frozenset(role for role, perms in PERMISSIONS.items() if Perm.PLAN in perms)
 
 
 def text_readers(tx: Tx) -> str:
