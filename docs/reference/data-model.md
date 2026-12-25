@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 ---
 
 # Data model
@@ -20,7 +20,7 @@ the policy to the table owner too; the application's database role must not be a
 not have `BYPASSRLS` (tests run as such a role and check it). `membership` also shows a user their
 own rows (`app.user_id`), so their workspaces can be listed.
 
-Global tables hold no tenant content: `workspace` (id, name, account, creator, plan and the operator's own token budget for it, migration `0004_workspace_plan.sql`; the tokens a subscription gets each month, `0006_token_allowance.sql`), `account`,
+Global tables hold no tenant content: `workspace` (id, name, account, creator, plan and the operator's own token budget for it, migration `0004_workspace_plan.sql`; the tokens a subscription gets each month, `0006_token_allowance.sql`; who may read the full text of its own standards, `norm_text_readers`, `0009_norm_text_access.sql`), `account`,
 `app_user` (issuer, subject, e-mail, display name), `job` (ids and counters; the worker claims
 across workspaces) and `schema_migration`. A catalog test fails on any table that is neither in
 that list (`theauditflow.db.GLOBAL_TABLES`) nor carries `workspace_id`, forced RLS and the policy.

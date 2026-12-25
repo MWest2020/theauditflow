@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-25
 ---
 
 # API
@@ -62,7 +62,8 @@ outcome `denied`. A workspace keeps at least one owner (409 `last_owner`).
 | `GET {ws}/style/logo` | read | The logo, with its own `Content-Security-Policy: ... sandbox` and `nosniff`; 404 `logo_not_found` |
 | `GET {ws}/standards` | read | The workspace's own standards (status, revision, requirements on and in scope) and the starter packs |
 | `POST {ws}/standards` | plan | Import an own standard: `file_name`, `content_type`, `data_base64` (at most 5 MB), optional `name`. 201 with the draft list and import notes; 422 `unsupported_type`, `empty`, `no_requirements`, `too_large`, `too_many`, `too_slow`, `unreadable`, `file_unreadable`; 409 `too_many_standards` (50 per workspace) (logged as `standard.import` refused). [Own standards](own-standards.md) |
-| `GET {ws}/standards/{standard_id}` | read | One own standard with every requirement; 404 `standard_not_found` (also for another workspace's id) |
+| `GET {ws}/standards/{standard_id}` | read | One own standard with every requirement; 404 `standard_not_found` (also for another workspace's id). The `text` of each requirement is empty and `text_hidden` true for a role the owner has not opened the text to (see the next row) |
+| `GET {ws}/norm-text-access`, `PUT {ws}/norm-text-access` | read, manage | Who reads the full text of the workspace's own standards: `readers` = `editors` (owner and consultant, the default) or `all_members`; the answer adds `you_see_text` for the caller. Only the owner changes it (logged as `standard.text_access`). The overview's `question` of an own requirement and the export follow it (`question_hidden`). [Own standards](own-standards.md) |
 | `PUT {ws}/standards/{standard_id}` | plan | Save the reviewed list: `name`, `short_name`, `revision` (the one you started from), `requirements` (`clause`, `theme`, `label`, `text`, `documented_information_required`, `included`). 409 `stale_revision`; 422 `invalid_requirements`. Requirements switched off leave the scope |
 | `POST {ws}/standards/{standard_id}/activation` | manage | The owner's licence statement: `licence_confirmed: true` and `revision` (the one they looked at) activate it; 422 `licence_not_confirmed`, 409 `stale_revision` |
 | `DELETE {ws}/standards/{standard_id}` | plan | Delete it and take it out of the scope; earlier scans keep their answers |

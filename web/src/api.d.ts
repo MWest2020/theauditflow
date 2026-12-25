@@ -296,6 +296,24 @@ export interface paths {
         patch: operations["patch_member_v1_workspaces__workspace_id__members__user_id__patch"];
         trace?: never;
     };
+    "/v1/workspaces/{workspace_id}/norm-text-access": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Norm Text Access */
+        get: operations["get_norm_text_access_v1_workspaces__workspace_id__norm_text_access_get"];
+        /** Put Norm Text Access */
+        put: operations["put_norm_text_access_v1_workspaces__workspace_id__norm_text_access_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/workspaces/{workspace_id}/overview": {
         parameters: {
             query?: never;
@@ -1055,6 +1073,28 @@ export interface components {
              */
             role: "owner" | "consultant" | "auditor" | "viewer";
         };
+        /**
+         * NormTextAccess
+         * @description Who in this workspace may read the full text of its own standards; the owner decides.
+         *     `editors`: owner and consultant (the default). `all_members`: also auditor and viewer.
+         */
+        NormTextAccess: {
+            /**
+             * Readers
+             * @enum {string}
+             */
+            readers: "editors" | "all_members";
+            /** You See Text */
+            you_see_text: boolean;
+        };
+        /** NormTextAccessRequest */
+        NormTextAccessRequest: {
+            /**
+             * Readers
+             * @enum {string}
+             */
+            readers: "editors" | "all_members";
+        };
         /** OpenByPriority */
         OpenByPriority: {
             /** Count */
@@ -1158,6 +1198,24 @@ export interface components {
             /** Theme */
             theme: string;
         };
+        /**
+         * OwnRequirementView
+         * @description One requirement as the API returns it. `text` is empty when the caller's role may not read it.
+         */
+        OwnRequirementView: {
+            /** Clause */
+            clause: string;
+            /** Documented Information Required */
+            documented_information_required: boolean;
+            /** Included */
+            included: boolean;
+            /** Label */
+            label: string;
+            /** Text */
+            text: string;
+            /** Theme */
+            theme: string;
+        };
         /** OwnStandardActivateRequest */
         OwnStandardActivateRequest: {
             /** Licence Confirmed */
@@ -1183,7 +1241,7 @@ export interface components {
              */
             notes: string[];
             /** Requirements */
-            requirements: components["schemas"]["OwnRequirementItem"][];
+            requirements: components["schemas"]["OwnRequirementView"][];
             /** Requirements Included */
             requirements_included: number;
             /** Requirements Total */
@@ -1199,6 +1257,11 @@ export interface components {
              * @enum {string}
              */
             status: "draft" | "active";
+            /**
+             * Text Hidden
+             * @default false
+             */
+            text_hidden: boolean;
             /** Updated At */
             updated_at: string;
             /** Updated By */
@@ -1406,6 +1469,11 @@ export interface components {
             proposed_state: components["schemas"]["State"];
             /** Question */
             question: string;
+            /**
+             * Question Hidden
+             * @default false
+             */
+            question_hidden: boolean;
             /** Quotes */
             quotes: components["schemas"]["Quote"][];
             /** Rationale */
@@ -3073,6 +3141,133 @@ export interface operations {
             };
             /** @description Conflict */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The request is not valid */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_norm_text_access_v1_workspaces__workspace_id__norm_text_access_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NormTextAccess"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_norm_text_access_v1_workspaces__workspace_id__norm_text_access_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NormTextAccessRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NormTextAccess"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

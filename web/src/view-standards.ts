@@ -157,7 +157,37 @@ export function standardsView(ctx: Ctx, hooks: StandardsHooks): HTMLElement {
     uploadCard = h("section", { class: "card" }, h("h2", {}, t.std.upload), h("p", { class: "muted" }, t.std.uploadLead), form);
   }
 
+  // ---- who reads the full text of our own standards: the owner's choice (their licence) ----
+  const owner = ctx.o.capabilities.manage_members;
+  const accessBox = h("div", {}, h("p", { class: "loading" }, t.loading));
+  async function loadAccess(): Promise<void> {
+    const { data } = await api.GET("/v1/workspaces/{workspace_id}/norm-text-access", { params: { path: { workspace_id: ws } } });
+    if (!data) {
+      accessBox.replaceChildren(h("p", { class: "status status-error", role: "alert" }, t.loadFailed));
+      return;
+    }
+    if (!owner) {
+      accessBox.replaceChildren(h("p", { class: "hint" }, t.std.textAccessNow(data.readers === "all_members")));
+      return;
+    }
+    const all = h("input", { type: "checkbox", id: "std-text-all", checked: data.readers === "all_members" ? "" : undefined }) as HTMLInputElement;
+    const save = h("button", { type: "button", class: "button" }, t.std.textAccessSave);
+    save.addEventListener("click", async () => {
+      const { response, error } = await api.PUT("/v1/workspaces/{workspace_id}/norm-text-access", {
+        params: { path: { workspace_id: ws } },
+        body: { readers: all.checked ? "all_members" : "editors" },
+      });
+      setFlash(response.ok ? { text: t.std.textAccessSaved } : { text: `${t.std.textAccessFailed} ${detail(error)}`.trim(), error: true });
+    });
+    accessBox.replaceChildren(
+      h("p", { class: "muted" }, t.std.textAccessLead),
+      h("label", { class: "check-inline", for: "std-text-all" }, all, t.std.textAccessAll),
+      h("div", { class: "form-actions" }, save),
+    );
+  }
+
   void load();
+  void loadAccess();
   return page(
     ctx,
     t.std.title,
@@ -167,6 +197,7 @@ export function standardsView(ctx: Ctx, hooks: StandardsHooks): HTMLElement {
     can ? null : h("p", { class: "hint" }, t.std.readOnly),
     uploadCard,
     h("section", { class: "card" }, h("h2", {}, t.std.own), ownBox),
+    h("section", { class: "card" }, h("h2", {}, t.std.textAccess), accessBox),
     h("section", { class: "card" }, h("h2", {}, t.std.starter), h("p", { class: "muted" }, t.std.starterLead), starterBox),
     can ? h("div", { class: "form-actions" }, saveScope) : null,
   );
@@ -207,8 +238,9 @@ export function standardReviewView(ctx: Ctx, id: string, hooks: StandardsHooks):
       const label = h("input", { type: "text", maxlength: "80", value: r.label, "aria-label": `${t.std.colLabel} ${r.clause}`, disabled: dis }) as HTMLInputElement;
       const text = h("textarea", { maxlength: "4000", rows: "3", "aria-label": `${t.std.colText} ${r.clause}`, disabled: dis }) as HTMLTextAreaElement;
       text.value = r.text;
+      const textCell = st.text_hidden ? h("span", { class: "sub" }, "—") : text;
       const doc = h("input", { type: "checkbox", "aria-label": `${t.std.colDoc} ${r.clause}`, checked: r.documented_information_required ? "" : undefined, disabled: dis }) as HTMLInputElement;
-      const tr = h("tr", { "data-key": r.clause }, h("td", {}, on), h("td", {}, clause), h("td", {}, theme), h("td", {}, label), h("td", {}, text), h("td", {}, doc));
+      const tr = h("tr", { "data-key": r.clause }, h("td", {}, on), h("td", {}, clause), h("td", {}, theme), h("td", {}, label), h("td", {}, textCell), h("td", {}, doc));
       return { tr, read: (): S["OwnRequirementItem"] => ({ clause: clause.value.trim(), theme: theme.value.trim(), label: label.value.trim(), text: text.value.trim(), documented_information_required: doc.checked, included: on.checked }) };
     });
     const table = h(
@@ -270,6 +302,7 @@ export function standardReviewView(ctx: Ctx, id: string, hooks: StandardsHooks):
         h("div", { class: "field" }, h("label", { for: "rv-name" }, t.std.name.replace(" (optional)", "")), name),
         h("div", { class: "field" }, h("label", { for: "rv-short" }, t.std.shortName), h("span", { class: "hint", id: "rv-short-hint" }, t.std.shortNameHint), short),
       ),
+      st.text_hidden ? h("p", { class: "hint", "data-text-hidden": "true" }, t.std.textHidden) : h("span", {}),
       table,
       can
         ? h(

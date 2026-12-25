@@ -63,6 +63,9 @@ from theauditflow.own_standards import (
     list_standards,
     packs_for,
     save_standard,
+    sees_text,
+    set_text_readers,
+    text_readers,
 )
 from theauditflow.own_standards import version as own_version
 from theauditflow.packs.importer import DraftRequirement, ImportFailed, import_isolated
@@ -232,19 +235,37 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
             updated_by=st.updated_by,
         )
 
+    def may_read_text(m: Membership) -> bool:
+        """Whether the caller's role may read the full text of this workspace's own standards: the owner's
+        choice (docs/reference/own-standards.md). Checked on every answer that would carry that text."""
+        with database().tx(m.workspace_id) as tx:
+            return sees_text(m.role, text_readers(tx))
+
+    def requirement_for(m: Membership, r: s.Requirement, allowed: bool | None = None) -> s.Requirement:
+        """A requirement as this caller may see it: an own standard's text only when the owner allows it."""
+        if not r.pack_id.startswith(OWN_PREFIX):
+            return r
+        if allowed is None:
+            allowed = may_read_text(m)
+        if allowed:
+            return r
+        return r.model_copy(update={"question": "", "question_hidden": True})
+
     def view(m: Membership) -> s.Overview:
         o = current(m.workspace_id)
         links = s.Links(
             export_xlsx=f"/v1/workspaces/{m.workspace_id}/audits/{o.audit_id}/export.xlsx", sign_out=sign_out
         )
-        return o.model_copy(
-            update={
-                "capabilities": capabilities(m.role),
-                "links": links,
-                "audit_plan": plan_of(m, o.audit_id),
-                "style": style_of(m, o.workspace_name),
-            }
-        )
+        update: dict[str, Any] = {
+            "capabilities": capabilities(m.role),
+            "links": links,
+            "audit_plan": plan_of(m, o.audit_id),
+            "style": style_of(m, o.workspace_name),
+        }
+        if any(r.pack_id.startswith(OWN_PREFIX) for r in o.triage.requirements) and not may_read_text(m):
+            reqs = [requirement_for(m, r, False) for r in o.triage.requirements]
+            update["triage"] = o.triage.model_copy(update={"requirements": reqs})
+        return o.model_copy(update=update)
 
     def check_audit(m: Membership, audit_id: str) -> s.Overview:
         o = current(m.workspace_id)
@@ -528,7 +549,7 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
         log_of(m).add(
             "requirement", key, "state", body.state, body.note.strip(), m.who.actor, basis=basis, actor_id=m.who.user.id
         )
-        return next(r for r in current(m.workspace_id).triage.requirements if r.key == key)
+        return requirement_for(m, next(r for r in current(m.workspace_id).triage.requirements if r.key == key))
 
     @app.post(
         f"{W}/audits/{{audit_id}}/requirements/{{key}}/confirmations",
@@ -553,7 +574,7 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
             basis=str(req.effective_state),
             actor_id=m.who.user.id,
         )
-        return next(r for r in current(m.workspace_id).triage.requirements if r.key == key)
+        return requirement_for(m, next(r for r in current(m.workspace_id).triage.requirements if r.key == key))
 
     @app.post(
         f"{W}/contradictions/{{contradiction_id}}/decisions",
@@ -814,20 +835,24 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
             updated_at=_iso(st.updated_at) or "",
         )
 
-    def _own_detail(st: OwnStandard, in_scope: int, notes: tuple[str, ...] = ()) -> s.OwnStandardDetail:
+    def _own_detail(
+        st: OwnStandard, in_scope: int, notes: tuple[str, ...] = (), *, with_text: bool
+    ) -> s.OwnStandardDetail:
+        """`with_text` is False for a role the owner has not opened the text to: number and title only."""
         return s.OwnStandardDetail(
             **_own_info(st, in_scope).model_dump(),
             requirements=[
-                s.OwnRequirementItem(
+                s.OwnRequirementView(
                     clause=r.clause,
                     theme=r.theme,
                     label=r.label,
-                    text=r.text,
+                    text=r.text if with_text else "",
                     documented_information_required=r.documented_information_required,
                     included=r.included,
                 )
                 for r in st.requirements
             ],
+            text_hidden=not with_text,
             notes=list(notes),
         )
 
@@ -887,7 +912,7 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
         except OwnStandardError as exc:
             raise _own_error(exc) from None
         _log(m, "standard.import", "standard", st.id)
-        return _own_detail(st, 0, result.notes)
+        return _own_detail(st, 0, result.notes, with_text=may_read_text(m))
 
     @app.get(
         f"{W}/standards/{{standard_id}}", tags=["standards"], response_model=s.OwnStandardDetail, responses=WS_ERRORS
@@ -896,9 +921,10 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
         with database().tx(m.workspace_id) as tx:
             st = get_standard(tx, standard_id)
             counts = _scope_counts(tx)
+            allowed = sees_text(m.role, text_readers(tx))
         if st is None:
             raise ApiError(404, "standard_not_found", "No such standard in this workspace.")
-        return _own_detail(st, counts.get(st.id, 0))
+        return _own_detail(st, counts.get(st.id, 0), with_text=allowed)
 
     @app.put(
         f"{W}/standards/{{standard_id}}",
@@ -918,7 +944,7 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
         except OwnStandardError as exc:
             raise _own_error(exc) from None
         _log(m, "standard.change", "standard", st.id)
-        return _own_detail(st, counts.get(st.id, 0))
+        return _own_detail(st, counts.get(st.id, 0), with_text=may_read_text(m))
 
     @app.post(
         f"{W}/standards/{{standard_id}}/activation",
@@ -936,7 +962,7 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
         except OwnStandardError as exc:
             raise _own_error(exc) from None
         _log(m, "standard.activate", "standard", st.id)
-        return _own_detail(st, counts.get(st.id, 0))
+        return _own_detail(st, counts.get(st.id, 0), with_text=may_read_text(m))
 
     @app.delete(f"{W}/standards/{{standard_id}}", tags=["standards"], status_code=204, responses=WS_ERRORS)
     def delete_own_standard(standard_id: str, m: CurrentMember) -> Response:
@@ -947,6 +973,24 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
             raise _own_error(exc) from None
         _log(m, "standard.delete", "standard", standard_id)
         return Response(status_code=204)
+
+    @app.get(f"{W}/norm-text-access", tags=["standards"], response_model=s.NormTextAccess, responses=WS_ERRORS)
+    def get_norm_text_access(m: CurrentMember) -> s.NormTextAccess:
+        with database().tx(m.workspace_id) as tx:
+            readers = text_readers(tx)
+        return s.NormTextAccess(readers=readers, you_see_text=sees_text(m.role, readers))
+
+    @app.put(
+        f"{W}/norm-text-access",
+        tags=["standards"],
+        response_model=s.NormTextAccess,
+        responses={**WS_ERRORS, 422: INVALID},
+    )
+    def put_norm_text_access(body: s.NormTextAccessRequest, m: CurrentMember) -> s.NormTextAccess:
+        # Owner only (Perm.MANAGE): whether the licence lets the read-only roles read the text is the customer's.
+        set_text_readers(database(), m.workspace_id, body.readers)
+        _log(m, "standard.text_access", "norm_text_access", body.readers)
+        return s.NormTextAccess(readers=body.readers, you_see_text=sees_text(m.role, body.readers))
 
     def _scope_info(tx: Any, mine: dict[str, Any]) -> s.ScopeInfo:
         audit = get_audit(tx)

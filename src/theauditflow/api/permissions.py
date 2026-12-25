@@ -69,6 +69,9 @@ RULES: dict[tuple[str, str], Rule] = {
     # The licence statement is the owner's: a consultant may prepare the list, not confirm the licence.
     ("POST", f"{W}/standards/{{standard_id}}/activation"): Rule(Perm.MANAGE, "standard.activate"),
     ("DELETE", f"{W}/standards/{{standard_id}}"): Rule(Perm.PLAN, "standard.delete"),
+    # Who reads an own standard's full text: everyone may see the setting, only the owner changes it.
+    ("GET", f"{W}/norm-text-access"): Rule(Perm.READ),
+    ("PUT", f"{W}/norm-text-access"): Rule(Perm.MANAGE, "standard.text_access"),
     ("GET", f"{W}/scope"): Rule(Perm.READ),
     ("PUT", f"{W}/scope"): Rule(Perm.PLAN, "audit.scope"),
 }

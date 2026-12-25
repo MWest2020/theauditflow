@@ -157,7 +157,9 @@ export function requirementView(ctx: Ctx, key: string): HTMLElement {
       r.decided && r.evidence_changed ? h("p", { class: "sub" }, t.conf.evidenceChangedHint) : null,
       h("p", {}, prio(r.priority, { word: true }), h("span", { class: "muted" }, `: ${r.priority_reason}`)),
     ),
-    section(t.rec.question, "rec-sec", h("p", {}, r.question)),
+    r.question_hidden
+      ? section(t.rec.questionOwn, "rec-sec", h("p", { class: "hint", "data-text-hidden": "true" }, t.rec.questionHidden))
+      : section(r.pack_id.startsWith("own-") ? t.rec.questionOwn : t.rec.question, "rec-sec", h("p", {}, r.question)),
     section(t.rec.why, "rec-sec", h("p", {}, r.rationale)),
     section(
       `${t.rec.evidence} · ${(t.basis[r.basis] ?? r.basis).toLowerCase()}`,
