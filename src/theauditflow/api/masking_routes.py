@@ -25,9 +25,13 @@ from theauditflow.masking.dictionary import DictEntry, DictionaryError
 from theauditflow.masking.mask import Masker
 from theauditflow.store import latest_scan
 
-PROBLEM: dict[str, Any] = {"model": s.Problem}
+# As in app.py; 422 has an explicit description because its reason phrase differs between Python versions.
+PROBLEM: dict[str, Any] = {
+    "model": s.Problem,
+    "content": {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problem"}}},
+}
 ERRORS: dict[int | str, dict[str, Any]] = {401: PROBLEM, 403: PROBLEM, 404: PROBLEM}
-INVALID: dict[str, Any] = {"model": s.Problem}
+INVALID: dict[str, Any] = {**PROBLEM, "description": "The request is not valid"}
 
 
 def _entry(e: ms.Entry) -> s.MaskingEntry:
