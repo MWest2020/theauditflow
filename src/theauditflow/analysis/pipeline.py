@@ -7,6 +7,11 @@ Every model answer is checked by code before it counts:
 - ids in an answer must be ids that were sent;
 - triage states follow the rules of `specs/triage/spec.md` (absence alone, no verified quote);
 - priority, action types and ordering are set elsewhere by code, never by the model.
+
+With masking on (ADR 0014) every passage carries its masked form and offset map: requests carry masked
+passages, masked document names, masked quote slices and the model's own (masked) text of earlier steps;
+quotes are verified against the masked passage and stored as the original slice; model text that is stored
+is restored from the placeholders of the request that produced it (`call.restore`).
 """
 
 from __future__ import annotations
@@ -20,10 +25,12 @@ from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from typing import Any, Protocol
 
+from theauditflow.analysis.prefilter import Bm25Index
 from theauditflow.analysis.quotes import verify_quote
 from theauditflow.analysis.states import Basis, State
 from theauditflow.analysis.topics import OTHER, ROLES, TOPICS, topic_label
-from theauditflow.llm.port import LlmError, Role
+from theauditflow.llm.port import LlmError, MaskingRefused, Role
+from theauditflow.masking.mask import MaskedText
 from theauditflow.packs.loader import OwnRequirement, PackRequirement
 from theauditflow.prompts import Prompt, prompt
 
@@ -54,6 +61,15 @@ class PassageRef:
     label: str
     text: str
     addresses_model: bool = False
+    # The masked form and its offset map, when the workspace masks (ADR 0014); never part of equality.
+    mask: MaskedText | None = field(default=None, compare=False, repr=False)
+    # The label (a heading path from the document) as requests carry it, when masked.
+    sent_label: str | None = field(default=None, compare=False)
+
+    @property
+    def sent(self) -> str:
+        """The text a request carries."""
+        return self.mask.masked if self.mask is not None else self.text
 
 
 @dataclass(frozen=True)
@@ -72,6 +88,8 @@ class QuoteRef:
     start: int
     end: int
     text: str  # the passage's own characters
+    # The masked slice the model quoted, which later requests carry (None without masking).
+    sent: str | None = field(default=None, compare=False)
 
 
 @dataclass(frozen=True)
@@ -84,6 +102,8 @@ class Claim:
     # A second topic when the subject belongs to two (a log retention period: logging and retention). It
     # widens the comparison only; the landscape and the stored claim use `topic`.
     also: str | None = None
+    # The model's own wording with its placeholders, which later requests carry (None without masking).
+    sent_statement: str | None = field(default=None, compare=False)
 
 
 @dataclass(frozen=True)
@@ -115,6 +135,9 @@ class Proposal:
     sent: int
     dropped_quotes: int = 0
     model_answer: dict[str, Any] | None = None
+    sent_rationale: str | None = field(default=None, compare=False)
+    # Passage keys after each step, for the recall measurement (no text): see `triage_requirement`.
+    trace: dict[str, Any] | None = field(default=None, compare=False)
 
 
 @dataclass(frozen=True)
@@ -130,6 +153,17 @@ class ScopeItem:
     pack_id: str
     standard_short: str
     req: PackRequirement
+    # A customer's own standard with masking on: its label and text as requests carry them.
+    sent_req: PackRequirement | None = field(default=None, compare=False)
+    sent_short: str | None = field(default=None, compare=False)
+
+    @property
+    def out_req(self) -> PackRequirement:
+        return self.sent_req or self.req
+
+    @property
+    def out_short(self) -> str:
+        return self.sent_short or self.standard_short
 
 
 @dataclass
@@ -137,16 +171,52 @@ class Counters:
     dropped_quotes: int = 0
     dropped_ids: int = 0
     failed_calls: int = 0
+    masking_refused: int = 0
+    cut_quotes: int = 0  # quotes that started or ended inside a placeholder (dropped, never widened)
+    unknown_references: int = 0
     notes: list[str] = field(default_factory=list)
+
+
+class Names(dict[str, str]):
+    """Document names by id. `sent` holds the masked names that requests carry; the originals stay for
+    the request's meta and for storage."""
+
+    def __init__(self, names: dict[str, str], sent: dict[str, str] | None = None) -> None:
+        super().__init__(names)
+        self.sent = dict(sent or {})
+
+
+def sent_name(names: dict[str, str], did: str) -> str:
+    if isinstance(names, Names):
+        return names.sent.get(did, names[did])
+    return names[did]
+
+
+def restore_text(call: Caller, text: str, content: str, counters: Counters) -> str:
+    """Model text back to the original values, from the placeholders of the request that produced it."""
+    fn = getattr(call, "restore", None)
+    if fn is None:
+        return text
+    out, unknown = fn(text, content)
+    counters.unknown_references += unknown
+    return str(out)
+
+
+def _masks(ids: dict[str, PassageRef]) -> dict[str, MaskedText]:
+    return {k: p.mask for k, p in ids.items() if p.mask is not None}
 
 
 NO_QUOTE_TEXT = "The AI gave no checkable quote; decide yourself."
 FAILED_TEXT = "The AI call for this requirement failed; decide yourself or scan again."
 BUDGET_TEXT = "The scan's token budget ran out before this requirement; scan again with a larger budget."
+MASKING_REFUSED_TEXT = (
+    "Masking found a value it should have replaced, so nothing was sent for this requirement; decide yourself."
+)
 
 
 def passage_block(pid: str, p: PassageRef) -> str:
-    return f'<passage id="{pid}" anchor="{_attr(p.label)}">\n{p.text}\n</passage>'
+    label = p.sent_label if p.sent_label is not None else p.label
+    return f'<passage id="{pid}" anchor="{_attr(label)}">\n{p.sent}\n</passage>'
 
 
 def _attr(s: str) -> str:
@@ -161,6 +231,19 @@ def _check_quote(passages: dict[str, PassageRef], pid: str, quote_text: str, cou
     if p.addresses_model:
         counters.dropped_quotes += 1
         return None
+    if p.mask is not None:
+        # Verified against what the model saw; stored as the original slice at the mapped offsets.
+        mv = verify_quote(p.mask.masked, quote_text)
+        if mv is None:
+            counters.dropped_quotes += 1
+            return None
+        span = p.mask.to_original(mv.start, mv.end)
+        if span is None:
+            counters.dropped_quotes += 1
+            counters.cut_quotes += 1
+            return None
+        a, b = span
+        return QuoteRef(p.document_id, p.version_id, p.ordinal, a, b, p.text[a:b], mv.text)
     v = verify_quote(p.text, quote_text)
     if v is None:
         counters.dropped_quotes += 1
@@ -180,44 +263,63 @@ def run_parallel[T, R](items: Sequence[T], fn: Callable[[T], R], workers: int) -
 TOPIC_LIST = "\n".join(f"- {k}: {v}" for k, v in TOPICS.items())
 
 
-def claims_for_document(call: Caller, doc: DocInput, counters: Counters) -> list[tuple[str, str, QuoteRef, str | None]]:
-    """One call per document. Returns (topic, statement, verified quote, second topic or None);
-    unverifiable claims are dropped."""
+ClaimFound = tuple[str, str, QuoteRef, str | None, str | None]
+
+
+def claims_for_document(call: Caller, doc: DocInput, counters: Counters, sent_doc_name: str = "") -> list[ClaimFound]:
+    """One call per document. Returns (topic, statement, verified quote, second topic or None, the
+    statement as the model wrote it when masking is on); unverifiable claims are dropped."""
     pr = prompt(Role.CLAIMS)
     ids = {f"p{i + 1}": p for i, p in enumerate(doc.passages)}
     content = (
         f"Topics:\n{TOPIC_LIST}\n\n"
-        f'<document name="{_attr(doc.name)}">\n'
+        f'<document name="{_attr(sent_doc_name or doc.name)}">\n'
         + "\n".join(passage_block(k, p) for k, p in ids.items())
         + "\n</document>"
     )
-    meta = {"document": doc.name, "passages": {k: p.text for k, p in ids.items()}}
+    meta = {"document": doc.name, "passages": {k: p.text for k, p in ids.items()}, "masks": _masks(ids)}
     try:
         out = call(pr, content, meta)
     except LlmError:
         counters.failed_calls += 1
         counters.notes.append(f"claims failed for {doc.name}")
         return []
-    found = []
+    except MaskingRefused:
+        counters.masking_refused += 1
+        counters.notes.append(f"claims refused by the masking guard for {doc.id}")
+        return []
+    masked = any(p.mask is not None for p in doc.passages)
+    found: list[ClaimFound] = []
     for c in out.get("claims", []):
         q = _check_quote(ids, c["passage_id"], c["quote_text"], counters)
         if q is not None:
             also = c.get("also_topic")
+            raw = c["statement"].strip()
             found.append(
-                (c["topic"], c["statement"].strip(), q, also if also in TOPICS and also != c["topic"] else None)
+                (
+                    c["topic"],
+                    restore_text(call, raw, content, counters),
+                    q,
+                    also if also in TOPICS and also != c["topic"] else None,
+                    raw if masked else None,
+                )
             )
     return found
 
 
-def extract_claims(call: Caller, docs: Sequence[DocInput], counters: Counters, workers: int) -> list[Claim]:
-    results = run_parallel(docs, lambda d: claims_for_document(call, d, counters), workers)
+def extract_claims(
+    call: Caller, docs: Sequence[DocInput], counters: Counters, workers: int, names: dict[str, str] | None = None
+) -> list[Claim]:
+    results = run_parallel(
+        docs, lambda d: claims_for_document(call, d, counters, sent_name(names, d.id) if names else ""), workers
+    )
     claims: list[Claim] = []
     seen: set[tuple[str, int, int, int]] = set()
     ids_used: set[str] = set()
     for doc, found in zip(docs, results, strict=True):
         # Passage order, not the order the model listed them in: the same claims then make the same
         # summary and comparison requests (and hit the cache), whatever order a run returned them in.
-        for topic, statement, q, also in sorted(found, key=lambda f: (f[2].ordinal, f[2].start, f[2].end)):
+        for topic, statement, q, also, raw in sorted(found, key=lambda f: (f[2].ordinal, f[2].start, f[2].end)):
             key = (doc.id, q.ordinal, q.start, q.end)
             if key in seen:
                 continue
@@ -226,7 +328,7 @@ def extract_claims(call: Caller, docs: Sequence[DocInput], counters: Counters, w
             while cid in ids_used:  # a different quote with the same short hash: lengthen until unique
                 cid = claim_id(doc.id, q, len(cid) + 3)
             ids_used.add(cid)
-            claims.append(Claim(cid, doc.id, topic, statement, q, also))
+            claims.append(Claim(cid, doc.id, topic, statement, q, also, raw))
     return claims
 
 
@@ -242,9 +344,11 @@ def claim_id(document_id: str, q: QuoteRef, length: int = 9) -> str:
 
 
 def _claim_lines(claims: Sequence[Claim], names: dict[str, str]) -> str:
+    """Claims as later roles read them: the masked forms when masking is on, never the restored text."""
     return "\n".join(
-        f'<claim id="{c.id}" document="{_attr(names[c.document_id])}">\n'
-        f"statement: {c.statement}\nquote: {c.quote.text}\n</claim>"
+        f'<claim id="{c.id}" document="{_attr(sent_name(names, c.document_id))}">\n'
+        f"statement: {c.sent_statement if c.sent_statement is not None else c.statement}\n"
+        f"quote: {c.quote.sent if c.quote.sent is not None else c.quote.text}\n</claim>"
         for c in claims
     )
 
@@ -264,13 +368,17 @@ def summarise_topic(
         counters.failed_calls += 1
         counters.notes.append(f"landscape failed for {topic}")
         return []
+    except MaskingRefused:
+        counters.masking_refused += 1
+        counters.notes.append(f"landscape refused by the masking guard for {topic}")
+        return []
     sent = {c.id for c in claims}
     statements = []
     for st in out.get("statements", []):
         ids = tuple(dict.fromkeys(i for i in st["claim_ids"] if i in sent))
         counters.dropped_ids += len(st["claim_ids"]) - len(ids)
         if ids and st["text"].strip():
-            statements.append(TopicStatement(topic, st["text"].strip(), ids))
+            statements.append(TopicStatement(topic, restore_text(call, st["text"].strip(), content, counters), ids))
     return statements
 
 
@@ -306,7 +414,7 @@ def compare_topic(
     counters: Counters,
 ) -> list[FoundContradiction]:
     pr = prompt(Role.COMPARE)
-    reqs = "\n".join(f"- {s.key}: {s.standard_short} {s.req.clause} {s.req.label}" for s in scope)
+    reqs = "\n".join(f"- {s.key}: {s.out_short} {s.req.clause} {s.out_req.label}" for s in scope)
     content = f"Topic: {topic_label(topic)}\n\nRequirements in scope:\n{reqs}\n\n{_claim_lines(claims, names)}"
     meta = {
         "topic": topic,
@@ -317,6 +425,10 @@ def compare_topic(
     except LlmError:
         counters.failed_calls += 1
         counters.notes.append(f"comparison failed for {topic}")
+        return []
+    except MaskingRefused:
+        counters.masking_refused += 1
+        counters.notes.append(f"comparison refused by the masking guard for {topic}")
         return []
     by_id = {c.id: c for c in claims}
     keys = {s.key for s in scope}
@@ -335,7 +447,8 @@ def compare_topic(
         if cid in found:
             continue
         linked = tuple(k for k in dict.fromkeys(pair["requirement_keys"]) if k in keys)
-        found[cid] = FoundContradiction(cid, topic, a.id, b.id, pair["explanation"].strip(), linked)
+        explanation = restore_text(call, pair["explanation"].strip(), content, counters)
+        found[cid] = FoundContradiction(cid, topic, a.id, b.id, explanation, linked)
     return list(found.values())
 
 
@@ -403,11 +516,16 @@ def _words(text: str) -> tuple[str, ...]:
     return tuple(sys.intern(w) for w in _WORD.findall(text.lower()))
 
 
-def candidates(item: ScopeItem, docs: Sequence[DocInput], limit: int) -> tuple[list[PassageRef], int]:
-    """All passages when they fit; otherwise the best matches on our search terms and label (recorded)."""
+def candidates(
+    item: ScopeItem, docs: Sequence[DocInput], limit: int, index: Bm25Index | None = None
+) -> tuple[list[PassageRef], int]:
+    """All passages when they fit; otherwise the best matches on our search terms and label (recorded), by
+    a raw count of query words, or by BM25 when a pre-filter index is given (`TRIAGE_PREFILTER=bm25`)."""
     every = [p for d in docs for p in d.passages]
     if len(every) <= limit:
         return every, len(every)
+    if index is not None:
+        return index.top(item, limit), len(every)
     terms = {w.lower() for t in [*item.req.search_terms, item.req.label] for w in _WORD.findall(t)}
     scored = sorted(range(len(every)), key=lambda i: -sum(1 for w in _words(every[i].text) if w in terms))
     keep = sorted(scored[:limit])
@@ -425,7 +543,7 @@ def _passages_body(ids: dict[str, PassageRef], names: dict[str, str]) -> str:
     for pid, p in ids.items():
         by_doc.setdefault(p.document_id, []).append(pid)
     return "\n".join(
-        f'<document name="{_attr(names[d])}">\n'
+        f'<document name="{_attr(sent_name(names, d))}">\n'
         + "\n".join(passage_block(pid, ids[pid]) for pid in pids)
         + "\n</document>"
         for d, pids in by_doc.items()
@@ -445,22 +563,37 @@ def _chunks(picked: Sequence[PassageRef], max_chars: int) -> list[list[PassageRe
 
 
 def select_passages(
-    call: Caller, item: ScopeItem, picked: Sequence[PassageRef], names: dict[str, str], keep: int, counters: Counters
+    call: Caller,
+    item: ScopeItem,
+    picked: Sequence[PassageRef],
+    names: dict[str, str],
+    keep: int,
+    counters: Counters,
+    trace: dict[str, Any] | None = None,
 ) -> list[PassageRef]:
     """The select role reads every candidate and keeps the passages an assessor needs, at most `keep`, so
     the larger model judges a short list instead of hundreds of passages. Candidates are read in parts
     (`_chunks`); the parts' picks are merged round-robin, most important first. When a part fails, its
-    first candidates are kept instead, so nothing is lost silently."""
+    first candidates are kept instead, so nothing is lost silently. A part refused by the masking guard is
+    not replaced by its first candidates: `MaskingRefused` goes up to the requirement."""
     pr = prompt(Role.SELECT)
-    r = item.req
-    header = f"Requirement: {item.standard_short} {r.clause}, {r.label}\n{r.question_heading}: {r.question}\n"
+    r = item.out_req
+    header = f"Requirement: {item.out_short} {r.clause}, {r.label}\n{r.question_heading}: {r.question}\n"
     picks: list[list[PassageRef]] = []
+    parts_trace: list[dict[str, Any]] = []
     for part in _chunks(picked, SELECT_CHUNK_CHARS):
         ids = {f"p{i + 1}": p for i, p in enumerate(part)}
         meta = {
             "requirement": item.key,
             "passages": {pid: {"document": names[p.document_id], "text": p.text} for pid, p in ids.items()},
+            "masks": _masks(ids),
         }
+        entry: dict[str, Any] = {
+            "chars": sum(len(p.text) for p in part),
+            "keys": [passage_key(p) for p in part],
+            "failed": False,
+        }
+        parts_trace.append(entry)
         try:
             out = call(pr, header + "\n" + _passages_body(ids, names), meta)
         except BudgetExhausted:
@@ -468,10 +601,15 @@ def select_passages(
         except LlmError:
             counters.failed_calls += 1
             picks.append(list(part)[:keep])
+            entry["failed"] = True
+            entry["picks"] = [passage_key(p) for p in picks[-1]]
             continue
         chosen = [ids[i] for i in dict.fromkeys(out["passage_ids"]) if i in ids]
         counters.dropped_ids += len(set(out["passage_ids"])) - len(chosen)
         picks.append(chosen)
+        entry["picks"] = [passage_key(p) for p in chosen]
+    if trace is not None:
+        trace.setdefault("parts", []).extend(parts_trace)
     merged: list[PassageRef] = []
     for rank in range(max((len(x) for x in picks), default=0)):
         merged += [x[rank] for x in picks if rank < len(x)]
@@ -492,6 +630,7 @@ def select_with_memory(
     keep: int,
     counters: Counters,
     memory: SelectionMemory | None,
+    trace: dict[str, Any] | None = None,
 ) -> list[PassageRef]:
     """Selection that remembers. A passage the select role has judged before, with the same text in the
     same document, keeps that judgement; only new or changed passages are read again. When nothing new
@@ -509,12 +648,17 @@ def select_with_memory(
         keys = {id(p): passage_key(p) for p in picked}
         new = [p for p in picked if keys[id(p)] not in seen]
         kept = [p for p in picked if seen.get(keys[id(p)])]
-        fresh = select_passages(call, item, new, names, keep, counters) if new else []
+        fresh = select_passages(call, item, new, names, keep, counters, trace) if new else []
+        if trace is not None:
+            trace["memory"] = True
         if len(kept) + len(fresh) <= keep:
             ids = {id(p) for p in kept + fresh}
             chosen = [p for p in picked if id(p) in ids]
     if chosen is None:  # first time, or too many kept together: choose again from every candidate
-        chosen = select_passages(call, item, picked, names, keep, counters)
+        if trace is not None:
+            trace.pop("parts", None)
+            trace["memory"] = False
+        chosen = select_passages(call, item, picked, names, keep, counters, trace)
     if memory is not None:
         ids = {id(p) for p in chosen}
         memory.put(key, {passage_key(p): id(p) in ids for p in picked})
@@ -532,15 +676,26 @@ def triage_requirement(
     counters: Counters,
     select_keep: int = 0,
     memory: SelectionMemory | None = None,
+    index: Bm25Index | None = None,
 ) -> Proposal:
     pr = prompt(Role.TRIAGE)
-    picked, total = candidates(item, docs, limit)
+    picked, total = candidates(item, docs, limit, index)
+    # The passages after each step, by key (no text): recall is computed from these (add-passage-recall).
+    trace: dict[str, Any] = {"total": total, "candidates": [passage_key(p) for p in picked]}
     if select_keep and len(picked) > select_keep:
-        picked = select_with_memory(call, item, picked, names, select_keep, counters, memory)
+        try:
+            picked = select_with_memory(call, item, picked, names, select_keep, counters, memory, trace)
+        except MaskingRefused:
+            counters.masking_refused += 1
+            return Proposal(
+                item.key, State.NOT_ASSESSED, "masking_refused", Basis.ABSENCE, MASKING_REFUSED_TEXT, (), total, 0,
+                trace=trace,
+            )  # fmt: skip
+        trace["selected"] = [passage_key(p) for p in picked]
     ids = {f"p{i + 1}": p for i, p in enumerate(picked)}
-    r = item.req
+    r = item.out_req
     header = (
-        f"Requirement: {item.standard_short} {r.clause}, {r.label}\n"
+        f"Requirement: {item.out_short} {r.clause}, {r.label}\n"
         f"{r.question_heading}: {r.question}\n"
         f"Documented information required by the standard: {'yes' if r.documented_information_required else 'no'}\n"
         f"Documents searched: {searched}; documents that could not be read: {unreadable}\n"
@@ -549,14 +704,24 @@ def triage_requirement(
     meta = {
         "requirement": item.key,
         "passages": {pid: {"document": names[p.document_id], "text": p.text} for pid, p in ids.items()},
+        "masks": _masks(ids),
     }
+    content = header + "\n" + body
     try:
-        out = call(pr, header + "\n" + body, meta)
+        out = call(pr, content, meta)
     except BudgetExhausted:
         raise
     except LlmError:
         counters.failed_calls += 1
-        return Proposal(item.key, State.NOT_ASSESSED, "failed", Basis.ABSENCE, FAILED_TEXT, (), total, len(picked))
+        return Proposal(
+            item.key, State.NOT_ASSESSED, "failed", Basis.ABSENCE, FAILED_TEXT, (), total, len(picked), trace=trace
+        )
+    except MaskingRefused:
+        counters.masking_refused += 1
+        return Proposal(
+            item.key, State.NOT_ASSESSED, "masking_refused", Basis.ABSENCE, MASKING_REFUSED_TEXT, (), total, 0,
+            trace=trace,
+        )  # fmt: skip
     before = counters.dropped_quotes + counters.dropped_ids
     quotes: list[QuoteRef] = []
     for q in out["quotes"]:
@@ -564,7 +729,18 @@ def triage_requirement(
         if v is not None and v not in quotes:
             quotes.append(v)
     dropped = counters.dropped_quotes + counters.dropped_ids - before
-    return apply_triage_rules(item, out, tuple(quotes), dropped, total, len(picked))
+    raw = out["rationale"].strip()
+    if any(p.mask is not None for p in picked):
+        restored = {
+            **out,
+            "rationale": restore_text(call, out["rationale"], content, counters),
+            "quotes": [
+                {**q, "quote_text": restore_text(call, q["quote_text"], content, counters)} for q in out["quotes"]
+            ],
+        }
+        prop = apply_triage_rules(item, restored, tuple(quotes), dropped, total, len(picked))
+        return replace(prop, sent_rationale=raw, trace=trace)
+    return replace(apply_triage_rules(item, out, tuple(quotes), dropped, total, len(picked)), trace=trace)
 
 
 def apply_triage_rules(
@@ -595,15 +771,19 @@ def prepare_requirement(
     call: Caller, item: ScopeItem, proposal: Proposal, names: dict[str, str], counters: Counters
 ) -> ActionProposal | None:
     pr = prompt(Role.PREPARE)
-    r = item.req
-    quotes = "\n".join(f'<quote document="{_attr(names[q.document_id])}">{q.text}</quote>' for q in proposal.quotes)
+    r = item.out_req
+    quotes = "\n".join(
+        f'<quote document="{_attr(sent_name(names, q.document_id))}">{q.sent if q.sent is not None else q.text}</quote>'
+        for q in proposal.quotes
+    )
+    rationale = proposal.sent_rationale if proposal.sent_rationale is not None else proposal.rationale
     # A customer's own standard: the action and the interview questions are shown to every member, also the
     # roles the owner has not opened the norm text to, so this request carries number and title only, never
     # the text (docs/reference/own-standards.md). Starter packs send our own question.
     asked = "" if isinstance(r, OwnRequirement) else f"{r.question_heading}: {r.question}\n"
     content = (
-        f"Requirement: {item.standard_short} {r.clause}, {r.label}\n{asked}"
-        f"Proposed state: {proposal.state}\nBasis: {proposal.basis}\nRationale: {proposal.rationale}\n\n"
+        f"Requirement: {item.out_short} {r.clause}, {r.label}\n{asked}"
+        f"Proposed state: {proposal.state}\nBasis: {proposal.basis}\nRationale: {rationale}\n\n"
         f"Roles:\n{ROLE_LIST}\n\nQuotes:\n{quotes or '(none)'}"
     )
     try:
@@ -613,5 +793,12 @@ def prepare_requirement(
     except LlmError:
         counters.failed_calls += 1
         return None
-    questions = tuple((q["role"], q["text"].strip()) for q in out["questions"] if q["text"].strip())
-    return ActionProposal(item.key, out["action"].strip(), questions)
+    except MaskingRefused:
+        counters.masking_refused += 1
+        return None
+    questions = tuple(
+        (q["role"], restore_text(call, q["text"].strip(), content, counters))
+        for q in out["questions"]
+        if q["text"].strip()
+    )
+    return ActionProposal(item.key, restore_text(call, out["action"].strip(), content, counters), questions)

@@ -157,7 +157,10 @@ def test_committed_evaluation_matches_the_prompt_versions() -> None:
     """demo-evaluation spec: once a report is committed, a prompt change makes it stale until it is run again."""
     from theauditflow.prompts import versions
 
-    reports = sorted((REPO_ROOT / "docs/reference").glob("eval-*.md"))
+    # Reports of measurements that make no model call (passage recall) carry no prompt versions.
+    reports = [
+        r for r in sorted((REPO_ROOT / "docs/reference").glob("eval-*.md")) if "Prompt versions:" in r.read_text()
+    ]
     if not reports:
         return
     text = reports[-1].read_text(encoding="utf-8")

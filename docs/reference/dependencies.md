@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-26
 ---
 
 # Dependencies and licences
@@ -19,6 +19,27 @@ under EUPL-1.2; every dependency is under a licence that allows that.
 | httpx | Source connectors | BSD-3-Clause |
 | cryptography | Drive service-account signing; ID-token signature checks | Apache-2.0 or BSD-3-Clause |
 | PyJWT | Verifying OIDC ID tokens against the issuer's keys | MIT |
+| google-re2 | The workspace dictionary's patterns, on a linear-time engine (ADR 0014) | BSD-3-Clause |
+
+**Ported code.** The validated patterns of the masking layer (`src/theauditflow/masking/patterns.py`:
+BSN 11-proof, IBAN mod-97, e-mail, Dutch postcode with the post-box exception) are ported from
+Wordsworth's `detectors.py`, MIT License, Copyright (c) 2026 Mark West, and changed there (grouped
+IBANs, dotted BSNs, postcode with house number, phone, street with house number, personal URLs). MIT
+code may be included in an EUPL-1.2 work with its notice kept.
+
+**The recogniser service** (masking layer 3) runs as a separate, unmodified container, our own instance
+in the product's namespace: OpenAnonymiser Light (EUPL-1.2), image
+`ghcr.io/mwest2020/openanonymiser-light:v1.3.0`, built from its source. Its models, checked for
+commercial use on 26 December 2026 against the publishers' own metadata:
+
+| Model | Use | Licence | Commercial use |
+|---|---|---|---|
+| spaCy `nl_core_news_lg` 3.8.0 | Dutch NER engine in Presidio | CC BY-SA 4.0 (training data UD Dutch LassySmall and Alpino, CC BY-SA 4.0; vectors CC0) | Allowed with attribution; share-alike applies to adapted models, and the model is used unmodified |
+| `urchade/gliner_multi_pii-v1` | Contextual PII recogniser (persons, street addresses) | Apache-2.0 | Allowed |
+| `microsoft/mdeberta-v3-base` (tokenizer only) | GLiNER's tokenizer | MIT | Allowed |
+
+Attribution: spaCy model by Explosion AI, trained on Universal Dependencies Dutch LassySmall and Alpino
+(CC BY-SA 4.0); GLiNER by Urchade Zaratiana et al.
 
 Development only: pytest, ruff, mypy, and hypothesis (property tests of the quote normalisation; MPL-2.0, not shipped in the image).
 

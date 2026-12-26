@@ -14,6 +14,7 @@ import { auditView, type AuditHooks } from "./view-audit";
 import { overviewView } from "./view-overview";
 import { firstRun } from "./view-sources";
 import { standardReviewView, standardsView, type StandardsHooks } from "./view-standards";
+import { maskingView } from "./view-masking";
 import { styleView, type StyleHooks } from "./view-style";
 import { icon } from "./dom";
 import type { components } from "./api";
@@ -179,6 +180,7 @@ function profile(o: Overview | null): HTMLElement | null {
   const admin = [
     o?.capabilities.manage_members ? item(t.nav.members, "members", href(["members"])) : null,
     o ? item(t.nav.standards, "document", href(["standards"])) : null,
+    o && o.data_origin === "scan" ? item(t.nav.masking, "lock", href(["masking"])) : null,
     o?.capabilities.manage_style ? item(t.nav.style, "style", href(["style"])) : null,
     o?.capabilities.read_log ? item(t.nav.log, "log", href(["log"])) : null,
   ].filter((x): x is HTMLElement => !!x);
@@ -299,6 +301,7 @@ function viewFor(ctx: Ctx): HTMLElement | null {
   if (a === "style" && ctx.o.capabilities.manage_style) return styleView(ctx, styleHooks);
   if (a === "standards" && b) return standardReviewView(ctx, b, standardsHooks);
   if (a === "standards") return standardsView(ctx, standardsHooks);
+  if (a === "masking") return maskingView(ctx, { announce: (text) => standardsHooks.announce(text) });
   if (a === "dashboard") return dashboardView(ctx);
   if (a === "analysis" && b === "landscape") return landscapeView(ctx);
   if (a === "analysis" && b === "triage") return triageView(ctx);

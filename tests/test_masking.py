@@ -1,0 +1,329 @@
+"""Masking before the model (ADR 0014, openspec/changes/add-pseudonymisation): layers, placeholders,
+offset map, quotes under masking, restoration, the provider-port guard and the recogniser adapter."""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+import httpx
+import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
+
+from theauditflow.analysis import pipeline as pl
+from theauditflow.analysis.states import State
+from theauditflow.llm.fake import FakeProvider
+from theauditflow.llm.port import LlmError, LlmRequest, MaskingRefused, Role
+from theauditflow.masking import placeholders as ph
+from theauditflow.masking.apply import SCAFFOLD, scaffold_hit
+from theauditflow.masking.detector import Found, MaskingUnavailable, OpenAnonymiserDetector, StaticDetector
+from theauditflow.masking.dictionary import DictEntry, Dictionary, DictionaryError, compile_entry
+from theauditflow.masking.guard import GuardedProvider
+from theauditflow.masking.mask import Masker, MaskingCollision
+from theauditflow.masking.patterns import find, is_valid_bsn, is_valid_iban
+from theauditflow.packs.loader import PackRequirement
+
+KEY = b"k" * 32
+OTHER = b"o" * 32
+
+
+def masker(entries: list[DictEntry] | None = None, never: list[str] | None = None, key: bytes = KEY) -> Masker:
+    return Masker(key, Dictionary(entries or []), never or [])
+
+
+# --- placeholders ---------------------------------------------------------------------------------
+
+
+def test_placeholder_is_stable_per_workspace_and_differs_between_workspaces() -> None:
+    a = ph.placeholder_for(KEY, "PERSON", "Anouk Verbeek")
+    assert a == ph.placeholder_for(KEY, "PERSON", "  anouk  VERBEEK. ")
+    assert a != ph.placeholder_for(OTHER, "PERSON", "Anouk Verbeek")
+    assert ph.PLACEHOLDER.fullmatch(a)
+    assert len(a) == len("[PERSON-]") + 10
+    k1, k2 = ph.workspace_key(b"s" * 32, "ws-1"), ph.workspace_key(b"s" * 32, "ws-2")
+    assert k1 != k2
+
+
+def test_same_person_in_two_passages_gets_the_same_placeholder() -> None:
+    m = masker()
+    f = [Found("PERSON", 0, 13)]
+    one = m.mask("Anouk Verbeek approved it.", f).masked
+    two = m.mask("Anouk Verbeek signed it.", f).masked
+    assert one.split()[0] == two.split()[0]
+    assert "Anouk" not in one
+
+
+def test_collision_stops_the_scan(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("theauditflow.masking.mask.placeholder_for", lambda key, kind, value: "[PERSON-0000000000]")
+    m = masker()
+    m.mask("Anouk Verbeek", [Found("PERSON", 0, 13)])
+    with pytest.raises(MaskingCollision):
+        m.mask("Jan de Vries", [Found("PERSON", 0, 12)])
+
+
+# --- patterns -------------------------------------------------------------------------------------
+
+
+def kinds(text: str) -> list[tuple[str, str]]:
+    return [(k, text[a:b]) for k, a, b in find(text)]
+
+
+def test_patterns_find_validated_values_only() -> None:
+    assert is_valid_bsn("111222333") and not is_valid_bsn("123456789")
+    assert is_valid_iban("NL91ABNA0417164300") and not is_valid_iban("NL92ABNA0417164300")
+    assert ("EMAIL", "j.devries@example.nl") in kinds("mail j.devries@example.nl nu")
+    assert ("BSN", "111222333") in kinds("BSN 111222333")
+    assert kinds("ordernummer 123456789") == []  # fails the 11-proof: left alone
+    assert ("IBAN", "NL91 ABNA 0417 1643 00") in kinds("IBAN NL91 ABNA 0417 1643 00")
+    assert ("PHONE", "06-12345678") in kinds("bel 06-12345678")
+    assert ("PHONE", "+31 20 123 4567") in kinds("tel +31 20 123 4567")
+    assert ("POSTCODE", "1234 AB") in kinds("Kerkstraat 12a, 1234 AB Amsterdam")
+    assert ("ADDRESS", "Kerkstraat 12a") in kinds("Kerkstraat 12a, 1234 AB Amsterdam")
+    assert kinds("Postbus 250, 1234 AB Arnhem") == []  # a post box is an organisation's address
+    assert ("URL", "https://www.linkedin.com/in/anouk-verbeek") in kinds("https://www.linkedin.com/in/anouk-verbeek")
+    assert kinds("https://www.example.nl/beleid/informatiebeveiliging") == []
+
+
+def test_patterns_leave_our_own_request_text_alone() -> None:
+    text = SCAFFOLD + "\nRequirement: ISO 27001:2022 A.5.15, Access control\nDocuments searched: 60; 2026-12-26 v3.1"
+    assert find(text) == []
+
+
+# --- dictionary -----------------------------------------------------------------------------------
+
+
+def test_dictionary_literal_pattern_case_and_whole_word() -> None:
+    d = Dictionary(
+        [
+            DictEntry(1, "ORCA-7", "PROJECT"),
+            DictEntry(2, "Noordwal", "ORG"),
+            DictEntry(3, r"PRJ-\d{4}", "PROJECT", pattern=True),
+            DictEntry(4, "Atlas", "SYSTEM", case_sensitive=True),
+        ]
+    )
+    text = "ORCA-7 at noordwal and PRJ-2026; Atlas, atlas; Noordwalstraat"
+    hits = {(k, text[a:b]) for k, a, b, _ in d.find(text)}
+    assert hits == {("PROJECT", "ORCA-7"), ("ORG", "noordwal"), ("PROJECT", "PRJ-2026"), ("SYSTEM", "Atlas")}
+
+
+def test_dictionary_patterns_are_linear_time_and_checked() -> None:
+    d = Dictionary([DictEntry(1, "(a+)+b", "X", pattern=True)])
+    assert d.find("a" * 50_000) == []  # RE2: no catastrophic backtracking
+    with pytest.raises(DictionaryError):
+        compile_entry(DictEntry(1, "(unclosed", "X", pattern=True))
+    with pytest.raises(DictionaryError):
+        compile_entry(DictEntry(1, "x" * 201, "X"))
+
+
+def test_a_term_in_our_own_instructions_is_refused() -> None:
+    assert scaffold_hit(DictEntry(0, "backup", "ORG"))
+    assert not scaffold_hit(DictEntry(0, "Noordwal", "ORG"))
+
+
+# --- layers together ------------------------------------------------------------------------------
+
+
+def test_never_mask_drops_recogniser_spans_only() -> None:
+    m = masker(never=["Functionaris Gegevensbescherming", "CISO"])
+    text = "De Functionaris Gegevensbescherming en de CISO (ciso@example.nl)."
+    out = m.mask(text, [Found("PERSON", 3, 35), Found("PERSON", 42, 46)]).masked
+    assert "Functionaris Gegevensbescherming" in out and "de CISO (" in out
+    assert "ciso@example.nl" not in out and "[EMAIL-" in out
+    assert m.never_mask_used == 2
+
+
+def test_overlapping_spans_become_one_placeholder_over_their_union() -> None:
+    m = masker([DictEntry(1, "fjordline", "ORG")])
+    out = m.mask("write to a.verbeek@fjordline.nl today").masked
+    assert out.startswith("write to [EMAIL-") and out.endswith("] today")
+    assert "fjordline" not in out and "verbeek" not in out
+
+
+def test_a_document_cannot_plant_a_placeholder() -> None:
+    m = masker()
+    planted = ph.placeholder_for(KEY, "PERSON", "Anouk Verbeek")
+    mt = m.mask(f"See {planted} and [ISO-27001].")
+    assert "[PLACEHOLDER_LIKE-" in mt.masked and planted not in mt.masked
+    assert "[ISO-27001]" in mt.masked  # not one of our types: left as written
+    restored, unknown = m.restore(mt.masked, mt.masked)
+    assert restored == mt.original and unknown == 0
+
+
+# --- offset map and quotes (ADR 0005 under masking) ------------------------------------------------
+
+WORDS = st.sampled_from(["the", "access", "review", "Anouk", "Verbeek", "on", "3", "March", ",", ".", "\n", "  "])
+
+
+@settings(max_examples=200, deadline=None)
+@given(st.lists(WORDS, min_size=3, max_size=40), st.data())
+def test_offset_map_property(words: list[str], data: st.DataObject) -> None:
+    text = " ".join(words)
+    found = []
+    at = text.find("Anouk Verbeek")
+    while at >= 0:
+        found.append(Found("PERSON", at, at + 13))
+        at = text.find("Anouk Verbeek", at + 13)
+    mt = masker().mask(text, found)
+    a = data.draw(st.integers(0, len(mt.masked)))
+    b = data.draw(st.integers(a, len(mt.masked)))
+    span = mt.to_original(a, b)
+    inside = [s for s in mt.spans if s.m0 < a < s.m1 or s.m0 < b < s.m1]
+    if inside:
+        assert span is None
+        return
+    assert span is not None
+    o0, o1 = span
+    # the stored text is a slice of the original, and the passage's own map sends it back exactly
+    assert mt.to_masked(o0, o1) == (a, b)
+    assert mt.masked_slice(o0, o1) == mt.masked[a:b]
+
+
+def passage(text: str, m: Masker, found: list[Found]) -> pl.PassageRef:
+    return pl.PassageRef("d1", "v1", 0, "Heading", text, mask=m.mask(text, found))
+
+
+def test_a_quote_with_a_placeholder_is_stored_as_the_original_text() -> None:
+    m = masker()
+    text = "The review was approved by Anouk Verbeek on 3 March 2026 and filed."
+    p = passage(text, m, [Found("PERSON", 27, 40)])
+    tag = p.sent[27 : 27 + 19]
+    c = pl.Counters()
+    q = pl._check_quote({"p1": p}, "p1", f"approved by {tag} on 3 March", c)
+    assert q is not None and q.text == "approved by Anouk Verbeek on 3 March"
+    assert q.text == text[q.start : q.end] and q.sent == f"approved by {tag} on 3 March"
+    # a quote that is not in the masked passage, and one that cuts a placeholder: dropped and counted
+    assert pl._check_quote({"p1": p}, "p1", "approved by Anouk Verbeek on 3 March", c) is None
+    assert pl._check_quote({"p1": p}, "p1", f"The review was approved by {tag[:12]}", c) is None
+    assert c.dropped_quotes == 2 and c.cut_quotes == 1
+
+
+# --- restoration ----------------------------------------------------------------------------------
+
+
+def test_restoration_uses_the_placeholders_of_its_own_request_only() -> None:
+    m = masker()
+    a = m.mask("Anouk Verbeek", [Found("PERSON", 0, 13)]).masked
+    b = m.mask("Jan de Vries", [Found("PERSON", 0, 12)]).masked
+    text, unknown = m.restore(f"Ask {a} how the review was recorded", f"request with {a}")
+    assert text == "Ask Anouk Verbeek how the review was recorded" and unknown == 0
+    text, unknown = m.restore(f"Ask {b} too", f"request with {a}")  # issued, but in another request
+    assert text == "Ask [unknown reference] too" and unknown == 1
+    text, unknown = m.restore("Ask [PERSON-ZZZZZZZZZZ] and [PERSON-3]", "")
+    assert text == "Ask [unknown reference] and [unknown reference]" and unknown == 2
+
+
+# --- the guard --------------------------------------------------------------------------------------
+
+
+def request(content: str, role: Role = Role.TRIAGE) -> LlmRequest:
+    return LlmRequest(role=role, system="s", user_content=content, json_schema={"type": "object"})
+
+
+def test_guard_refuses_a_residual_value_and_is_not_an_llm_error() -> None:
+    m = masker([DictEntry(1, "ORCA-7", "PROJECT")])
+    inner = FakeProvider({}, default={})
+    guard = GuardedProvider(inner, m)
+    for leak in ("project ORCA-7 is late", "mail j.devries@example.nl", "BSN 111222333"):
+        with pytest.raises(MaskingRefused) as exc:
+            guard.complete(request(leak))
+        assert not isinstance(exc.value, LlmError)
+    assert inner.calls == [] and guard.refused == 3
+    masked = m.mask("project ORCA-7, j.devries@example.nl").masked
+    guard.complete(request(masked))
+    assert len(inner.calls) == 1
+
+
+class _Call:
+    """A caller that sends every request through a guarded fake provider, as DbCaller does."""
+
+    def __init__(self, provider: GuardedProvider) -> None:
+        self.provider = provider
+
+    def __call__(self, p: Any, content: str, meta: dict[str, Any]) -> dict[str, Any]:
+        return self.provider.complete(request(content, p.role)).parsed
+
+
+def _item() -> pl.ScopeItem:
+    r = PackRequirement(
+        clause="A.5.18",
+        theme="access",
+        label="Access rights",
+        question="Are access rights reviewed at planned intervals?",
+        search_terms=["access"],
+        documented_information_required=False,
+    )
+    return pl.ScopeItem("p:A.5.18", "p", "ISO", r)
+
+
+def test_refused_selection_is_not_replaced_by_its_first_candidates() -> None:
+    m = masker([DictEntry(1, "ORCA-7", "PROJECT")])
+    # passages that bypass the mask: the guard must refuse, and no fallback may carry on
+    passages = tuple(pl.PassageRef("d1", "v1", i, "h", f"access review {i} for ORCA-7 " * 20) for i in range(30))
+    docs = [pl.DocInput("d1", "doc", "text/plain", passages)]
+    guard = GuardedProvider(FakeProvider({}, default={"passage_ids": ["p1"]}), m)
+    c = pl.Counters()
+    prop = pl.triage_requirement(_Call(guard), _item(), docs, {"d1": "doc"}, 1, 0, 200, c, select_keep=24)
+    assert prop.state is State.NOT_ASSESSED and prop.reason_code == "masking_refused"
+    assert c.masking_refused == 1 and c.failed_calls == 0
+
+
+# --- the recogniser adapter -------------------------------------------------------------------------
+
+
+def detector(handler: Any) -> OpenAnonymiserDetector:
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    return OpenAnonymiserDetector("http://oa.lantri.svc:8080", timeout_s=1, client=client)
+
+
+def test_adapter_corrects_offsets_for_leading_whitespace() -> None:
+    def handler(req: httpx.Request) -> httpx.Response:
+        text = json.loads(req.content)["text"].strip()  # the service strips, as OpenAnonymiser does
+        at = text.find("Anouk Verbeek")
+        ents = [{"entity_type": "PERSON", "text": "Anouk Verbeek", "start": at, "end": at + 13, "score": 0.9}]
+        ents.append({"entity_type": "LOCATION", "text": text[:3], "start": 0, "end": 3, "score": 0.9})
+        return httpx.Response(200, json={"pii_entities": ents, "text_length": len(text)})
+
+    text = "\n\n  Approved by Anouk Verbeek."
+    got = detector(handler).detect(text)
+    assert [(f.kind, text[f.start : f.end]) for f in got] == [("PERSON", "Anouk Verbeek")]
+
+
+def test_adapter_splits_long_text_and_keeps_offsets() -> None:
+    def handler(req: httpx.Request) -> httpx.Response:
+        text = json.loads(req.content)["text"].strip()
+        ents = []
+        at = text.find("Jan de Vries")
+        while at >= 0:
+            ents.append({"entity_type": "PERSON", "text": "Jan de Vries", "start": at, "end": at + 12, "score": 1})
+            at = text.find("Jan de Vries", at + 12)
+        return httpx.Response(200, json={"pii_entities": ents})
+
+    text = ("filler words here " * 300 + "Jan de Vries ") * 3
+    got = detector(handler).detect(text)
+    assert len(got) == 3 and all(text[f.start : f.end] == "Jan de Vries" for f in got)
+
+
+def test_adapter_fails_loud_on_timeout_error_and_bad_offsets() -> None:
+    calls = []
+
+    def timeout(req: httpx.Request) -> httpx.Response:
+        calls.append(1)
+        raise httpx.ReadTimeout("slow", request=req)
+
+    with pytest.raises(MaskingUnavailable):
+        detector(timeout).detect("Anouk Verbeek")
+    assert len(calls) == 2  # one retry
+    with pytest.raises(MaskingUnavailable):
+        detector(lambda r: httpx.Response(500)).detect("Anouk Verbeek")
+
+    def bad(req: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"pii_entities": [{"entity_type": "PERSON", "start": 5, "end": 99}]})
+
+    with pytest.raises(MaskingUnavailable):
+        detector(bad).detect("Anouk Verbeek")
+
+
+def test_static_detector_finds_listed_names() -> None:
+    d = StaticDetector({"Anouk Verbeek": "PERSON"})
+    assert [(f.start, f.end) for f in d.detect("x Anouk Verbeek y Anouk Verbeek")] == [(2, 15), (18, 31)]

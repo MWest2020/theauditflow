@@ -1,5 +1,14 @@
 # Design: pseudonymisation before every model call
 
+> Owner's decision, 26 December 2026: build it, optional. Masking is a per-workspace setting the owner
+> switches, off by default; when on, everything below applies and fails closed. Changes from this design
+> made while building: passage labels are masked too (the guard found heading text in the `anchor`
+> attribute); overlapping spans are merged into one placeholder over their union instead of the earlier
+> layer winning (a partial overlap left half an e-mail address); the guard reads the whole user content
+> with our placeholders blanked, and a dictionary term found in our own request text is refused when it
+> is entered; the workspace key is derived from an instance secret until the KMS port exists; `MASKING`
+> as a process setting is replaced by the workspace setting.
+
 ## Context
 
 The scan builds `DocInput`s with passages (at most 6,000 characters each) and a name per document.

@@ -260,6 +260,75 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/workspaces/{workspace_id}/masking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Masking */
+        get: operations["get_masking_v1_workspaces__workspace_id__masking_get"];
+        /** Put Masking */
+        put: operations["put_masking_v1_workspaces__workspace_id__masking_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/masking/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Entry */
+        post: operations["post_entry_v1_workspaces__workspace_id__masking_entries_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/masking/entries/{entry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Entry */
+        delete: operations["delete_entry_v1_workspaces__workspace_id__masking_entries__entry_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/masking/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Test Masking */
+        post: operations["test_masking_v1_workspaces__workspace_id__masking_test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/workspaces/{workspace_id}/members": {
         parameters: {
             query?: never;
@@ -331,6 +400,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/workspaces/{workspace_id}/requirements/{key}/model-view": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Model View */
+        get: operations["get_model_view_v1_workspaces__workspace_id__requirements__key__model_view_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/workspaces/{workspace_id}/scans": {
         parameters: {
             query?: never;
@@ -374,6 +460,23 @@ export interface paths {
         };
         /** Get Scan */
         get: operations["get_scan_v1_workspaces__workspace_id__scans__scan_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/scans/{scan_id}/masking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Scan Masking */
+        get: operations["get_scan_masking_v1_workspaces__workspace_id__scans__scan_id__masking_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1032,6 +1135,160 @@ export interface components {
             /** Data Base64 */
             data_base64: string;
         };
+        /**
+         * MaskingEntry
+         * @description One dictionary term (always replaced) or never-mask term (recogniser layer only).
+         */
+        MaskingEntry: {
+            /** Case Sensitive */
+            case_sensitive: boolean;
+            /** Created At */
+            created_at: string;
+            /** Created By */
+            created_by: string;
+            /** Id */
+            id: number;
+            /** Kind */
+            kind: string;
+            /**
+             * List
+             * @enum {string}
+             */
+            list: "dictionary" | "never_mask";
+            /** Pattern */
+            pattern: boolean;
+            /** Term */
+            term: string;
+            /** Whole Word */
+            whole_word: boolean;
+        };
+        /** MaskingEntryRequest */
+        MaskingEntryRequest: {
+            /**
+             * Case Sensitive
+             * @default false
+             */
+            case_sensitive: boolean;
+            /**
+             * Kind
+             * @default
+             */
+            kind: string;
+            /**
+             * List
+             * @enum {string}
+             */
+            list: "dictionary" | "never_mask";
+            /**
+             * Pattern
+             * @default false
+             */
+            pattern: boolean;
+            /** Term */
+            term: string;
+            /**
+             * Whole Word
+             * @default true
+             */
+            whole_word: boolean;
+        };
+        /**
+         * MaskingInfo
+         * @description The workspace's masking: the owner's on/off choice, whether this instance can mask, and the lists.
+         *     The lists are shown to the roles that may edit them (owner, consultant).
+         */
+        MaskingInfo: {
+            /** Available */
+            available: boolean;
+            /** Dictionary */
+            dictionary: components["schemas"]["MaskingEntry"][];
+            /** Enabled */
+            enabled: boolean;
+            /** May Edit */
+            may_edit: boolean;
+            /** May Switch */
+            may_switch: boolean;
+            /** Never Mask */
+            never_mask: components["schemas"]["MaskingEntry"][];
+            /** Patterns */
+            patterns: string;
+            /** Recogniser */
+            recogniser: string;
+            /** Version */
+            version: number;
+        };
+        /**
+         * MaskingReport
+         * @description A scan's masking report: counts only, never a masked value.
+         */
+        MaskingReport: {
+            /** By Document */
+            by_document: {
+                [key: string]: number;
+            };
+            /** By Entry */
+            by_entry: {
+                [key: string]: number;
+            };
+            /** By Layer */
+            by_layer: {
+                [key: string]: number;
+            };
+            /** By Type */
+            by_type: {
+                [key: string]: number;
+            };
+            /** Dictionary Version */
+            dictionary_version: number | null;
+            /** Enabled */
+            enabled: boolean;
+            /** Items Refused */
+            items_refused: number;
+            /** Never Mask Used */
+            never_mask_used: number;
+            /** Placeholders */
+            placeholders: number;
+            /** Quotes Cut By Placeholder */
+            quotes_cut_by_placeholder: number;
+            /** Refused Requests */
+            refused_requests: number;
+            /** Scan Id */
+            scan_id: string;
+            /** Stopped */
+            stopped: string | null;
+            /** Unknown References */
+            unknown_references: number;
+            /** Versions */
+            versions: {
+                [key: string]: string;
+            };
+        };
+        /** MaskingSettingRequest */
+        MaskingSettingRequest: {
+            /** Enabled */
+            enabled: boolean;
+        };
+        /** MaskingTestRequest */
+        MaskingTestRequest: {
+            /** Text */
+            text: string;
+        };
+        /**
+         * MaskingTestResult
+         * @description A sample text masked with the workspace's current lists; nothing is stored, no model is called.
+         */
+        MaskingTestResult: {
+            /** Counts */
+            counts: {
+                [key: string]: number;
+            };
+            /** Masked */
+            masked: string;
+            /** Note */
+            note: string | null;
+            /** Recogniser Used */
+            recogniser_used: boolean;
+        };
         /** Me */
         Me: {
             /** Can Create Workspace */
@@ -1072,6 +1329,41 @@ export interface components {
              * @enum {string}
              */
             role: "owner" | "consultant" | "auditor" | "viewer";
+        };
+        /**
+         * ModelView
+         * @description The passages a finding cites, as the model received them next to the original.
+         */
+        ModelView: {
+            /** Available */
+            available: boolean;
+            /** Masked */
+            masked: boolean;
+            /** Note */
+            note: string | null;
+            /** Passages */
+            passages: components["schemas"]["ModelViewPassage"][];
+            /** Requirement Key */
+            requirement_key: string;
+            /** Scan Id */
+            scan_id: string | null;
+        };
+        /** ModelViewPassage */
+        ModelViewPassage: {
+            /** Document Id */
+            document_id: string;
+            /** Document Name */
+            document_name: string;
+            /** Document Name Sent */
+            document_name_sent: string;
+            /** Label */
+            label: string;
+            /** Label Sent */
+            label_sent: string;
+            /** Masked */
+            masked: string;
+            /** Original */
+            original: string;
         };
         /**
          * NormTextAccess
@@ -1625,6 +1917,7 @@ export interface components {
             input_tokens: number;
             /** Llm Calls */
             llm_calls: number;
+            masking?: components["schemas"]["MaskingReport"] | null;
             /** Model Ids */
             model_ids: {
                 [key: string]: string;
@@ -2877,6 +3170,316 @@ export interface operations {
             };
         };
     };
+    get_masking_v1_workspaces__workspace_id__masking_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaskingInfo"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_masking_v1_workspaces__workspace_id__masking_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MaskingSettingRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaskingInfo"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_entry_v1_workspaces__workspace_id__masking_entries_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MaskingEntryRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaskingEntry"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    delete_entry_v1_workspaces__workspace_id__masking_entries__entry_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: number;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    test_masking_v1_workspaces__workspace_id__masking_test_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MaskingTestRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaskingTestResult"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_members_v1_workspaces__workspace_id__members_get: {
         parameters: {
             query?: never;
@@ -3349,6 +3952,65 @@ export interface operations {
             };
         };
     };
+    get_model_view_v1_workspaces__workspace_id__requirements__key__model_view_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelView"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     post_scan_v1_workspaces__workspace_id__scans_post: {
         parameters: {
             query?: never;
@@ -3530,6 +4192,65 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Problem"];
                     "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_scan_masking_v1_workspaces__workspace_id__scans__scan_id__masking_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scan_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaskingReport"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
             /** @description Validation Error */

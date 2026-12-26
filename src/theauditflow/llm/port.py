@@ -64,6 +64,15 @@ class LlmError(Exception):
         return f"{self.failure}: {self.detail}"
 
 
+class MaskingRefused(Exception):
+    """The provider-port guard found a value the mask should have replaced (ADR 0014). Not an `LlmError`,
+    so no fallback catches it: the item the call served becomes `not_assessed: masking_refused`."""
+
+    def __init__(self, hits: list[tuple[str, str]]) -> None:
+        super().__init__("; ".join(sorted({f"{layer}:{kind}" for layer, kind in hits})))
+        self.hits = hits
+
+
 class LlmProvider(Protocol):
     name: str
 

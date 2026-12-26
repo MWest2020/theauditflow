@@ -1,11 +1,16 @@
 ---
-status: draft
+status: current
 last_reviewed: 2026-12-26
 ---
 
 # 0014: Direct identifiers are pseudonymised on our side before any model call
 
-Decision status: proposed (change `add-pseudonymisation`; nothing built).
+Decision status: accepted, built (change `add-pseudonymisation`), with the owner's decision of
+26 December 2026: "Ja bouw maar. Moet wel optioneel zijn." Masking is a per-workspace setting that only
+the owner switches; it is **off** by default, so no workspace changes unasked, and offered on the
+Masking page and the scan panel. When it is on, everything below applies and fails closed. The measured
+result is in [the evaluation](../../reference/eval-2026-12-26-pseudonymisation.md); the site claims
+nothing about masking until that evaluation passes.
 
 ## Context
 
@@ -21,13 +26,18 @@ The threat model had no row for this (now T21).
 
 ## Decision
 
-- **One boundary, before the provider port.** Passages, document names and a customer's own standard
-  text are masked when the scan builds its inputs. Every document-derived string a role puts into a
+- **The owner's choice per workspace.** `workspace.masking` is `off` or `on`; only the owner changes it
+  (audit-logged). An instance that has no masking key or no recogniser refuses to switch it on, rather
+  than letting every scan stop.
+- **One boundary, before the provider port.** Passages, their labels (a heading path is document text),
+  document names and a customer's own standard text are masked when the scan builds its inputs. Every document-derived string a role puts into a
   request is the masked form: passages directly, and quotes and claims that a later role reads (topic
   summaries, comparisons, preparation) by their masked slice, never by the restored original. The
-  provider port re-checks every outgoing request with the deterministic layers and refuses a request
-  in which they still find something; that refusal is not caught by any fallback. There is no path to
-  a real provider that skips the mask. Local steps that send nothing (candidate search, duplicates)
+  provider port re-checks every outgoing request (its whole user content, our placeholders blanked) with
+  the deterministic layers and refuses a request in which they still find something; that refusal is
+  not caught by any fallback. With masking on there is no path to a provider that skips the mask. A
+  dictionary term that occurs in our own request text is refused when it is entered, because it would
+  make the guard refuse every request. Local steps that send nothing (candidate search, duplicates)
   keep working on the original text.
 - **Three layers, in this order** (more specific first, as in the owner's earlier sanitizer tool):
   1. the workspace's own dictionary: literal terms and patterns the customer enters (customer and
@@ -38,9 +48,13 @@ The threat model had no row for this (now T21).
   3. Dutch and English named-entity recognition for person names and addresses, run locally as our
      own service instance, with a never-mask list that applies to this layer only (role titles,
      product names), on whole spans.
+- **Overlapping spans are one placeholder over their union**, typed by the longest span (an earlier
+  layer on a tie): a dictionary term inside an e-mail address must not leave the rest of the address.
 - **Stable placeholders without a stored list of people.** A placeholder is a type label and a short
   code of ten base32 characters (50 bits) derived from a keyed hash of the normalised value with a
-  per-workspace key held through the KMS port (ADR 0010): `[PERSON-K7Q2XD9M3A]`. Two values with the
+  per-workspace key: `[PERSON-K7Q2XD9M3A]`. Until the KMS port of ADR 0010 exists, the key is derived
+  from an instance secret (`MASKING_SECRET`, a Kubernetes Secret) and the workspace id; it is never
+  stored or logged. Two values with the
   same code in one scan stop the scan (`masking_collision`); at a thousand people in a workspace the
   chance is below one in a billion. The same value gives the same placeholder in every passage and
   every scan of that workspace, so the model can still reason about "the same person" and cached
@@ -55,8 +69,8 @@ The threat model had no row for this (now T21).
   placeholder-shaped string is not guessed.
 - **Fail loud.** Detection unavailable, a timeout, or a residual hit stops the call; the scan record
   and the screen say why. No silent fallback to fewer layers.
-- **Data class.** `customer` requires masking with all three layers configured, or the process does
-  not start. `synthetic` may switch it off, for the masked versus unmasked evaluation only.
+- **Data class.** `customer` requires an instance that can mask (a key secret and a recogniser), or the
+  process does not start; whether a workspace masks stays its owner's choice.
 
 ## Rejected
 
@@ -79,6 +93,8 @@ The threat model had no row for this (now T21).
 - Masking can hurt the audit: a masked word the requirement turns on (a role, a supplier) changes the
   answer. The never-mask list and the evaluation (masked against unmasked, against the run-to-run
   variance baseline) decide whether it ships.
-- A detection service is one more container; without it a customer scan cannot run.
+- A detection service is one more container; without it a masked scan cannot run.
+- The dictionary is stored like the rest of a workspace's text: forced row-level security, deleted with
+  the workspace, not yet under its own data key (ADR 0010 is not built for any table).
 - Changing the dictionary or a detector version changes masked text and so invalidates cached
   answers for the passages it touches. That cost is visible on the next scan.

@@ -283,10 +283,23 @@ class Settings(SourceSettings):
     # With more candidates than this, the select role (a cheaper model) first picks at most this many
     # passages per requirement, and only those go to triage. 0 switches selection off.
     triage_select_passages: int = Field(24, ge=0, le=24)
+    # How step 1 cuts when there are more passages than TRIAGE_MAX_PASSAGES: `count` (a raw count of query
+    # words, the default) or `bm25` (weighted, length-corrected, with a code-built context line). The
+    # default changes only on measured end recall (docs/reference/eval-2026-12-26-passage-recall.md).
+    triage_prefilter: str = Field("count", pattern=r"^(count|bm25)$")
     # Part of the cache key for model answers: the evaluation sets it per run, so runs are independent.
     llm_cache_salt: str = ""
     # Near duplicates: Jaccard over five-word shingles at or above this joins a version group.
     near_duplicate_threshold: float = Field(0.80, gt=0, le=1)
+
+    # Masking before the model (ADR 0014). Whether a workspace masks is its owner's choice (off by
+    # default); these settings make it possible. MASKING_SECRET derives each workspace's placeholder key
+    # (at least 32 characters, never logged); MASKING_NER_URL is our own OpenAnonymiser Light instance.
+    # With masking on and either missing, a scan stops before any model call (`masking_unavailable`).
+    masking_secret: SecretStr | None = None
+    masking_ner_url: str | None = None
+    masking_ner_timeout_s: float = Field(120.0, gt=0, le=600)
+    masking_ner_language: str = Field("nl", pattern=r"^(nl|en)$")
 
     normpack_dir: Path = REPO_ROOT / "normpacks"
     sample_dir: Path = REPO_ROOT / "eval" / "demo"
@@ -391,6 +404,13 @@ def startup_problems(s: Settings) -> list[str]:
             out.append("DATA_CLASS=customer requires LLM_REGION inside the EU")
         elif not s.llm_model_no_retention:
             out.append("DATA_CLASS=customer requires a model entry without provider-side retention")
+    if s.masking_secret is not None and len(s.masking_secret.get_secret_value()) < 32:
+        out.append("MASKING_SECRET must be at least 32 characters")
+    if s.masking_ner_url is not None:
+        out += [p.replace("NEXTCLOUD_URL", "MASKING_NER_URL") for p in _nextcloud_url_problems(s.masking_ner_url, True)]
+    # Masking is the owner's choice per workspace; customer data needs an instance that can do it.
+    if s.data_class is DataClass.CUSTOMER and (s.masking_secret is None or not s.masking_ner_url):
+        out.append("DATA_CLASS=customer requires MASKING_SECRET and MASKING_NER_URL, so a workspace can mask")
     if s.data_class is DataClass.CUSTOMER and s.data_mode is DataMode.SAMPLE:
         out.append("DATA_MODE=sample shows synthetic data only; it cannot run with DATA_CLASS=customer")
     if s.data_mode is DataMode.SCAN and s.database_url is None:

@@ -685,6 +685,7 @@ class ScanStatus(BaseModel):
     failed_calls: int
     token_budget: int
     model_ids: dict[str, str]
+    masking: MaskingReport | None = None  # the scan's masking report when the workspace masked
 
 
 def read_only_capabilities(decisions_kept: Literal["memory", "database"] = "memory") -> Capabilities:
@@ -828,3 +829,105 @@ class ScopeEntry(BaseModel):
 class ScopeInfo(BaseModel):
     audit_id: str
     items: list[ScopeEntry]
+
+
+# --- masking before the model (ADR 0014) ------------------------------------------------------------
+
+
+class MaskingEntry(BaseModel):
+    """One dictionary term (always replaced) or never-mask term (recogniser layer only)."""
+
+    id: int
+    list: Literal["dictionary", "never_mask"]
+    term: str
+    kind: str  # placeholder type of a dictionary term; empty on the never-mask list
+    pattern: bool
+    case_sensitive: bool
+    whole_word: bool
+    created_by: str
+    created_at: str
+
+
+class MaskingInfo(BaseModel):
+    """The workspace's masking: the owner's on/off choice, whether this instance can mask, and the lists.
+    The lists are shown to the roles that may edit them (owner, consultant)."""
+
+    enabled: bool
+    available: bool  # a key secret and a recogniser are configured on this instance
+    recogniser: str  # the recogniser's version, or "" when none is configured
+    patterns: str
+    version: int
+    may_switch: bool  # the caller is the owner
+    may_edit: bool  # the caller may edit the lists
+    dictionary: list[MaskingEntry]
+    never_mask: list[MaskingEntry]
+
+
+class MaskingSettingRequest(BaseModel):
+    enabled: bool
+
+
+class MaskingEntryRequest(BaseModel):
+    list: Literal["dictionary", "never_mask"]
+    term: Text = Field(min_length=1, max_length=200)
+    kind: str = Field("", max_length=24)
+    pattern: bool = False
+    case_sensitive: bool = False
+    whole_word: bool = True
+
+
+class MaskingTestRequest(BaseModel):
+    text: Text = Field(min_length=1, max_length=20_000)
+
+
+class MaskingTestResult(BaseModel):
+    """A sample text masked with the workspace's current lists; nothing is stored, no model is called."""
+
+    masked: str
+    counts: dict[str, int]
+    recogniser_used: bool
+    note: str | None
+
+
+class MaskingReport(BaseModel):
+    """A scan's masking report: counts only, never a masked value."""
+
+    scan_id: str
+    enabled: bool
+    stopped: str | None
+    by_type: dict[str, int]
+    by_layer: dict[str, int]
+    by_entry: dict[str, int]  # dictionary entry id -> hits
+    by_document: dict[str, int]  # document id -> masked spans
+    placeholders: int
+    never_mask_used: int
+    unknown_references: int
+    refused_requests: int
+    items_refused: int
+    quotes_cut_by_placeholder: int
+    dictionary_version: int | None
+    versions: dict[str, str]
+
+
+class ModelViewPassage(BaseModel):
+    document_id: str
+    document_name: str
+    document_name_sent: str
+    label: str
+    label_sent: str
+    original: str
+    masked: str
+
+
+class ModelView(BaseModel):
+    """The passages a finding cites, as the model received them next to the original."""
+
+    requirement_key: str
+    scan_id: str | None
+    masked: bool  # the scan masked; otherwise the model saw the original text
+    available: bool
+    note: str | None
+    passages: list[ModelViewPassage]
+
+
+ScanStatus.model_rebuild()

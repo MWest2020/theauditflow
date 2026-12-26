@@ -4,6 +4,7 @@ import type { components } from "./api";
 import { fmtDateTime, type Ctx } from "./components";
 import { h, icon } from "./dom";
 import { t } from "./strings";
+import { maskingReport } from "./view-masking";
 
 export type ScanStatus = components["schemas"]["ScanStatus"];
 
@@ -95,6 +96,7 @@ export function scanPanel(ctx: Ctx): HTMLElement | null {
     if (scan.sources.some((s) => s.state === "failed" || s.check_ok === false)) {
       body.push(...scan.sources.filter((s) => s.state === "failed" || s.check_ok === false).map((s) => h("p", { class: "pill pill-warn" }, icon("warn"), t.scan.sourceFailed(s.label, s.stop_code ?? ""))));
     }
+    body.push(maskingReport(scan.masking, new Map(scan.documents.map((d) => [d.id, d.name]))) ?? h("span", {}));
     body.push(documents(scan, running));
   }
   return h(

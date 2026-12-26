@@ -72,6 +72,15 @@ RULES: dict[tuple[str, str], Rule] = {
     # Who reads an own standard's full text: everyone may see the setting, only the owner changes it.
     ("GET", f"{W}/norm-text-access"): Rule(Perm.READ),
     ("PUT", f"{W}/norm-text-access"): Rule(Perm.MANAGE, "standard.text_access"),
+    # Masking before the model (ADR 0014): only the owner switches it; owner and consultant keep the lists
+    # (they may hold names); everyone sees a scan's report (counts) and what the model saw for a finding.
+    ("GET", f"{W}/masking"): Rule(Perm.READ),
+    ("PUT", f"{W}/masking"): Rule(Perm.MANAGE, "masking.setting"),
+    ("POST", f"{W}/masking/entries"): Rule(Perm.PLAN, "masking.entry_add"),
+    ("DELETE", f"{W}/masking/entries/{{entry_id}}"): Rule(Perm.PLAN, "masking.entry_remove"),
+    ("POST", f"{W}/masking/test"): Rule(Perm.PLAN, "masking.test"),
+    ("GET", f"{W}/scans/{{scan_id}}/masking"): Rule(Perm.READ),
+    ("GET", f"{W}/requirements/{{key}}/model-view"): Rule(Perm.READ),
     ("GET", f"{W}/scope"): Rule(Perm.READ),
     ("PUT", f"{W}/scope"): Rule(Perm.PLAN, "audit.scope"),
 }

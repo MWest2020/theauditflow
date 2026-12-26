@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-26
 ---
 
 # API
@@ -63,6 +63,11 @@ outcome `denied`. A workspace keeps at least one owner (409 `last_owner`).
 | `GET {ws}/standards` | read | The workspace's own standards (status, revision, requirements on and in scope) and the starter packs |
 | `POST {ws}/standards` | plan | Import an own standard: `file_name`, `content_type`, `data_base64` (at most 5 MB), optional `name`. 201 with the draft list and import notes; 422 `unsupported_type`, `empty`, `no_requirements`, `too_large`, `too_many`, `too_slow`, `unreadable`, `file_unreadable`; 409 `too_many_standards` (50 per workspace) (logged as `standard.import` refused). [Own standards](own-standards.md) |
 | `GET {ws}/standards/{standard_id}` | read | One own standard with every requirement; 404 `standard_not_found` (also for another workspace's id). The `text` of each requirement is empty and `text_hidden` true for a role the owner has not opened the text to (see the next row) |
+| `GET {ws}/masking`, `PUT {ws}/masking` | read, manage | Masking before the model ([ADR 0014](../explanation/adr/0014-personal-data-pseudonymised-before-model-calls.md)): `enabled`, `available` (this instance has a key and a recogniser), versions, and the dictionary and never-mask list for owner and consultant (empty for the others). Only the owner switches it (`{"enabled": true}`, logged as `masking.setting`); 409 `masking_unavailable` when the instance cannot mask |
+| `POST {ws}/masking/entries`, `DELETE {ws}/masking/entries/{entry_id}` | plan | Add a term: `list` (`dictionary` or `never_mask`), `term`, `kind` (a type in capitals, dictionary only), `pattern`, `case_sensitive`, `whole_word`. 422 `invalid_entry` (a bad pattern, a bad type), `term_in_instructions` (the term occurs in our own request text). Events `masking.entry_add` and `masking.entry_remove` name the entry id, never the term |
+| `POST {ws}/masking/test` | plan | `{"text": ...}`: the text masked with the current lists (and the recogniser when configured); nothing stored, no model call |
+| `GET {ws}/scans/{scan_id}/masking` | read | The scan's masking report: counts only. Also on `GET {ws}/scans/{scan_id}` as `masking` |
+| `GET {ws}/requirements/{key}/model-view` | read | What the model saw for the latest scan's finding: the cited passages masked next to the original, computed again from the stored text, the scan's entry ids and the kept recogniser spans; `available` false when those are gone |
 | `GET {ws}/norm-text-access`, `PUT {ws}/norm-text-access` | read, manage | Who reads the full text of the workspace's own standards: `readers` = `editors` (owner and consultant, the default) or `all_members`; the answer adds `you_see_text` for the caller. Only the owner changes it (logged as `standard.text_access`). The overview's `question` of an own requirement and the export follow it (`question_hidden`). [Own standards](own-standards.md) |
 | `PUT {ws}/standards/{standard_id}` | plan | Save the reviewed list: `name`, `short_name`, `revision` (the one you started from), `requirements` (`clause`, `theme`, `label`, `text`, `documented_information_required`, `included`). 409 `stale_revision`; 422 `invalid_requirements`. Requirements switched off leave the scope |
 | `POST {ws}/standards/{standard_id}/activation` | manage | The owner's licence statement: `licence_confirmed: true` and `revision` (the one they looked at) activate it; 422 `licence_not_confirmed`, 409 `stale_revision` |

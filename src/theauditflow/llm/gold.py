@@ -22,6 +22,22 @@ def _n(text: str) -> str:
     return normalise(text).text
 
 
+def _free(meta: dict[str, Any], text: str) -> str:
+    """Free text as a model that saw masked passages would write it: the worker passes the masker's
+    deterministic layers in `meta` when the workspace masks (a fake has no other way to know)."""
+    fn = meta.get("mask_text")
+    return str(fn(text)) if fn is not None else text
+
+
+def _as_sent(meta: dict[str, Any], pid: str, passage: str, quote: str) -> str:
+    """The gold quote as the model would write it: from the masked passage when the workspace masks."""
+    mask = (meta.get("masks") or {}).get(pid)
+    v = verify_quote(passage, quote)
+    if mask is None or v is None:
+        return quote
+    return str(mask.masked_slice(v.start, v.end))
+
+
 class GoldProvider:
     name = "fake"
 
@@ -70,7 +86,10 @@ class GoldProvider:
             for pid, text in passages.items():
                 if verify_quote(text, q["text"]):
                     seen.add(_n(q["text"]))
-                    found.append({"topic": topic, "statement": statement, "passage_id": pid, "quote_text": q["text"]})
+                    sent = _as_sent(meta, pid, text, q["text"])
+                    found.append(
+                        {"topic": topic, "statement": _free(meta, statement), "passage_id": pid, "quote_text": sent}
+                    )
                     return
 
         for t in self.gold["landscape"]:
@@ -96,7 +115,7 @@ class GoldProvider:
             for st in t["statements"]:
                 ids = [cid for q in st["quotes"] if (cid := self._match(meta["claims"], q))]
                 if ids:
-                    out.append({"text": st["text"], "claim_ids": list(dict.fromkeys(ids))})
+                    out.append({"text": _free(meta, st["text"]), "claim_ids": list(dict.fromkeys(ids))})
         if not out:  # a topic the gold set does not summarise: one plain statement per claim
             out = [{"text": "The documents mention this topic.", "claim_ids": list(meta["claims"])[:12]}]
         return {"statements": out[:5]}
@@ -109,7 +128,12 @@ class GoldProvider:
             a, b = self._match(meta["claims"], c["a"]), self._match(meta["claims"], c["b"])
             if a and b:
                 pairs.append(
-                    {"claim_a": a, "claim_b": b, "explanation": c["explanation"], "requirement_keys": c["requirements"]}
+                    {
+                        "claim_a": a,
+                        "claim_b": b,
+                        "explanation": _free(meta, c["explanation"]),
+                        "requirement_keys": c["requirements"],
+                    }
                 )
         return {"pairs": pairs}
 
@@ -121,9 +145,14 @@ class GoldProvider:
         for q in a["quotes"]:
             for pid, p in meta["passages"].items():
                 if self._doc(p["document"]) == q["doc"] and verify_quote(p["text"], q["text"]):
-                    quotes.append({"passage_id": pid, "quote_text": q["text"]})
+                    quotes.append({"passage_id": pid, "quote_text": _as_sent(meta, pid, p["text"], q["text"])})
                     break
-        return {"state": a["state"], "basis": a["basis"], "rationale": a["rationale"], "quotes": quotes[:3]}
+        return {
+            "state": a["state"],
+            "basis": a["basis"],
+            "rationale": _free(meta, a["rationale"]),
+            "quotes": quotes[:3],
+        }
 
     # select: the passages that hold a gold quote for this requirement, then the rest in order
     def _select(self, meta: dict[str, Any]) -> dict[str, Any]:
@@ -140,4 +169,5 @@ class GoldProvider:
     def _prepare(self, meta: dict[str, Any]) -> dict[str, Any]:
         a = self.answers.get(meta["requirement"], {})
         text = a.get("action") or "Find the evidence for this requirement, or ask about it in the interview."
-        return {"action": text[:300], "questions": a.get("questions", [])[:3]}
+        questions = [{**q, "text": _free(meta, q["text"])} for q in a.get("questions", [])[:3]]
+        return {"action": _free(meta, text)[:300], "questions": questions}

@@ -1,7 +1,7 @@
 # Tasks: add-pseudonymisation
 
-Nothing here is decided for building until the owner says so; group 1 needs no customer data and no
-new service and can start first.
+Decided 26 December 2026 by the owner ("Ja bouw maar. Moet wel optioneel zijn."): built as a per-workspace
+setting, off by default. Group 1 needs no customer data and no new service.
 
 ## 1. Measurement first (gold set and harness, no product change)
 
@@ -13,27 +13,27 @@ new service and can start first.
 
 ## 2. Masking core
 
-- [ ] 2.1 `masking/` with the `Detector` port; dictionary layer (RE2 for patterns); pattern layer ported from Wordsworth `detectors.py` (MIT, attribution in docs/reference/dependencies.md); overlap rules; never-mask list on the recogniser layer only
-- [ ] 2.2 Placeholders (ten base32 characters) from HMAC with the per-workspace masking key through the KMS port; `masking_collision`; `PLACEHOLDER_LIKE`
-- [ ] 2.3 Offset map masked to original; quote verification on masked text, stored slice from the original, a quote cutting a placeholder dropped; property test of ADR 0005 under masking
-- [ ] 2.4 Restoration per request of rationales, summaries, explanations, actions and interview questions; unknown placeholder handling; later roles built from masked quote slices
-- [ ] 2.5 Guard at the provider port (layers 1 and 2, document-derived slots), `MaskingRefused` outside `LlmError` so no fallback catches it, reason `masking_refused`
-- [ ] 2.6 Scan inputs built from masked passages and names; start-up check of the data class
-- [ ] 2.7 verify.sh: unit and property tests, the guard and selection-fallback tests, a full fake scan of the demo set in which no captured request of any role holds a gold value
+- [x] 2.1 `masking/` with the `Detector` port; dictionary layer (RE2 for patterns); pattern layer ported from Wordsworth `detectors.py` (MIT, attribution in docs/reference/dependencies.md); overlap rules; never-mask list on the recogniser layer only
+- [x] 2.2 Placeholders (ten base32 characters) from HMAC with the per-workspace masking key through the KMS port; `masking_collision`; `PLACEHOLDER_LIKE`
+- [x] 2.3 Offset map masked to original; quote verification on masked text, stored slice from the original, a quote cutting a placeholder dropped; property test of ADR 0005 under masking
+- [x] 2.4 Restoration per request of rationales, summaries, explanations, actions and interview questions; unknown placeholder handling; later roles built from masked quote slices
+- [x] 2.5 Guard at the provider port (layers 1 and 2, document-derived slots), `MaskingRefused` outside `LlmError` so no fallback catches it, reason `masking_refused`
+- [x] 2.6 Scan inputs built from masked passages and names; start-up check of the data class
+- [x] 2.7 verify.sh: unit and property tests, the guard and selection-fallback tests, a full fake scan of the demo set in which no captured request of any role holds a gold value
 
 ## 3. Recogniser service
 
-- [ ] 3.1 Licence check of the spaCy model and the GLiNER weights for commercial use; dependencies page
+- [x] 3.1 Licence check of the spaCy model and the GLiNER weights for commercial use; dependencies page
 - [ ] 3.2 OpenAnonymiser Light image built unmodified from its source, own instance, network policy (only the worker may reach it, no egress), resource limits
-- [ ] 3.3 Adapter with timeout, one retry, offset correction for leading whitespace, `masking_unavailable`; detection spans (no text) kept per passage hash and detector version, and per scan for the "what the model saw" view
-- [ ] 3.4 verify.sh: adapter tests against an in-process stub (offsets, whitespace, timeout, invalid offsets)
+- [x] 3.3 Adapter with timeout, one retry, offset correction for leading whitespace, `masking_unavailable`; detection spans (no text) kept per passage hash and detector version, and per scan for the "what the model saw" view
+- [x] 3.4 verify.sh: adapter tests against an in-process stub (offsets, whitespace, timeout, invalid offsets)
 
 ## 4. Customer controls
 
-- [ ] 4.1 Migration: dictionary and never-mask list, encrypted, forced row-level security, deleted with the workspace; audit-log events without values
-- [ ] 4.2 API `/v1/workspaces/{id}/masking/` (dictionary, never-mask, test field, report per scan, what the model saw); OpenAPI; roles
-- [ ] 4.3 Masking page, report in the scan view and the export, "what the model saw" per finding
-- [ ] 4.4 verify.sh: API tests for roles, isolation, no values in report or events, OpenAPI drift
+- [x] 4.1 Migration: dictionary and never-mask list, encrypted, forced row-level security, deleted with the workspace; audit-log events without values
+- [x] 4.2 API `/v1/workspaces/{id}/masking/` (dictionary, never-mask, test field, report per scan, what the model saw); OpenAPI; roles
+- [x] 4.3 Masking page, report in the scan view (the export: not yet), "what the model saw" per finding
+- [x] 4.4 verify.sh: API tests for roles, isolation, no values in report or events, OpenAPI drift
 
 ## 5. Evaluation and claim
 

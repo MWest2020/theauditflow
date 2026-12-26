@@ -1091,11 +1091,13 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
         return _scan_status(m.workspace_id, sid)
 
     def _scan_status(ws: uuid.UUID, sid: uuid.UUID) -> s.ScanStatus:
+        from theauditflow.api.masking_routes import report_of
+
         got = scan_status(database(), ws, sid) if scanning else None
         if got is None:
             raise ApiError(404, "scan_not_found", "No such scan.")
         scan, usage = got["scan"], got["usage"]
-        order = ["extract", "dedup", "claims", "landscape", "contradictions", "triage", "prepare"]
+        order = ["extract", "dedup", "mask", "claims", "landscape", "contradictions", "triage", "prepare"]
         prog = scan["progress"] or {}
         return s.ScanStatus(
             id=str(scan["id"]),
@@ -1138,8 +1140,12 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
             failed_calls=int(usage["failed"]),
             token_budget=int(scan["token_budget"]),
             model_ids={r["role"]: r["model_id"] for r in got["models"]},
+            masking=report_of(scan["id"], scan["masking"]) if scan.get("masking") else None,
         )
 
+    from theauditflow.api.masking_routes import add_masking_routes
+
+    add_masking_routes(app, settings, database, _log)
     _mount_web(app, settings)
     _mount_site(app, settings)
     return app

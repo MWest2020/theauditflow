@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-26
 ---
 
 # Configuration
@@ -57,9 +57,17 @@ tokens for scripts are part of `add-platform-foundation` and not built yet.
 | `PLAN_TOKEN_BUDGETS` | empty | Tokens per scan per plan, overriding the built-in budgets: `scan_included=40000000,saas_included=70000000`. Plans: `trial`, `open_source`, `own_key`, `consultancy`, `scan_included`, `saas_included`, `enterprise`. An unknown plan or a value below 1 stops the start. See [token budget per plan](#token-budget-per-plan) |
 | `LLM_CONCURRENCY` | `2` | Model calls in flight at once (each `claude -p` call is one process) |
 | `TRIAGE_MAX_PASSAGES` | `200` | Candidate passages per requirement, by search score; a cut is recorded with the proposal |
+| `TRIAGE_PREFILTER` | `count` | How step 1 cuts when a scan has more passages than `TRIAGE_MAX_PASSAGES`: `count` (a raw count of query words) or `bm25` (weighted by rarity, corrected for length, with a code-built context line of document name and heading). Below the cap neither runs. The default stays `count` until end recall over five runs says otherwise ([passage recall](eval-2026-12-26-passage-recall.md)) |
 | `TRIAGE_SELECT_PASSAGES` | `24` | With more candidates than this and a model for the `select` role, that model reads every candidate and keeps at most this many for triage; `0` switches selection off. See the [model choice](model-choice.md) |
 | `NEAR_DUPLICATE_THRESHOLD` | `0.80` | Jaccard over five-word shingles at or above which two documents form a version group |
 | `LLM_CACHE_SALT` | empty | Part of the cache key of model answers; the evaluation sets it per run |
+| `MASKING_SECRET` | none | Masking before the model ([ADR 0014](../explanation/adr/0014-personal-data-pseudonymised-before-model-calls.md)): at least 32 characters; each workspace's placeholder key is derived from it and the workspace id. Never logged or stored. Changing it changes every placeholder, so every masked request is asked again on the next scan |
+| `MASKING_NER_URL` | none | Our own OpenAnonymiser Light instance (`https`, or `http` to localhost or a cluster Service). Without it, or without `MASKING_SECRET`, an owner cannot switch masking on; `DATA_CLASS=customer` refuses to start without both |
+| `MASKING_NER_TIMEOUT_S` | `120` | Per call to the recogniser; one retry, then the scan stops `masking_unavailable` before any model call |
+| `MASKING_NER_LANGUAGE` | `nl` | `nl` or `en`, passed to the recogniser |
+
+Whether a workspace masks is its owner's choice on the Masking page (`PUT {ws}/masking`), off by
+default; it is not a process setting.
 
 ### Token budget per plan
 

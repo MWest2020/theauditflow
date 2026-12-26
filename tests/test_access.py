@@ -124,6 +124,13 @@ def _calls(c: WsClient, target: str) -> list[tuple[str, str, str, dict[str, Any]
         ("DELETE", "{W}/standards/{standard_id}", f"{ws}/standards/own-none", None),
         ("GET", "{W}/norm-text-access", f"{ws}/norm-text-access", None),
         ("PUT", "{W}/norm-text-access", f"{ws}/norm-text-access", {"readers": "editors"}),
+        ("GET", "{W}/masking", f"{ws}/masking", None),
+        ("PUT", "{W}/masking", f"{ws}/masking", {"enabled": False}),
+        ("POST", "{W}/masking/entries", f"{ws}/masking/entries", {"list": "never_mask", "term": "CISO"}),
+        ("DELETE", "{W}/masking/entries/{entry_id}", f"{ws}/masking/entries/999999", None),
+        ("POST", "{W}/masking/test", f"{ws}/masking/test", {"text": "Mail jan@example.nl"}),
+        ("GET", "{W}/scans/{scan_id}/masking", f"{ws}/scans/00000000-0000-0000-0000-000000000000/masking", None),
+        ("GET", "{W}/requirements/{key}/model-view", f"{ws}/requirements/iso27001-2022:A.5.18/model-view", None),
         ("GET", "{W}/scope", f"{ws}/scope", None),
         ("PUT", "{W}/scope", f"{ws}/scope", {"items": [{"pack": "iso27001-2022", "clauses": ["A.5.18", "5.2"]}]}),
     ]

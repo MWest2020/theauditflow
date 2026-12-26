@@ -19,13 +19,19 @@ from typing import Any
 
 from theauditflow.analysis import pipeline as pl
 from theauditflow.analysis.dedup import DocText, apply_primary_choices, find_groups, text_sha256
+from theauditflow.analysis.prefilter import Bm25Index
 from theauditflow.analysis.states import Basis, State
 from theauditflow.config import Settings
 from theauditflow.connectors import ConfiguredSource
 from theauditflow.connectors.base import FetchFailed, SkipReason, SourceStopped
 from theauditflow.db import Database, Tx, jsonb
 from theauditflow.extract import EXTRACTOR_VERSION, addresses_model, extract_isolated, kind_of
-from theauditflow.llm.port import LlmError, LlmFailure, LlmProvider, LlmRequest
+from theauditflow.llm.port import LlmError, LlmFailure, LlmProvider, LlmRequest, MaskingRefused
+from theauditflow.masking import store as masking_store
+from theauditflow.masking.apply import detector_from_settings, key_for, mask_inputs
+from theauditflow.masking.detector import Detector, MaskingUnavailable
+from theauditflow.masking.guard import GuardedProvider
+from theauditflow.masking.mask import Masker, MaskingCollision
 from theauditflow.packs.loader import Pack
 from theauditflow.prompts import Prompt, versions
 from theauditflow.store import get_audit, progress, set_scan
@@ -237,9 +243,11 @@ class DbCaller:
         provider: LlmProvider,
         settings: Settings,
         budget: int,
+        masker: Masker | None = None,
     ) -> None:
         self.db, self.ws, self.scan_id, self.provider, self.settings = db, ws, scan_id, provider, settings
         self.budget = budget
+        self.masker = masker
         self.lock = threading.Lock()
         with db.tx(ws) as tx:
             row = tx.one(
@@ -248,6 +256,12 @@ class DbCaller:
                 {"s": scan_id},
             )
         self.used = int(row["used"]) if row else 0
+
+    def restore(self, text: str, content: str) -> tuple[str, int]:
+        """Model text back to the original values, from this request's placeholders (ADR 0014)."""
+        if self.masker is None:
+            return text, 0
+        return self.masker.restore(text, content)
 
     def _key(self, p: Prompt, content: str) -> str:
         model = self.settings.model_for(str(p.role)) or ""
@@ -269,6 +283,9 @@ class DbCaller:
         with self.lock:
             if self.used + len(content) // 4 > self.budget:
                 raise pl.BudgetExhausted(f"{self.used} of {self.budget} tokens used")
+        if self.masker is not None:  # for the fake providers only: meta never leaves the process
+            masker = self.masker
+            meta = {**meta, "mask_text": lambda t: masker.mask(t, count=False).masked}
         req = LlmRequest(
             role=p.role,
             system=p.system,
@@ -281,6 +298,10 @@ class DbCaller:
         for _attempt in range(2):  # one retry for a cut-off or schema-failing answer
             try:
                 res = self.provider.complete(req)
+            except MaskingRefused:
+                with self.db.tx(self.ws) as tx:
+                    self._record(tx, p, "", 0, 0, "masking_refused", "masking_refused")
+                raise
             except LlmError as exc:
                 last = exc
                 with self.lock:
@@ -429,6 +450,10 @@ def selection_size(settings: Settings, provider_name: str) -> int:
     return 0
 
 
+# Tests replace the recogniser here; otherwise it comes from the settings (MASKING_NER_URL).
+DETECTOR_OVERRIDE: Detector | None = None
+
+
 def run_analyse(
     db: Database, ws: uuid.UUID, scan_id: uuid.UUID, settings: Settings, provider: LlmProvider, packs: dict[str, Pack]
 ) -> str:
@@ -541,7 +566,38 @@ def run_analyse(
     unreadable = sum(1 for r in docs_rows if r["status"] == "unreadable")
     scope = scope_items(packs, audit.scope)
     counters = pl.Counters()
-    call = DbCaller(db, ws, scan_id, provider, settings, int(scan["token_budget"]))
+
+    def step(name: str, done: int, total: int) -> None:
+        with db.tx(ws) as tx:
+            progress(tx, scan_id, name, done, total)
+
+    # Masking (ADR 0014), when the owner switched it on: every input masked before any model call, the
+    # guard in front of the provider. Masking that cannot run stops the scan here; nothing is sent.
+    masker: Masker | None = None
+    masking_report: dict[str, Any] | None = None
+    guard: GuardedProvider | None = None
+    if masking_store.is_enabled(db, ws):
+        set_step(db, ws, scan_id, "mask")
+        try:
+            key = key_for(settings, ws)
+            with db.tx(ws) as tx:
+                found_entries = masking_store.entries(tx)
+                dict_version = masking_store.version(tx)
+            detector = DETECTOR_OVERRIDE or detector_from_settings(settings)
+            step("mask", 0, sum(len(d.passages) for d in primaries))
+            m = mask_inputs(
+                db, ws, key, found_entries, detector, primaries, names, scope, lambda d, t: step("mask", d, t)
+            )
+        except (MaskingUnavailable, MaskingCollision) as exc:
+            code = "masking_collision" if isinstance(exc, MaskingCollision) else "masking_unavailable"
+            _store_masking(db, ws, scan_id, {"enabled": True, "stopped": code})
+            _finish(db, ws, scan_id, "failed", f"{code}: {exc}; no text was sent to the model")
+            return "failed"
+        primaries, names, scope, masker = m.primaries, m.names, m.scope, m.masker
+        masking_report = {**m.report, "dictionary_version": dict_version}
+        guard = GuardedProvider(provider, masker)
+        provider = guard
+    call = DbCaller(db, ws, scan_id, provider, settings, int(scan["token_budget"]), masker)
     workers = settings.llm_concurrency
 
     keep = selection_size(settings, provider.name)
@@ -553,14 +609,10 @@ def run_analyse(
         _finish(db, ws, scan_id, "failed", f"over_budget: estimate {estimate} tokens, budget {call.budget}")
         return "failed"
 
-    def step(name: str, done: int, total: int) -> None:
-        with db.tx(ws) as tx:
-            progress(tx, scan_id, name, done, total)
-
     try:
         # 4. claims
         step("claims", 0, len(primaries))
-        claims = pl.extract_claims(call, primaries, counters, workers)
+        claims = pl.extract_claims(call, primaries, counters, workers, names)
         step("claims", len(primaries), len(primaries))
         # 5. landscape
         statements = pl.build_landscape(call, claims, names, counters, workers)
@@ -569,6 +621,7 @@ def run_analyse(
         found = pl.find_contradictions(call, claims, names, group_of, scope, counters, workers)
         step("contradictions", 1, 1)
     except pl.BudgetExhausted as exc:
+        _store_masking(db, ws, scan_id, _masking_summary(masking_report, masker, counters, guard))
         _finish(db, ws, scan_id, "partial", f"budget_exhausted: {exc}")
         return "partial"
     with db.tx(ws) as tx:
@@ -620,6 +673,12 @@ def run_analyse(
         )
 
     # 7. triage
+    index = (
+        Bm25Index.build(primaries)
+        if settings.triage_prefilter == "bm25"
+        and sum(len(d.passages) for d in primaries) > settings.triage_max_passages
+        else None
+    )
     exhausted = threading.Event()
     done_n = [0]
     count_lock = threading.Lock()
@@ -641,6 +700,7 @@ def run_analyse(
                 counters,
                 keep,
                 memory,
+                index,
             )
         except pl.BudgetExhausted:
             exhausted.set()
@@ -658,8 +718,8 @@ def run_analyse(
     with db.tx(ws) as tx:
         tx.many(
             "insert into proposal (workspace_id, scan_id, requirement_key, state, reason_code, basis, rationale, "
-            "model_answer, quotes, candidates, sent, dropped_quotes) values (%(ws)s, %(s)s, %(k)s, %(st)s, %(rc)s, "
-            "%(b)s, %(r)s, %(m)s, %(q)s, %(c)s, %(n)s, %(d)s)",
+            "model_answer, quotes, candidates, sent, dropped_quotes, trace) values (%(ws)s, %(s)s, %(k)s, %(st)s, "
+            "%(rc)s, %(b)s, %(r)s, %(m)s, %(q)s, %(c)s, %(n)s, %(d)s, %(tr)s)",
             [
                 {
                     "s": scan_id,
@@ -684,6 +744,7 @@ def run_analyse(
                     "c": p.candidates,
                     "n": p.sent,
                     "d": p.dropped_quotes,
+                    "tr": jsonb(p.trace) if p.trace is not None else None,
                 }
                 for p in proposals
             ],
@@ -714,10 +775,12 @@ def run_analyse(
                 for a in actions
             ],
         )
-    failed_triage = sum(1 for p in proposals if p.reason_code in ("failed", "budget_exhausted"))
+    failed_triage = sum(1 for p in proposals if p.reason_code in ("failed", "budget_exhausted", "masking_refused"))
     reasons = []
     if exhausted.is_set():
         reasons.append("budget_exhausted")
+    if counters.masking_refused:
+        reasons.append(f"{counters.masking_refused} requests refused by the masking guard (masking_refused)")
     if counters.failed_calls:
         reasons.append(f"{counters.failed_calls} model calls failed")
     if sources_failed and sources_failed["n"]:
@@ -728,8 +791,39 @@ def run_analyse(
         note = (note + "; " if note else "") + (
             f"{counters.dropped_quotes} quotes and {counters.dropped_ids} ids from the model were dropped by the checks"
         )
+    _store_masking(db, ws, scan_id, _masking_summary(masking_report, masker, counters, guard))
     _finish(db, ws, scan_id, state, note)
     return state
+
+
+def _masking_summary(
+    base: dict[str, Any] | None, masker: Masker | None, counters: pl.Counters, guard: GuardedProvider | None
+) -> dict[str, Any] | None:
+    """The scan's masking report: counts, versions and entry ids; never a value."""
+    if base is None or masker is None:
+        return None
+    return {
+        **base,
+        **masker.report(),
+        "refused_requests": guard.refused if guard is not None else 0,
+        "items_refused": counters.masking_refused,
+        "quotes_cut_by_placeholder": counters.cut_quotes,
+    }
+
+
+def _store_masking(db: Database, ws: uuid.UUID, scan_id: uuid.UUID, report: dict[str, Any] | None) -> None:
+    if report is None:
+        return
+    with db.tx(ws) as tx:
+        tx.execute(
+            "update scan set masking = %(m)s where workspace_id = %(ws)s and id = %(s)s",
+            {"m": jsonb(report), "s": scan_id},
+        )
+
+
+def set_step(db: Database, ws: uuid.UUID, scan_id: uuid.UUID, name: str) -> None:
+    with db.tx(ws) as tx:
+        set_scan(tx, scan_id, step=name)
 
 
 def _finish(db: Database, ws: uuid.UUID, scan_id: uuid.UUID, state: str, reason: str | None) -> None:

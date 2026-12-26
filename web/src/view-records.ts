@@ -4,6 +4,7 @@ import { h, icon, vh, type Child } from "./dom";
 import { href } from "./router";
 import { t } from "./strings";
 import { actionControls, duplicateGroup } from "./view-analysis";
+import { modelView } from "./view-masking";
 
 const dash = (): string => href(["dashboard"]);
 
@@ -173,6 +174,7 @@ export function requirementView(ctx: Ctx, key: string): HTMLElement {
         ? h("p", { class: "muted" }, t.rec.searched(r.searched_documents, r.unreadable_documents), " ", r.unreadable_documents ? h("a", { href: href(["analysis", "landscape"], { list: "documents", status: "unreadable" }) }, t.rec.seeUnreadable) : null)
         : null,
       h("p", { class: "aid" }, t.rec.findingAid),
+      ctx.o.data_origin === "scan" ? modelView(ctx, r.key) : null,
     ),
   );
 

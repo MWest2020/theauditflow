@@ -4,8 +4,8 @@
 
 ### Requirement: No model request carries an unmasked identifier the deterministic layers find
 
-The system SHALL mask passages, document names and own-standard text before any role builds a model
-request; SHALL build every request, including those of roles that read earlier results (claims,
+With masking on for the workspace, the system SHALL mask passages, their labels, document names and
+own-standard text before any role builds a model request; SHALL build every request, including those of roles that read earlier results (claims,
 quotes), from masked forms only; and the provider port SHALL refuse any request to a real or fake
 provider in which the workspace dictionary or the validated patterns still find a value outside an
 issued placeholder in a document-derived slot. The refusal SHALL NOT be caught by any fallback.
@@ -128,14 +128,32 @@ SHALL NOT fall back to fewer layers. Serves NFO-007.
 - **WHEN** a scan starts and the recogniser does not answer
 - **THEN** no model call is recorded for that scan and the scan shows `masking_unavailable`
 
-### Requirement: Customer data requires masking
+### Requirement: Masking is the owner's choice per workspace, and fails closed when on
 
-The process SHALL refuse to start with data class `customer` when masking is off or no recogniser is
-configured; only data class `synthetic` MAY run with masking off. Serves NFO-007, NFO-006.
+The system SHALL keep masking off for a workspace until its owner switches it on (no existing workspace
+changes unasked), SHALL let only the owner switch it, recorded in the audit log, SHALL refuse to switch it
+on when the instance has no masking key or no recogniser, and SHALL, while it is on, mask and guard every
+request as above. The process SHALL refuse to start with data class `customer` when the instance cannot
+mask (no `MASKING_SECRET` or no `MASKING_NER_URL`). Serves NFO-007, NFO-006.
 
-#### Scenario: Masking off for customer data
+#### Scenario: Off by default
 
-- **WHEN** the configuration says data class `customer` and `MASKING=off`
+- **WHEN** a workspace has never had masking switched on and a scan runs
+- **THEN** the requests carry the text as written and the scan record holds no masking report
+
+#### Scenario: A consultant tries to switch it
+
+- **WHEN** a consultant asks to switch masking on
+- **THEN** the request is refused with 403 and the setting stays as it was
+
+#### Scenario: An instance that cannot mask
+
+- **WHEN** the owner switches masking on and no recogniser is configured
+- **THEN** the request is refused with `masking_unavailable` and the setting stays off
+
+#### Scenario: Customer data on an instance without masking
+
+- **WHEN** the configuration says data class `customer` and no `MASKING_NER_URL`
 - **THEN** start-up fails with a message that names the setting
 
 ### Requirement: The customer steers the mask and sees what it did
