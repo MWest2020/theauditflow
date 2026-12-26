@@ -33,9 +33,9 @@ class DictEntry:
 def compile_entry(e: DictEntry) -> Any:
     if not e.term.strip() or len(e.term) > MAX_TERM:
         raise DictionaryError(f"a term must be 1 to {MAX_TERM} characters")
+    # Whole words are checked in `find`, on each side whose edge character is a letter or digit, so a
+    # term that ends in punctuation ("Acme B.V.") still matches in the middle of a sentence.
     body = e.term if e.pattern else re2.escape(e.term.strip())
-    if e.whole_word:
-        body = rf"(?:^|\b){body}(?:\b|$)" if not e.pattern else rf"\b(?:{body})\b"
     opts = re2.Options()
     opts.case_sensitive = e.case_sensitive
     opts.max_mem = 8 << 20
@@ -58,6 +58,17 @@ class Dictionary:
         out: list[tuple[str, int, int, int]] = []
         for e, rx in self._compiled:
             for m in rx.finditer(text):
-                if m.end() > m.start():
-                    out.append((e.kind, m.start(), m.end(), e.id))
+                a, b = m.start(), m.end()
+                if b <= a:
+                    continue
+                if e.whole_word and (
+                    (text[a].isalnum() and a > 0 and _word(text[a - 1]))
+                    or (text[b - 1].isalnum() and b < len(text) and _word(text[b]))
+                ):
+                    continue
+                out.append((e.kind, a, b, e.id))
         return out
+
+
+def _word(ch: str) -> bool:
+    return ch.isalnum() or ch == "_"

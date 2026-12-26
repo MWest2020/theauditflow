@@ -11,6 +11,7 @@ layer on a tie): a partial overlap must not leave half an identifier in the text
 from __future__ import annotations
 
 import bisect
+import re
 import threading
 from collections import Counter
 from collections.abc import Iterable, Sequence
@@ -19,7 +20,11 @@ from dataclasses import dataclass, field
 from theauditflow.masking import patterns
 from theauditflow.masking.detector import Found
 from theauditflow.masking.dictionary import Dictionary
+from theauditflow.masking.never_defaults import TERMS as DEFAULT_NEVER
+from theauditflow.masking.never_defaults import strip_article
 from theauditflow.masking.placeholders import (
+    BARE_CODE,
+    LOOKALIKE,
     PLACEHOLDER,
     PLACEHOLDER_LIKE,
     PLACEHOLDER_SHAPE,
@@ -30,6 +35,7 @@ from theauditflow.masking.placeholders import (
 )
 
 LAYERS = ("placeholder_like", "dictionary", "patterns", "recogniser")
+_NUMBER = re.compile(r"\d[\d.,]*\s+")
 _EDGE = " \t\r\n.,;:!?\"'()[]{}<>"
 
 
@@ -120,8 +126,10 @@ class Masker:
         dictionary: Dictionary | None = None,
         never_mask: Iterable[str] = (),
         detector_version: str = "",
+        defaults: bool = True,
     ) -> None:
         self.key = key
+        self.defaults = defaults  # the built-in never-mask list (never_defaults.py)
         self.dictionary = dictionary or Dictionary([])
         self.never = {normalised(t) for t in never_mask if t.strip()}
         self.detector_version = detector_version
@@ -138,9 +146,13 @@ class Masker:
         self.unknown_references = 0
 
     def _planted(self, text: str) -> list[_Raw]:
-        out = [_Raw(m.start(), m.end(), PLACEHOLDER_LIKE, 0) for m in PLACEHOLDER.finditer(text)]
-        for m in PLACEHOLDER_SHAPE.finditer(text):
+        t = text.translate(LOOKALIKE)  # same length: offsets stay valid
+        out = [_Raw(m.start(), m.end(), PLACEHOLDER_LIKE, 0) for m in PLACEHOLDER.finditer(t)]
+        for m in PLACEHOLDER_SHAPE.finditer(t):
             if m.group(0)[1:].split("-", 1)[0].upper() in self.kinds:
+                out.append(_Raw(m.start(), m.end(), PLACEHOLDER_LIKE, 0))
+        for m in BARE_CODE.finditer(t):
+            if m.group(1).upper() in self.kinds:
                 out.append(_Raw(m.start(), m.end(), PLACEHOLDER_LIKE, 0))
         return out
 
@@ -150,13 +162,23 @@ class Masker:
         raw += [_Raw(a, b, k, 2) for k, a, b in patterns.find(text)]
         for f in found:
             a, b = f.start, f.end
+            # whole words: a recogniser span that starts or ends inside a word is widened to the word, so
+            # no part of a name stays readable next to its placeholder
+            while a > 0 and text[a - 1].isalnum() and a < len(text) and text[a].isalnum():
+                a -= 1
+            while b < len(text) and b > 0 and text[b - 1].isalnum() and text[b].isalnum():
+                b += 1
             while a < b and text[a] in _EDGE:
                 a += 1
             while b > a and text[b - 1] in _EDGE:
                 b -= 1
+            # leading or trailing numbers ("40 staff") are not part of a name
+            while f.kind == "PERSON" and a < b and _NUMBER.match(text, a):
+                a = _NUMBER.match(text, a).end()  # type: ignore[union-attr]
             if b <= a:
                 continue
-            if normalised(text[a:b]) in self.never:
+            n = normalised(text[a:b])
+            if n in self.never or (self.defaults and strip_article(n) in DEFAULT_NEVER):
                 self.never_mask_used += 1
                 continue
             raw.append(_Raw(a, b, f.kind, 3))
@@ -215,6 +237,19 @@ class Masker:
         hits = [("dictionary", k) for k, _a, _b, _e in self.dictionary.find(blank)]
         hits += [("patterns", k) for k, _a, _b in patterns.find(blank)]
         return hits
+
+    def confine(self, text: str, request: str) -> str:
+        """Model text kept to send on (a claim's statement, a rationale): every placeholder-shaped string
+        of a known type that the producing request did not carry becomes "[unknown reference]", so a
+        later request cannot give it a meaning (T22)."""
+
+        def repl(m: object) -> str:
+            s = str(m.group(0))  # type: ignore[attr-defined]
+            if s[1:].split("-", 1)[0].upper() not in self.kinds or (s in self.surface and s in request):
+                return s
+            return UNKNOWN_REFERENCE
+
+        return PLACEHOLDER_SHAPE.sub(repl, text.translate(LOOKALIKE))
 
     def restore(self, text: str, request: str) -> tuple[str, int]:
         """Placeholders of this request back to their values; any other placeholder-shaped string of a

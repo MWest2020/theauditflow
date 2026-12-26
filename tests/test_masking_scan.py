@@ -114,8 +114,16 @@ def test_masked_scan_sends_no_value_and_keeps_the_audit(db: Database, mask_setti
         assert not re.search("noordwal", content, re.IGNORECASE), (r.role, content[:200])
         assert EMAIL not in content
     assert any(PLACEHOLDER.search(r.user_content) for r in masked.requests)
-    # the audit comes out the same, and every stored quote is a slice of the original passage
+    # the audit comes out the same, contradictions keep their requirement links, quotes are original slices
     assert states(db, sid) == baseline
+
+    def links(scan: str) -> list[Any]:
+        with db.tx(DEMO_WORKSPACE) as tx:
+            rows = tx.all("select id, requirement_keys from contradiction where scan_id = %(s)s order by id",
+                          {"s": uuid.UUID(scan)})  # fmt: skip
+        return [(r["id"], r["requirement_keys"]) for r in rows]
+
+    assert links(sid) == links(plain_id) and any(k for _, k in links(sid))
     with db.tx(DEMO_WORKSPACE) as tx:
         rows = tx.all(
             "select c.quote_start, c.quote_end, p.text from claim c join passage p on p.workspace_id = "
@@ -247,6 +255,9 @@ def test_api_setting_entries_test_field_report_and_model_view(
     sid = start_scan(db, DEMO_WORKSPACE, mask_settings, audit, sources, "test", "fake")
     drain(db, mask_settings, provider_from_settings(mask_settings), load_packs(mask_settings.normpack_dir), sources)
     assert queue.wait_idle(db, DEMO_WORKSPACE, sid, 5) == "succeeded"
+    status = c.get("/v1/scans/latest")
+    assert status.status_code == 200, status.text
+    assert "mask" in {st["step"] for st in status.json()["steps"]} and status.json()["masking"]["enabled"]
     rep = c.get(f"/v1/scans/{sid}/masking").json()
     assert rep["enabled"] and rep["by_type"]["ORG"] > 0 and rep["by_entry"][str(entry["id"])] > 0
     assert "noordwal" not in repr(rep).lower()

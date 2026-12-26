@@ -20,7 +20,7 @@ from theauditflow.identity import Perm
 from theauditflow.masking import patterns
 from theauditflow.masking import store as ms
 from theauditflow.masking.apply import available, detector_from_settings, key_for, scaffold_hit
-from theauditflow.masking.detector import DownDetector, MaskingUnavailable
+from theauditflow.masking.detector import DownDetector, Found, MaskingUnavailable
 from theauditflow.masking.dictionary import DictEntry, DictionaryError
 from theauditflow.masking.mask import Masker
 from theauditflow.store import latest_scan
@@ -116,9 +116,10 @@ def add_masking_routes(
     )
     def post_entry(body: s.MaskingEntryRequest, m: CurrentMember) -> s.MaskingEntry:
         kind = body.kind.strip().upper()
+        term = body.term.strip()
         try:
             if body.list == "dictionary" and scaffold_hit(
-                DictEntry(0, body.term, kind or "ORG", body.pattern, body.case_sensitive, body.whole_word)
+                DictEntry(0, term, kind or "ORG", body.pattern, body.case_sensitive, body.whole_word)
             ):
                 raise ApiError(
                     422,
@@ -128,7 +129,7 @@ def add_masking_routes(
                 )
             with database().tx(m.workspace_id) as tx:
                 e = ms.add_entry(
-                    tx, body.list, body.term, kind, body.pattern, body.case_sensitive, body.whole_word, m.who.actor
+                    tx, body.list, term, kind, body.pattern, body.case_sensitive, body.whole_word, m.who.actor
                 )
         except DictionaryError as exc:
             raise ApiError(422, "invalid_entry", str(exc)) from None
@@ -216,10 +217,13 @@ def add_masking_routes(
                     rows.append((did, r))
             entries = ms.entries(tx, report.get("entries") or []) if report.get("enabled") else []
             version = (report.get("versions") or {}).get("recogniser", "")
-            spans = {}
+            spans: dict[str, list[Found] | None] = {}
             for _did, r in rows:
                 for text in (r["text"], r["name"], r["label"]):
-                    spans[text] = ms.cached_spans(tx, text, version) if version else None
+                    if not text:
+                        spans[text] = []  # nothing to mask, never sent to the recogniser
+                    else:
+                        spans[text] = ms.cached_spans(tx, text, version) if version else None
         if len(rows) < len(cited):
             note: str | None = "Some cited passages are no longer stored, so they cannot be shown."
         else:

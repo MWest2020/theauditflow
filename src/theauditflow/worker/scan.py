@@ -263,6 +263,9 @@ class DbCaller:
             return text, 0
         return self.masker.restore(text, content)
 
+    def confine(self, text: str, content: str) -> str:
+        return self.masker.confine(text, content) if self.masker is not None else text
+
     def _key(self, p: Prompt, content: str) -> str:
         model = self.settings.model_for(str(p.role)) or ""
         salt = self.settings.llm_cache_salt

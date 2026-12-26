@@ -26,7 +26,7 @@ from functools import lru_cache
 from typing import Any, Protocol
 
 from theauditflow.analysis.prefilter import Bm25Index
-from theauditflow.analysis.quotes import verify_quote
+from theauditflow.analysis.quotes import MAX_QUOTE_CHARS, MIN_QUOTE_CHARS, normalise, verify_quote
 from theauditflow.analysis.states import Basis, State
 from theauditflow.analysis.topics import OTHER, ROLES, TOPICS, topic_label
 from theauditflow.llm.port import LlmError, MaskingRefused, Role
@@ -202,6 +202,15 @@ def restore_text(call: Caller, text: str, content: str, counters: Counters) -> s
     return str(out)
 
 
+def confine_text(call: Caller, text: str, content: str) -> str:
+    fn = getattr(call, "confine", None)
+    return str(fn(text, content)) if fn is not None else text
+
+
+def _masking(call: Caller) -> bool:
+    return getattr(call, "masker", None) is not None
+
+
 def _masks(ids: dict[str, PassageRef]) -> dict[str, MaskedText]:
     return {k: p.mask for k, p in ids.items() if p.mask is not None}
 
@@ -243,6 +252,10 @@ def _check_quote(passages: dict[str, PassageRef], pid: str, quote_text: str, cou
             counters.cut_quotes += 1
             return None
         a, b = span
+        # the stored text must meet ADR 0005's limits too: a placeholder can be longer or shorter than its value
+        if not MIN_QUOTE_CHARS <= len(normalise(p.text[a:b]).text) <= MAX_QUOTE_CHARS:
+            counters.dropped_quotes += 1
+            return None
         return QuoteRef(p.document_id, p.version_id, p.ordinal, a, b, p.text[a:b], mv.text)
     v = verify_quote(p.text, quote_text)
     if v is None:
@@ -301,7 +314,7 @@ def claims_for_document(call: Caller, doc: DocInput, counters: Counters, sent_do
                     restore_text(call, raw, content, counters),
                     q,
                     also if also in TOPICS and also != c["topic"] else None,
-                    raw if masked else None,
+                    confine_text(call, raw, content) if masked else None,
                 )
             )
     return found
@@ -414,11 +427,15 @@ def compare_topic(
     counters: Counters,
 ) -> list[FoundContradiction]:
     pr = prompt(Role.COMPARE)
-    reqs = "\n".join(f"- {s.key}: {s.out_short} {s.req.clause} {s.out_req.label}" for s in scope)
+    # With masking, requirement keys (an own standard's key carries its name) go out as short aliases.
+    alias = {f"R{i + 1}": s.key for i, s in enumerate(scope)} if _masking(call) else {s.key: s.key for s in scope}
+    back = {v: k for k, v in alias.items()}
+    reqs = "\n".join(f"- {back[s.key]}: {s.out_short} {s.out_req.clause} {s.out_req.label}" for s in scope)
     content = f"Topic: {topic_label(topic)}\n\nRequirements in scope:\n{reqs}\n\n{_claim_lines(claims, names)}"
     meta = {
         "topic": topic,
         "claims": {c.id: {"document": names[c.document_id], "quote": c.quote.text} for c in claims},
+        "aliases": back,
     }
     try:
         out = call(pr, content, meta)
@@ -431,7 +448,7 @@ def compare_topic(
         counters.notes.append(f"comparison refused by the masking guard for {topic}")
         return []
     by_id = {c.id: c for c in claims}
-    keys = {s.key for s in scope}
+    keys = set(alias)
     found: dict[str, FoundContradiction] = {}
     for pair in out.get("pairs", []):
         a, b = by_id.get(pair["claim_a"]), by_id.get(pair["claim_b"])
@@ -446,7 +463,7 @@ def compare_topic(
         cid = contradiction_id(a.quote, b.quote)
         if cid in found:
             continue
-        linked = tuple(k for k in dict.fromkeys(pair["requirement_keys"]) if k in keys)
+        linked = tuple(alias[k] for k in dict.fromkeys(pair["requirement_keys"]) if k in keys)
         explanation = restore_text(call, pair["explanation"].strip(), content, counters)
         found[cid] = FoundContradiction(cid, topic, a.id, b.id, explanation, linked)
     return list(found.values())
@@ -730,7 +747,7 @@ def triage_requirement(
             quotes.append(v)
     dropped = counters.dropped_quotes + counters.dropped_ids - before
     raw = out["rationale"].strip()
-    if any(p.mask is not None for p in picked):
+    if _masking(call):
         restored = {
             **out,
             "rationale": restore_text(call, out["rationale"], content, counters),
@@ -739,7 +756,7 @@ def triage_requirement(
             ],
         }
         prop = apply_triage_rules(item, restored, tuple(quotes), dropped, total, len(picked))
-        return replace(prop, sent_rationale=raw, trace=trace)
+        return replace(prop, sent_rationale=confine_text(call, raw, content), trace=trace)
     return replace(apply_triage_rules(item, out, tuple(quotes), dropped, total, len(picked)), trace=trace)
 
 

@@ -639,7 +639,7 @@ class ScanStarted(BaseModel):
 
 
 class ScanStep(BaseModel):
-    step: Literal["extract", "dedup", "claims", "landscape", "contradictions", "triage", "prepare"]
+    step: Literal["extract", "dedup", "mask", "claims", "landscape", "contradictions", "triage", "prepare"]
     done: int
     total: int
 

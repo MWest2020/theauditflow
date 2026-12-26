@@ -1954,7 +1954,7 @@ export interface components {
              * Step
              * @enum {string}
              */
-            step: "extract" | "dedup" | "claims" | "landscape" | "contradictions" | "triage" | "prepare";
+            step: "extract" | "dedup" | "mask" | "claims" | "landscape" | "contradictions" | "triage" | "prepare";
             /** Total */
             total: number;
         };

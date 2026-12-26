@@ -20,6 +20,27 @@ PLACEHOLDER = re.compile(r"\[([A-Z][A-Z_]{1,23})-([0-9A-HJKMNP-TV-Z]{10})\]")
 # Text in a document that looks like a placeholder (any bracketed TYPE-CODE, also with a wrong alphabet or
 # length): masked as PLACEHOLDER_LIKE before any other layer, so a document cannot plant one (T22).
 PLACEHOLDER_SHAPE = re.compile(r"\[[A-Za-z][A-Za-z_]{1,23}-[0-9A-Za-z]{1,16}\]")
+# Look-alike brackets and dashes, mapped one character to one, so a planted placeholder written with
+# fullwidth brackets or a Unicode hyphen is found too; and a code without brackets.
+LOOKALIKE = str.maketrans(
+    {
+        "\uff3b": "[",
+        "\uff3d": "]",
+        "\u3010": "[",
+        "\u3011": "]",
+        "\u3014": "[",
+        "\u3015": "]",
+        "\u2010": "-",
+        "\u2011": "-",
+        "\u2012": "-",
+        "\u2013": "-",
+        "\u2014": "-",
+        "\u2212": "-",
+        "\ufe63": "-",
+        "\uff0d": "-",
+    }
+)
+BARE_CODE = re.compile(r"(?<![\w\[])([A-Za-z][A-Za-z_]{1,23})-([0-9A-Za-z]{10})(?![\w\]])")
 # Anything placeholder-shaped in model text that restoration does not know becomes this.
 UNKNOWN_REFERENCE = "[unknown reference]"
 

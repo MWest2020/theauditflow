@@ -318,7 +318,7 @@ def test_adapter_fails_loud_on_timeout_error_and_bad_offsets() -> None:
         detector(lambda r: httpx.Response(500)).detect("Anouk Verbeek")
 
     def bad(req: httpx.Request) -> httpx.Response:
-        return httpx.Response(200, json={"pii_entities": [{"entity_type": "PERSON", "start": 5, "end": 99}]})
+        return httpx.Response(200, json={"pii_entities": [{"entity_type": "PERSON", "start": 0, "end": 5}]})  # no text
 
     with pytest.raises(MaskingUnavailable):
         detector(bad).detect("Anouk Verbeek")
@@ -327,3 +327,36 @@ def test_adapter_fails_loud_on_timeout_error_and_bad_offsets() -> None:
 def test_static_detector_finds_listed_names() -> None:
     d = StaticDetector({"Anouk Verbeek": "PERSON"})
     assert [(f.start, f.end) for f in d.detect("x Anouk Verbeek y Anouk Verbeek")] == [(2, 15), (18, 31)]
+
+
+# --- found in review --------------------------------------------------------------------------------
+
+
+def test_a_term_ending_in_punctuation_matches_mid_sentence() -> None:
+    m = masker([DictEntry(1, "Acme B.V.", "ORG")])
+    out = m.mask("Contract met Acme B.V. voor hosting.").masked
+    assert "Acme" not in out and out.startswith("Contract met [ORG-")
+    assert m.residual("Contract met Acme B.V. voor hosting.")
+    assert masker([DictEntry(1, "Acme", "ORG")]).mask("Acmeco and Acme.").masked.startswith("Acmeco and [ORG-")
+
+
+def test_lookalike_and_bare_planted_codes_are_masked_and_carried_text_is_confined() -> None:
+    m = masker()
+    real = m.mask("Jan de Vries", [Found("PERSON", 0, 12)]).masked
+    code = real[1:-1]
+    for planted in (f"\uff3b{code}\uff3d", real.replace("-", "\u2010"), code):
+        out = m.mask(f"The owner is {planted}.").masked
+        assert code not in out.translate(ph.LOOKALIKE), planted
+    # a statement that names a placeholder its own request did not carry cannot gain a meaning later
+    carried = m.confine(f"The owner is {real}", "request without it")
+    assert carried == "The owner is [unknown reference]"
+    assert m.restore(carried, f"later request {real}")[0] == carried
+
+
+def test_recogniser_parts_overlap_so_a_name_on_a_boundary_is_whole() -> None:
+    from theauditflow.masking.detector import _parts
+
+    text = "x " * 1995 + "Jan de Vries woont hier"
+    assert any("Jan de Vries" in part for _, part in _parts(text))
+    for base, part in _parts(text):
+        assert text[base : base + len(part)] == part

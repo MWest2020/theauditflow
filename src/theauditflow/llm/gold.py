@@ -132,7 +132,7 @@ class GoldProvider:
                         "claim_a": a,
                         "claim_b": b,
                         "explanation": _free(meta, c["explanation"]),
-                        "requirement_keys": c["requirements"],
+                        "requirement_keys": [(meta.get("aliases") or {}).get(k, k) for k in c["requirements"]],
                     }
                 )
         return {"pairs": pairs}

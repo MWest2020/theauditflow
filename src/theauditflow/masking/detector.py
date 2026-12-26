@@ -20,6 +20,7 @@ from typing import Protocol
 import httpx
 
 CHUNK_CHARS = 4_000
+OVERLAP = 200  # a name cut by a part boundary is whole in the next part
 KEEP = {"PERSON": "PERSON", "STREET_ADDRESS": "ADDRESS"}
 
 
@@ -40,7 +41,7 @@ class Detector(Protocol):
     def detect(self, text: str) -> list[Found]: ...
 
 
-def _parts(text: str, limit: int = CHUNK_CHARS) -> list[tuple[int, str]]:
+def _parts(text: str, limit: int = CHUNK_CHARS, overlap: int = OVERLAP) -> list[tuple[int, str]]:
     out: list[tuple[int, str]] = []
     at = 0
     while at < len(text):
@@ -50,7 +51,11 @@ def _parts(text: str, limit: int = CHUNK_CHARS) -> list[tuple[int, str]]:
             cut = max(cut, text.rfind("\n", at + limit // 2, end))
             end = cut + 1 if cut > at else end
         out.append((at, text[at:end]))
-        at = end
+        if end >= len(text):
+            break
+        nxt = max(at + 1, end - overlap)
+        space = text.find(" ", nxt, end)
+        at = space + 1 if space >= 0 else nxt
     return out
 
 
@@ -75,9 +80,9 @@ class OpenAnonymiserDetector:
                 if r.status_code != 200:
                     raise MaskingUnavailable(f"recogniser answered HTTP {r.status_code}")
                 body = r.json()
-                found = body.get("pii_entities")
-                if not isinstance(found, list):
-                    raise MaskingUnavailable("recogniser answer has no pii_entities")
+                found = body.get("pii_entities") if isinstance(body, dict) else None
+                if not isinstance(found, list) or not all(isinstance(e, dict) for e in found):
+                    raise MaskingUnavailable("recogniser answer has no list of entities")
                 return found
             except (httpx.HTTPError, ValueError, MaskingUnavailable) as exc:
                 last = exc
@@ -97,11 +102,11 @@ class OpenAnonymiserDetector:
                 start, end = ent.get("start"), ent.get("end")
                 if not isinstance(start, int) or not isinstance(end, int) or not 0 <= start < end <= len(stripped):
                     raise MaskingUnavailable("recogniser returned an offset outside the text")
-                if "text" in ent and stripped[start:end] != ent["text"]:
+                if stripped[start:end] != ent.get("text"):
                     raise MaskingUnavailable("recogniser offsets do not line up with the text")
                 if kind is not None:
                     out.append(Found(kind, base + lead + start, base + lead + end))
-        return out
+        return sorted(set(out), key=lambda f: (f.start, f.end, f.kind))
 
 
 class StaticDetector:

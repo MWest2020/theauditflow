@@ -18,6 +18,7 @@ from theauditflow.masking import patterns
 from theauditflow.masking.detector import Detector, DownDetector, MaskingUnavailable, OpenAnonymiserDetector
 from theauditflow.masking.dictionary import DictEntry, Dictionary
 from theauditflow.masking.mask import Masker
+from theauditflow.masking.never_defaults import VERSION as NEVER_VERSION
 from theauditflow.masking.placeholders import workspace_key
 from theauditflow.masking.store import Entry, detect, dictionary_of, never_of
 from theauditflow.packs.loader import OwnRequirement
@@ -102,13 +103,12 @@ def mask_inputs(
             label = masker.mask(r.label, detect(db, ws, detector, r.label)).masked
             question = masker.mask(r.question, detect(db, ws, detector, r.question)).masked
             short = masker.mask(item.standard_short, detect(db, ws, detector, item.standard_short)).masked
+            clause = masker.mask(r.clause, detect(db, ws, detector, r.clause)).masked
         else:  # our own text: dictionary and patterns only
-            label, question, short = masker.mask(r.label).masked, masker.mask(r.question).masked, item.standard_short
-        sent = (
-            r
-            if (label, question) == (r.label, r.question)
-            else r.model_copy(update={"label": label, "question": question})
-        )
+            label, question = masker.mask(r.label).masked, masker.mask(r.question).masked
+            short, clause = masker.mask(item.standard_short).masked, masker.mask(r.clause).masked
+        changed = (label, question, clause) != (r.label, r.question, r.clause)
+        sent = r.model_copy(update={"label": label, "question": question, "clause": clause}) if changed else r
         items.append(
             replace(
                 item, sent_req=None if sent is r else sent, sent_short=None if short == item.standard_short else short
@@ -116,7 +116,7 @@ def mask_inputs(
         )
     report: dict[str, Any] = {
         "enabled": True,
-        "versions": {"patterns": patterns.VERSION, "recogniser": detector.version},
+        "versions": {"patterns": patterns.VERSION, "recogniser": detector.version, "never_defaults": NEVER_VERSION},
         "entries": [e.id for e in found_entries],
     }
     return Masked(docs, pl.Names(dict(names), sent_names), items, masker, report)

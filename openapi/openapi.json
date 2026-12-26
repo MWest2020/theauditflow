@@ -3604,6 +3604,7 @@
             "enum": [
               "extract",
               "dedup",
+              "mask",
               "claims",
               "landscape",
               "contradictions",

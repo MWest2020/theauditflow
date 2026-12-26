@@ -16,7 +16,7 @@ import random
 import string
 from collections import Counter
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from theauditflow.evaluation_recall import COMPANIES, lab_set
@@ -26,6 +26,13 @@ from theauditflow.masking.patterns import find as pattern_find
 from theauditflow.masking.patterns import is_valid_bsn, is_valid_iban
 
 HELD_OUT = "manufacturer"
+# The people the writer role already put in the lab documents (task 1.2), labelled once from the plans'
+# profiles: a mask over one of these is a found name, not over-masking.
+WRITER_NAMES = {
+    "saas-40": ["Ruben Okafor", "Lotte Brand", "Sanne de Wit", "Joris Tan"],
+    "municipality": ["Annelies Groen", "Marloes Veenstra", "Ahmed Bakker", "Pieter Smit", "Femke Dijkstra"],
+    "manufacturer": ["Erik Brakel", "Henk Mulder", "Wim Hendriks", "Ilse Postma"],
+}
 TYPES = ("PERSON", "EMAIL", "PHONE", "IBAN", "BSN", "POSTCODE", "ADDRESS")
 
 _FIRST = ["Anouk", "Bas", "Charlotte", "Dirk", "Eline", "Floor", "Gijs", "Hanna", "Iris", "Jeroen", "Karin", "Lars",
@@ -206,6 +213,9 @@ class Result:
     leak_layers: Counter[tuple[str, str]]  # (kind, layer that would have had to find it)
     seconds: float = 0.0
     recogniser_calls: int = 0
+    writer_total: int = 0
+    writer_leaks: int = 0
+    over_examples: dict[str, Counter[str]] = field(default_factory=dict)
 
 
 def measure(
@@ -236,11 +246,24 @@ def measure(
                 res.leaks[(g.company, g.kind)] += 1
                 layer = "patterns" if pattern_find(text[g.start : g.end]) else "recogniser"
                 res.leak_layers[(g.kind, layer)] += 1
-        golds = by_unit.get(u, [])
+        golds = [(g.start, g.end) for g in by_unit.get(u, [])]
+        for name in WRITER_NAMES.get(p.company[u], []):
+            at = text.find(name)
+            while at >= 0:
+                golds.append((at, at + len(name)))
+                res.writer_total += 1
+                if not all(
+                    any(a <= i < b for a, b in covered) for i in range(at, at + len(name)) if not text[i].isspace()
+                ):
+                    res.writer_leaks += 1
+                at = text.find(name, at + len(name))
         for s in mt.spans:
             res.masked_spans[s.kind] += 1
-            if not any(g.start < s.o1 and s.o0 < g.end for g in golds):
+            if not any(a < s.o1 and s.o0 < b for a, b in golds):
                 res.over[s.kind] += 1
+                if s.kind not in res.over_examples:
+                    res.over_examples[s.kind] = Counter()
+                res.over_examples[s.kind][" ".join(text[s.o0 : s.o1].split())] += 1
     res.seconds = time.monotonic() - t0
     return res
 

@@ -16,7 +16,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 
-VERSION = "patterns-1"
+VERSION = "patterns-2"
 
 _BSN_WEIGHTS = (9, 8, 7, 6, 5, 4, 3, 2, -1)
 # Nine digits, or 3-3-3 / 4-2-3 groups with a dot or a space (as on letters and forms).
@@ -52,6 +52,16 @@ _PHONE_RE = re.compile(
 _URL_RE = re.compile(
     r"\bhttps?://[^\s/<>\"']+(?:/[^\s<>\"']*)?/(?:in|users?|personal|people|profile|files)/[^\s/<>\"']+[^\s<>\"']*"
     r"|\bhttps?://[^\s/<>\"']+/~[^\s<>\"']+"
+)
+
+
+# Initials with a surname ("A.C. van Vos", "U.R. van 't Haddou", "Z. Hendriks"): the form the recogniser
+# missed most in the evaluation of 26 December 2026 (added after the held-out measurement, patterns-2).
+# Not company forms such as B.V. or N.V.
+_PARTICLES = r"(?:van|de|der|den|het|ter|ten|te|'t|el|al|le|la|du|da|di|von|zu)"
+_INITIALS_RE = re.compile(
+    r"(?<![\w.])(?!(?:B\.V|N\.V|V\.O\.F|C\.V|U\.A|B\.A|W\.A)\.)(?:[A-Z]\.){1,4} ?(?:" + _PARTICLES + r" )*"
+    r"[A-Z][a-zà-ÿ]+(?:[- ][A-Z][a-zà-ÿ]+)?\b"
 )
 
 
@@ -103,6 +113,7 @@ DETECTORS: tuple[Detector, ...] = (
     Detector("ADDRESS", _STREET_RE),
     Detector("POSTCODE", _POSTCODE_RE, None, _not_postbus),
     Detector("PHONE", _PHONE_RE, _phone_ok),
+    Detector("PERSON", _INITIALS_RE),
 )
 
 
