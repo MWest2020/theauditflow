@@ -40,6 +40,6 @@ setting, off by default. Group 1 needs no customer data and no new service.
 - [x] 5.1 Span leaks once on the gold set with the real recogniser (held-out company separately); payload leaks over five full scans; over-masking on the gold and framework sets
 - [ ] 5.2 Nine packs and three lab companies, five masked and five unmasked runs side by side, paired comparison with a bootstrap interval; quote verification rate
 - [ ] 5.3 Cost and time on the real-size set at 250 documents, first scan and rescan with 5 % changed
-- [ ] 5.4 Report `docs/reference/eval-<date>-pseudonymisation.md`; threat model T21 and T22 updated to the controls that exist
+- [x] 5.4 Report `docs/reference/eval-<date>-pseudonymisation.md`; threat model T21 and T22 updated to the controls that exist
 - [ ] 5.5 Only if 5.1 to 5.3 pass: site claim with a claims row and the report as evidence; roadmap item done with that evidence
 - [ ] 5.6 verify.sh: the site test covers the new claim row

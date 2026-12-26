@@ -68,4 +68,53 @@ a rescan asks only for changed text.
 
 ## Audit quality, masked against unmasked
 
-In progress.
+Prompt versions: claims claims-2, summarize summarize-1, compare compare-4, triage triage-4, prepare prepare-1, select select-1.
+
+One masked run per set (economy profile: Haiku reads, Sonnet judges; prompts of 25 December, model
+answers not reused because masking changed almost every request), against the five unmasked runs of
+[25 December](eval-2026-12-25-variance.md) on the same prompts and models. That is fewer runs than the
+spec asks (five masked, five unmasked, on the same day): it is a first reading, not the test that would
+let the site name masking. Agreement is the share of requirements with the same proposed state; the
+interval is a bootstrap over requirements (2,000 draws) of masked-vs-unmasked minus unmasked-vs-unmasked
+agreement.
+
+| Set | Packs, thresholds masked | Requirements | Masked vs unmasked | Unmasked among themselves (lowest pair) | Difference, 95 % interval | Changed against five unanimous unmasked runs | Tokens |
+|---|---|---|---|---|---|---|---|
+| iso-cloud-privacy | ISO 27017, 27018, 27701: all pass | 36 | 0.911 | 0.944 (0.889) | -0.033 [-0.111, 0.022] | 27018 A.3.2 conform to minor | 486,201 |
+| soc2 | SOC 2: pass | 18 | 0.922 | 0.889 (0.833) | +0.033 [0.000, 0.067] | none | 354,560 |
+| bio104 | BIO 1.04: pass | 16 | 0.950 | 0.938 (0.875) | +0.012 [0.000, 0.038] | none | 390,378 |
+| ensia | BIO2, DigiD, Suwinet: all pass | 25 | 0.960 | 1.000 (1.000) | -0.040 [-0.120, 0.000] | Suwinet 7.2.2.2 minor to interview | 411,565 |
+| nen7510 | NEN 7510: pass | 17 | 0.988 | 0.976 (0.941) | +0.012 [0.000, 0.035] | none | 259,919 |
+| lab company saas-40 (own standard) | (no thresholds) | 24 | 0.950 | 0.983 (0.958) | -0.033 | 11.3 major to interview | 307,041 |
+
+- Every framework pack met its thresholds masked. Four of five sets are inside the unmasked band; ensia
+  and saas-40 changed one requirement each that five unmasked runs agreed on, and saas-40's agreement is
+  just under its lowest unmasked pair.
+- **A requirement that turns on a masked word**: in ensia the recogniser masked "Suwinet" (a system
+  name) as a person; the Suwinet requirement then lost its evidence and went to the interview. That is
+  the over-masking the spec names; a never-mask entry fixes it, and the spec counts it as a failure
+  until one does.
+- Quote checks: requirements with a verified quote, masked against the unmasked runs: 28 against 28-29
+  (iso-cloud-privacy), 14 against 15-16 (soc2), 13 against 13-14 (bio104), 19 against 20 (ensia), 17
+  against 17 (nen7510). Quotes dropped by the checks per scan: 3, 0, 0, 1, 0 masked; 0 to 3 unmasked.
+  No quote was dropped for cutting a placeholder.
+- No request was refused by the guard in any run; no unknown reference in model text.
+- **Tokens used for this evaluation: 2,209,664** (six scans, claude_cli under the operator's login,
+  synthetic data). The other lab companies, the demo set with a model, and five masked runs per set
+  were not run, to keep the token use down; the demo set runs masked against the gold answers in CI
+  (`tests/test_masking_scan.py`: the same states and contradiction links as unmasked).
+
+## In the cluster
+
+On 26 December the dev instance (image sha-00262b0, our own recogniser instance) scanned the
+demo set masked in a separate check workspace, through the API: 57 passages masked, the whole scan
+91 s, 39 distinct values replaced (dictionary 12, patterns 1, recogniser 68 spans), no request
+refused, the "what the model saw" view showed `[ORG-…]` where the document says "Noordwal", and the
+stored quote was the original text. The check workspace was deleted afterwards.
+
+## Verdict
+
+Not yet enough for a site claim: the spec's five-and-five side-by-side runs, the 250-document cost
+run (task 5.3) and the over-masking fix for system names are open. Direct identifiers of the planted
+types are masked at the bounds above; person names leak at a measured rate (5 of 1,000 after
+patterns-2, 3 of 273 in the frozen held-out measurement). Masking does not make documents anonymous.
