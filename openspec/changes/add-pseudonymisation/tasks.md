@@ -5,11 +5,11 @@ setting, off by default. Group 1 needs no customer data and no new service.
 
 ## 1. Measurement first (gold set and harness, no product change)
 
-- [ ] 1.1 Planter: at least 300 values per type and 1,000 person names from a held-out name source (particles, initials, bare surnames, line breaks), test BSNs (11-proof) and IBANs (mod-97), at recorded offsets in the three lab companies' documents and names; gold JSONL; checks of spans, proofs and list overlap; one company marked held out
-- [ ] 1.2 Label the names the writer role already wrote, once, into the same gold
-- [ ] 1.3 Span-leak counter on masked passages and a payload-leak counter on captured requests (recording fake provider), per type and layer, Wilson interval, printing no value
-- [ ] 1.4 Baseline: leaks with masking off (expected: all), so the harness is shown to see them
-- [ ] 1.5 verify.sh: the planter checks and the leak counter on a small synthetic fixture
+- [x] 1.1 Planter: at least 300 values per type and 1,000 person names from a held-out name source (particles, initials, bare surnames, line breaks), test BSNs (11-proof) and IBANs (mod-97), at recorded offsets in the three lab companies' documents and names; gold JSONL; checks of spans, proofs and list overlap; one company marked held out
+- [x] 1.2 Label the names the writer role already wrote, once, into the same gold
+- [x] 1.3 Span-leak counter on masked passages and a payload-leak counter on captured requests (recording fake provider), per type and layer, Wilson interval, printing no value
+- [x] 1.4 Baseline: leaks with masking off (expected: all), so the harness is shown to see them
+- [x] 1.5 verify.sh: the planter checks and the leak counter on a small synthetic fixture
 
 ## 2. Masking core
 
@@ -24,7 +24,7 @@ setting, off by default. Group 1 needs no customer data and no new service.
 ## 3. Recogniser service
 
 - [x] 3.1 Licence check of the spaCy model and the GLiNER weights for commercial use; dependencies page
-- [ ] 3.2 OpenAnonymiser Light image built unmodified from its source, own instance, network policy (only the worker may reach it, no egress), resource limits
+- [x] 3.2 OpenAnonymiser Light image built unmodified from its source, own instance, network policy (only the worker may reach it, no egress), resource limits
 - [x] 3.3 Adapter with timeout, one retry, offset correction for leading whitespace, `masking_unavailable`; detection spans (no text) kept per passage hash and detector version, and per scan for the "what the model saw" view
 - [x] 3.4 verify.sh: adapter tests against an in-process stub (offsets, whitespace, timeout, invalid offsets)
 
@@ -37,7 +37,7 @@ setting, off by default. Group 1 needs no customer data and no new service.
 
 ## 5. Evaluation and claim
 
-- [ ] 5.1 Span leaks once on the gold set with the real recogniser (held-out company separately); payload leaks over five full scans; over-masking on the gold and framework sets
+- [x] 5.1 Span leaks once on the gold set with the real recogniser (held-out company separately); payload leaks over five full scans; over-masking on the gold and framework sets
 - [ ] 5.2 Nine packs and three lab companies, five masked and five unmasked runs side by side, paired comparison with a bootstrap interval; quote verification rate
 - [ ] 5.3 Cost and time on the real-size set at 250 documents, first scan and rescan with 5 % changed
 - [ ] 5.4 Report `docs/reference/eval-<date>-pseudonymisation.md`; threat model T21 and T22 updated to the controls that exist

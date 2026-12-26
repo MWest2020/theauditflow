@@ -48,6 +48,14 @@ The threat model had no row for this (now T21).
   3. Dutch and English named-entity recognition for person names and addresses, run locally as our
      own service instance, with a never-mask list that applies to this layer only (role titles,
      product names), on whole spans.
+- **Recogniser spans are whole words** (a span that starts or ends inside a word is widened to it), lose
+  leading numbers, and are dropped when they equal a term of the workspace's never-mask list or of a
+  built-in list of generic role and group words (`never-defaults-1`, tuned on two lab companies). Initials
+  with a surname ("A.C. van Vos") are a pattern, not left to the recogniser.
+- **Model text carried to a later request is confined to its own request**: a placeholder-shaped string
+  that request did not carry becomes "[unknown reference]" before it is sent on, so a planted code cannot
+  gain a meaning later. Look-alike brackets and dashes, and codes without brackets, count as planted.
+  Requirement keys go to the compare role as short aliases (an own standard's key carries its name).
 - **Overlapping spans are one placeholder over their union**, typed by the longest span (an earlier
   layer on a tie): a dictionary term inside an e-mail address must not leave the rest of the address.
 - **Stable placeholders without a stored list of people.** A placeholder is a type label and a short
