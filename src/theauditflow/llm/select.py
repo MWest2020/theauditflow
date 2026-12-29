@@ -23,4 +23,8 @@ def provider_from_settings(settings: Settings, fake_script: Mapping[str, Any] | 
         from theauditflow.llm.claude_cli import ClaudeCliProvider
 
         return ClaudeCliProvider(settings)
-    raise ConfigError(f"LLM_PROVIDER={kind} is not built yet (add-demo tasks 6.1 and 6.2)")
+    if kind is LlmProviderKind.ANTHROPIC:
+        from theauditflow.llm.anthropic_api import AnthropicProvider
+
+        return AnthropicProvider(settings)
+    raise ConfigError(f"LLM_PROVIDER={kind} is not built yet (add-demo task 6.2)")

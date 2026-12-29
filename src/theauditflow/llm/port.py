@@ -1,7 +1,8 @@
 """LLM provider port (ADR 0003). Every model call goes through `LlmProvider.complete`.
 
 Implementations: `fake` (deterministic, tests and CI), `claude_cli` (Claude Code under the operator's
-own login, synthetic data, operator's machine only), `anthropic` and `bedrock` (to come, task 6.1/6.2).
+own login, synthetic data, operator's machine only), `anthropic` (the Messages API with a key, synthetic
+data only) and `bedrock` (to come, task 6.2).
 Another vendor is one more implementation of this protocol and must pass the same evaluation.
 """
 

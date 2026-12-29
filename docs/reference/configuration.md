@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-29
 ---
 
 # Configuration
@@ -138,14 +138,15 @@ see [norm packs](norm-packs.md#adding-a-pack) and [retention and deletion](data-
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `LLM_PROVIDER` | `fake` | `fake`, `claude_cli`, `anthropic`, `bedrock` (the last two are not built yet) |
+| `LLM_PROVIDER` | `fake` | `fake`, `claude_cli`, `anthropic`, `bedrock` (`bedrock` is not built yet) |
+| `ANTHROPIC_API_KEY` | none | The key for `anthropic`; required with it, never logged |
 | `LLM_MODELS_FILE` | `models/profiles.yaml` | Model profiles: one model id per role. No model id appears in code |
 | `LLM_MODEL_PROFILE` | the file's `default` (`economy`) | `economy`: Haiku reads, summarises, compares, selects and prepares, Sonnet judges each requirement; `quality`: Sonnet for every role, no selection. Applies to `claude_cli` and `anthropic`. An unknown profile stops the start |
 | `LLM_MODEL_CLAIMS`, `_SUMMARIZE`, `_COMPARE`, `_SELECT`, `_TRIAGE`, `_PREPARE` | from the profile | Model id for one role, overriding the profile. `bedrock` takes its model ids only from these |
 | `LLM_REGION` | none | Bedrock region; must be in the EU for `DATA_CLASS=customer` |
 | `LLM_MODEL_NO_RETENTION` | `false` | The configured Bedrock model has no provider-side retention |
 
-Start-up rules: `claude_cli` and `anthropic` need `DATA_CLASS=synthetic`. `DATA_CLASS=customer`
+Start-up rules: `claude_cli` and `anthropic` need `DATA_CLASS=synthetic`; `anthropic` also needs `ANTHROPIC_API_KEY`. `DATA_CLASS=customer`
 needs `bedrock` in an EU region with a model marked as having no retention, and cannot run in
 sample mode. `claude_cli` also refuses to start inside the container image. See
 [the model provider page](llm-provider.md).

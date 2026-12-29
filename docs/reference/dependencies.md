@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-29
 ---
 
 # Dependencies and licences
@@ -17,6 +17,7 @@ under EUPL-1.2; every dependency is under a licence that allows that.
 | defusedxml | DOCX and WebDAV XML without DTDs or entity expansion | PSF-2.0 |
 | pyyaml | Norm packs, sample and expected files | MIT |
 | httpx | Source connectors | BSD-3-Clause |
+| anthropic | The `anthropic` model provider (official SDK) | MIT |
 | cryptography | Drive service-account signing; ID-token signature checks | Apache-2.0 or BSD-3-Clause |
 | PyJWT | Verifying OIDC ID tokens against the issuer's keys | MIT |
 | google-re2 | The workspace dictionary's patterns, on a linear-time engine (ADR 0014) | BSD-3-Clause |

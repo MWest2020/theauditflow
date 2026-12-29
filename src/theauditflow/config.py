@@ -262,6 +262,8 @@ class Settings(SourceSettings):
     llm_model_triage: str | None = None
     llm_model_prepare: str | None = None
     llm_model_select: str | None = None
+    # The Anthropic API key (LLM_PROVIDER=anthropic, synthetic data only); never logged or stored.
+    anthropic_api_key: SecretStr | None = None
     # Bedrock entry marked as having no provider-side retention (required for customer data).
     llm_model_no_retention: bool = False
 
@@ -397,6 +399,8 @@ def startup_problems(s: Settings) -> list[str]:
         s.data_class is not DataClass.SYNTHETIC
     ):
         out.append(f"LLM_PROVIDER={s.llm_provider} requires DATA_CLASS=synthetic")
+    if s.llm_provider is LlmProviderKind.ANTHROPIC and s.anthropic_api_key is None:
+        out.append("LLM_PROVIDER=anthropic requires ANTHROPIC_API_KEY")
     if s.data_class is DataClass.CUSTOMER:
         if s.llm_provider is not LlmProviderKind.BEDROCK:
             out.append("DATA_CLASS=customer requires LLM_PROVIDER=bedrock")

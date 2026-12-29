@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -127,3 +128,88 @@ def test_no_name_or_model_literal_outside_config() -> None:
         assert not model_like.search(text), f"model id literal in {p}"
         if p.name != "config.py":
             assert DEFAULT_DISPLAY_NAME.lower() not in text.lower(), f"product name in {p}"
+
+
+# --- anthropic (Messages API) ---------------------------------------------------------------------
+
+
+class _Block:
+    def __init__(self, text: str) -> None:
+        self.type, self.text = "text", text
+
+
+class _Usage:
+    input_tokens, output_tokens, cache_read_input_tokens, cache_creation_input_tokens = 10, 5, 2, 0
+
+
+class _Msg:
+    def __init__(self, text: str, stop: str = "end_turn") -> None:
+        self.content, self.stop_reason, self.model, self.usage = [_Block(text)], stop, "model-x", _Usage()
+
+
+class _Client:
+    def __init__(self, answer: _Msg) -> None:
+        self.answer = answer
+        self.sent: list[dict[str, object]] = []
+        self.messages = self
+
+    def create(self, **kw: object) -> _Msg:
+        self.sent.append(kw)
+        return self.answer
+
+
+def api_settings(**kw: object) -> Settings:
+    kw = {"anthropic_api_key": "test-key", **kw}
+    return Settings(**OK, llm_provider="anthropic", llm_model_triage="model-from-config", **kw)  # type: ignore[arg-type]
+
+
+def test_anthropic_request_shape_and_parse() -> None:
+    from theauditflow.llm.anthropic_api import AnthropicProvider
+
+    client = _Client(_Msg('{"state": "minor"}'))
+    res = AnthropicProvider(api_settings(), client=client).complete(REQ)
+    assert res.parsed == {"state": "minor"} and res.input_tokens == 12 and res.output_tokens == 5
+    sent = client.sent[0]
+    assert sent["model"] == "model-from-config" and sent["system"] == "sys"
+    assert sent["max_tokens"] == REQ.max_output_tokens + 12_000  # room for thinking, which counts against it
+    assert sent["messages"] == [{"role": "user", "content": "doc text"}]  # document text only in the user turn
+    assert sent["output_config"] == {"format": {"type": "json_schema", "schema": SCHEMA}}
+
+
+def test_anthropic_schema_drops_unsupported_array_sizes() -> None:
+    from theauditflow.llm.anthropic_api import api_schema
+    from theauditflow.prompts import SCHEMAS
+
+    for schema in SCHEMAS.values():
+        text = json.dumps(api_schema(schema))
+        assert '"maxItems"' not in text
+        assert all(int(n) <= 1 for n in re.findall(r'"minItems": (\d+)', text))
+
+
+@pytest.mark.parametrize(
+    ("msg", "failure"),
+    [
+        (_Msg('{"state": "minor"}', stop="max_tokens"), LlmFailure.TRUNCATED),
+        (_Msg('{"state": "maybe"}'), LlmFailure.SCHEMA),
+        (_Msg("not json"), LlmFailure.SCHEMA),
+        (_Msg("", stop="refusal"), LlmFailure.PROVIDER_ERROR),
+    ],
+)
+def test_anthropic_failures(msg: _Msg, failure: LlmFailure) -> None:
+    from theauditflow.llm.anthropic_api import AnthropicProvider
+
+    with pytest.raises(LlmError) as e:
+        AnthropicProvider(api_settings(), client=_Client(msg)).complete(REQ)
+    assert e.value.failure is failure
+
+
+def test_anthropic_needs_key_and_synthetic_data(monkeypatch: pytest.MonkeyPatch) -> None:
+    from theauditflow.llm.anthropic_api import AnthropicProvider
+
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    with pytest.raises(ConfigError, match="requires ANTHROPIC_API_KEY"):
+        api_settings(anthropic_api_key=None)
+    with pytest.raises(ConfigError, match="requires DATA_CLASS=synthetic"):
+        api_settings(data_class="customer")
+    p = AnthropicProvider(api_settings())  # a real client from the key; nothing is sent
+    assert p.name == "anthropic"

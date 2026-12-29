@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-29
 ---
 
 # Model provider port
@@ -16,7 +16,7 @@ object, token counts, stop reason and model id. Failures are typed: `truncated`,
 |---|---|---|
 | `fake` | built | Tests, CI and the cluster. With a script: scripted answers and misbehaviour (tests). Without one: replays the hand-written gold answers (`eval/demo/sample.yaml`) from the structured request, so the whole pipeline runs without a model |
 | `claude_cli` | built | The operator's own development and evaluation runs, on synthetic data |
-| `anthropic` | to do (task 6.1) | Scans that other people start, synthetic data only |
+| `anthropic` | built (29 December) | The Messages API with a key (`ANTHROPIC_API_KEY`): scans that other people start, synthetic data only |
 | `bedrock` | to do (task 6.2) | Customer data: EU region, no provider-side retention |
 
 Another vendor is one more implementation of the same protocol and must pass the same evaluation
@@ -66,6 +66,22 @@ LLM_PROVIDER=claude_cli LLM_MODEL_CLAIMS=<model id> DEMO_PASSWORD=... SESSION_SE
   uv run theauditflow worker --smoke
 ```
 
+## The `anthropic` provider
+
+`src/theauditflow/llm/anthropic_api.py`, through the official SDK. It refuses to start unless
+`DATA_CLASS=synthetic` and `ANTHROPIC_API_KEY` is set; the key comes from the configuration and is
+never logged. Each call sends our prompt as `system`, the document text as the only user message, and
+the role's schema as JSON output (`output_config.format`). The API does not accept array sizes other than
+`minItems` 0 or 1 and does not enforce string lengths, so the schema sent leaves `maxItems` out; the answer
+is checked against the full schema by code, as for every provider, and a list that is too long counts as a
+`schema` failure (retried once). A cut-off answer is `truncated`, a refusal `provider_error`, a rate or
+spend limit `usage_limit`. The models think by default and thinking counts against the output limit, so
+each call gets 12,000 tokens on top of the role's answer limit (`THINKING_HEADROOM`); without it Haiku 5.5
+spent a whole 1,500-token limit on thinking. The same model ids as `claude_cli` (`models/profiles.yaml`).
+
+Smoke test: `LLM_PROVIDER=anthropic ANTHROPIC_API_KEY=... uv run theauditflow worker --smoke`. The masked
+round trip against this provider is in [the evaluation of 29 December](eval-2026-12-29-masking-roundtrip.md).
+
 ## Where each provider runs
 
 | Where | Provider | Why |
@@ -73,6 +89,7 @@ LLM_PROVIDER=claude_cli LLM_MODEL_CLAIMS=<model id> DEMO_PASSWORD=... SESSION_SE
 | CI (`verify.sh`) | `fake` | Deterministic end-to-end check of the pipeline on the synthetic set |
 | Cluster (dev preview) | `fake` | No key there, and the subscription may not serve other people; `claude_cli` refuses the image |
 | Operator's machine | `claude_cli` | Development and the evaluation, synthetic data only, local database |
+| Operator's machine | `anthropic` | The masking round trip with a key, synthetic data only |
 
 ## Prompts and schemas
 
