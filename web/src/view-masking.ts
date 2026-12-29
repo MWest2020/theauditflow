@@ -183,7 +183,7 @@ export function maskingReport(report: S["MaskingReport"] | null | undefined, nam
     h("ul", {}, ...types),
     h("h3", {}, t.mask.byDocument),
     h("ul", {}, ...docs),
-    h("p", { class: "sub" }, t.mask.reportCounts(report.never_mask_used, report.unknown_references, report.quotes_cut_by_placeholder, report.items_refused)),
+    h("p", { class: "sub" }, t.mask.reportCounts(report.never_mask_used, report.unknown_references, report.unbracketed_restored, report.quotes_cut_by_placeholder, report.items_refused)),
   );
 }
 

@@ -29,6 +29,7 @@ from theauditflow.masking.placeholders import (
     PLACEHOLDER_LIKE,
     PLACEHOLDER_SHAPE,
     TYPES,
+    UNBRACKETED,
     UNKNOWN_REFERENCE,
     normalised,
     placeholder_for,
@@ -37,6 +38,9 @@ from theauditflow.masking.placeholders import (
 LAYERS = ("placeholder_like", "dictionary", "patterns", "recogniser")
 _NUMBER = re.compile(r"\d[\d.,]*\s+")
 _EDGE = " \t\r\n.,;:!?\"'()[]{}<>"
+# What restoration looks at in model text: any bracketed placeholder shape first, then one of ours with a
+# bracket lost.
+_MODEL_REFERENCE = re.compile(f"{PLACEHOLDER_SHAPE.pattern}|{UNBRACKETED.pattern}")
 
 
 class MaskingCollision(Exception):
@@ -144,6 +148,7 @@ class Masker:
         self.by_layer: Counter[str] = Counter()
         self.never_mask_used = 0
         self.unknown_references = 0
+        self.unbracketed_restored = 0  # this request's own placeholders, back with a bracket lost
 
     def _planted(self, text: str) -> list[_Raw]:
         t = text.translate(LOOKALIKE)  # same length: offsets stay valid
@@ -238,40 +243,68 @@ class Masker:
         hits += [("patterns", k) for k, _a, _b in patterns.find(blank)]
         return hits
 
+    def _reference(self, m: re.Match[str], request: str) -> tuple[str, str | None]:
+        """What a `_MODEL_REFERENCE` match in model text is: ("other", None) when not of a known type (left
+        as written); ("own", placeholder) when it is exactly a placeholder this request carried, bracketed
+        or with a bracket lost; ("unknown", None) for any other code of a known type."""
+        s = m.group(0)
+        if m.group("code") is None:  # bracketed: any placeholder shape
+            if s[1:].split("-", 1)[0].upper() not in self.kinds:
+                return "other", None
+            full = s
+        else:
+            if m.group("type") not in self.kinds:
+                return "other", None
+            full = f"[{m.group('type')}-{m.group('code')}]"
+        if full in self.surface and full in request:
+            return "own", full
+        return "unknown", None
+
     def confine(self, text: str, request: str) -> str:
         """Model text kept to send on (a claim's statement, a rationale): every placeholder-shaped string
         of a known type that the producing request did not carry becomes "[unknown reference]", so a
-        later request cannot give it a meaning (T22)."""
+        later request cannot give it a meaning (T22). Unbracketed codes are treated the same way, because
+        restoration decodes them; one of the request's own is sent on in its exact bracketed form."""
 
-        def repl(m: object) -> str:
-            s = str(m.group(0))  # type: ignore[attr-defined]
-            if s[1:].split("-", 1)[0].upper() not in self.kinds or (s in self.surface and s in request):
-                return s
-            return UNKNOWN_REFERENCE
+        def repl(m: re.Match[str]) -> str:
+            what, full = self._reference(m, request)
+            return m.group(0) if what == "other" else full or UNKNOWN_REFERENCE
 
-        return PLACEHOLDER_SHAPE.sub(repl, text.translate(LOOKALIKE))
+        return _MODEL_REFERENCE.sub(repl, text.translate(LOOKALIKE))
 
     def restore(self, text: str, request: str) -> tuple[str, int]:
         """Placeholders of this request back to their values; any other placeholder-shaped string of a
         known type becomes "[unknown reference]". Returns the text and how many were unknown."""
+        out, unknown, _unbracketed = self.restore_counted(text, request)
+        return out, unknown
+
+    def restore_counted(self, text: str, request: str) -> tuple[str, int, int]:
+        """`restore`, also returning how many of the request's placeholders came back with a bracket lost.
+
+        Such a placeholder (`PERSON-K7Q2XD9M3A`, `PERSON-K7Q2XD9M3A]`, `[PERSON-K7Q2XD9M3A`) is restored
+        only when it is exactly the type and code of a placeholder this request carried: the same keyed
+        code, so no value is guessed. A code of a known type that the request did not carry becomes
+        "[unknown reference]", bracketed or not. Both are counted in the report."""
         unknown = 0
+        unbracketed = 0
 
-        def repl(m: object) -> str:
-            nonlocal unknown
-            s = m.group(0)  # type: ignore[attr-defined]
-            kind = s[1:].split("-", 1)[0].upper()
-            if kind not in self.kinds:
-                return str(s)
-            if s in self.surface and s in request:
-                return self.surface[s]
-            unknown += 1
-            return UNKNOWN_REFERENCE
+        def repl(m: re.Match[str]) -> str:
+            nonlocal unknown, unbracketed
+            what, full = self._reference(m, request)
+            if what == "other":
+                return m.group(0)
+            if full is None:
+                unknown += 1
+                return UNKNOWN_REFERENCE
+            unbracketed += m.group("code") is not None
+            return self.surface[full]
 
-        out = PLACEHOLDER_SHAPE.sub(repl, text)
-        if unknown:
+        out = _MODEL_REFERENCE.sub(repl, text)
+        if unknown or unbracketed:
             with self.lock:
                 self.unknown_references += unknown
-        return out, unknown
+                self.unbracketed_restored += unbracketed
+        return out, unknown, unbracketed
 
     def report(self) -> dict[str, object]:
         return {
@@ -281,5 +314,6 @@ class Masker:
             "by_document": dict(sorted(self.by_document.items())),
             "never_mask_used": self.never_mask_used,
             "unknown_references": self.unknown_references,
+            "unbracketed_restored": self.unbracketed_restored,
             "placeholders": len(self.surface),
         }

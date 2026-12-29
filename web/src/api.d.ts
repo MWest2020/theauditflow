@@ -1256,6 +1256,8 @@ export interface components {
             scan_id: string;
             /** Stopped */
             stopped: string | null;
+            /** Unbracketed Restored */
+            unbracketed_restored: number;
             /** Unknown References */
             unknown_references: number;
             /** Versions */

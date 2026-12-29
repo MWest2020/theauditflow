@@ -90,7 +90,10 @@ placeholder. Serves FO-015.
 The system SHALL replace, in rationales, summaries, contradiction explanations, actions and interview
 questions, every placeholder that was in the request producing that text by its original value before
 storing it, and SHALL replace any other placeholder-shaped string by "[unknown reference]" and count
-it. Serves FO-009, FO-015.
+it. A placeholder of that request that the model returns with one or both brackets lost SHALL be
+restored too, and counted separately, only when its type and code are exactly those of a placeholder
+the request carried; any other unbracketed code of a known type SHALL become "[unknown reference]" and be
+counted. Serves FO-009, FO-015.
 
 #### Scenario: An interview question naming a person
 
@@ -101,6 +104,16 @@ it. Serves FO-009, FO-015.
 
 - **WHEN** the model writes `[PERSON-ZZZZZZZZZZ]`, which no passage of the scan carried
 - **THEN** the stored text says "[unknown reference]" and the scan record counts one
+
+#### Scenario: A placeholder of the request with its brackets lost
+
+- **WHEN** the request carried `[PERSON-K7Q2XD9M3A]` and the model writes "PERSON-K7Q2XD9M3A's taak"
+- **THEN** the stored text says "Anouk Verbeek's taak" and the scan record counts one restoration without brackets
+
+#### Scenario: An unbracketed code the request did not carry
+
+- **WHEN** the model writes `PERSON-K7Q2XD9M3A` in an answer to a request that did not carry that placeholder
+- **THEN** the stored text says "[unknown reference]" there and the scan record counts one
 
 #### Scenario: A placeholder from another request
 

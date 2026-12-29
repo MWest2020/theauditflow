@@ -40,7 +40,16 @@ LOOKALIKE = str.maketrans(
         "\uff0d": "-",
     }
 )
-BARE_CODE = re.compile(r"(?<![\w\[])([A-Za-z][A-Za-z_]{1,23})-([0-9A-Za-z]{10})(?![\w\]])")
+# A code in a document without brackets or with one of them, so a document cannot supply what restoration
+# decodes as a placeholder that lost a bracket (UNBRACKETED below).
+BARE_CODE = re.compile(r"(?<!\w)\[?([A-Za-z][A-Za-z_]{1,23})-([0-9A-Za-z]{10})\]?(?!\w)")
+# One of our placeholders as a model may send it back with a bracket lost: `PERSON-K7Q2XD9M3A`,
+# `PERSON-K7Q2XD9M3A]` or `[PERSON-K7Q2XD9M3A`. Exactly our type and code alphabets, as a whole word (a
+# possessive "'s" or a punctuation mark may follow). Restoration decodes it only when the request it
+# answers carried that exact placeholder.
+UNBRACKETED = re.compile(
+    r"(?P<open>\[)?(?<![\w\-])(?P<type>[A-Z][A-Z_]{1,23})-(?P<code>[0-9A-HJKMNP-TV-Z]{10})(?![\w\-])(?P<close>\])?"
+)
 # Anything placeholder-shaped in model text that restoration does not know becomes this.
 UNKNOWN_REFERENCE = "[unknown reference]"
 

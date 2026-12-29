@@ -60,6 +60,7 @@ def report_of(sid: uuid.UUID, r: dict[str, Any]) -> s.MaskingReport:
         placeholders=int(r.get("placeholders", 0)),
         never_mask_used=int(r.get("never_mask_used", 0)),
         unknown_references=int(r.get("unknown_references", 0)),
+        unbracketed_restored=int(r.get("unbracketed_restored", 0)),
         refused_requests=int(r.get("refused_requests", 0)),
         items_refused=int(r.get("items_refused", 0)),
         quotes_cut_by_placeholder=int(r.get("quotes_cut_by_placeholder", 0)),

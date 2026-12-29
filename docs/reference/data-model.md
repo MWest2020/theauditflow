@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-29
 ---
 
 # Data model
@@ -48,7 +48,7 @@ in principle switch RLS off); see the gaps in the platform-foundation change.
 | `llm_call`, `llm_result` | Every model call (role, provider, model id, prompt version, tokens, outcome, cached); accepted answers by request hash |
 | `masking_entry` | The workspace's masking dictionary (term, type, pattern or literal, case, whole word) and never-mask list ([ADR 0014](../explanation/adr/0014-personal-data-pseudonymised-before-model-calls.md)). Append-only: a removal sets `removed_at`/`removed_by`, so a scan's "what the model saw" is computed again with the entries it used. Migration `0011_masking.sql`; deleted with the workspace |
 | `masking_detection` | The recogniser's spans per text hash and detector version: offsets and types, no text. A rescan asks the recogniser only for changed text; "what the model saw" needs no recogniser. Deleted with the workspace |
-| `workspace.masking`, `scan.masking` | The owner's choice (`off` by default, `on`); a scan's masking report: counts per type, layer, dictionary entry id and document id, the versions and entry ids used, refused requests, unknown references, quotes dropped for cutting a placeholder. Never a masked value. No table maps values to placeholders: the reverse map lives in worker memory for one scan |
+| `workspace.masking`, `scan.masking` | The owner's choice (`off` by default, `on`); a scan's masking report: counts per type, layer, dictionary entry id and document id, the versions and entry ids used, refused requests, unknown references, placeholders restored that came back without a bracket, quotes dropped for cutting a placeholder. Never a masked value. No table maps values to placeholders: the reverse map lives in worker memory for one scan |
 | `proposal.trace` | Per requirement, the `passage_key` hashes after each step (candidates, each selection part with its picks, selected), for the recall measurement ([add-passage-recall](../../openspec/changes/add-passage-recall/proposal.md)). No text. Migration `0010_passage_trace.sql` |
 | `own_standard`, `own_requirement` | A workspace's own standards ([own standards](own-standards.md)): name, short name, `draft` or `active`, revision, the upload's file name and SHA-256 (not the file), who confirmed the licence and when; per requirement its number, section, title, the customer's text (at most 4,000 characters), the documented-information flag and whether it is on. Migration `0008_own_standard.sql`; deleted with the workspace |
 | `token_grant` | The token allowance: per grant its kind (`scan`, `monthly`, `topup`, `refund`, `adjust`), tokens, when given and until when, a note and who gave it. Usage is `llm_call` (not cached), taken from the grant that expires first (`src/theauditflow/allowance.py`) |

@@ -902,6 +902,7 @@ class MaskingReport(BaseModel):
     placeholders: int
     never_mask_used: int
     unknown_references: int
+    unbracketed_restored: int  # the request's own placeholders, back from the model with a bracket lost
     refused_requests: int
     items_refused: int
     quotes_cut_by_placeholder: int

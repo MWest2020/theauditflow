@@ -146,8 +146,10 @@ recogniser's context).
 Rationales, topic summaries, contradiction explanations, actions and interview questions are restored
 before they are stored, from the placeholders of the request that produced them only: a placeholder
 the model copied from one requirement's passages cannot turn into a person in another requirement's
-finding. Any other placeholder-shaped string becomes "[unknown reference]" and is counted; it is
-never matched to the nearest code. Within a scan the stored, restored text is what later steps show;
+finding. A placeholder of that request that comes back with a bracket lost (`PERSON-K7Q2XD9M3A`,
+`PERSON-K7Q2XD9M3A]`) is restored too when its type and code are exactly the request's, and counted
+separately (`unbracketed_restored`). Any other placeholder-shaped string, or unbracketed code of a known
+type, becomes "[unknown reference]" and is counted; it is never matched to the nearest code. Within a scan the stored, restored text is what later steps show;
 what later roles send is built again from masked forms (above).
 
 ### What the customer sees

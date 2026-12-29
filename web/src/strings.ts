@@ -499,8 +499,8 @@ export const t = {
     reportLead: "Counts only; the masked values are never shown here.",
     byType: "By type",
     byDocument: "By document",
-    reportCounts: (never: number, unknown: number, cut: number, refused: number) =>
-      `Never-mask list used ${never} times · unknown references in model text ${unknown} · quotes dropped because they cut a placeholder ${cut} · items not assessed because a request was refused ${refused}`,
+    reportCounts: (never: number, unknown: number, unbracketed: number, cut: number, refused: number) =>
+      `Never-mask list used ${never} times · unknown references in model text ${unknown} · placeholders restored that the model returned without a bracket ${unbracketed} · quotes dropped because they cut a placeholder ${cut} · items not assessed because a request was refused ${refused}`,
     sawTitle: "What the model saw",
     sawLead: "The passages this finding cites, as the model received them, next to the original.",
     sawUnmasked: "This scan did not mask: the model received the text as written.",

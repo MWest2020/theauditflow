@@ -53,7 +53,7 @@ evaluation. Fifteen people is a small sample: it shows no leak here, not a leak 
 A placeholder is **intact** when the answer has it exactly as sent; **flagged** when it is
 placeholder-shaped but not one of the request's (restored as "[unknown reference]" and counted);
 **unflagged** when the code is still in the text after restoring, because the model changed its form
-beyond the placeholder shape. Unflagged codes are neither decoded nor counted by the product.
+beyond the placeholder shape. In these runs unflagged codes were neither decoded nor counted.
 
 | | Intact | Flagged | Unflagged |
 |---|---|---|---|
@@ -69,9 +69,33 @@ beyond the placeholder shape. Unflagged codes are neither decoded nor counted by
   It never guessed a value; the text shows a code where a name should be. In the scans themselves
   Haiku changed none (109 uses), but its free text there carried no placeholder at all: it wrote
   statements without naming people.
-- `restore` replaces only exact placeholder shapes of the request; a bracket-less code of that request
-  is left as it is. It would be safe to restore it (the code is the request's own 50-bit code, not a
-  guess), but ADR 0014 says nothing placeholder-shaped is guessed, so that is a decision, not a fix.
+- In these runs `restore` replaced only exact placeholder shapes of the request; a bracket-less code of
+  that request was left as it is. Since issue #23 it restores those too, on an exact type and code
+  match with a placeholder of the same request only, and counts them separately (below).
+
+### After restoring unbracketed codes (issue #23)
+
+`restore` now also decodes `PERSON-CODE`, `PERSON-CODE]` and `[PERSON-CODE` when type and code equal a
+placeholder the request carried (ADR 0014); any other code of a known type, bracketed or not, becomes
+"[unknown reference]". The scan's masking report counts the restorations as `unbracketed_restored`.
+
+- **Offline**: every unflagged form recorded in economy run 2 (`PERSON-CODE` 12, `PERSON-CODE]` 7,
+  `ORG-CODE` 4) is a form the new rule accepts; economy run 1 recorded no forms. Tests cover the
+  bracketless, half-bracketed, possessive ("'s") and punctuated forms, codes from another request, and
+  quotes (stored as document text, so an unbracketed code in a quote drops the quote, as before).
+- **Live, Haiku 5.5** (probe only, no scan: `test_live_probe_on_masked_passages`, the planted set's
+  passages masked by our recogniser, the first 20 with a person placeholder, three tasks, 180
+  placeholders sent; counts in `eval/masking-roundtrip/2026-12-29-probe-economy-unbracketed.json`).
+  Both rules counted on the same answers:
+
+| Placeholder uses in the answers (219) | Earlier rule | Current rule |
+|---|---|---|
+| Restored to the value | 179 (81.7 %) | 219 (100 %) |
+| Left in the text as a code | 40 (18.3 %) | 0 |
+| "[unknown reference]" | 0 | 0 |
+
+  The 40 were 35 in the greeting task and 5 in the English summary; the Dutch possessive task kept
+  every bracket this time. Cost: 24,037 tokens in, 37,106 out, about USD 0.02.
 
 ## Decoding in quotes, model text and the report
 
@@ -116,7 +140,7 @@ probe.
 With masking on, no planted e-mail address, phone number, IBAN, person name or the organisation's
 name reached the API in four scans, and every quote, model text and export cell came back with the
 original values and no placeholder left. Sonnet 5.6 never altered a placeholder; Haiku 5.5 altered
-16 % in free-text tasks that invite it, in a way restoration does not catch. Open: restoring or flagging
-bracket-less codes (an ADR 0014 decision), five-and-five runs and the 250-document run of the
+16 % in free-text tasks that invite it, by dropping brackets; restoration now decodes those on an exact
+match with the request (100 % of 219 uses in a second Haiku probe, from 81.7 %). Open: five-and-five runs and the 250-document run of the
 [26 December evaluation](eval-2026-12-26-pseudonymisation.md), and the Bedrock provider for customer
 data.

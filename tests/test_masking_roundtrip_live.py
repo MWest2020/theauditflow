@@ -1,10 +1,11 @@
 """Masking round trip against the real Anthropic API (evaluation of 29 December 2026; synthetic data only).
 
-Skipped unless LIVE_MASKING_ROUNDTRIP=1, ANTHROPIC_API_KEY and MASKING_NER_URL (our own recogniser instance)
-are set; CI never runs it. It scans the Noordwal demo set with planted synthetic identifiers, masking on,
-through the `anthropic` provider, and keeps every outgoing request and every answer in memory only. Then:
-what left the host, how the placeholders came back, and whether the overview and the export show the
-original values. Counts go to ROUNDTRIP_OUT (JSON) when set; no value is printed or written.
+Skipped unless LIVE_MASKING_ROUNDTRIP=1 (the scan) or LIVE_MASKING_PROBE=1 (the stress probe alone),
+ANTHROPIC_API_KEY and MASKING_NER_URL (our own recogniser instance) are set; CI never runs it. It scans
+the Noordwal demo set with planted synthetic identifiers, masking on, through the `anthropic` provider,
+and keeps every outgoing request and every answer in memory only. Then: what left the host, how the
+placeholders came back, and whether the overview and the export show the original values. Counts go to
+ROUNDTRIP_OUT (JSON) when set; no value is printed or written.
 
     LIVE_MASKING_ROUNDTRIP=1 ANTHROPIC_API_KEY=... MASKING_NER_URL=http://127.0.0.1:18080 \
       ROUNDTRIP_OUT=/tmp/roundtrip.json uv run pytest -q tests/test_masking_roundtrip_live.py
@@ -54,7 +55,7 @@ from theauditflow.worker import scan as scan_mod
 from theauditflow.worker.main import drain
 
 LIVE = os.environ.get("LIVE_MASKING_ROUNDTRIP") == "1"
-pytestmark = pytest.mark.skipif(
+live_scan = pytest.mark.skipif(
     not (LIVE and os.environ.get("ANTHROPIC_API_KEY") and os.environ.get("MASKING_NER_URL")),
     reason="live round trip: set LIVE_MASKING_ROUNDTRIP=1, ANTHROPIC_API_KEY and MASKING_NER_URL",
 )
@@ -107,6 +108,7 @@ def _norm(s: str) -> str:
     return " ".join(s.split()).casefold()
 
 
+@live_scan
 def test_live_masked_scan_round_trip(
     db: Database, make_settings: Callable[..., Settings], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -317,3 +319,76 @@ def test_live_masked_scan_round_trip(
     assert left_stored["placeholders"] == 0 and left_stored["codes"] == 0
     assert surfaces_literal == len(used)
     assert quotes and quotes_literal == len(quotes)
+
+
+PROBE_ONLY = os.environ.get("LIVE_MASKING_PROBE") == "1"
+
+
+@pytest.mark.skipif(
+    not (PROBE_ONLY and os.environ.get("ANTHROPIC_API_KEY") and os.environ.get("MASKING_NER_URL")),
+    reason="live probe: set LIVE_MASKING_PROBE=1, ANTHROPIC_API_KEY and MASKING_NER_URL",
+)
+def test_live_probe_on_masked_passages(tmp_path: Path) -> None:
+    """The stress probe alone, without a scan (second probe of 29 December): the planted demo set's
+    passages, masked as a scan masks them; the first ROUNDTRIP_PROBE_PASSAGES that carry a person
+    placeholder, sent with each probe task. Each answer counts under both rules: exact placeholders only
+    (the earlier rule, `intact`) and with the request's own unbracketed ones (`unbracketed`), so both
+    restoration rates come from the same answers."""
+    from theauditflow.extract import extract
+    from theauditflow.masking.detector import OpenAnonymiserDetector
+    from theauditflow.masking.dictionary import DictEntry, Dictionary
+    from theauditflow.masking.mask import Masker
+
+    planted = tmp_path / "planted"
+    plant_demo(TEXT_DIR, planted)
+    detector = OpenAnonymiserDetector(os.environ["MASKING_NER_URL"])
+    masker = Masker(secrets.token_bytes(32), Dictionary([DictEntry(1, "Noordwal", "ORG")]), [], detector.version)
+    blocks: list[str] = []
+    for path in sorted(planted.iterdir()):
+        for p in extract(path.name, "text/markdown", path.read_bytes()).passages:
+            masked = masker.mask(p.text, detector.detect(p.text)).masked
+            if "[PERSON-" in masked and masked not in blocks:
+                blocks.append(masked)
+    blocks = blocks[: int(os.environ.get("ROUNDTRIP_PROBE_PASSAGES", "20"))]
+    settings = Settings(
+        demo_password=PASSWORD,
+        session_secret="s" * 40,
+        llm_provider="anthropic",
+        anthropic_api_key=os.environ["ANTHROPIC_API_KEY"],
+        llm_model_profile=os.environ.get("ROUNDTRIP_PROFILE", "economy"),
+    )
+    probe_role = Role(os.environ.get("ROUNDTRIP_PROBE_ROLE", "claims"))
+    probe = GuardedProvider(provider_from_settings(settings), masker)
+    forms: dict[str, Counter[str]] = {}
+    shapes: dict[str, Counter[str]] = {}
+    tokens = Counter[str]()
+    for task, system in PROBE_TASKS.items():
+        c = forms.setdefault(task, Counter())
+        for b in blocks:
+            content = f"<document>\n{b}\n</document>"
+            res = probe.complete(
+                LlmRequest(probe_role, system, content, PROBE_SCHEMA, max_output_tokens=1500, prompt_version="probe")
+            )
+            tokens["in"] += res.input_tokens
+            tokens["out"] += res.output_tokens
+            c["placeholders_sent"] += len(PLACEHOLDER.findall(b))
+            c.update(answer_forms(res.parsed["text"], content, masker))
+            out, _unknown = masker.restore(res.parsed["text"], content)
+            shapes.setdefault(task, Counter()).update(unflagged_shapes(out, issued_codes(content)))
+    total = sum(forms.values(), Counter[str]())
+    uses = total["intact"] + total["unbracketed"] + total["unflagged"]
+    result = {
+        "probe_model": settings.model_for(str(probe_role)),
+        "probe_passages": len(blocks),
+        "probe_forms": {k: dict(v) for k, v in forms.items()},
+        "probe_total": dict(total),
+        "restored_before": total["intact"],
+        "restored_after": total["intact"] + total["unbracketed"],
+        "uses": uses,
+        "probe_unflagged_shapes": {k: dict(v) for k, v in shapes.items()},
+        "probe_refused": probe.refused,
+        "probe_tokens": dict(tokens),
+    }
+    if os.environ.get("ROUNDTRIP_OUT"):
+        Path(os.environ["ROUNDTRIP_OUT"]).write_text(json.dumps(result, indent=2, sort_keys=True), encoding="utf-8")
+    assert blocks and probe.refused == 0

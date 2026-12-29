@@ -21,7 +21,7 @@ from typing import Any
 
 from theauditflow.evaluation_masking import value_of
 from theauditflow.masking.mask import Masker
-from theauditflow.masking.placeholders import LOOKALIKE, PLACEHOLDER, PLACEHOLDER_SHAPE, UNKNOWN_REFERENCE
+from theauditflow.masking.placeholders import PLACEHOLDER, UNKNOWN_REFERENCE
 
 KINDS = ("PERSON", "EMAIL", "PHONE", "IBAN")
 # Sentences in the documents' language, one or two per section. {P}, {Q}: two people; {E}, {T}, {I}: e-mail,
@@ -128,24 +128,23 @@ def answer_forms(answer: str, request: str, masker: Masker) -> Counter[str]:
     """How the placeholders of `request` come back in one model text:
 
     - intact: an exact placeholder of this request (restored to its value);
-    - flagged: placeholder-shaped but not one of this request's (restored as "[unknown reference]", counted);
+    - unbracketed: a placeholder of this request with one or both brackets lost, type and code exact
+      (restored to its value, counted separately; the first runs of 29 December left it as is);
+    - flagged: a code of a known type that is not one of this request's, bracketed or not (restored as
+      "[unknown reference]", counted);
     - unflagged: a code of this request that is still there after restoring, because the model changed its
-      form beyond the placeholder shape (no brackets, a translated type): shown as is, not decoded;
+      form beyond what restoration accepts (a translated type, a changed code): shown as is, not decoded;
     - dropped: a placeholder of the request that the model text does not use (paraphrased; not an error).
     """
     c: Counter[str] = Counter()
     sent = {m.group(0) for m in PLACEHOLDER.finditer(request)}
-    known = masker.kinds
-    for m in PLACEHOLDER_SHAPE.finditer(answer.translate(LOOKALIKE)):
-        s = m.group(0)
-        if s in sent and s in masker.surface:
-            c["intact"] += 1
-        elif s[1:].split("-", 1)[0].upper() in known:
-            c["flagged"] += 1
-    restored, _ = masker.restore(answer, request)
+    c["intact"] += sum(1 for m in PLACEHOLDER.finditer(answer) if m.group(0) in sent and m.group(0) in masker.surface)
+    restored, unknown, unbracketed = masker.restore_counted(answer, request)
+    c["unbracketed"] += unbracketed
+    c["flagged"] += unknown
     low = restored.casefold()
     c["unflagged"] += sum(low.count(code.casefold()) for code in issued_codes(request))
-    c["dropped"] += sum(1 for s in sent if s not in answer)
+    c["dropped"] += sum(1 for s in sent if s not in answer and s[1:-1] not in answer)
     return c
 
 

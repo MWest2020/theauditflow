@@ -1642,6 +1642,10 @@
             ],
             "title": "Stopped"
           },
+          "unbracketed_restored": {
+            "title": "Unbracketed Restored",
+            "type": "integer"
+          },
           "unknown_references": {
             "title": "Unknown References",
             "type": "integer"
@@ -1665,6 +1669,7 @@
           "placeholders",
           "never_mask_used",
           "unknown_references",
+          "unbracketed_restored",
           "refused_requests",
           "items_refused",
           "quotes_cut_by_placeholder",

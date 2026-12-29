@@ -213,6 +213,90 @@ def test_restoration_uses_the_placeholders_of_its_own_request_only() -> None:
     assert text == "Ask [unknown reference] and [unknown reference]" and unknown == 2
 
 
+def test_a_placeholder_of_the_request_with_a_bracket_lost_is_restored_and_counted() -> None:
+    m = masker()
+    a = m.mask("Anouk Verbeek", [Found("PERSON", 0, 13)]).masked
+    req = f"<passage>De taak van {a} is vastgesteld.</passage>"
+    code = a[1:-1]  # PERSON-XXXXXXXXXX
+    cases = {
+        f"Hallo {code},": "Hallo Anouk Verbeek,",  # no brackets
+        f"Hallo {code}], welkom": "Hallo Anouk Verbeek, welkom",  # the opening one lost
+        f"Hallo [{code} en de rest": "Hallo Anouk Verbeek en de rest",  # the closing one lost
+        f"{code}'s taak": "Anouk Verbeek's taak",  # Dutch possessive
+        f"{code}\u2019s taak": "Anouk Verbeek\u2019s taak",
+        f"Vastgesteld door {code}.": "Vastgesteld door Anouk Verbeek.",  # trailing punctuation
+        f"({code}); {code}! {code}?": "(Anouk Verbeek); Anouk Verbeek! Anouk Verbeek?",
+    }
+    total = 0
+    for answer, want in cases.items():
+        out, unknown, unbracketed = m.restore_counted(answer, req)
+        assert (out, unknown) == (want, 0), answer
+        assert unbracketed == answer.count(code)
+        total += unbracketed
+    # an exact placeholder is not counted as unbracketed; both kinds in one text
+    out, unknown, unbracketed = m.restore_counted(f"{a} en {code}", req)
+    assert out == "Anouk Verbeek en Anouk Verbeek" and (unknown, unbracketed) == (0, 1)
+    total += 1
+    assert m.report()["unbracketed_restored"] == total and m.report()["unknown_references"] == 0
+    # part of a longer word, a changed case or a changed code: not ours, left as written
+    for answer in (f"X{code}", f"{code}X", f"{code}-achtig", code.lower(), code[:-1] + "Q" + "R"):
+        assert m.restore_counted(answer, req)[0] == answer, answer
+    # a type we never issue stays text
+    assert m.restore_counted("ISO-ABCDEFGHJK", req) == ("ISO-ABCDEFGHJK", 0, 0)
+
+
+def test_an_unbracketed_code_from_another_request_is_not_restored() -> None:
+    m = masker()
+    a = m.mask("Anouk Verbeek", [Found("PERSON", 0, 13)]).masked
+    b = m.mask("Jan de Vries", [Found("PERSON", 0, 12)]).masked
+    req = f"request with {a}"
+    for answer in (f"Ask {b[1:-1]} too", f"Ask {b[1:-1]}] too", f"Ask [{b[1:-1]} too"):
+        assert m.restore_counted(answer, req) == ("Ask [unknown reference] too", 1, 0), answer
+    # a well-formed code the mask never issued, without brackets
+    assert m.restore_counted("Ask PERSON-ABCDEFGHJK's manager", req) == ("Ask [unknown reference]'s manager", 1, 0)
+    # the same code under another type is another placeholder
+    assert m.restore_counted(f"Ask ORG-{b[1:-1].split('-', 1)[1]}", f"request with {b}")[1] == 1
+    assert m.report()["unknown_references"] == 5 and m.report()["unbracketed_restored"] == 0
+
+
+def test_carried_text_sends_own_unbracketed_codes_on_exact_and_others_as_unknown() -> None:
+    m = masker()
+    a = m.mask("Anouk Verbeek", [Found("PERSON", 0, 13)]).masked
+    b = m.mask("Jan de Vries", [Found("PERSON", 0, 12)]).masked
+    carried = m.confine(f"Owner {a[1:-1]}, deputy {b[1:-1]}.", f"request with {a}")
+    assert carried == f"Owner {a}, deputy [unknown reference]."
+    # a later request that carries b cannot give the confined reference a meaning
+    assert m.restore(carried, f"later {a} {b}")[0] == "Owner Anouk Verbeek, deputy [unknown reference]."
+
+
+def test_a_document_cannot_supply_an_unbracketed_or_half_bracketed_code() -> None:
+    real = masker().mask("Jan de Vries", [Found("PERSON", 0, 12)]).masked
+    code = real[1:-1]
+    for planted in (code, f"{code}]", f"[{code}", f"{code}'s", f"x[{code}"):
+        m = masker()  # one per text: a planted form and its normalised twin share a placeholder
+        text = f"De eigenaar is {planted} en Jan de Vries."
+        at = text.index("Jan de Vries")
+        out = m.mask(text, [Found("PERSON", at, at + 12)])
+        # the only copy of the code left is the real placeholder of the real name
+        assert out.masked.count(code) == 1 and real in out.masked, planted
+        assert "[PLACEHOLDER_LIKE-" in out.masked, planted
+        # the model copies the passage: the planted text comes back as the document's own characters
+        assert m.restore(out.masked, out.masked)[0] == out.original, planted
+
+
+def test_a_quote_with_an_unbracketed_code_is_dropped_not_restored() -> None:
+    m = masker()
+    text = "The review was approved by Anouk Verbeek on 3 March 2026 and filed."
+    p = passage(text, m, [Found("PERSON", 27, 40)])
+    tag = p.sent[27 : 27 + 19]
+    c = pl.Counters()
+    # quotes are document text: verified against the masked passage, stored as the original slice
+    assert pl._check_quote({"p1": p}, "p1", f"approved by {tag[1:-1]} on 3 March", c) is None
+    assert c.dropped_quotes == 1 and m.unbracketed_restored == 0
+    q = pl._check_quote({"p1": p}, "p1", f"approved by {tag} on 3 March", c)
+    assert q is not None and q.text == "approved by Anouk Verbeek on 3 March"
+
+
 # --- the guard --------------------------------------------------------------------------------------
 
 

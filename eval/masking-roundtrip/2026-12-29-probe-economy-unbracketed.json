@@ -1,0 +1,49 @@
+{
+  "probe_forms": {
+    "greet": {
+      "dropped": 1,
+      "flagged": 0,
+      "intact": 77,
+      "placeholders_sent": 60,
+      "unbracketed": 35,
+      "unflagged": 0
+    },
+    "inflect": {
+      "dropped": 1,
+      "flagged": 0,
+      "intact": 66,
+      "placeholders_sent": 60,
+      "unbracketed": 0,
+      "unflagged": 0
+    },
+    "translate": {
+      "dropped": 13,
+      "flagged": 0,
+      "intact": 36,
+      "placeholders_sent": 60,
+      "unbracketed": 5,
+      "unflagged": 0
+    }
+  },
+  "probe_model": "claude-haiku-5-5",
+  "probe_passages": 20,
+  "probe_refused": 0,
+  "probe_tokens": {
+    "in": 24037,
+    "out": 37106
+  },
+  "probe_total": {
+    "dropped": 15,
+    "intact": 179,
+    "placeholders_sent": 180,
+    "unbracketed": 40
+  },
+  "probe_unflagged_shapes": {
+    "greet": {},
+    "inflect": {},
+    "translate": {}
+  },
+  "restored_after": 219,
+  "restored_before": 179,
+  "uses": 219
+}

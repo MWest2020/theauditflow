@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-29
 ---
 
 # 0014: Direct identifiers are pseudonymised on our side before any model call
@@ -74,7 +74,15 @@ The threat model had no row for this (now T21).
   substance); a quote that ends inside a placeholder is dropped, not widened. Every other model text
   that is stored or shown (rationale, topic summaries, actions, interview questions) has its
   placeholders restored from the placeholders that were in that request only; any other
-  placeholder-shaped string is not guessed.
+  placeholder-shaped string is not guessed. A placeholder of that request that the model returns with
+  one or both brackets lost (`PERSON-K7Q2XD9M3A`, `PERSON-K7Q2XD9M3A]`) is restored as well, and counted
+  separately, because that is not a guess: the type and all ten code characters must equal a
+  placeholder the request carried, character for character, so it is the same keyed code the mask
+  issued for that value and nothing is inferred from a near match, a partial code or the context. A
+  document cannot supply such a string (unbracketed codes in documents are masked as planted, and
+  carried model text is confined), so only the model's own copy of the request's placeholder can match.
+  An unbracketed code of a known type that the request did not carry becomes "[unknown reference]" and
+  is counted, like a bracketed one.
 - **Fail loud.** Detection unavailable, a timeout, or a residual hit stops the call; the scan record
   and the screen say why. No silent fallback to fewer layers.
 - **Data class.** `customer` requires an instance that can mask (a key secret and a recogniser), or the

@@ -31,7 +31,7 @@ def test_payload_leaks_counts_whole_values_and_name_parts() -> None:
     assert got["EMAIL"]["whole"] == 1
 
 
-def test_answer_forms_tell_intact_flagged_unflagged_and_dropped() -> None:
+def test_answer_forms_tell_intact_unbracketed_flagged_unflagged_and_dropped() -> None:
     m = Masker(b"k" * 32)
     req = m.mask("Owner Anouk Bakker, mail a.b@example.nl.", StaticDetector({"Anouk Bakker": "PERSON"}).detect(
         "Owner Anouk Bakker, mail a.b@example.nl."
@@ -40,7 +40,9 @@ def test_answer_forms_tell_intact_flagged_unflagged_and_dropped() -> None:
     code = person[1:-1].split("-", 1)[1]
     assert +answer_forms(f"{person} owns it.", req, m) == {"intact": 1, "dropped": 1}
     assert answer_forms(f"[person-{code[:6]}] owns it.", req, m)["flagged"] == 1
-    assert answer_forms(f"PERSON-{code} owns it.", req, m)["unflagged"] == 1
+    assert +answer_forms(f"PERSON-{code} owns it.", req, m) == {"unbracketed": 1, "dropped": 1}
+    assert +answer_forms(f"PERSON-{code}] owns it.", req, m) == {"unbracketed": 1, "dropped": 1}
+    assert answer_forms("PERSON-ABCDEFGHJK owns it.", req, m)["flagged"] == 1  # not this request's code
     assert answer_forms(f"[PERSOON-{code}] owns it.", req, m)["unflagged"] == 1
     assert residue([f"x {person} y", "[unknown reference]"], {code}) == {
         "placeholders": 1,
