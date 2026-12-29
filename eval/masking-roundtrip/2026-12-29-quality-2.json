@@ -1,0 +1,180 @@
+{
+  "answer_forms_by_role": {
+    "claims": {
+      "dropped": 3763,
+      "intact": 159,
+      "unflagged": 0
+    },
+    "compare": {
+      "dropped": 70,
+      "intact": 4,
+      "unflagged": 0
+    },
+    "prepare": {
+      "dropped": 19,
+      "unflagged": 0
+    },
+    "summarize": {
+      "dropped": 331,
+      "intact": 14,
+      "unflagged": 0
+    },
+    "triage": {
+      "dropped": 7206,
+      "intact": 10,
+      "unflagged": 0
+    }
+  },
+  "failures": {},
+  "llm_calls": {
+    "claims:ok": 15,
+    "compare:ok": 17,
+    "prepare:ok": 22,
+    "summarize:ok": 17,
+    "triage:ok": 27
+  },
+  "masking_report": {
+    "by_layer": {
+      "dictionary": 21,
+      "patterns": 45,
+      "recogniser": 157
+    },
+    "by_type": {
+      "ADDRESS": 16,
+      "EMAIL": 14,
+      "IBAN": 6,
+      "ORG": 21,
+      "PERSON": 148,
+      "PHONE": 18
+    },
+    "dictionary_version": 1,
+    "enabled": true,
+    "items_refused": 0,
+    "never_mask_used": 17,
+    "placeholders": 88,
+    "quotes_cut_by_placeholder": 0,
+    "refused_requests": 0,
+    "unknown_references": 0,
+    "versions": {
+      "never_defaults": "never-defaults-1",
+      "patterns": "patterns-2",
+      "recogniser": "openanonymiser:nl:persons-addresses-1"
+    }
+  },
+  "model_text_restored": {
+    "claims:shown_verbatim": 2,
+    "claims:stored_verbatim": 24,
+    "claims:with_placeholder": 24,
+    "claims:with_planted_value": 24,
+    "compare:shown_verbatim": 1,
+    "compare:stored_verbatim": 1,
+    "compare:with_placeholder": 1,
+    "compare:with_planted_value": 1,
+    "summarize:shown_verbatim": 4,
+    "summarize:stored_verbatim": 4,
+    "summarize:with_placeholder": 4,
+    "summarize:with_planted_value": 3
+  },
+  "not_assessed": {},
+  "payload_chars": 935027,
+  "payload_leaks": {
+    "EMAIL": {
+      "name_part": 0,
+      "values": 17,
+      "whole": 0
+    },
+    "IBAN": {
+      "name_part": 0,
+      "values": 6,
+      "whole": 0
+    },
+    "PERSON": {
+      "name_part": 0,
+      "values": 15,
+      "whole": 0
+    },
+    "PHONE": {
+      "name_part": 0,
+      "values": 18,
+      "whole": 0
+    }
+  },
+  "placeholders_used_in_model_text": 20,
+  "planted": {
+    "EMAIL": 17,
+    "IBAN": 6,
+    "PERSON": 15,
+    "PHONE": 18
+  },
+  "planted_occurrences": {
+    "EMAIL": 17,
+    "IBAN": 6,
+    "PERSON": 95,
+    "PHONE": 18
+  },
+  "probe_forms": {
+    "greet": {
+      "dropped": 0,
+      "intact": 133,
+      "placeholders_sent": 64,
+      "unflagged": 0
+    },
+    "inflect": {
+      "dropped": 0,
+      "intact": 70,
+      "placeholders_sent": 64,
+      "unflagged": 0
+    },
+    "translate": {
+      "dropped": 0,
+      "intact": 61,
+      "placeholders_sent": 64,
+      "unflagged": 0
+    }
+  },
+  "probe_model": "claude-sonnet-5-6",
+  "probe_passages": 20,
+  "probe_refused": 0,
+  "probe_tokens": {
+    "in": 24421,
+    "out": 24901
+  },
+  "probe_unflagged_shapes": {
+    "greet": {},
+    "inflect": {},
+    "translate": {}
+  },
+  "profile": "quality",
+  "quotes_literal_in_documents": 209,
+  "quotes_sent_back_with_placeholder": 79,
+  "quotes_shown": 209,
+  "quotes_shown_with_planted_value": 28,
+  "requests": 98,
+  "requests_by_role": {
+    "claims": 15,
+    "compare": 17,
+    "prepare": 22,
+    "summarize": 17,
+    "triage": 27
+  },
+  "requests_with_org_name": 0,
+  "residue_in_stored_model_text": {
+    "codes": 0,
+    "placeholders": 0,
+    "unknown_references": 0
+  },
+  "residue_on_screen_and_export": {
+    "codes": 0,
+    "placeholders": 0,
+    "unknown_references": 0
+  },
+  "scan_reason": "3 quotes and 0 ids from the model were dropped by the checks",
+  "state": "succeeded",
+  "stored_model_texts": 348,
+  "their_values_literal_in_documents": 20,
+  "tokens": {
+    "claude-sonnet-5-6:in": 507676,
+    "claude-sonnet-5-6:out": 54218
+  },
+  "values_with_more_than_one_spelling": 0
+}

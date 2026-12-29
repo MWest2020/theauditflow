@@ -1,0 +1,154 @@
+{
+  "answer_forms_by_role": {
+    "claims": {
+      "dropped": 2718,
+      "intact": 42,
+      "unflagged": 0
+    },
+    "compare": {
+      "dropped": 20,
+      "unflagged": 0
+    },
+    "prepare": {
+      "dropped": 31,
+      "unflagged": 0
+    },
+    "select": {},
+    "summarize": {
+      "dropped": 146,
+      "unflagged": 0
+    },
+    "triage": {
+      "dropped": 1056,
+      "intact": 13,
+      "unflagged": 0
+    }
+  },
+  "masking_report": {
+    "by_layer": {
+      "dictionary": 21,
+      "patterns": 45,
+      "recogniser": 157
+    },
+    "by_type": {
+      "ADDRESS": 16,
+      "EMAIL": 14,
+      "IBAN": 6,
+      "ORG": 21,
+      "PERSON": 148,
+      "PHONE": 18
+    },
+    "dictionary_version": 1,
+    "enabled": true,
+    "items_refused": 0,
+    "never_mask_used": 17,
+    "placeholders": 88,
+    "quotes_cut_by_placeholder": 0,
+    "refused_requests": 0,
+    "unknown_references": 0,
+    "versions": {
+      "never_defaults": "never-defaults-1",
+      "patterns": "patterns-2",
+      "recogniser": "openanonymiser:nl:persons-addresses-1"
+    }
+  },
+  "model_text_restored": {},
+  "payload_chars": 992465,
+  "payload_leaks": {
+    "EMAIL": {
+      "name_part": 0,
+      "values": 17,
+      "whole": 0
+    },
+    "IBAN": {
+      "name_part": 0,
+      "values": 6,
+      "whole": 0
+    },
+    "PERSON": {
+      "name_part": 0,
+      "values": 15,
+      "whole": 0
+    },
+    "PHONE": {
+      "name_part": 0,
+      "values": 18,
+      "whole": 0
+    }
+  },
+  "placeholders_used_in_model_text": 0,
+  "planted": {
+    "EMAIL": 17,
+    "IBAN": 6,
+    "PERSON": 15,
+    "PHONE": 18
+  },
+  "planted_occurrences": {
+    "EMAIL": 17,
+    "IBAN": 6,
+    "PERSON": 95,
+    "PHONE": 18
+  },
+  "probe_forms": {
+    "greet": {
+      "dropped": 17,
+      "intact": 65,
+      "placeholders_sent": 50,
+      "unflagged": 41
+    },
+    "inflect": {
+      "dropped": 1,
+      "intact": 58,
+      "placeholders_sent": 50,
+      "unflagged": 2
+    },
+    "translate": {
+      "dropped": 13,
+      "intact": 36,
+      "placeholders_sent": 50,
+      "unflagged": 4
+    }
+  },
+  "probe_model": "claude-haiku-5-5",
+  "probe_passages": 20,
+  "probe_refused": 0,
+  "probe_tokens": {
+    "in": 22531,
+    "out": 36678
+  },
+  "profile": "economy",
+  "quotes_literal_in_documents": 175,
+  "quotes_sent_back_with_placeholder": 34,
+  "quotes_shown": 175,
+  "quotes_shown_with_planted_value": 7,
+  "requests": 124,
+  "requests_by_role": {
+    "claims": 15,
+    "compare": 17,
+    "prepare": 20,
+    "select": 27,
+    "summarize": 18,
+    "triage": 27
+  },
+  "requests_with_org_name": 0,
+  "residue_in_stored_model_text": {
+    "codes": 0,
+    "placeholders": 0,
+    "unknown_references": 0
+  },
+  "residue_on_screen_and_export": {
+    "codes": 0,
+    "placeholders": 0,
+    "unknown_references": 0
+  },
+  "state": "partial",
+  "stored_model_texts": 281,
+  "their_values_literal_in_documents": 0,
+  "tokens": {
+    "claude-haiku-5-5:in": 462651,
+    "claude-haiku-5-5:out": 53025,
+    "claude-sonnet-5-6:in": 71422,
+    "claude-sonnet-5-6:out": 13562
+  },
+  "values_with_more_than_one_spelling": 0
+}

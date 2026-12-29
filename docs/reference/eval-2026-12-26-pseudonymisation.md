@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-29
 ---
 
 # Masking before the model, evaluation of 26 December 2026
@@ -113,6 +113,10 @@ refused, the "what the model saw" view showed `[ORG-…]` where the document say
 stored quote was the original text. The check workspace was deleted afterwards.
 
 ## Verdict
+
+The round trip through the Anthropic API (what left the host, placeholders in the answers, decoding in
+quotes, model text and the export) is measured in [the evaluation of 29 December](eval-2026-12-29-masking-roundtrip.md).
+
 
 Not yet enough for a site claim: the spec's five-and-five side-by-side runs, the 250-document cost
 run (task 5.3) and the over-masking fix for system names are open. Direct identifiers of the planted

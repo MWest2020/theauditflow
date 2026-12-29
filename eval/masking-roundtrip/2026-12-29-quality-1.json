@@ -1,0 +1,151 @@
+{
+  "answer_forms_by_role": {
+    "claims": {
+      "dropped": 3802,
+      "intact": 156,
+      "unflagged": 0
+    },
+    "compare": {
+      "dropped": 100,
+      "intact": 10,
+      "unflagged": 0
+    },
+    "prepare": {
+      "dropped": 24,
+      "unflagged": 0
+    },
+    "summarize": {
+      "dropped": 296,
+      "intact": 10,
+      "unflagged": 0
+    },
+    "triage": {
+      "dropped": 7292,
+      "intact": 12,
+      "unflagged": 0
+    }
+  },
+  "masking_report": {
+    "by_layer": {
+      "dictionary": 21,
+      "patterns": 45,
+      "recogniser": 157
+    },
+    "by_type": {
+      "ADDRESS": 16,
+      "EMAIL": 14,
+      "IBAN": 6,
+      "ORG": 21,
+      "PERSON": 148,
+      "PHONE": 18
+    },
+    "dictionary_version": 1,
+    "enabled": true,
+    "items_refused": 0,
+    "never_mask_used": 17,
+    "placeholders": 88,
+    "quotes_cut_by_placeholder": 0,
+    "refused_requests": 0,
+    "unknown_references": 0,
+    "versions": {
+      "never_defaults": "never-defaults-1",
+      "patterns": "patterns-2",
+      "recogniser": "openanonymiser:nl:persons-addresses-1"
+    }
+  },
+  "model_text_restored": {
+    "claims:shown_verbatim": 1,
+    "claims:with_placeholder": 25,
+    "compare:shown_verbatim": 2,
+    "compare:with_placeholder": 3,
+    "summarize:shown_verbatim": 5,
+    "summarize:with_placeholder": 5
+  },
+  "payload_chars": 929628,
+  "payload_leaks": {
+    "EMAIL": {
+      "name_part": 0,
+      "values": 17,
+      "whole": 0
+    },
+    "IBAN": {
+      "name_part": 0,
+      "values": 6,
+      "whole": 0
+    },
+    "PERSON": {
+      "name_part": 0,
+      "values": 15,
+      "whole": 0
+    },
+    "PHONE": {
+      "name_part": 0,
+      "values": 18,
+      "whole": 0
+    }
+  },
+  "planted": {
+    "EMAIL": 17,
+    "IBAN": 6,
+    "PERSON": 15,
+    "PHONE": 18
+  },
+  "planted_occurrences": {
+    "EMAIL": 17,
+    "IBAN": 6,
+    "PERSON": 95,
+    "PHONE": 18
+  },
+  "probe_forms": {
+    "greet": {
+      "dropped": 0,
+      "intact": 130,
+      "placeholders_sent": 64,
+      "unflagged": 0
+    },
+    "inflect": {
+      "dropped": 0,
+      "intact": 66,
+      "placeholders_sent": 64,
+      "unflagged": 0
+    },
+    "translate": {
+      "dropped": 0,
+      "intact": 60,
+      "placeholders_sent": 64,
+      "unflagged": 0
+    }
+  },
+  "probe_model": "claude-sonnet-5-6",
+  "probe_passages": 20,
+  "probe_refused": 0,
+  "probe_tokens": {
+    "in": 24439,
+    "out": 24831
+  },
+  "profile": "quality",
+  "quotes_literal_in_documents": 201,
+  "quotes_sent_back_with_placeholder": 83,
+  "quotes_shown": 201,
+  "quotes_shown_with_planted_value": 29,
+  "requests": 97,
+  "requests_by_role": {
+    "claims": 15,
+    "compare": 16,
+    "prepare": 22,
+    "summarize": 17,
+    "triage": 27
+  },
+  "requests_with_org_name": 0,
+  "residue_on_screen_and_export": {
+    "codes": 0,
+    "placeholders": 0,
+    "unknown_references": 0
+  },
+  "state": "succeeded",
+  "tokens": {
+    "claude-sonnet-5-6:in": 502177,
+    "claude-sonnet-5-6:out": 54353
+  },
+  "values_with_more_than_one_spelling": 0
+}
