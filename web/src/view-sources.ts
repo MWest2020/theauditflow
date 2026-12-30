@@ -75,6 +75,7 @@ export function firstRun(ctx: Ctx): HTMLElement {
     const steps = ctx.scan.steps;
     const done = steps.filter((x) => x.total > 0 && x.done >= x.total).length;
     scanBody = [h("p", {}, h("span", { class: "pill", "data-scan-state": ctx.scan.state }, t.scan.state[ctx.scan.state] ?? ctx.scan.state), " ", t.fr.progress(done, Math.max(steps.length, 7)))];
+    if (ctx.scan.chapters_total) scanBody.push(h("p", {}, h("a", { href: href(["dashboard"]) }, t.scan.chaptersReady(ctx.scan.chapters_ready, ctx.scan.chapters_total))));
   } else if (caps.start_scan) {
     const button = h("button", { type: "button", class: "button primary", "data-focus": "scan:start" }, t.scan.start);
     button.addEventListener("click", () => ctx.write.startScan());

@@ -4,7 +4,7 @@ import { fmtDateTime, prio, section, stateBadge, type Ctx, type Standard } from 
 import { h, icon, s, vh, type Child } from "./dom";
 import { href, targetHref } from "./router";
 import { t } from "./strings";
-import { scanPanel } from "./view-scan";
+import { runningNote, scanPanel } from "./view-scan";
 import { sourcesPanel } from "./view-sources";
 
 type Tile = components["schemas"]["Tile"];
@@ -183,5 +183,5 @@ export function dashboardView(ctx: Ctx): HTMLElement {
   const src = sourcesPanel(ctx);
   src.classList.add("dash-sources");
   const order: Child[] = view === "summary" ? [cover, block, src, openWork] : [openWork, block, src, cover];
-  return h("div", { class: "view view-dashboard" }, head, scanPanel(ctx), standing(ctx, byId.get("readiness")), ...order);
+  return h("div", { class: "view view-dashboard" }, head, scanPanel(ctx), runningNote(ctx), standing(ctx, byId.get("readiness")), ...order);
 }

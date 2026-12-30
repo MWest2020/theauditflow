@@ -440,7 +440,55 @@ def scan_status(db: Database, ws: uuid.UUID, scan_id: uuid.UUID) -> dict[str, An
             "and outcome = 'ok' group by role",
             {"id": scan_id},
         )
-    return {"scan": scan, "sources": sources, "documents": docs, "usage": usage, "models": models}
+        ready = tx.all(
+            "select requirement_key from proposal where workspace_id = %(ws)s and scan_id = %(id)s", {"id": scan_id}
+        )
+    keys = {r["requirement_key"] for r in ready}
+    done = sum(1 for c in scan["chapters"] or [] if keys.issuperset(c["keys"]))
+    return {
+        "scan": scan,
+        "sources": sources,
+        "documents": docs,
+        "usage": usage,
+        "models": models,
+        "chapters_ready": done,
+    }
+
+
+def scan_chapters(db: Database, ws: uuid.UUID, scan_id: uuid.UUID) -> dict[str, Any] | None:
+    """The scan's chapters in triage order, each with its proposals once the whole chapter is stored.
+    Quotes come back as the passage's own characters; the worker verified them before storing."""
+    q = {"id": scan_id}
+    with db.tx(ws) as tx:
+        scan = tx.one("select id, state, chapters from scan where workspace_id = %(ws)s and id = %(id)s", q)
+        if scan is None:
+            return None
+        proposals = {
+            r["requirement_key"]: r
+            for r in tx.all(
+                "select requirement_key, state, reason_code, basis, rationale from proposal "
+                "where workspace_id = %(ws)s and scan_id = %(id)s",
+                q,
+            )
+        }
+        quotes: dict[str, list[dict[str, Any]]] = {}
+        for r in tx.all(
+            "select r.requirement_key, d.id as document_id, d.name as document_name, p.label as anchor, "
+            "substr(p.text, (q.v->>'start')::int + 1, (q.v->>'end')::int - (q.v->>'start')::int) as text "
+            "from proposal r cross join lateral jsonb_array_elements(r.quotes) with ordinality as q(v, n) "
+            "join passage p on p.workspace_id = r.workspace_id and p.version_id = (q.v->>'version_id')::uuid "
+            "and p.ordinal = (q.v->>'ordinal')::int "
+            "join document d on d.workspace_id = r.workspace_id and d.id = q.v->>'document_id' "
+            "where r.workspace_id = %(ws)s and r.scan_id = %(id)s order by r.requirement_key, q.n",
+            q,
+        ):
+            quotes.setdefault(r["requirement_key"], []).append(r)
+    chapters = []
+    for c in scan["chapters"] or []:
+        ready = all(k in proposals for k in c["keys"])
+        findings = [{**proposals[k], "quotes": quotes.get(k, [])} for k in c["keys"]] if ready else []
+        chapters.append({**c, "ready": ready, "findings": findings})
+    return {"id": scan["id"], "state": scan["state"], "chapters": chapters}
 
 
 def latest_scan(db: Database, ws: uuid.UUID, finished_only: bool = True) -> dict[str, Any] | None:
@@ -460,11 +508,11 @@ def latest_scan(db: Database, ws: uuid.UUID, finished_only: bool = True) -> dict
 
 
 def set_scan(tx: Tx, scan_id: uuid.UUID, **fields: Any) -> None:
-    allowed = {"state", "reason", "step", "progress", "prompt_versions", "finished_at", "estimate_tokens"}
+    allowed = {"state", "reason", "step", "progress", "prompt_versions", "finished_at", "estimate_tokens", "chapters"}
     if not fields or set(fields) - allowed:
         raise ValueError(f"unknown scan fields: {set(fields) - allowed}")
     sets = ", ".join(f"{k} = %({k})s" for k in fields)
-    values = {k: jsonb(v) if isinstance(v, dict) else v for k, v in fields.items()}
+    values = {k: jsonb(v) if isinstance(v, dict | list) else v for k, v in fields.items()}
     tx.execute(f"update scan set {sets} where workspace_id = %(ws)s and id = %(id)s", {**values, "id": scan_id})  # noqa: S608 - fixed column names
 
 

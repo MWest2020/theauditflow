@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-30
 ---
 
 # Run it locally
@@ -34,7 +34,8 @@ fixed example answers, with a banner that says so. Create a second workspace fro
 organisation switching there; members and roles of other people need OIDC (`AUTH_MODE=oidc`, see
 [configuration](../reference/configuration.md)).
 
-- `bash verify.sh` runs every check (CI runs the same script).
+- `bash verify.sh` runs every check (CI runs the same script). It installs Playwright's headless Chromium
+  for the browser test in `tests/test_scan_chapters.py`; that test needs the built page (`npm run build`).
 - `uv run theauditflow openapi` rewrites `openapi/openapi.json`; then `npm run gen` in `web/`
   regenerates the typed client. Both are checked for drift.
 - The sample answers are in `eval/demo/sample.yaml`; the document texts in

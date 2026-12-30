@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-30
 ---
 
 # Dashboard design
@@ -732,7 +732,7 @@ Only `#/report` is designed for paper; printing any other view prints that view 
 | Sample data | The banner, on every view and every printed page. It is in the static HTML so it shows before the first API response, and its text is replaced by `data_notice` once loaded. It cannot be dismissed |
 | Real scan data on the demo instance | The same banner with the synthetic-data notice from the API. The banner is removed only when the API sends no notice (not in the demo) |
 | Before the first scan | Dashboard `h1` and one card: "No scan yet", the configured sources with their check result and read-only check, and the primary button `Start scan`. No tiles, no zeros. Analysis and report views show "Nothing to show before the first scan" with a link to the dashboard |
-| Scan running | Dashboard status line "Scan running since 21:40" with `role="status"`; tiles of the previous scan stay, marked "from the scan of <date>"; the overview is fetched again every 10 s until the state changes. `Start scan` is disabled with the reason as visible text |
+| Scan running | Dashboard status line "Scan running since 21:40" with `role="status"`; tiles of the previous scan stay, marked "from the scan of <date>"; the scan status is polled every 2 s, and the scan panel lists the findings of each triaged chapter, marked provisional (section 14). `Start scan` is disabled with the reason as visible text |
 | Scan partial or failed | A status card above the tiles: the state in words and the failed-call count from the API; tiles show what was computed. Not a toast |
 | Source unreachable (`check_ok` false) | Dashboard sources line turns into a card with the alert icon: "<source label> could not be reached at the last check", the reason from the API, and "figures below are from the scan of <date>". The sources list shows the same per source |
 | Account could write (`can_write` true) | Warning on the sources line and in the sources list: "This account could write: check the share." The tool still never writes |
@@ -964,3 +964,15 @@ folder), independent critique by a second model, then built.
   each sheet's header row with it, names the organisation in the Scan sheet and in every printed
   page header, and places a PNG or JPEG logo beside the scan facts (an SVG logo is not placed: a
   workbook needs a raster image and the image has no rasteriser).
+
+## 14. Findings per chapter during a scan (2026-12-30)
+
+- **Where.** In the scan panel on the dashboard, under the steps, only while a scan runs. One row per
+  chapter: a triaged chapter opens to its findings with their quotes; the others say how many
+  requirements wait. An opened chapter stays open, and keeps the focus, when the panel is drawn again.
+- **Provisional.** The heading carries a "Provisional" pill. The findings show the proposed state only: no
+  priority, no decision controls and no link to the requirement's page, which still shows the last
+  finished scan.
+- **Figures.** The overview and the dashboard keep the last finished scan's figures and say so in one line.
+  They change once, when the scan ends.
+- **Screen readers.** A new chapter is announced in one sentence; the list itself is not read out again.

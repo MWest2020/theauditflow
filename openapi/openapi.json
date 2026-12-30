@@ -424,6 +424,63 @@
         "title": "Capabilities",
         "type": "object"
       },
+      "ChapterFinding": {
+        "description": "The scan's proposal for one requirement. No priority and no decision: those are in the overview,\nonce the scan has ended.",
+        "properties": {
+          "basis": {
+            "$ref": "#/components/schemas/Basis"
+          },
+          "clause": {
+            "title": "Clause",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "quotes": {
+            "items": {
+              "$ref": "#/components/schemas/Quote"
+            },
+            "title": "Quotes",
+            "type": "array"
+          },
+          "rationale": {
+            "title": "Rationale",
+            "type": "string"
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason Code"
+          },
+          "state": {
+            "$ref": "#/components/schemas/State"
+          }
+        },
+        "required": [
+          "key",
+          "clause",
+          "label",
+          "state",
+          "reason_code",
+          "basis",
+          "rationale",
+          "quotes"
+        ],
+        "title": "ChapterFinding",
+        "type": "object"
+      },
       "Confirmation": {
         "description": "An auditor's verdict on the effective decision (auditor role). `outdated`: the decision changed after\nthe newest confirmation, so it no longer confirms anything.",
         "properties": {
@@ -3357,6 +3414,87 @@
         "title": "Scan",
         "type": "object"
       },
+      "ScanChapter": {
+        "properties": {
+          "chapter": {
+            "title": "Chapter",
+            "type": "string"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/ChapterFinding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "pack_id": {
+            "title": "Pack Id",
+            "type": "string"
+          },
+          "ready": {
+            "title": "Ready",
+            "type": "boolean"
+          },
+          "requirements": {
+            "title": "Requirements",
+            "type": "integer"
+          },
+          "standard_short": {
+            "title": "Standard Short",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pack_id",
+          "standard_short",
+          "chapter",
+          "requirements",
+          "ready",
+          "findings"
+        ],
+        "title": "ScanChapter",
+        "type": "object"
+      },
+      "ScanChapters": {
+        "description": "Findings per chapter, each chapter as soon as it is triaged. `provisional` until the scan has ended\n`succeeded` or `partial`; the overview, readiness and export never use provisional findings.",
+        "properties": {
+          "chapters": {
+            "items": {
+              "$ref": "#/components/schemas/ScanChapter"
+            },
+            "title": "Chapters",
+            "type": "array"
+          },
+          "provisional": {
+            "title": "Provisional",
+            "type": "boolean"
+          },
+          "scan_id": {
+            "title": "Scan Id",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "queued",
+              "running",
+              "ingested",
+              "succeeded",
+              "partial",
+              "failed"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scan_id",
+          "state",
+          "provisional",
+          "chapters"
+        ],
+        "title": "ScanChapters",
+        "type": "object"
+      },
       "ScanDocumentStatus": {
         "properties": {
           "detail": {
@@ -3520,6 +3658,16 @@
         "properties": {
           "cached_calls": {
             "title": "Cached Calls",
+            "type": "integer"
+          },
+          "chapters_ready": {
+            "default": 0,
+            "title": "Chapters Ready",
+            "type": "integer"
+          },
+          "chapters_total": {
+            "default": 0,
+            "title": "Chapters Total",
             "type": "integer"
           },
           "cost_usd": {
@@ -7696,6 +7844,103 @@
           }
         },
         "summary": "Get Scan",
+        "tags": [
+          "scans"
+        ]
+      }
+    },
+    "/v1/workspaces/{workspace_id}/scans/{scan_id}/chapters": {
+      "get": {
+        "description": "Findings per chapter while the scan runs. An own standard's text is never in here: number and\ntitle only.",
+        "operationId": "get_scan_chapters_v1_workspaces__workspace_id__scans__scan_id__chapters_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scan_id",
+            "required": true,
+            "schema": {
+              "title": "Scan Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanChapters"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Scan Chapters",
         "tags": [
           "scans"
         ]

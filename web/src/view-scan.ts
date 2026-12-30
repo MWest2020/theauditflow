@@ -2,12 +2,15 @@
 // and errors, and start the model step of an ingested scan with the masking choice for a cloud model.
 // All numbers and states come from /v1/scans; the panel only renders them; the API enforces every rule.
 import type { components } from "./api";
-import { fmtDateTime, type Ctx } from "./components";
+import { fmtDateTime, quote, stateBadge, type Ctx } from "./components";
 import { h, icon } from "./dom";
+import { href } from "./router";
 import { t } from "./strings";
 import { maskingReport } from "./view-masking";
 
 export type ScanStatus = components["schemas"]["ScanStatus"];
+export type ScanChapters = components["schemas"]["ScanChapters"];
+type ScanChapter = components["schemas"]["ScanChapter"];
 
 const RUNNING = new Set(["queued", "running"]);
 const DOC_TONE: Record<string, string> = { read: "ok", unreadable: "warn", skipped: "muted", failed: "warn", queued: "muted", reading: "muted" };
@@ -84,12 +87,67 @@ function steps(scan: ScanStatus): HTMLElement {
   );
 }
 
+const chapterKey = (c: ScanChapter): string => `${c.pack_id}:${c.chapter}`;
+
+/** One chapter: closed with its states as a summary; open with each finding and its quotes. */
+function chapter(ctx: Ctx, c: ScanChapter): HTMLElement {
+  const name = [h("span", { class: "tag" }, c.standard_short), h("span", { class: "chapter-name" }, c.chapter)];
+  if (!c.ready) return h("li", { class: "chapter", "data-ready": "false" }, h("div", { class: "chapter-head" }, ...name, h("span", { class: "sub" }, t.scan.chapterWaiting(c.requirements))));
+  const states = new Map<string, number>();
+  for (const f of c.findings) states.set(f.state, (states.get(f.state) ?? 0) + 1);
+  return h(
+    "li",
+    { class: "chapter", "data-ready": "true" },
+    h(
+      "details",
+      { "data-keep": `chapter:${chapterKey(c)}` },
+      h("summary", { class: "chapter-head", "data-focus": `chapter:${chapterKey(c)}` }, ...name, h("span", { class: "sub" }, [...states].map(([st, n]) => `${n} × ${t.state[st] ?? st}`).join(" · "))),
+      h(
+        "ul",
+        { class: "chapter-findings" },
+        // No link to the requirement's record: that one still shows the last finished scan.
+        ...c.findings.map((f) =>
+          h("li", { "data-finding": f.key }, h("p", { class: "finding-head" }, h("span", { class: "strong" }, f.clause), h("span", {}, f.label), stateBadge(f.state)), h("p", {}, f.rationale), ...f.quotes.map((q) => quote(ctx, q, false))),
+        ),
+      ),
+    ),
+  );
+}
+
+/** Findings of the running scan, each chapter as soon as it is triaged; provisional until the scan ends. */
+function chapterFindings(ctx: Ctx): HTMLElement | null {
+  const scan = ctx.scan;
+  const got = ctx.chapters;
+  if (!scan || !scanRunning(scan) || !got || got.scan_id !== scan.id || !got.chapters.length) return null;
+  const ready = got.chapters.filter((c) => c.ready).length;
+  return h(
+    "section",
+    // The panel is a live region; a new chapter is announced in one line instead of read out in full.
+    { class: "scan-chapters", "aria-live": "off", "aria-labelledby": "scan-chapters-h" },
+    h("h3", { id: "scan-chapters-h" }, t.scan.chaptersTitle, " ", h("span", { class: "pill pill-warn" }, t.scan.provisional)),
+    h("p", { class: "sub" }, t.scan.chaptersLead(ready, got.chapters.length)),
+    h("ul", { class: "chapter-list" }, ...got.chapters.map((c) => chapter(ctx, c))),
+  );
+}
+
+/** On pages with readiness and totals while a scan runs: they do not include the running scan. */
+export function runningNote(ctx: Ctx): HTMLElement {
+  const box = h("p", { class: "scan-note", id: "scan-note", hidden: "" });
+  const scan = ctx.scan;
+  if (!scan || !scanRunning(scan)) return box;
+  const last = ctx.o.scan;
+  box.removeAttribute("hidden");
+  box.append(h("span", { class: "pill", "data-scan-state": scan.state }, t.scan.running), " ", last.state === "none" ? t.scan.figuresLater : t.scan.figuresOld(fmtDateTime(last.finished_at ?? last.started_at)));
+  if (scan.chapters_total) box.append(" ", ctx.r.path[0] === "dashboard" ? t.scan.chaptersReady(scan.chapters_ready, scan.chapters_total) : h("a", { href: href(["dashboard"]) }, t.scan.chaptersReady(scan.chapters_ready, scan.chapters_total)));
+  return box;
+}
+
 function documents(scan: ScanStatus, open: boolean): HTMLElement {
   const sources = new Map(scan.sources.map((s) => [s.id, s.label]));
   const problems = scan.documents.filter((d) => d.status !== "read").length;
   return h(
     "details",
-    { class: "scan-docs", open: open ? "" : undefined },
+    { class: "scan-docs", "data-keep": "documents", open: open ? "" : undefined },
     h("summary", {}, t.scan.documents(scan.documents.length, problems)),
     h(
       "div",
@@ -150,6 +208,7 @@ export function scanPanel(ctx: Ctx): HTMLElement | null {
     if (scan.state === "ingested") body.push(ingested(ctx, scan));
     else if (scan.mode === "ingest" && scan.model_requested_by) body.push(h("p", { class: "sub" }, t.scan.modelStepBy(scan.model_requested_by, scan.masking_choice ?? "")));
     body.push(steps(scan));
+    body.push(chapterFindings(ctx));
     if (scan.state !== "ingested") body.push(h("p", { class: "sub" }, t.scan.usage(scan.llm_calls, scan.cached_calls, scan.input_tokens + scan.output_tokens, scan.token_budget, scan.failed_calls, scan.cost_usd)));
     if (scan.sources.some((s) => s.state === "failed" || s.check_ok === false)) {
       body.push(...scan.sources.filter((s) => s.state === "failed" || s.check_ok === false).map((s) => h("p", { class: "pill pill-warn" }, icon("warn"), t.scan.sourceFailed(s.label, s.stop_code ?? ""))));

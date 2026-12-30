@@ -5,6 +5,7 @@ import { fmtDate, fmtDateTime, type Ctx } from "./components";
 import { h, icon, vh, type Child } from "./dom";
 import { href, targetHref } from "./router";
 import { t } from "./strings";
+import { runningNote } from "./view-scan";
 import { legend, strip } from "./view-dashboard";
 import { firstRun, sourcesPanel } from "./view-sources";
 
@@ -183,6 +184,7 @@ export function overviewView(ctx: Ctx): HTMLElement {
     "div",
     { class: "view view-overview" },
     h("header", { class: "page-head" }, h("h1", { tabindex: "-1" }, t.ov.title), h("p", { class: "muted" }, [...o.standards.map((x) => x.standard), when].join(" · "))),
+    runningNote(ctx),
     h(
       "section",
       { class: "verdict-hero", "data-verdict": g.verdict, "aria-label": g.label },

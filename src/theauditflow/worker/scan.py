@@ -528,7 +528,7 @@ def run_analyse(
             "and scan_id = %(s)s and skip_reason = 'duplicate_exact'",
             {"s": scan_id},
         )
-        set_scan(tx, scan_id, state="running", step="dedup", prompt_versions=versions())
+        set_scan(tx, scan_id, state="running", step="dedup", prompt_versions=versions(), chapters=None)
         docs_rows = tx.all(
             "select sd.document_id, sd.version_id, sd.status, sd.skip_reason, d.name, d.media_type, d.modified, "
             "d.source_id, d.path, s.position, v.bytes_sha256 from scan_document sd "
@@ -756,72 +756,62 @@ def run_analyse(
     done_n = [0]
     count_lock = threading.Lock()
 
+    def assess(item: pl.ScopeItem) -> pl.Proposal:
+        if not exhausted.is_set():
+            try:
+                return pl.triage_requirement(
+                    call,
+                    item,
+                    primaries,
+                    names,
+                    searched,
+                    unreadable,
+                    settings.triage_max_passages,
+                    counters,
+                    keep,
+                    memory,
+                    index,
+                )
+            except pl.BudgetExhausted:
+                exhausted.set()
+        return pl.Proposal(item.key, State.NOT_ASSESSED, "budget_exhausted", Basis.ABSENCE, pl.BUDGET_TEXT, (), 0, 0)
+
+    # Chapter by chapter: the requirements are taken in chapter order, and a chapter's proposals are stored
+    # together as soon as its last one is there, so a running scan can show it. Requirements of the next
+    # chapter may already be in flight, so this costs no time.
+    plan = pl.chapters(scope)
+    chapter_of = {item.key: n for n, c in enumerate(plan) for item in c.items}
+    waiting = [len(c.items) for c in plan]
+    ready: list[dict[str, pl.Proposal]] = [{} for _ in plan]
+
     def triage(item: pl.ScopeItem) -> pl.Proposal:
-        if exhausted.is_set():
-            return pl.Proposal(
-                item.key, State.NOT_ASSESSED, "budget_exhausted", Basis.ABSENCE, pl.BUDGET_TEXT, (), 0, 0
-            )
-        try:
-            prop = pl.triage_requirement(
-                call,
-                item,
-                primaries,
-                names,
-                searched,
-                unreadable,
-                settings.triage_max_passages,
-                counters,
-                keep,
-                memory,
-                index,
-            )
-        except pl.BudgetExhausted:
-            exhausted.set()
-            return pl.Proposal(
-                item.key, State.NOT_ASSESSED, "budget_exhausted", Basis.ABSENCE, pl.BUDGET_TEXT, (), 0, 0
-            )
+        prop = assess(item)
+        n = chapter_of[item.key]
         with count_lock:
-            done_n[0] += 1
-            step("triage", done_n[0], len(scope))
+            ready[n][item.key] = prop
+            waiting[n] -= 1
+            if waiting[n] == 0:
+                with db.tx(ws) as tx:
+                    _store_proposals(tx, scan_id, [ready[n][i.key] for i in plan[n].items])
+            if prop.reason_code != "budget_exhausted":
+                done_n[0] += 1
+                step("triage", done_n[0], len(scope))
         return prop
 
-    step("triage", 0, len(scope))
-    proposals = pl.run_parallel(scope, triage, workers)
-    step("triage", len(scope), len(scope))
     with db.tx(ws) as tx:
-        tx.many(
-            "insert into proposal (workspace_id, scan_id, requirement_key, state, reason_code, basis, rationale, "
-            "model_answer, quotes, candidates, sent, dropped_quotes, trace) values (%(ws)s, %(s)s, %(k)s, %(st)s, "
-            "%(rc)s, %(b)s, %(r)s, %(m)s, %(q)s, %(c)s, %(n)s, %(d)s, %(tr)s)",
-            [
-                {
-                    "s": scan_id,
-                    "k": p.key,
-                    "st": str(p.state),
-                    "rc": p.reason_code,
-                    "b": str(p.basis),
-                    "r": p.rationale,
-                    "m": jsonb(p.model_answer) if p.model_answer is not None else None,
-                    "q": jsonb(
-                        [
-                            {
-                                "document_id": q.document_id,
-                                "version_id": q.version_id,
-                                "ordinal": q.ordinal,
-                                "start": q.start,
-                                "end": q.end,
-                            }
-                            for q in p.quotes
-                        ]
-                    ),
-                    "c": p.candidates,
-                    "n": p.sent,
-                    "d": p.dropped_quotes,
-                    "tr": jsonb(p.trace) if p.trace is not None else None,
-                }
-                for p in proposals
+        set_scan(
+            tx,
+            scan_id,
+            chapters=[
+                {"pack": c.pack_id, "standard": c.standard_short, "chapter": c.name, "keys": [i.key for i in c.items]}
+                for c in plan
             ],
         )
+        progress(tx, scan_id, "triage", 0, len(scope))
+    assessed = pl.run_parallel([i for c in plan for i in c.items], triage, workers)
+    by_key = {p.key: p for p in assessed}
+    proposals = [by_key[i.key] for i in scope]
+    step("triage", len(scope), len(scope))
 
     # 8. prepare: one call per requirement that needs an action and was assessed
     items = {s.key: s for s in scope}
@@ -867,6 +857,42 @@ def run_analyse(
     _store_masking(db, ws, scan_id, _masking_summary(masking_report, masker, counters, guard))
     _finish(db, ws, scan_id, state, note)
     return state
+
+
+def _store_proposals(tx: Tx, scan_id: uuid.UUID, proposals: Sequence[pl.Proposal]) -> None:
+    tx.many(
+        "insert into proposal (workspace_id, scan_id, requirement_key, state, reason_code, basis, rationale, "
+        "model_answer, quotes, candidates, sent, dropped_quotes, trace) values (%(ws)s, %(s)s, %(k)s, %(st)s, "
+        "%(rc)s, %(b)s, %(r)s, %(m)s, %(q)s, %(c)s, %(n)s, %(d)s, %(tr)s)",
+        [
+            {
+                "s": scan_id,
+                "k": p.key,
+                "st": str(p.state),
+                "rc": p.reason_code,
+                "b": str(p.basis),
+                "r": p.rationale,
+                "m": jsonb(p.model_answer) if p.model_answer is not None else None,
+                "q": jsonb(
+                    [
+                        {
+                            "document_id": q.document_id,
+                            "version_id": q.version_id,
+                            "ordinal": q.ordinal,
+                            "start": q.start,
+                            "end": q.end,
+                        }
+                        for q in p.quotes
+                    ]
+                ),
+                "c": p.candidates,
+                "n": p.sent,
+                "d": p.dropped_quotes,
+                "tr": jsonb(p.trace) if p.trace is not None else None,
+            }
+            for p in proposals
+        ],
+    )
 
 
 def _finish_ingest(

@@ -6,7 +6,7 @@ import { href, refresh, rememberView, route, type ViewPref } from "./router";
 import { t } from "./strings";
 import { interviewsView, landscapeView, triageView } from "./view-analysis";
 import { dashboardView } from "./view-dashboard";
-import { scanPanel, scanRunning, type ScanStatus } from "./view-scan";
+import { runningNote, scanPanel, scanRunning, type ScanChapters, type ScanStatus } from "./view-scan";
 import { contradictionView, documentView, notFound, requirementView, topicView } from "./view-records";
 import { reportView, sheetView } from "./view-report";
 import { logView, membersView, type AdminHooks } from "./view-admin";
@@ -28,6 +28,7 @@ let me: Me | null = null;
 let ws: string | null = null;
 let overview: Overview | null = null;
 let scan: ScanStatus | null = null;
+let chapters: ScanChapters | null = null;
 let polling: number | null = null;
 let index: Index | null = null;
 let flash: Flash | null = null;
@@ -335,7 +336,7 @@ function redirect(): void {
 function render(): void {
   if (!overview || !index) return;
   redirect();
-  const ctx: Ctx = { o: overview, ix: index, r: route(), flash, editing, write, scan, ws: ws ?? "" };
+  const ctx: Ctx = { o: overview, ix: index, r: route(), flash, editing, write, scan, chapters, ws: ws ?? "" };
   frame(overview);
   const view = viewFor(ctx) ?? notFound();
   main().replaceChildren(view);
@@ -450,16 +451,34 @@ const activeFocus = (): string | undefined => (document.activeElement as HTMLEle
 
 function redrawScan(): void {
   if (!overview || !index) return;
-  const ctx: Ctx = { o: overview, ix: index, r: route(), flash, editing, write, scan, ws: ws ?? "" };
+  const ctx: Ctx = { o: overview, ix: index, r: route(), flash, editing, write, scan, chapters, ws: ws ?? "" };
+  const focus = activeFocus();
   document.getElementById("first-run")?.replaceWith(firstRun(ctx));
+  document.getElementById("scan-note")?.replaceWith(runningNote(ctx));
   const old = document.getElementById("scan-panel");
-  if (!old) return;
-  const fresh = scanPanel(ctx);
-  if (fresh) {
-    const wasOpen = old.querySelector("details")?.hasAttribute("open");
-    if (wasOpen) fresh.querySelector("details")?.setAttribute("open", "");
+  const fresh = old && scanPanel(ctx);
+  if (old && fresh) {
+    // What the reader opened or closed stays that way when the panel is drawn again.
+    const was = new Map([...old.querySelectorAll<HTMLDetailsElement>("details[data-keep]")].map((d) => [d.dataset.keep, d.open]));
+    for (const d of fresh.querySelectorAll<HTMLDetailsElement>("details[data-keep]")) d.open = was.get(d.dataset.keep) ?? d.open;
     old.replaceWith(fresh);
   }
+  if (focus && !document.activeElement?.closest("[data-focus]")) focusFirst(`[data-focus="${esc(focus)}"]`);
+}
+
+/** The running scan's findings per chapter, fetched only when another chapter is ready. */
+async function loadChapters(): Promise<void> {
+  if (!scan || !scanRunning(scan) || !scan.chapters_total) {
+    chapters = null;
+    return;
+  }
+  const ready = (c: ScanChapters | null): number => (c && c.scan_id === scan?.id ? c.chapters.filter((x) => x.ready).length : -1);
+  const before = ready(chapters);
+  if (before === scan.chapters_ready) return;
+  const { data } = await api.GET("/v1/workspaces/{workspace_id}/scans/{scan_id}/chapters", { params: { path: { ...wsPath(), scan_id: scan.id } } });
+  if (!data) return;
+  chapters = data;
+  if (ready(data) > Math.max(before, 0)) announce(t.scan.chaptersReady(ready(data), data.chapters.length));
 }
 
 function poll(id: string): void {
@@ -468,6 +487,7 @@ function poll(id: string): void {
     polling = null;
     const { data } = await api.GET("/v1/workspaces/{workspace_id}/scans/{scan_id}", { params: { path: { ...wsPath(), scan_id: id } } });
     if (data) scan = data;
+    await loadChapters();
     if (scanRunning(scan)) {
       redrawScan();
       poll(id);
@@ -480,6 +500,7 @@ function poll(id: string): void {
 async function followScan(id: string, text: string): Promise<void> {
   const got = await api.GET("/v1/workspaces/{workspace_id}/scans/{scan_id}", { params: { path: { ...wsPath(), scan_id: id } } });
   scan = got.data ?? null;
+  await loadChapters();
   flash = { text };
   redrawScan();
   announce(text);
@@ -488,9 +509,11 @@ async function followScan(id: string, text: string): Promise<void> {
 
 async function loadScan(): Promise<void> {
   scan = null;
+  chapters = null;
   if (!overview?.capabilities.scan_provider) return;
   const { data } = await api.GET("/v1/workspaces/{workspace_id}/scans/latest", { params: { path: wsPath() } });
   scan = data ?? null;
+  await loadChapters();
   if (scan && scanRunning(scan)) poll(scan.id);
 }
 

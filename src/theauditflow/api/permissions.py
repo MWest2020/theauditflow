@@ -81,6 +81,7 @@ RULES: dict[tuple[str, str], Rule] = {
     ("DELETE", f"{W}/masking/entries/{{entry_id}}"): Rule(Perm.PLAN, "masking.entry_remove"),
     ("POST", f"{W}/masking/test"): Rule(Perm.PLAN, "masking.test"),
     ("GET", f"{W}/scans/{{scan_id}}/masking"): Rule(Perm.READ),
+    ("GET", f"{W}/scans/{{scan_id}}/chapters"): Rule(Perm.READ),
     ("GET", f"{W}/requirements/{{key}}/model-view"): Rule(Perm.READ),
     ("GET", f"{W}/scope"): Rule(Perm.READ),
     ("PUT", f"{W}/scope"): Rule(Perm.PLAN, "audit.scope"),

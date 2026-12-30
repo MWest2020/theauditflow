@@ -468,6 +468,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/workspaces/{workspace_id}/scans/{scan_id}/chapters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Scan Chapters
+         * @description Findings per chapter while the scan runs. An own standard's text is never in here: number and
+         *     title only.
+         */
+        get: operations["get_scan_chapters_v1_workspaces__workspace_id__scans__scan_id__chapters_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/workspaces/{workspace_id}/scans/{scan_id}/masking": {
         parameters: {
             query?: never;
@@ -815,6 +836,27 @@ export interface components {
             scan_provider: string;
             /** Start Scan */
             start_scan: boolean;
+        };
+        /**
+         * ChapterFinding
+         * @description The scan's proposal for one requirement. No priority and no decision: those are in the overview,
+         *     once the scan has ended.
+         */
+        ChapterFinding: {
+            basis: components["schemas"]["Basis"];
+            /** Clause */
+            clause: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Quotes */
+            quotes: components["schemas"]["Quote"][];
+            /** Rationale */
+            rationale: string;
+            /** Reason Code */
+            reason_code: string | null;
+            state: components["schemas"]["State"];
         };
         /**
          * Confirmation
@@ -1900,6 +1942,39 @@ export interface components {
              */
             state: "queued" | "running" | "succeeded" | "partial" | "failed" | "none";
         };
+        /** ScanChapter */
+        ScanChapter: {
+            /** Chapter */
+            chapter: string;
+            /** Findings */
+            findings: components["schemas"]["ChapterFinding"][];
+            /** Pack Id */
+            pack_id: string;
+            /** Ready */
+            ready: boolean;
+            /** Requirements */
+            requirements: number;
+            /** Standard Short */
+            standard_short: string;
+        };
+        /**
+         * ScanChapters
+         * @description Findings per chapter, each chapter as soon as it is triaged. `provisional` until the scan has ended
+         *     `succeeded` or `partial`; the overview, readiness and export never use provisional findings.
+         */
+        ScanChapters: {
+            /** Chapters */
+            chapters: components["schemas"]["ScanChapter"][];
+            /** Provisional */
+            provisional: boolean;
+            /** Scan Id */
+            scan_id: string;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "queued" | "running" | "ingested" | "succeeded" | "partial" | "failed";
+        };
         /** ScanDocumentStatus */
         ScanDocumentStatus: {
             /** Detail */
@@ -1959,6 +2034,16 @@ export interface components {
         ScanStatus: {
             /** Cached Calls */
             cached_calls: number;
+            /**
+             * Chapters Ready
+             * @default 0
+             */
+            chapters_ready: number;
+            /**
+             * Chapters Total
+             * @default 0
+             */
+            chapters_total: number;
             /**
              * Cost Usd
              * @default 0
@@ -4275,6 +4360,68 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScanStatus"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_scan_chapters_v1_workspaces__workspace_id__scans__scan_id__chapters_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scan_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScanChapters"];
                 };
             };
             /** @description Unauthorized */

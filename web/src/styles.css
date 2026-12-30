@@ -822,6 +822,22 @@ a.count::after { content: ""; }
 .scan-steps li[data-done="true"] { border-color: var(--st-covered); }
 .scan-steps li[data-current="true"] { border-color: var(--accent); font-weight: 600; }
 .scan-step-n { color: var(--ink-2); white-space: nowrap; }
+.scan-note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-bottom: var(--s-4); }
+.scan-note[hidden] { display: none; }
+.scan-note .pill { color: var(--ink); background: var(--surface-2); }
+.scan-chapters { margin-top: var(--s-4); }
+.chapter-list, .chapter-findings { list-style: none; padding: 0; }
+.chapter-list { margin-top: var(--s-2); border-top: 1px solid var(--line); }
+.chapter { border-bottom: 1px solid var(--line); padding: var(--s-2) 0; }
+.chapter[data-ready="false"] { color: var(--ink-2); }
+.chapter-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); }
+summary.chapter-head { cursor: pointer; }
+summary.chapter-head::before { content: "▸"; color: var(--ink-2); }
+details[open] > summary.chapter-head::before { content: "▾"; }
+.chapter[data-ready="true"] .chapter-name { font-weight: 600; }
+.chapter-findings { display: grid; gap: var(--s-4); margin: var(--s-3) 0 var(--s-2) var(--s-4); }
+.chapter-findings > li { display: grid; gap: var(--s-2); min-width: 0; }
+.finding-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); }
 .scan-docs summary { cursor: pointer; font-weight: 600; }
 .scan-docs .table-scroll { margin-top: var(--s-2); overflow-x: auto; }
 .scan-docs .table { font-size: 0.8125rem; }

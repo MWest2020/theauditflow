@@ -713,6 +713,43 @@ class ScanStatus(BaseModel):
     token_budget: int
     model_ids: dict[str, str]
     masking: MaskingReport | None = None  # the scan's masking report when the workspace masked
+    # Chapters whose findings are stored, of the chapters in scope (0 of 0 before the triage step). Their
+    # findings: GET .../scans/{scan_id}/chapters.
+    chapters_ready: int = 0
+    chapters_total: int = 0
+
+
+class ChapterFinding(BaseModel):
+    """The scan's proposal for one requirement. No priority and no decision: those are in the overview,
+    once the scan has ended."""
+
+    key: str
+    clause: str
+    label: str
+    state: State
+    reason_code: str | None
+    basis: Basis
+    rationale: str
+    quotes: list[Quote]
+
+
+class ScanChapter(BaseModel):
+    pack_id: str
+    standard_short: str
+    chapter: str
+    requirements: int
+    ready: bool  # every requirement of the chapter is triaged; before that `findings` is empty
+    findings: list[ChapterFinding]
+
+
+class ScanChapters(BaseModel):
+    """Findings per chapter, each chapter as soon as it is triaged. `provisional` until the scan has ended
+    `succeeded` or `partial`; the overview, readiness and export never use provisional findings."""
+
+    scan_id: str
+    state: Literal["queued", "running", "ingested", "succeeded", "partial", "failed"]
+    provisional: bool
+    chapters: list[ScanChapter]
 
 
 def read_only_capabilities(decisions_kept: Literal["memory", "database"] = "memory") -> Capabilities:

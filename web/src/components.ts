@@ -1,5 +1,5 @@
 // Shared building blocks. No business logic: lookups by id, exact-value filters, and rendering.
-import type { ScanStatus } from "./view-scan";
+import type { ScanChapters, ScanStatus } from "./view-scan";
 import type { components } from "./api";
 import { h, icon, prioGlyph, vh, type Child } from "./dom";
 import { href, refresh, withParam, type Route } from "./router";
@@ -63,7 +63,7 @@ export type Writes = {
   fail(text: string): void;
   done(text: string): void;
 };
-export type Ctx = { o: Overview; ix: Index; r: Route; flash: Flash | null; editing: string | null; write: Writes; scan: ScanStatus | null; ws: string };
+export type Ctx = { o: Overview; ix: Index; r: Route; flash: Flash | null; editing: string | null; write: Writes; scan: ScanStatus | null; chapters: ScanChapters | null; ws: string };
 
 // ---------- formatting (display only) ----------
 

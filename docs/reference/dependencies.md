@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 ---
 
 # Dependencies and licences
@@ -42,7 +42,8 @@ commercial use on 26 December 2026 against the publishers' own metadata:
 Attribution: spaCy model by Explosion AI, trained on Universal Dependencies Dutch LassySmall and Alpino
 (CC BY-SA 4.0); GLiNER by Urchade Zaratiana et al.
 
-Development only: pytest, ruff, mypy, and hypothesis (property tests of the quote normalisation; MPL-2.0, not shipped in the image).
+Development only: pytest, ruff, mypy, and hypothesis (property tests of the quote normalisation; MPL-2.0, not shipped in the image),
+and Playwright with a headless Chromium (the browser test of the scan view; Apache-2.0, not shipped).
 
 DOCX is parsed directly from its XML (no python-docx). There is no OCR: a PDF without a text layer
 is recorded as `unreadable: no_text_layer` and gets a "read by hand" action. A licence-clean OCR

@@ -166,6 +166,24 @@ class ScopeItem:
         return self.sent_short or self.standard_short
 
 
+@dataclass(frozen=True)
+class Chapter:
+    """One standard's requirements in scope under one `theme`: what a running scan shows as one part."""
+
+    pack_id: str
+    standard_short: str
+    name: str
+    items: tuple[ScopeItem, ...]
+
+
+def chapters(scope: Sequence[ScopeItem]) -> list[Chapter]:
+    """The scope by chapter, in the order each chapter first appears in it."""
+    groups: dict[tuple[str, str], list[ScopeItem]] = {}
+    for item in scope:
+        groups.setdefault((item.pack_id, item.req.theme), []).append(item)
+    return [Chapter(pack, items[0].standard_short, name, tuple(items)) for (pack, name), items in groups.items()]
+
+
 @dataclass
 class Counters:
     dropped_quotes: int = 0

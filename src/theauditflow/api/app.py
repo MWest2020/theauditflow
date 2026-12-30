@@ -84,6 +84,7 @@ from theauditflow.store import (
     prepare_workspace,
     record,
     request_model_step,
+    scan_chapters,
     scan_status,
     seed,
     set_scope,
@@ -1142,6 +1143,56 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
             raise ApiError(404, "scan_not_found", "No such scan.") from None
         return _scan_status(m.workspace_id, sid)
 
+    @app.get(f"{W}/scans/{{scan_id}}/chapters", tags=["scans"], response_model=s.ScanChapters, responses=WS_ERRORS)
+    def get_scan_chapters(scan_id: str, m: CurrentMember) -> s.ScanChapters:
+        """Findings per chapter while the scan runs. An own standard's text is never in here: number and
+        title only."""
+        try:
+            sid = uuid.UUID(scan_id)
+        except ValueError:
+            raise ApiError(404, "scan_not_found", "No such scan.") from None
+        got = scan_chapters(database(), m.workspace_id, sid) if scanning else None
+        if got is None:
+            raise ApiError(404, "scan_not_found", "No such scan.")
+        mine = packs_for(database(), m.workspace_id, packs)
+        labels = {f"{p.id}:{r.clause}": r.label for p in mine.values() for r in p.requirements}
+        return s.ScanChapters(
+            scan_id=str(sid),
+            state=got["state"],
+            provisional=got["state"] not in ("succeeded", "partial"),
+            chapters=[
+                s.ScanChapter(
+                    pack_id=c["pack"],
+                    standard_short=c["standard"],
+                    chapter=c["chapter"],
+                    requirements=len(c["keys"]),
+                    ready=c["ready"],
+                    findings=[
+                        s.ChapterFinding(
+                            key=f["requirement_key"],
+                            clause=f["requirement_key"].split(":", 1)[1],
+                            label=labels.get(f["requirement_key"], ""),
+                            state=f["state"],
+                            reason_code=f["reason_code"],
+                            basis=f["basis"],
+                            rationale=f["rationale"],
+                            quotes=[
+                                s.Quote(
+                                    document_id=q["document_id"],
+                                    document_name=q["document_name"],
+                                    anchor=q["anchor"],
+                                    text=q["text"],
+                                )
+                                for q in f["quotes"]
+                            ],
+                        )
+                        for f in c["findings"]
+                    ],
+                )
+                for c in got["chapters"]
+            ],
+        )
+
     def _scan_status(ws: uuid.UUID, sid: uuid.UUID) -> s.ScanStatus:
         from theauditflow.api.masking_routes import report_of
 
@@ -1200,6 +1251,8 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
             token_budget=int(scan["token_budget"]),
             model_ids={r["role"]: r["model_id"] for r in got["models"]},
             masking=report_of(scan["id"], scan["masking"]) if scan.get("masking") else None,
+            chapters_ready=got["chapters_ready"],
+            chapters_total=len(scan["chapters"] or []),
         )
 
     from theauditflow.api.masking_routes import add_masking_routes
