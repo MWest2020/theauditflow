@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 ---
 
 # One demo scan with the prompt cache, 30 December 2026
@@ -47,7 +47,8 @@ Every threshold of the evaluation was met. Every state equals the majority of th
 proposed action. All 49 retries of the ten earlier runs passed; here 4 of 5 did. The image sent the retry's
 correction without the blank line between it and our prompt. One failure does not show that this was the cause
 (1 of 5 against 0 of 49, Fisher's exact test, p = 0.09), but the text should not have changed. The next image
-sends it exactly as before; no scan has been run on that image.
+sends it exactly as before; the first scan on it ended `succeeded`
+([31 December](eval-2026-12-31-cost-250.md)).
 
 ## What this does not show
 
