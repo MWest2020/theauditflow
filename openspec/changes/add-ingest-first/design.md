@@ -37,3 +37,8 @@ model outside the instance.
   caller adds its own spend to the month's figure read at its start and stops the scan (partial,
   `monthly_budget`) when the cap is reached. Two workers could together overshoot by at most one call
   each; the cap sits below the credit for that reason.
+- **Found in review, built in.** The model step clears the ingest's masking preview and its `mask`
+  progress, so an unmasked step never keeps a "nothing was sent" report; a model step whose estimate is
+  over the budget is refused up front (`over_budget`), so the scan stays `ingested`; an ingest job claimed
+  again after its scan got its model step does nothing (the `model` job runs the step); refusals and scan
+  reasons for the monthly cap carry no amounts, because the month's total spans workspaces.

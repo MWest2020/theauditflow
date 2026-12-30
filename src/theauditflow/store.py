@@ -270,8 +270,10 @@ def _check_monthly(db: Database, settings: Settings) -> None:
 
     try:
         check_budget(db, str(settings.llm_provider), settings.llm_monthly_budget_usd)
-    except MonthlyBudgetReached as exc:
-        raise ScanRefused("monthly_budget", f"{exc}; next month's budget is needed.") from None
+    except MonthlyBudgetReached:  # the amounts span every workspace: they stay with the operator (`spend`)
+        raise ScanRefused(
+            "monthly_budget", "This instance's monthly model budget is used up; model steps resume next month."
+        ) from None
 
 
 def start_scan(
@@ -354,7 +356,9 @@ def request_model_step(
     """Start the model step of the workspace's latest scan, when it was ingested without a model: the
     scan is queued again and a `model` job runs the model roles on the passages the ingest stored."""
     with db.tx(ws) as tx:
-        scan = tx.one("select id, state from scan where workspace_id = %(ws)s and id = %(id)s", {"id": scan_id})
+        scan = tx.one(
+            "select id, state, estimate_tokens from scan where workspace_id = %(ws)s and id = %(id)s", {"id": scan_id}
+        )
         newest = tx.one("select id from scan where workspace_id = %(ws)s order by started_at desc limit 1")
     if scan is None:
         raise LookupError(str(scan_id))
@@ -365,10 +369,18 @@ def request_model_step(
     check_masking_choice(db, ws, settings, masking_choice)
     _check_monthly(db, settings)
     budget, limited = _scan_budget(db, ws, settings)
+    # Refused here rather than in the worker, so the scan stays `ingested` and can get its step later.
+    if scan["estimate_tokens"] is not None and scan["estimate_tokens"] > budget and not limited:
+        raise ScanRefused(
+            "over_budget", f"The model step needs about {scan['estimate_tokens']} tokens; the budget is {budget}."
+        )
     try:
         with db.tx(ws) as tx:
+            # The ingest's masking preview and its `mask` progress go: the model step writes its own report,
+            # and an unmasked step must not keep saying that nothing was sent.
             changed = tx.execute(
                 "update scan set state = 'queued', step = 'queued', reason = null, finished_at = null, "
+                "masking = null, progress = progress - 'mask', "
                 "model_requested_at = now(), model_requested_by = %(actor)s, masking_choice = %(mc)s, "
                 "token_budget = %(budget)s, allowance_limited = %(limited)s "
                 "where workspace_id = %(ws)s and id = %(id)s and state = 'ingested'",

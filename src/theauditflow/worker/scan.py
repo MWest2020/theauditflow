@@ -302,7 +302,8 @@ class DbCaller:
                 raise pl.BudgetExhausted(f"{self.used} of {self.budget} tokens used")
             if self.billed and self.month_base + self.spent >= self.cap:
                 self.monthly_stopped = True
-                raise MonthlyBudgetExhausted(f"USD {self.month_base + self.spent:.2f} of {self.cap:.2f} this month")
+                # No amounts in the scan's reason: the month's total spans every workspace.
+                raise MonthlyBudgetExhausted("this instance's monthly model budget is used up")
         if self.masker is not None:  # for the fake providers only: meta never leaves the process
             masker = self.masker
             meta = {**meta, "mask_text": lambda t: masker.mask(t, count=False).masked}
@@ -487,13 +488,26 @@ DETECTOR_OVERRIDE: Detector | None = None
 
 
 def run_analyse(
-    db: Database, ws: uuid.UUID, scan_id: uuid.UUID, settings: Settings, provider: LlmProvider, packs: dict[str, Pack]
+    db: Database,
+    ws: uuid.UUID,
+    scan_id: uuid.UUID,
+    settings: Settings,
+    provider: LlmProvider,
+    packs: dict[str, Pack],
+    job_kind: str = "analyse",
 ) -> str:
     """Returns the final state: succeeded, partial or failed; `ingested` for an ingest-only scan before
     its model step."""
     with db.tx(ws) as tx:
-        audit = get_audit(tx)
         scan = tx.one("select * from scan where workspace_id = %(ws)s and id = %(s)s", {"s": scan_id})
+    assert scan is not None
+    ingest_phase = scan["mode"] == "ingest" and job_kind == "analyse"
+    if ingest_phase and scan["model_requested_at"] is not None:
+        # An ingest job claimed again after its scan was ingested and got its model step (a lost lease):
+        # the `model` job does that step; this one must not run it a second time.
+        return str(scan["state"])
+    with db.tx(ws) as tx:
+        audit = get_audit(tx)
         for table in DERIVED:  # a retried job starts the analysis again; cached answers make that cheap
             tx.execute(f"delete from {table} where workspace_id = %(ws)s and scan_id = %(s)s", {"s": scan_id})  # noqa: S608
         # Exact copies are marked by dedup below; a retried job or a model step after ingest finds them
@@ -531,7 +545,6 @@ def run_analyse(
             "and state = 'failed'",
             {"s": scan_id},
         )
-    assert scan is not None
     by_version: dict[Any, list[dict[str, Any]]] = {}
     for p in passages:
         by_version.setdefault(p["version_id"], []).append(p)
@@ -613,7 +626,7 @@ def run_analyse(
 
     # Ingest only (add-ingest-first): no model call. The scan ends `ingested` with what was read, the
     # duplicates, a masking preview and the model step's estimate; the model step is a `model` job later.
-    if scan["mode"] == "ingest" and scan["model_requested_at"] is None:
+    if ingest_phase:
         return _finish_ingest(db, ws, scan_id, settings, provider, primaries, names, scope, step)
 
     # Masking (ADR 0014), when the owner switched it on or this scan's model step chose it: every input

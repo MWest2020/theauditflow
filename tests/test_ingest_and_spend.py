@@ -168,7 +168,22 @@ def test_model_step_refusals(db: Database, scan_settings: Settings) -> None:
     assert exc.value.code == "masking_required"
     with pytest.raises(LookupError):
         request_model_step(db, DEMO_WORKSPACE, scan_settings, uuid.uuid4(), "test", None)
+    ms.set_enabled(db, DEMO_WORKSPACE, False)
+    small = scan_settings.model_copy(update={"token_budget": 1_000})
+    with pytest.raises(ScanRefused) as exc:  # refused before queuing, so the scan can get its step later
+        request_model_step(db, DEMO_WORKSPACE, small, newer, "test", None)
+    assert exc.value.code == "over_budget"
     assert scan_row(db, newer)["state"] == "ingested"  # nothing was queued
+
+
+def test_a_stale_ingest_job_does_not_run_the_model_step_again(db: Database, scan_settings: Settings) -> None:
+    gold = provider_from_settings(scan_settings)
+    _, sid = run(db, scan_settings, NoModel(), mode="ingest")
+    assert model_step(db, scan_settings, gold, sid) == "succeeded"
+    before = states(db, str(sid))
+    packs = load_packs(scan_settings.normpack_dir)
+    assert scan_mod.run_analyse(db, DEMO_WORKSPACE, sid, scan_settings, NoModel(), packs, "analyse") == "succeeded"
+    assert states(db, str(sid)) == before and scan_row(db, sid)["state"] == "succeeded"
 
 
 def test_masking_chosen_for_one_scan(db: Database, mask_settings: Settings, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -198,7 +213,13 @@ def test_ingest_preview_when_the_recogniser_is_down(
     monkeypatch.setattr(scan_mod, "DETECTOR_OVERRIDE", DownDetector())
     state, sid = run(db, mask_settings, NoModel(), mode="ingest")
     assert state == "ingested"
-    assert scan_row(db, sid)["masking"] == {"stopped": "masking_unavailable", "enabled": False, "preview": True}
+    row = scan_row(db, sid)
+    assert row["masking"] == {"stopped": "masking_unavailable", "enabled": False, "preview": True}
+    assert "mask" in row["progress"]
+    # an unmasked model step drops the preview: the scan must not keep saying that nothing was sent
+    assert model_step(db, mask_settings, provider_from_settings(mask_settings), sid, "off") == "succeeded"
+    row = scan_row(db, sid)
+    assert row["masking"] is None and "mask" not in row["progress"]
 
 
 def test_api_ingest_then_model_step(db: Database, scan_settings: Settings) -> None:
@@ -294,6 +315,7 @@ def test_monthly_cap_refuses_new_cloud_scans(db: Database, make_settings: Callab
     with pytest.raises(ScanRefused) as exc:
         start_scan(db, DEMO_WORKSPACE, cloud, audit, sources, "test", "anthropic")
     assert exc.value.code == "monthly_budget"
+    assert "USD" not in exc.value.detail  # the month's total spans workspaces: no amounts for tenants
     # ingest is always allowed; its model step is refused at the cap
     sid = start_scan(db, DEMO_WORKSPACE, cloud, audit, sources, "test", "anthropic", mode="ingest")
     drain(db, cloud, NoModel(), load_packs(cloud.normpack_dir), sources)
@@ -311,5 +333,6 @@ def test_the_cap_stops_a_running_scan(db: Database, scan_settings: Settings) -> 
     state, sid = run(db, scan_settings, provider)
     row = scan_row(db, sid)
     assert state == "partial" and "monthly_budget" in row["reason"], row["reason"]
+    assert "USD" not in row["reason"]
     assert 1 <= provider.calls <= scan_settings.llm_concurrency  # a call per worker at most past the cap
     assert month_total(db) >= Decimal(180)

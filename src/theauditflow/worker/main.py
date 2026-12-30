@@ -98,7 +98,7 @@ def run_job(
                 run_source(db, ws, scan_id, src)  # type: ignore[arg-type]
             else:  # `analyse`, or `model`: the model step of an ingested scan
                 own = packs_for(db, ws, packs)  # type: ignore[arg-type]
-                run_analyse(db, ws, scan_id, settings, provider, own)  # type: ignore[arg-type]
+                run_analyse(db, ws, scan_id, settings, provider, own, str(job["kind"]))  # type: ignore[arg-type]
     except Exception as exc:
         detail = f"{type(exc).__name__}: {exc}"
         print(f"worker: job {job['id']} ({job['kind']}) failed: {detail}", file=sys.stderr)
