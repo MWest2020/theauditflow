@@ -113,6 +113,14 @@ high; a dated id is priced as the listed id it starts with). `fake` and `claude_
   <month> (cap USD 180; n scans, m calls, t tokens)". The provider's console stays the truth; the ledger
   is list price and errs high.
 
+First scan in the dev cluster (30 December 2026, homelab #184, image `sha-19b08a2`): ingest only, then
+the model step with masking on, profile `economy`. The ingest made no model call (15 documents read, 1
+unreadable, 1 image skipped, 1 copy; preview 38 placeholders; estimate 461,359 tokens). The model step:
+130 calls, 446,566 tokens, USD 0.31 at list price (triage on Sonnet USD 0.26 of it), 198 seconds, 27
+requirements assessed (5 conform, 15 minor, 2 major, 5 to ask), 6 contradictions, 0 requests refused by
+the masking guard. It ended `partial`: 2 of 22 preparation calls failed the schema check twice (8
+failed attempts, Haiku writing actions over 300 characters, as in the evaluation of 29 December).
+
 ## Prompts and schemas
 
 The six prompt templates are files in `src/theauditflow/prompts/` (`claims.md`, `summarize.md`,

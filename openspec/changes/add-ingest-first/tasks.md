@@ -19,5 +19,5 @@
 ## 3. Docs and deployment
 
 - [x] 3.1 Provider, configuration and API docs; ADR 0014 addendum; reference page on a model at ingestion
-- [ ] 3.2 Dev cluster on `anthropic` (homelab manifests, key as an out-of-band Secret), one demo scan with its cost recorded
+- [x] 3.2 Dev cluster on `anthropic` (homelab manifests, key as an out-of-band Secret), one demo scan with its cost recorded
 - [x] 3.3 verify.sh: the docs gate and the manifest check pass
