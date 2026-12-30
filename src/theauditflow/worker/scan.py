@@ -14,7 +14,8 @@ import hashlib
 import json
 import threading
 import uuid
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import replace
 from decimal import Decimal
 from typing import Any
@@ -29,7 +30,16 @@ from theauditflow.connectors import ConfiguredSource
 from theauditflow.connectors.base import FetchFailed, SkipReason, SourceStopped
 from theauditflow.db import Database, Tx, jsonb
 from theauditflow.extract import EXTRACTOR_VERSION, addresses_model, extract_isolated, kind_of
-from theauditflow.llm.port import LlmError, LlmFailure, LlmProvider, LlmRequest, MaskingRefused, correction_note
+from theauditflow.llm.port import (
+    PLAIN,
+    Billing,
+    LlmError,
+    LlmFailure,
+    LlmProvider,
+    LlmRequest,
+    MaskingRefused,
+    correction_note,
+)
 from theauditflow.masking import store as masking_store
 from theauditflow.masking.apply import available, detector_from_settings, key_for, mask_inputs
 from theauditflow.masking.detector import Detector, MaskingUnavailable
@@ -274,6 +284,9 @@ class DbCaller:
         self.month_base = spend.month_spend(db).usd if self.billed else Decimal(0)
         self.spent = Decimal(0)
         self.monthly_stopped = False
+        # A batch has many calls in flight, so they are held against both caps until they are recorded.
+        self.batch = bool(getattr(provider, "batch", False))
+        self.held_tokens, self.held_usd = 0, Decimal(0)
 
     def restore(self, text: str, content: str) -> tuple[str, int]:
         """Model text back to the original values, from this request's placeholders (ADR 0014)."""
@@ -291,7 +304,7 @@ class DbCaller:
         )
         return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
-    def __call__(self, p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]:
+    def __call__(self, p: Prompt, content: str, meta: dict[str, Any], shared: int = 0) -> dict[str, Any]:
         key = self._key(p, content)
         with self.db.tx(self.ws) as tx:
             hit = tx.one(
@@ -312,12 +325,13 @@ class DbCaller:
             json_schema=p.schema,
             prompt_version=p.version,
             meta=meta,
+            shared_chars=shared,
         )
         last: LlmError | None = None
         for _attempt in range(2):  # one retry for a cut-off or schema-failing answer
-            self._check_budget(content)  # the retry is a paid call too: the caps apply to it
             try:
-                res = self.provider.complete(req)
+                with self._budget(p, content):  # the retry is a paid call too: the caps apply to it
+                    res = self.provider.complete(req)
             except MaskingRefused:
                 with self.db.tx(self.ws) as tx:
                     self._record(tx, p, "", 0, 0, "masking_refused", "masking_refused")
@@ -327,7 +341,9 @@ class DbCaller:
                 with self.lock:
                     self.used += exc.input_tokens + exc.output_tokens
                 with self.db.tx(self.ws) as tx:
-                    self._record(tx, p, "", exc.input_tokens, exc.output_tokens, str(exc.failure), str(exc.failure))
+                    self._record(
+                        tx, p, "", exc.input_tokens, exc.output_tokens, str(exc.failure), str(exc.failure), exc.billing
+                    )
                 if exc.failure not in (LlmFailure.TRUNCATED, LlmFailure.SCHEMA, LlmFailure.TIMEOUT):
                     raise
                 # A schema-failing answer is asked again with the check's own errors; the others as they were.
@@ -336,7 +352,9 @@ class DbCaller:
             with self.lock:
                 self.used += res.input_tokens + res.output_tokens
             with self.db.tx(self.ws) as tx:
-                self._record(tx, p, res.model_id, res.input_tokens, res.output_tokens, res.stop_reason, "ok")
+                self._record(
+                    tx, p, res.model_id, res.input_tokens, res.output_tokens, res.stop_reason, "ok", res.billing
+                )
                 tx.execute(
                     "insert into llm_result (workspace_id, request_sha256, role, prompt_version, provider, model_id, "
                     "parsed, input_tokens, output_tokens) values (%(ws)s, %(k)s, %(r)s, %(pv)s, %(p)s, %(m)s, "
@@ -356,33 +374,57 @@ class DbCaller:
         assert last is not None
         raise last
 
-    def _check_budget(self, content: str) -> None:
+    @contextmanager
+    def _budget(self, p: Prompt, content: str) -> Iterator[None]:
+        """Refuses a call at either cap; a batch call is held against both while it runs."""
+        tokens, usd = 0, Decimal(0)
+        if self.batch:
+            tin = int((len(p.system) + len(content)) / EST_CHARS_PER_TOKEN)
+            tokens, usd = tin + EST_BATCH_OUT, self.cost(str(p.role), "", tin, EST_BATCH_OUT, Billing(batch=True))
         with self.lock:
-            if self.used + len(content) // 4 > self.budget:
+            if self.used + self.held_tokens + len(content) // 4 > self.budget:
                 raise pl.BudgetExhausted(f"{self.used} of {self.budget} tokens used")
-            if self.billed and self.month_base + self.spent >= self.cap:
+            if self.billed and self.month_base + self.spent + self.held_usd >= self.cap:
                 self.monthly_stopped = True
                 # No amounts in the scan's reason: the month's total spans every workspace.
                 raise MonthlyBudgetExhausted("this instance's monthly model budget is used up")
+            self.held_tokens += tokens
+            self.held_usd += usd
+        try:
+            yield
+        finally:
+            with self.lock:
+                self.held_tokens -= tokens
+                self.held_usd -= usd
 
-    def cost(self, role: str, model: str, tin: int, tout: int) -> Decimal:
+    def cost(self, role: str, model: str, tin: int, tout: int, billing: Billing = PLAIN) -> Decimal:
         """List price of one call; a failed call without a model id is priced as the role's model."""
         if self.prices is None or (tin == 0 and tout == 0):
             return Decimal(0)
-        return self.prices.cost(model or self.settings.model_for(role) or "", tin, tout)
+        return self.prices.cost(model or self.settings.model_for(role) or "", tin, tout, billing)
 
     def _record(
-        self, tx: Tx, p: Prompt, model: str, tin: int, tout: int, stop: str, outcome: str, cached: bool = False
+        self,
+        tx: Tx,
+        p: Prompt,
+        model: str,
+        tin: int,
+        tout: int,
+        stop: str,
+        outcome: str,
+        billing: Billing = PLAIN,
+        cached: bool = False,
     ) -> None:
-        usd = Decimal(0) if cached else self.cost(str(p.role), model, tin, tout)
+        usd = Decimal(0) if cached else self.cost(str(p.role), model, tin, tout, billing)
         if usd:
             with self.lock:
                 self.spent += usd
             spend.add_call(tx, self.provider.name, usd, tin, tout)
         tx.execute(
             "insert into llm_call (workspace_id, scan_id, role, provider, model_id, prompt_version, input_tokens, "
-            "output_tokens, stop_reason, outcome, cached, cost_usd) values (%(ws)s, %(s)s, %(r)s, %(p)s, %(m)s, "
-            "%(pv)s, %(ti)s, %(to)s, %(stop)s, %(o)s, %(c)s, %(usd)s)",
+            "output_tokens, stop_reason, outcome, cached, cost_usd, cache_read_tokens, cache_write_tokens, batch) "
+            "values (%(ws)s, %(s)s, %(r)s, %(p)s, %(m)s, %(pv)s, %(ti)s, %(to)s, %(stop)s, %(o)s, %(c)s, %(usd)s, "
+            "%(cr)s, %(cw)s, %(b)s)",
             {
                 "s": self.scan_id,
                 "r": str(p.role),
@@ -395,6 +437,9 @@ class DbCaller:
                 "o": outcome,
                 "c": cached,
                 "usd": usd,
+                "cr": billing.cache_read,
+                "cw": billing.cache_write + billing.cache_write_1h,
+                "b": billing.batch,
             },
         )
 
@@ -457,6 +502,7 @@ EST_TRIAGE_CALL = 2_900  # per requirement: prompt, schema, wrapper and the answ
 EST_SELECT_CALL = 3_400  # per part read by the select role: prompt, schema, wrapper and the answer
 EST_SELECTED_LONGER = 1.4  # the passages selection keeps are longer than the average candidate
 EST_PREPARE_CALL = 2_800
+EST_BATCH_OUT = 2_000  # an answer, thinking included, while its batch runs (0.5 to 1.3 thousand on the demo set)
 
 
 def estimate_tokens(
@@ -668,7 +714,7 @@ def run_analyse(
         guard = GuardedProvider(provider, masker)
         provider = guard
     call = DbCaller(db, ws, scan_id, provider, settings, int(scan["token_budget"]), masker, scan["cache_salt"])
-    workers = settings.llm_concurrency
+    workers = getattr(provider, "workers", 0) or settings.llm_concurrency  # a batch provider sets its own
 
     keep = selection_size(settings, provider.name)
     memory = DbSelectionMemory(db, ws, settings, provider.name, scan["cache_salt"])

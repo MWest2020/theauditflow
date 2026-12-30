@@ -17,6 +17,9 @@ uv run python scripts/cost_model.py
 Every number is a named constant at the top of that script, marked measured, computed or extrapolated;
 a test checks that the script prices the same model per role as `models/profiles.yaml`.
 
+The tables below are direct calls without the [prompt cache](llm-provider.md#prompt-cache), which came later
+(30 December), so they err high. At 250 documents the cache saves only on our own prompts.
+
 ## Sources
 
 - **Measured scans of a real-size synthetic set** (24 December). `scripts/build_realsize_set.py`

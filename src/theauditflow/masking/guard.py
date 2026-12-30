@@ -12,6 +12,8 @@ class GuardedProvider:
     def __init__(self, inner: LlmProvider, masker: Masker) -> None:
         self.inner, self.masker = inner, masker
         self.name = inner.name  # the cache key stays the provider's
+        self.workers = int(getattr(inner, "workers", 0))
+        self.batch = bool(getattr(inner, "batch", False))
         self.refused = 0
 
     def complete(self, req: LlmRequest) -> LlmResponse:

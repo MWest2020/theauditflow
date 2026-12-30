@@ -9,8 +9,17 @@ from theauditflow.config import ConfigError, LlmProviderKind, Settings
 from theauditflow.llm.port import LlmProvider
 
 
-def provider_from_settings(settings: Settings, fake_script: Mapping[str, Any] | None = None) -> LlmProvider:
+def provider_from_settings(
+    settings: Settings, fake_script: Mapping[str, Any] | None = None, batch: bool = False
+) -> LlmProvider:
+    """`batch`: through the Message Batches API (evaluation runs only)."""
     kind = settings.llm_provider
+    if batch:
+        if kind is not LlmProviderKind.ANTHROPIC:
+            raise ConfigError(f"batch calls need LLM_PROVIDER=anthropic, not {kind}")
+        from theauditflow.llm.anthropic_batch import AnthropicBatchProvider
+
+        return AnthropicBatchProvider(settings)
     if kind is LlmProviderKind.FAKE:
         if fake_script is not None:
             from theauditflow.llm.fake import FakeProvider

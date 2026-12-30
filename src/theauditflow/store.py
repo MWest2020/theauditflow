@@ -288,13 +288,15 @@ def start_scan(
     mode: str = "full",
     masking_choice: str | None = None,
     cache_salt: str | None = None,
+    batch: bool = False,
 ) -> uuid.UUID:
     """Insert a scan and one job per source. Raises ActiveScan when one is queued or running.
 
     `mode` `full` reads and calls the model; `ingest` reads only and ends `ingested`, and the model step
     is started later (`request_model_step`), with its own masking choice. The scan's token budget comes
     from the workspace's plan (src/theauditflow/plans.py). `cache_salt` replaces the instance's
-    LLM_CACHE_SALT for this scan's model answers (the evaluation: every run asks the model again)."""
+    LLM_CACHE_SALT for this scan's model answers (the evaluation: every run asks the model again). `batch`
+    leaves the scan's jobs to the evaluation's own process (src/theauditflow/worker/queue.py)."""
     if mode not in ("full", "ingest"):
         raise ValueError(f"unknown scan mode {mode}")
     if mode == "ingest":
@@ -331,15 +333,15 @@ def start_scan(
                     {"scan": scan_id, "src": src.id},
                 )
                 tx.execute(
-                    "insert into job (id, workspace_id, scan_id, kind, source_id, state) "
-                    "values (%(id)s, %(ws)s, %(scan)s, 'source', %(src)s, 'queued')",
-                    {"id": uuid.uuid4(), "scan": scan_id, "src": src.id},
+                    "insert into job (id, workspace_id, scan_id, kind, source_id, state, batch) "
+                    "values (%(id)s, %(ws)s, %(scan)s, 'source', %(src)s, 'queued', %(b)s)",
+                    {"id": uuid.uuid4(), "scan": scan_id, "src": src.id, "b": batch},
                 )
             if not sources:
                 tx.execute(
-                    "insert into job (id, workspace_id, scan_id, kind, state) "
-                    "values (%(id)s, %(ws)s, %(scan)s, 'analyse', 'queued')",
-                    {"id": uuid.uuid4(), "scan": scan_id},
+                    "insert into job (id, workspace_id, scan_id, kind, state, batch) "
+                    "values (%(id)s, %(ws)s, %(scan)s, 'analyse', 'queued', %(b)s)",
+                    {"id": uuid.uuid4(), "scan": scan_id, "b": batch},
                 )
             event(tx, actor, "scan.start" if mode == "full" else "scan.ingest", "scan", str(scan_id), actor_id=actor_id)
     except psycopg.errors.UniqueViolation:
@@ -431,6 +433,7 @@ def scan_status(db: Database, ws: uuid.UUID, scan_id: uuid.UUID) -> dict[str, An
             "select count(*) filter (where not cached) as calls, count(*) filter (where cached) as cached, "
             "coalesce(sum(input_tokens) filter (where not cached), 0) as tin, "
             "coalesce(sum(output_tokens) filter (where not cached), 0) as tout, "
+            "coalesce(sum(cache_read_tokens), 0) as cache_read, coalesce(sum(cache_write_tokens), 0) as cache_write, "
             "count(*) filter (where outcome <> 'ok') as failed, coalesce(sum(cost_usd), 0) as usd from llm_call "
             "where workspace_id = %(ws)s and scan_id = %(id)s",
             {"id": scan_id},

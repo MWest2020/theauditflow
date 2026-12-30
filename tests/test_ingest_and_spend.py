@@ -255,6 +255,9 @@ def test_api_ingest_then_model_step(db: Database, scan_settings: Settings) -> No
 # --- spend ----------------------------------------------------------------------------------------
 
 
+PARTS = ("input", "output", "cache_read", "cache_write", "cache_write_1h")
+
+
 def test_prices_tiers_dated_ids_and_unknown_models(scan_settings: Settings) -> None:
     prices = spend.load_prices(scan_settings.prices_file)
     assert prices.cost("claude-sonnet-5-6", 1_000_000, 100_000) == Decimal("3.000000")
@@ -263,7 +266,7 @@ def test_prices_tiers_dated_ids_and_unknown_models(scan_settings: Settings) -> N
     assert prices.cost("claude-haiku-5-5-20261201", 1_000, 0) == prices.cost("claude-haiku-5-5", 1_000, 0)
     assert prices.cost("some-new-model", 1_000_000, 0) == Decimal("2.000000")  # the most expensive entry
     with pytest.raises(ValueError):
-        spend.parse_prices({"models": {"m": [{"up_to": 10, "input": 1, "output": 1}]}})
+        spend.parse_prices({"batch": 0.5, "models": {"m": [{"up_to": 10, **dict.fromkeys(PARTS, 1)}]}})
 
 
 def month_total(db: Database) -> Decimal:

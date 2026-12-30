@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-30
 ---
 
 # Which model for which role
@@ -94,3 +94,17 @@ Limits: one evaluation set of eighteen files with 57 candidate passages per requ
 step there picks 24 of 57; on a real corpus it picks 24 of 200. There is no gold set at real size yet,
 so selection at that scale is measured for cost, not for quality. A real-size gold set is the next
 check before a customer depends on it.
+
+## Proposals, not applied (30 December 2026)
+
+No profile changed: nothing cheaper has met the thresholds with margin. In the first cluster scans triage on
+Sonnet was about 83 % of a scan's cost (USD 0.25 to 0.26 of 0.31), about half of it answer and thinking tokens.
+The other roles already run on the cheapest model of the price list.
+
+| Proposal | Why it may save | Evidence so far | Needed before a change |
+|---|---|---|---|
+| Haiku on triage | its tokens cost a twentieth of Sonnet's | **against**: two runs agreed on 11 of 15 and missed 5.2 or A.5.1 (table above) | not proposed again without a new model or prompt |
+| Lower `effort` for Sonnet on triage | fewer thinking tokens, the dearest part | none | five batch runs per setting against the five of 30 December: planted contradictions 5 of 5, at least 23 of 27 within the accepted states, no must-not-be-conform hit |
+| Haiku first, Sonnet only where Haiku is unsure or says conform | most requirements are open, not conform | none; Haiku's instability on 4 of 15 speaks against it | a design first, then the same runs |
+
+The second is the one to try first: one setting, the same model, and batches halve what the runs cost.

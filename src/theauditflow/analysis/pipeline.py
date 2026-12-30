@@ -48,9 +48,10 @@ class SelectionMemory(Protocol):
 
 
 class Caller(Protocol):
-    """Makes one model call: cache, budget, retry, record. Returns the parsed, schema-valid answer."""
+    """Makes one model call: cache, budget, retry, record. Returns the parsed, schema-valid answer. `shared`:
+    how many leading characters of the content other calls of the scan start with too (prompt caching)."""
 
-    def __call__(self, p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]: ...
+    def __call__(self, p: Prompt, content: str, meta: dict[str, Any], shared: int = 0) -> dict[str, Any]: ...
 
 
 @dataclass(frozen=True)
@@ -302,15 +303,15 @@ def claims_for_document(call: Caller, doc: DocInput, counters: Counters, sent_do
     statement as the model wrote it when masking is on); unverifiable claims are dropped."""
     pr = prompt(Role.CLAIMS)
     ids = {f"p{i + 1}": p for i, p in enumerate(doc.passages)}
+    topics = f"Topics:\n{TOPIC_LIST}\n\n"  # the same for every document
     content = (
-        f"Topics:\n{TOPIC_LIST}\n\n"
-        f'<document name="{_attr(sent_doc_name or doc.name)}">\n'
+        f'{topics}<document name="{_attr(sent_doc_name or doc.name)}">\n'
         + "\n".join(passage_block(k, p) for k, p in ids.items())
         + "\n</document>"
     )
     meta = {"document": doc.name, "passages": {k: p.text for k, p in ids.items()}, "masks": _masks(ids)}
     try:
-        out = call(pr, content, meta)
+        out = call(pr, content, meta, shared=len(topics))
     except LlmError:
         counters.failed_calls += 1
         counters.notes.append(f"claims failed for {doc.name}")
@@ -605,12 +606,17 @@ def select_passages(
     keep: int,
     counters: Counters,
     trace: dict[str, Any] | None = None,
+    shared: bool = False,
 ) -> list[PassageRef]:
     """The select role reads every candidate and keeps the passages an assessor needs, at most `keep`, so
     the larger model judges a short list instead of hundreds of passages. Candidates are read in parts
     (`_chunks`); the parts' picks are merged round-robin, most important first. When a part fails, its
     first candidates are kept instead, so nothing is lost silently. A part refused by the masking guard is
-    not replaced by its first candidates: `MaskingRefused` goes up to the requirement."""
+    not replaced by its first candidates: `MaskingRefused` goes up to the requirement.
+
+    The documents come before the requirement, so that with `shared` (every requirement has these same
+    candidates) the calls of a scan start alike and the provider reads the documents from its prompt cache.
+    Candidates cut per requirement differ, and marking those would only add the price of a cache write."""
     pr = prompt(Role.SELECT)
     r = item.out_req
     header = f"Requirement: {item.out_short} {r.clause}, {r.label}\n{r.question_heading}: {r.question}\n"
@@ -630,7 +636,8 @@ def select_passages(
         }
         parts_trace.append(entry)
         try:
-            out = call(pr, header + "\n" + _passages_body(ids, names), meta)
+            body = _passages_body(ids, names) + "\n\n"
+            out = call(pr, body + header, meta, shared=len(body) if shared else 0)
         except BudgetExhausted:
             raise
         except LlmError:
@@ -666,6 +673,7 @@ def select_with_memory(
     counters: Counters,
     memory: SelectionMemory | None,
     trace: dict[str, Any] | None = None,
+    shared: bool = False,
 ) -> list[PassageRef]:
     """Selection that remembers. A passage the select role has judged before, with the same text in the
     same document, keeps that judgement; only new or changed passages are read again. When nothing new
@@ -683,7 +691,7 @@ def select_with_memory(
         keys = {id(p): passage_key(p) for p in picked}
         new = [p for p in picked if keys[id(p)] not in seen]
         kept = [p for p in picked if seen.get(keys[id(p)])]
-        fresh = select_passages(call, item, new, names, keep, counters, trace) if new else []
+        fresh = select_passages(call, item, new, names, keep, counters, trace, shared) if new else []
         if trace is not None:
             trace["memory"] = True
         if len(kept) + len(fresh) <= keep:
@@ -693,7 +701,7 @@ def select_with_memory(
         if trace is not None:
             trace.pop("parts", None)
             trace["memory"] = False
-        chosen = select_passages(call, item, picked, names, keep, counters, trace)
+        chosen = select_passages(call, item, picked, names, keep, counters, trace, shared)
     if memory is not None:
         ids = {id(p) for p in chosen}
         memory.put(key, {passage_key(p): id(p) in ids for p in picked})
@@ -719,7 +727,8 @@ def triage_requirement(
     trace: dict[str, Any] = {"total": total, "candidates": [passage_key(p) for p in picked]}
     if select_keep and len(picked) > select_keep:
         try:
-            picked = select_with_memory(call, item, picked, names, select_keep, counters, memory, trace)
+            every = len(picked) == total  # nothing cut: the same candidates for every requirement
+            picked = select_with_memory(call, item, picked, names, select_keep, counters, memory, trace, every)
         except MaskingRefused:
             counters.masking_refused += 1
             return Proposal(

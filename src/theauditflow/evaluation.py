@@ -8,6 +8,8 @@ from the stored model answers (the systematic part of the variance check, notebo
 With `salt` the runs reuse an earlier evaluation's salt in the same database: only requests that changed
 (a new prompt version) are asked again. The salt is the scan's own (`scan.cache_salt`), so a run is
 answered the same way whichever worker runs its jobs. `masking` sets each run's masking choice.
+With the `anthropic` provider the runs ask the model through the Message Batches API at half the price
+(`batch`, on by default there): a run then takes up to hours, and only this process runs its jobs.
 For the operator's machine (claude_cli) or CI (fake); in the dev cluster with the billed provider only on
 the operator's word, under the monthly cap (`kubectl exec` into the worker deployment, then
 `python -m theauditflow.cli eval --runs 5 --masking on --out /tmp/eval.md --dump /tmp/runs`: the
@@ -73,6 +75,9 @@ class Run:
     cost_usd: float = 0.0  # billed providers, list price (src/theauditflow/spend.py)
     seconds: float = 0.0  # from the scan's start to its end
     masking: str | None = None  # the run's masking choice
+    cache_read: int = 0  # input tokens read from the provider's prompt cache
+    cache_write: int = 0
+    batch: bool = False  # asked through the Message Batches API
 
     def states(self) -> dict[str, str]:
         return {r.key: str(r.proposed_state) for r in self.overview.triage.requirements}
@@ -94,10 +99,17 @@ def _gold_ids(o: s.Overview, files: dict[str, str]) -> dict[str, str]:
 WAIT_S = 3600  # another worker may be running one of the run's jobs
 
 
-def run_once(db: Database, settings: Settings, label: str, salt: str | None = None, masking: str | None = None) -> Run:
+def run_once(
+    db: Database,
+    settings: Settings,
+    label: str,
+    salt: str | None = None,
+    masking: str | None = None,
+    batch: bool = False,
+) -> Run:
     sources = configured_sources(settings)
     audit = seed(db, settings, sources)
-    provider = provider_from_settings(settings)
+    provider = provider_from_settings(settings, batch=batch)
     packs = load_packs(settings.normpack_dir)
     scan_id = start_scan(
         db,
@@ -109,8 +121,9 @@ def run_once(db: Database, settings: Settings, label: str, salt: str | None = No
         provider.name,
         masking_choice=masking,
         cache_salt=salt,
+        batch=batch,
     )
-    drain(db, settings, provider, packs, sources, f"eval-{label}")
+    drain(db, settings, provider, packs, sources, f"eval-{label}", batch)
     state = wait_idle(db, DEMO_WORKSPACE, scan_id, WAIT_S)
     caps = s.read_only_capabilities("database")
     o = scan_overview(db, DEMO_WORKSPACE, packs, settings.display_name, "", DecisionLog(), caps, provider.name)
@@ -148,6 +161,9 @@ def run_once(db: Database, settings: Settings, label: str, salt: str | None = No
         cost_usd=float(scan["cost_usd"] or 0) if scan else 0.0,
         seconds=float(scan["seconds"] or 0) if scan else 0.0,
         masking=masking,
+        cache_read=int(usage.get("cache_read", 0)),
+        cache_write=int(usage.get("cache_write", 0)),
+        batch=batch,
     )
 
 
@@ -340,6 +356,11 @@ def run_metrics(run: Run, gold: dict[str, Any], expected: dict[str, Any]) -> dic
         "failed_calls": run.failed,
         "cached_calls": run.cached_calls,
         "cost_usd": run.cost_usd,
+        "tokens_in": run.tokens_in,
+        "tokens_out": run.tokens_out,
+        "cache_read_tokens": run.cache_read,
+        "cache_write_tokens": run.cache_write,
+        "batch": run.batch,
         "seconds": run.seconds,
         "state_of": dict(sorted(states.items())),
     }
@@ -524,6 +545,7 @@ def main(
     cached: bool = False,
     salt: str | None = None,
     masking: str | None = None,
+    batch: bool | None = None,
 ) -> int:
     if settings.database_url is None:
         print("eval: DATABASE_URL is not set (use a local database)")
@@ -532,10 +554,12 @@ def main(
     gold = yaml.safe_load((settings.sample_dir / "sample.yaml").read_text(encoding="utf-8"))
     expected = yaml.safe_load((settings.sample_dir / "expected.yaml").read_text(encoding="utf-8"))
     salt = salt or uuid.uuid4().hex[:8]
+    if batch is None:
+        batch = settings.llm_provider is LlmProviderKind.ANTHROPIC
     runs = []
     for i in range(1, runs_n + 1):
         print(f"eval: run {i} of {runs_n}", flush=True)
-        runs.append(run_once(db, settings, f"{salt}-{i}", f"eval-{salt}-{1 if cached else i}", masking))
+        runs.append(run_once(db, settings, f"{salt}-{i}", f"eval-{salt}-{1 if cached else i}", masking, batch))
         r = runs[-1]
         print(f"eval: run {i} {r.state}, {r.calls} calls, USD {r.cost_usd:.4f}, {r.seconds:.0f} s", flush=True)
         if dump is not None:

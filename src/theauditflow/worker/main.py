@@ -117,10 +117,11 @@ def drain(
     packs: dict[str, Pack],
     sources: Sequence[ConfiguredSource],
     worker: str = "drain",
+    batch: bool = False,
 ) -> int:
-    """Run jobs until none is ready (tests and the `scan --wait` command)."""
+    """Run jobs until none is ready (tests, the evaluation and the `scan --wait` command)."""
     n = 0
-    while (job := queue.claim(db, worker)) is not None:
+    while (job := queue.claim(db, worker, batch)) is not None:
         run_job(db, job, settings, provider, packs, sources)
         n += 1
     return n

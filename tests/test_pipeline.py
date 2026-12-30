@@ -46,7 +46,7 @@ def caller(answer: Any) -> pl.Caller:
     """A caller around the fake provider: one retry for cut-off or schema-failing answers, like DbCaller."""
     fake = FakeProvider({"triage": answer, "claims": answer, "compare": answer, "summarize": answer})
 
-    def call(p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]:
+    def call(p: Prompt, content: str, meta: dict[str, Any], shared: int = 0) -> dict[str, Any]:
         req = LlmRequest(role=p.role, system=p.system, user_content=content, json_schema=p.schema, meta=meta)
         last: LlmError | None = None
         for _ in range(2):
@@ -225,7 +225,7 @@ def test_contradiction_rules() -> None:
 def test_claims_left_as_other_are_compared_too() -> None:
     seen: list[str] = []
 
-    def call(p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]:
+    def call(p: Prompt, content: str, meta: dict[str, Any], shared: int = 0) -> dict[str, Any]:
         seen.append(meta["topic"])
         pairs = [{"claim_a": "K1", "claim_b": "K2", "explanation": "30 against 90 days", "requirement_keys": []}]
         return {"pairs": pairs if meta["topic"] == "other" else []}
@@ -242,7 +242,7 @@ def test_claims_left_as_other_are_compared_too() -> None:
 def test_a_claim_is_compared_under_its_second_topic_too() -> None:
     seen: list[str] = []
 
-    def call(p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]:
+    def call(p: Prompt, content: str, meta: dict[str, Any], shared: int = 0) -> dict[str, Any]:
         seen.append(meta["topic"])
         pairs = [{"claim_a": "K1", "claim_b": "K2", "explanation": "5 years against 12 months", "requirement_keys": []}]
         return {"pairs": pairs if set(meta["claims"]) == {"K1", "K2"} else []}
@@ -315,7 +315,7 @@ def test_found_under_a_second_topic_it_is_listed_under_the_claims_own_topic() ->
         pl.Claim("K4", "dB", "backup_retention", "3 m", q("dB", "vB", 3, 0, 30, "d" * 30)),
     ]
 
-    def call(p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]:
+    def call(p: Prompt, content: str, meta: dict[str, Any], shared: int = 0) -> dict[str, Any]:
         if meta["topic"] == "access_review":
             return {"pairs": [{"claim_a": "K1", "claim_b": "K2", "explanation": "30 vs 90", "requirement_keys": []}]}
         return {
@@ -390,7 +390,7 @@ def test_the_prepare_request_never_carries_an_own_standards_text() -> None:
 
     sent: list[str] = []
 
-    def call(p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]:
+    def call(p: Prompt, content: str, meta: dict[str, Any], shared: int = 0) -> dict[str, Any]:
         sent.append(content)
         return {"action": "Write the backup schedule down.", "questions": []}
 

@@ -52,6 +52,13 @@ def main(argv: list[str] | None = None) -> int:
         "unchanged request is answered from the stored answers, a changed prompt is asked again",
     )
     ev.add_argument("--masking", choices=("on", "off"), default=None, help="every run's masking choice")
+    ev.add_argument(
+        "--batch",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="ask the model through the Message Batches API: half the price, a run takes hours instead of minutes "
+        "(default with LLM_PROVIDER=anthropic; --no-batch for direct calls)",
+    )
     pl = sub.add_parser("plan", help="show or set a workspace's plan and token budget per scan (operator)")
     pl.add_argument("workspace", help="workspace id")
     pl.add_argument("--set", dest="plan_name", default=None, help="the plan: " + ", ".join(_plan_names()))
@@ -136,7 +143,9 @@ def main(argv: list[str] | None = None) -> int:
             from theauditflow.config import get_settings
             from theauditflow.evaluation import main as evaluate
 
-            return evaluate(get_settings(), args.runs, args.out, args.dump, args.cached, args.salt, args.masking)
+            return evaluate(
+                get_settings(), args.runs, args.out, args.dump, args.cached, args.salt, args.masking, args.batch
+            )
         if args.cmd == "plan":
             return _plan(args.workspace, args.plan_name, args.token_budget)
         if args.cmd == "allowance":
@@ -584,7 +593,10 @@ def _spend(month: str | None, scans: bool) -> int:
     print(report_line(db, settings.display_name, settings.llm_monthly_credit_usd, settings.llm_monthly_budget_usd, m))
     if scans:
         for r in scans_this_month(db, m):
-            print(f"  {r['started_at']:%Y-%m-%d %H:%M} {r['id']} {r['mode']} {r['state']} USD {r['cost_usd']:.4f}")
+            print(
+                f"  {r['started_at']:%Y-%m-%d %H:%M} {r['id']} {r['mode']} {r['state']} USD {r['cost_usd']:.4f}, "
+                f"{r['cache_read_share']:.0%} of the input read from the prompt cache"
+            )
     return 0
 
 

@@ -18,14 +18,20 @@ from theauditflow.db import Database, Row
 LEASE_S = 60
 RENEW_S = 15
 BACKOFF_S = 10
+ABANDONED_S = 900
 
 
-def claim(db: Database, worker: str) -> Row | None:
+def claim(db: Database, worker: str, batch: bool = False) -> Row | None:
+    """The next job. A `batch` job (an evaluation run that asks the model in batches) goes only to a worker
+    that asks for one; when none has come for `ABANDONED_S`, the evaluation is gone and any worker finishes
+    the job with direct calls, so its scan does not stay open."""
     with db.global_tx() as conn:
         job = conn.execute(
-            "select * from job where (state = 'queued' and run_after <= now()) "
-            "or (state = 'running' and lease_until < now()) "
-            "order by created_at for update skip locked limit 1"
+            "select * from job where ((state = 'queued' and run_after <= now()) "
+            "or (state = 'running' and lease_until < now())) and (batch = %(b)s or (batch and "
+            "coalesce(lease_until, run_after) < now() - make_interval(secs => %(gone)s))) "
+            "order by created_at for update skip locked limit 1",
+            {"b": batch, "gone": ABANDONED_S},
         ).fetchone()
         if job is None:
             return None
@@ -92,9 +98,10 @@ def _maybe_analyse(conn: Any, job: Row) -> None:
     ).fetchone()
     if left["n"] == 0:
         conn.execute(
-            "insert into job (id, workspace_id, scan_id, kind, state) values (%s, %s, %s, 'analyse', 'queued') "
+            "insert into job (id, workspace_id, scan_id, kind, state, batch) "
+            "values (%s, %s, %s, 'analyse', 'queued', %s) "
             "on conflict (scan_id, kind, source_id) do nothing",
-            [uuid.uuid4(), job["workspace_id"], job["scan_id"]],
+            [uuid.uuid4(), job["workspace_id"], job["scan_id"], job["batch"]],
         )
 
 

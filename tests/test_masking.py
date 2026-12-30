@@ -429,7 +429,7 @@ class _Call:
     def __init__(self, provider: GuardedProvider) -> None:
         self.provider = provider
 
-    def __call__(self, p: Any, content: str, meta: dict[str, Any]) -> dict[str, Any]:
+    def __call__(self, p: Any, content: str, meta: dict[str, Any], shared: int = 0) -> dict[str, Any]:
         return self.provider.complete(request(content, p.role)).parsed
 
 

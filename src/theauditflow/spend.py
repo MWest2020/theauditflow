@@ -1,6 +1,7 @@
 """What model calls cost, per call, per scan and per month (openspec/changes/add-ingest-first).
 
-Prices come from `models/prices.yaml` (USD per million tokens, tiers by prompt length). Only billed
+Prices come from `models/prices.yaml` (USD per million tokens, tiers by prompt length, with their own prices
+for prompt-cache reads and writes, and a factor for calls made in a batch). Only billed
 providers cost money: `fake` calls nothing and `claude_cli` runs under the operator's subscription. The
 month's billed total per provider is kept in the global table `model_spend` (amounts only, no tenant
 content), so the monthly cap (`LLM_MONTHLY_BUDGET_USD`) is checked across workspaces without reading
@@ -19,6 +20,7 @@ from typing import Any
 import yaml
 
 from theauditflow.db import Database, Tx
+from theauditflow.llm.port import PLAIN, Billing
 
 BILLED_PROVIDERS = frozenset({"anthropic", "bedrock"})
 MILLION = Decimal(1_000_000)
@@ -30,11 +32,15 @@ class Tier:
     up_to: int | None  # prompt tokens; None: no limit
     input: Decimal  # USD per million tokens
     output: Decimal
+    cache_read: Decimal
+    cache_write: Decimal  # five-minute entries
+    cache_write_1h: Decimal
 
 
 @dataclass(frozen=True)
 class Prices:
     models: dict[str, tuple[Tier, ...]]
+    batch: Decimal  # what a call in a batch costs, as a share of the direct price
 
     def tiers(self, model: str) -> tuple[Tier, ...]:
         """The model's tiers: an exact id, else the longest listed id the returned id starts with (dated
@@ -46,10 +52,21 @@ class Prices:
             return self.models[max(prefixes, key=len)]
         return max(self.models.values(), key=lambda ts: max(t.input + t.output for t in ts))
 
-    def cost(self, model: str, input_tokens: int, output_tokens: int) -> Decimal:
+    def cost(self, model: str, input_tokens: int, output_tokens: int, billing: Billing = PLAIN) -> Decimal:
+        """`input_tokens` is the whole prompt; it also picks the tier, cache reads and writes included."""
         tiers = self.tiers(model)
         tier = next((t for t in tiers if t.up_to is None or input_tokens <= t.up_to), tiers[-1])
-        usd = (Decimal(input_tokens) * tier.input + Decimal(output_tokens) * tier.output) / MILLION
+        b = billing
+        plain = input_tokens - b.cache_read - b.cache_write - b.cache_write_1h
+        usd = (
+            plain * tier.input
+            + b.cache_read * tier.cache_read
+            + b.cache_write * tier.cache_write
+            + b.cache_write_1h * tier.cache_write_1h
+            + output_tokens * tier.output
+        ) / MILLION
+        if b.batch:
+            usd *= self.batch
         return usd.quantize(CENT_FRACTION, rounding=ROUND_HALF_UP)
 
 
@@ -61,6 +78,9 @@ def parse_prices(data: dict[str, Any]) -> Prices:
                 int(t["up_to"]) if t.get("up_to") is not None else None,
                 Decimal(str(t["input"])),
                 Decimal(str(t["output"])),
+                Decimal(str(t["cache_read"])),
+                Decimal(str(t["cache_write"])),
+                Decimal(str(t["cache_write_1h"])),
             )
             for t in tiers
         )
@@ -69,7 +89,7 @@ def parse_prices(data: dict[str, Any]) -> Prices:
         models[str(model)] = parsed
     if not models:
         raise ValueError("prices: no model listed")
-    return Prices(models)
+    return Prices(models, Decimal(str(data["batch"])))
 
 
 @cache
@@ -145,7 +165,9 @@ def scans_this_month(db: Database, month: date | None = None) -> list[dict[str, 
     for ws in db.workspace_ids():
         with db.tx(ws) as tx:
             out += tx.all(
-                "select id, workspace_id, state, mode, provider, started_at, cost_usd from scan "
+                "select id, workspace_id, state, mode, provider, started_at, cost_usd, "
+                "(select coalesce(sum(c.cache_read_tokens)::float / nullif(sum(c.input_tokens), 0), 0) from llm_call c "
+                "where c.workspace_id = scan.workspace_id and c.scan_id = scan.id) as cache_read_share from scan "
                 "where workspace_id = %(ws)s and cost_usd > 0 and started_at >= %(a)s and started_at < %(b)s "
                 "order by started_at",
                 {"a": m, "b": nxt},

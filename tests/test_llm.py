@@ -170,7 +170,9 @@ def test_anthropic_request_shape_and_parse() -> None:
     res = AnthropicProvider(api_settings(), client=client).complete(REQ)
     assert res.parsed == {"state": "minor"} and res.input_tokens == 12 and res.output_tokens == 5
     sent = client.sent[0]
-    assert sent["model"] == "model-from-config" and sent["system"] == "sys"
+    assert sent["model"] == "model-from-config" and sent["system"] == [
+        {"type": "text", "text": "sys", "cache_control": {"type": "ephemeral"}}
+    ]
     assert sent["max_tokens"] == REQ.max_output_tokens + 12_000  # room for thinking, which counts against it
     assert sent["messages"] == [{"role": "user", "content": "doc text"}]  # document text only in the user turn
     assert sent["output_config"] == {"format": {"type": "json_schema", "schema": SCHEMA}}
@@ -223,7 +225,10 @@ def test_anthropic_sends_the_correction_after_our_prompt() -> None:
     client = _Client(_Msg('{"state": "minor"}'))
     AnthropicProvider(api_settings(), client=client).complete(replace(REQ, correction="fix $.state"))
     sent = client.sent[0]
-    assert sent["system"] == "sys\n\nfix $.state"
+    assert sent["system"] == [  # after the cache breakpoint, so the retry still reads our prompt from the cache
+        {"type": "text", "text": "sys", "cache_control": {"type": "ephemeral"}},
+        {"type": "text", "text": "fix $.state"},
+    ]
     assert sent["messages"] == [{"role": "user", "content": "doc text"}]  # the user turn is unchanged
 
 

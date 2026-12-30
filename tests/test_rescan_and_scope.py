@@ -296,7 +296,7 @@ def test_selection_remembers_and_reads_only_new_passages() -> None:
     item = pl.ScopeItem("demo-baseline-1:DB-06", "demo-baseline-1", "Demo baseline", req)
     asked: list[list[str]] = []
 
-    def call(p: Any, content: str, meta: dict[str, Any]) -> dict[str, Any]:
+    def call(p: Any, content: str, meta: dict[str, Any], shared: int = 0) -> dict[str, Any]:
         texts = {pid: x["text"] for pid, x in meta["passages"].items()}
         asked.append(sorted(texts.values()))
         return {"passage_ids": [pid for pid, t in texts.items() if "back-up" in t][:24]}

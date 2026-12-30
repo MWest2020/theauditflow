@@ -82,6 +82,39 @@ spend limit `usage_limit`. The models think by default and thinking counts again
 each call gets 12,000 tokens on top of the role's answer limit (`THINKING_HEADROOM`); without it Haiku 5.5
 spent a whole 1,500-token limit on thinking. The same model ids as `claude_cli` (`models/profiles.yaml`).
 
+### Prompt cache
+
+Change `add-model-savings`. The API keeps the start of a prompt for five minutes after its last use when the
+request marks where that start ends (a breakpoint). Reading it costs a fraction of the input price, writing it
+1.25 times. Rules from the [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+page, read 30 December 2026: an entry is written only at a breakpoint; a prefix under 512 tokens (both models
+of `economy`) is not cached and gives no error; another output schema is another entry; an entry can be read
+only once the first answer has started.
+
+| Role | Marked | Not marked, because it differs per call |
+|---|---|---|
+| `claims` | our prompt; the topic list | the document |
+| `select` | our prompt; the documents, when no candidate was cut | the requirement (sent after the documents) |
+| `triage` | our prompt | the requirement and the passages selected for it |
+| `summarize`, `compare`, `prepare` | our prompt | the topic's claims, the requirement and its quotes |
+
+Above `TRIAGE_MAX_PASSAGES` passages each requirement has its own candidates; marking them would only add the
+price of writing, so at 250 documents selection gains nothing beyond our prompt. A requirement's text is sent
+once per step, so it is no shared prefix.
+
+### Batches, for the evaluation only
+
+`src/theauditflow/llm/anthropic_batch.py`. `theauditflow eval` with this provider sends its calls through the
+[Message Batches API](https://platform.claude.com/docs/en/build-with-claude/batch-processing): half the price for
+input, output and cache parts, structured output included; most batches end within an hour, all within 24.
+Calls that arrive together form one batch, so a run is about six batches after each other (32 calls at most in
+each), and `seconds` in its numbers says nothing about a live scan. The scan's jobs are left to the
+evaluation's own process; when that is gone for 15 minutes, the deployment's worker finishes the scan with
+direct calls. A workspace has one active scan, so a batch evaluation keeps the demo workspace busy meanwhile.
+A batch that was sent is billed even when the process that sent it stops; its id is printed, to cancel it by
+hand. Those costs are in the provider's console, not in the ledger. `--no-batch` makes direct calls.
+Not yet run against the API: the first batch evaluation has to confirm the discount in the console.
+
 Smoke test: `LLM_PROVIDER=anthropic ANTHROPIC_API_KEY=... uv run theauditflow worker --smoke`. The masked
 round trip against this provider is in [the evaluation of 29 December](eval-2026-12-29-masking-roundtrip.md).
 
@@ -100,6 +133,9 @@ round trip against this provider is in [the evaluation of 29 December](eval-2026
 price every call at list price from `models/prices.yaml` (USD per million tokens, Haiku's step at
 100,000 prompt tokens; a model id not listed is priced at the most expensive entry, so the ledger errs
 high; a dated id is priced as the listed id it starts with). `fake` and `claude_cli` cost nothing.
+Input read from the prompt cache, written to it (five-minute and one-hour entries) and calls in a batch have
+their own prices there; `llm_call` keeps the parts (`cache_read_tokens`, `cache_write_tokens`, `batch`), and
+`input_tokens` stays the whole prompt, which also decides Haiku's price step.
 
 - **Per call** `llm_call.cost_usd`, **per scan** `scan.cost_usd` (shown in the scan panel and on
   `GET {ws}/scans/{id}` as `cost_usd`), **per month** the global table `model_spend` (month, provider,
@@ -107,10 +143,12 @@ high; a dated id is priced as the listed id it starts with). `fake` and `claude_
 - **Cap** `LLM_MONTHLY_BUDGET_USD` (default 180, below the monthly credit of 200): at or above it a full
   scan or model step is refused (409 `monthly_budget`); during a scan the caller adds its own calls to
   the month's figure read at its start and stops when it reaches the cap (`partial: monthly_budget`).
-  Concurrent calls can overshoot by one call each. Ingest-only scans always run.
+  Concurrent calls can overshoot by one call each; calls waiting for a batch are held against the cap and
+  the scan's token budget at an estimate. Ingest-only scans always run.
 - **Report line**: `theauditflow spend` (in the cluster: `kubectl -n lantri exec deploy/lantri-worker --
   python -m theauditflow.cli spend --scans`) prints "<name> used USD x of the USD 200 monthly credit in
-  <month> (cap USD 180; n scans, m calls, t tokens)". The provider's console stays the truth; the ledger
+  <month> (cap USD 180; n scans, m calls, t tokens)"; `--scans` adds each scan's cost and the share of its
+  input read from the prompt cache. The provider's console stays the truth; the ledger
   is list price and errs high.
 
 First scan in the dev cluster (30 December 2026, homelab #184, image `sha-19b08a2`): ingest only, then
