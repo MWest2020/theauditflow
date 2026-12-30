@@ -171,13 +171,13 @@ export function maskingView(ctx: Ctx, hooks: MaskingHooks): HTMLElement {
 // The scan's masking report on the scan panel: counts only, never a value.
 export function maskingReport(report: S["MaskingReport"] | null | undefined, names: Map<string, string>): HTMLElement | null {
   if (!report) return null;
-  if (report.stopped) return h("p", { class: "pill pill-warn" }, icon("warn"), t.mask.stopped(report.stopped));
+  if (report.stopped) return h("p", { class: "pill pill-warn" }, icon("warn"), report.preview ? t.mask.previewStopped(report.stopped) : t.mask.stopped(report.stopped));
   const types = Object.entries(report.by_type).map(([k, v]) => h("li", {}, `${k}: ${v}`));
   const docs = Object.entries(report.by_document).map(([id, v]) => h("li", {}, `${names.get(id) ?? id}: ${v}`));
   return h(
     "details",
-    { class: "scan-docs", "data-masking": "on" },
-    h("summary", {}, t.mask.reportSummary(report.placeholders, report.refused_requests)),
+    { class: "scan-docs", "data-masking": report.preview ? "preview" : "on" },
+    h("summary", {}, report.preview ? t.mask.previewSummary(report.placeholders) : t.mask.reportSummary(report.placeholders, report.refused_requests)),
     h("p", { class: "sub" }, t.mask.reportLead),
     h("h3", {}, t.mask.byType),
     h("ul", {}, ...types),

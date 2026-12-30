@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-30
 ---
 
 # Coverage of the requirements
@@ -39,7 +39,7 @@ the rest is ordered behind them.
 | FO-020 | add-demo (xlsx); phase-8 (csv) | Changed because xlsx comes first; it includes the landscape, actions and interview questions |
 | FO-021 | phase-8 | Changed because it is not needed to prove the idea |
 | FO-022 | phase-9 | Changed because the sheet has it as MVP. A key for a non-EU endpoint needs explicit admin acceptance (ADR 0003). The provider port exists from add-demo |
-| FO-023 | add-demo (token budget and usage per scan); phase-9 (dashboard); phase-11 (monthly limit per plan) | Changed because it is split. Usage is shown in tokens; amounts need a price table in configuration |
+| FO-023 | add-demo (token budget and usage per scan); add-ingest-first (cost per call and scan at list price from `models/prices.yaml`, the instance's monthly cap on billed calls); phase-9 (dashboard); phase-11 (monthly limit per plan) | Changed because it is split. Usage is shown in tokens and, for billed providers, in USD at list price per scan; the instance's monthly total is for the operator only, because it spans workspaces |
 | FO-024 | add-platform-foundation | Changed because isolation is built for everyone; limiting it to plans is phase-11. Several workspaces per user with forced row-level security are built (2026-12-22) |
 | FO-025 | add-source-onboarding | Changed because there is no separate wizard: the empty state of the main screen leads through connect, folders, first scan |
 | FO-026 | add-platform-foundation (four roles: owner, consultant, auditor, viewer; OIDC); phase-12 (SAML, Entra ID) | Changed because roles and OIDC are needed from the first customer; only SAML waits. Roles and OIDC token verification are built (2026-12-22) |

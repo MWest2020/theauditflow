@@ -38,6 +38,7 @@ RULES: dict[tuple[str, str], Rule] = {
     ("GET", f"{W}/scans/latest"): Rule(Perm.READ),
     ("GET", f"{W}/scans/{{scan_id}}"): Rule(Perm.READ),
     ("POST", f"{W}/scans"): Rule(Perm.SCAN, "scan.start"),
+    ("POST", f"{W}/scans/{{scan_id}}/model"): Rule(Perm.SCAN, "scan.model_step"),
     ("GET", f"{W}/audits/{{audit_id}}/export.xlsx"): Rule(Perm.EXPORT, "export.download"),
     ("POST", f"{W}/audits/{{audit_id}}/requirements/{{key}}/decisions"): Rule(Perm.DECIDE, "decision.state"),
     ("POST", f"{W}/audits/{{audit_id}}/requirements/{{key}}/confirmations"): Rule(

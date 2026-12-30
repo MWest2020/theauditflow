@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,12 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("migrate", help="apply database migrations and seed the demo workspace")
     sc = sub.add_parser("scan", help="start a scan of the configured sources (operator)")
     sc.add_argument("--run", action="store_true", help="also run it in this process until it ends")
+    sc.add_argument("--ingest", action="store_true", help="ingest only: read and extract, no model call")
+    sc.add_argument("--model-step", metavar="SCAN_ID", default=None, help="start the model step of an ingested scan")
+    sc.add_argument("--masking", choices=("on", "off"), default=None, help="this scan's masking choice")
+    sp = sub.add_parser("spend", help="the month's billed model spend against the monthly credit (operator)")
+    sp.add_argument("--month", default=None, metavar="YYYY-MM", help="another month than the current one")
+    sp.add_argument("--scans", action="store_true", help="also list the month's scans with their cost")
     ev = sub.add_parser("eval", help="run the pipeline on the synthetic set and compare with the gold set")
     ev.add_argument("--runs", type=int, default=2)
     ev.add_argument("--out", type=Path, default=None, help="report path (default docs/reference/eval-<date>.md)")
@@ -121,7 +128,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "migrate":
             return _migrate()
         if args.cmd == "scan":
-            return _scan(run=args.run)
+            return _scan(args.run, args.ingest, args.model_step, args.masking)
+        if args.cmd == "spend":
+            return _spend(args.month, args.scans)
         if args.cmd == "eval":
             from theauditflow.config import get_settings
             from theauditflow.evaluation import main as evaluate
@@ -501,13 +510,21 @@ def _migrate() -> int:
     return 0
 
 
-def _scan(run: bool) -> int:
+def _scan(run: bool, ingest: bool = False, model_step: str | None = None, masking: str | None = None) -> int:
     from theauditflow.config import LlmProviderKind, get_settings
     from theauditflow.connectors import configured_sources
     from theauditflow.db import Database
     from theauditflow.llm.select import provider_from_settings
     from theauditflow.packs.loader import load_packs
-    from theauditflow.store import DEMO_WORKSPACE, ActiveScan, AllowanceExhausted, seed, start_scan
+    from theauditflow.store import (
+        DEMO_WORKSPACE,
+        ActiveScan,
+        AllowanceExhausted,
+        ScanRefused,
+        request_model_step,
+        seed,
+        start_scan,
+    )
     from theauditflow.worker.main import drain
     from theauditflow.worker.queue import wait_idle
 
@@ -520,20 +537,54 @@ def _scan(run: bool) -> int:
     audit = seed(db, settings, sources)
     label = "fake" if settings.llm_provider is LlmProviderKind.FAKE else str(settings.llm_provider)
     try:
-        scan_id = start_scan(db, DEMO_WORKSPACE, settings, audit, sources, "operator-cli", label)
+        if model_step:
+            scan_id = uuid.UUID(model_step)
+            request_model_step(db, DEMO_WORKSPACE, settings, scan_id, "operator-cli", masking)
+            print(f"scan: {scan_id} model step queued (provider {label}, masking {masking or 'workspace'})")
+        else:
+            mode = "ingest" if ingest else "full"
+            scan_id = start_scan(
+                db, DEMO_WORKSPACE, settings, audit, sources, "operator-cli", label, mode=mode, masking_choice=masking
+            )
+            print(f"scan: {scan_id} queued ({len(sources)} sources, provider {label}, mode {mode})", flush=True)
     except ActiveScan as exc:
         print(f"scan: scan {exc.scan_id} is still running", file=sys.stderr)
+        return 1
+    except ScanRefused as exc:
+        print(f"scan: refused ({exc.code}): {exc.detail}", file=sys.stderr)
+        return 1
+    except LookupError:
+        print(f"scan: no scan {model_step}", file=sys.stderr)
         return 1
     except AllowanceExhausted:
         print("scan: the token allowance is used up (theauditflow allowance)", file=sys.stderr)
         return 1
-    print(f"scan: {scan_id} queued ({len(sources)} sources, provider {label})", flush=True)
     if not run:
         return 0
     drain(db, settings, provider_from_settings(settings), load_packs(settings.normpack_dir), sources, "cli")
     state = wait_idle(db, DEMO_WORKSPACE, scan_id, timeout_s=5)
     print(f"scan: {scan_id} {state}")
-    return 0 if state in ("succeeded", "partial") else 1
+    return 0 if state in ("succeeded", "partial", "ingested") else 1
+
+
+def _spend(month: str | None, scans: bool) -> int:
+    from datetime import date
+
+    from theauditflow.config import get_settings
+    from theauditflow.db import Database
+    from theauditflow.spend import report_line, scans_this_month
+
+    settings = get_settings()
+    if settings.database_url is None:
+        print("spend: DATABASE_URL is not set", file=sys.stderr)
+        return 2
+    db = Database(settings.database_url.get_secret_value())
+    m = date.fromisoformat(f"{month}-01") if month else None
+    print(report_line(db, settings.display_name, settings.llm_monthly_credit_usd, settings.llm_monthly_budget_usd, m))
+    if scans:
+        for r in scans_this_month(db, m):
+            print(f"  {r['started_at']:%Y-%m-%d %H:%M} {r['id']} {r['mode']} {r['state']} USD {r['cost_usd']:.4f}")
+    return 0
 
 
 if __name__ == "__main__":

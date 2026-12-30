@@ -77,11 +77,13 @@ from theauditflow.store import (
     ActiveScan,
     AllowanceExhausted,
     DbDecisionLog,
+    ScanRefused,
     event,
     get_audit,
     latest_scan,
     prepare_workspace,
     record,
+    request_model_step,
     scan_status,
     seed,
     set_scope,
@@ -188,7 +190,10 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
             cache[ws] = (v, o)
         return o
 
-    def capabilities(role: Role) -> s.Capabilities:
+    def capabilities(role: Role, ws: uuid.UUID | None = None) -> s.Capabilities:
+        from theauditflow.masking import store as masking_store
+        from theauditflow.masking.apply import available
+
         can = PERMISSIONS[role]
         return s.Capabilities(
             role=role.value,
@@ -203,6 +208,9 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
             manage_style=Perm.MANAGE in can,
             decisions_kept="database",
             scan_provider=provider_label if scanning else "",
+            scan_location=settings.provider_location if scanning else "",
+            masking_available=scanning and available(settings),
+            masking_on=scanning and ws is not None and masking_store.is_enabled(database(), ws),
         )
 
     def plan_of(m: Membership, audit_id: str) -> s.AuditPlan:
@@ -257,7 +265,7 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
             export_xlsx=f"/v1/workspaces/{m.workspace_id}/audits/{o.audit_id}/export.xlsx", sign_out=sign_out
         )
         update: dict[str, Any] = {
-            "capabilities": capabilities(m.role),
+            "capabilities": capabilities(m.role, m.workspace_id),
             "links": links,
             "audit_plan": plan_of(m, o.audit_id),
             "style": style_of(m, o.workspace_name),
@@ -1055,18 +1063,30 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
         response_model=s.ScanStarted,
         responses={**WS_ERRORS, 409: PROBLEM},
     )
-    def post_scan(m: CurrentMember) -> s.ScanStarted:
+    def post_scan(m: CurrentMember, body: s.StartScanRequest | None = None) -> s.ScanStarted:
         if not scanning:
             raise ApiError(409, "scans_off", "This instance shows fixed sample answers; it does not scan.")
+        req = body or s.StartScanRequest()
         with database().tx(m.workspace_id) as tx:
             audit = get_audit(tx)
         srcs = sources if m.workspace_id == DEMO_WORKSPACE else new_workspace_sources
         try:
             scan_id = start_scan(
-                database(), m.workspace_id, settings, audit, srcs, m.who.actor, provider_label, m.who.user.id
+                database(),
+                m.workspace_id,
+                settings,
+                audit,
+                srcs,
+                m.who.actor,
+                provider_label,
+                m.who.user.id,
+                mode=req.mode,
+                masking_choice=req.masking,
             )
         except ActiveScan as exc:
             raise ApiError(409, "scan_active", f"Scan {exc.scan_id} is still running.") from None
+        except ScanRefused as exc:
+            raise ApiError(409, exc.code, exc.detail) from None
         except AllowanceExhausted:
             raise ApiError(
                 409,
@@ -1074,6 +1094,38 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
                 "The token allowance is used up; a top-up or next month's allowance is needed.",
             ) from None
         return s.ScanStarted(id=str(scan_id), state="queued")
+
+    @app.post(
+        f"{W}/scans/{{scan_id}}/model",
+        tags=["scans"],
+        status_code=202,
+        response_model=s.ScanStarted,
+        responses={**WS_ERRORS, 409: PROBLEM},
+    )
+    def post_model_step(scan_id: str, m: CurrentMember, body: s.ModelStepRequest | None = None) -> s.ScanStarted:
+        """The model step of an ingested scan: the model roles run on what the ingest read."""
+        if not scanning:
+            raise ApiError(409, "scans_off", "This instance shows fixed sample answers; it does not scan.")
+        try:
+            sid = uuid.UUID(scan_id)
+        except ValueError:
+            raise ApiError(404, "scan_not_found", "No such scan.") from None
+        req = body or s.ModelStepRequest()
+        try:
+            request_model_step(database(), m.workspace_id, settings, sid, m.who.actor, req.masking, m.who.user.id)
+        except LookupError:
+            raise ApiError(404, "scan_not_found", "No such scan.") from None
+        except ActiveScan as exc:
+            raise ApiError(409, "scan_active", f"Scan {exc.scan_id} is still running.") from None
+        except ScanRefused as exc:
+            raise ApiError(409, exc.code, exc.detail) from None
+        except AllowanceExhausted:
+            raise ApiError(
+                409,
+                "allowance_exhausted",
+                "The token allowance is used up; a top-up or next month's allowance is needed.",
+            ) from None
+        return s.ScanStarted(id=str(sid), state="queued")
 
     @app.get(f"{W}/scans/latest", tags=["scans"], response_model=s.ScanStatus, responses=WS_ERRORS)
     def get_latest_scan(m: CurrentMember) -> s.ScanStatus:
@@ -1108,6 +1160,12 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
             finished_at=scan["finished_at"].strftime("%Y-%m-%dT%H:%M:%SZ") if scan["finished_at"] else None,
             started_by=scan["started_by"],
             provider=scan["provider"],
+            mode=scan["mode"],
+            model_requested_by=scan["model_requested_by"],
+            model_requested_at=_iso(scan["model_requested_at"]),
+            masking_choice=scan["masking_choice"],
+            estimate_tokens=scan["estimate_tokens"],
+            cost_usd=float(usage["usd"]),
             steps=[s.ScanStep(step=k, done=prog[k]["done"], total=prog[k]["total"]) for k in order if k in prog],
             sources=[
                 s.ScanSourceStatus(
@@ -1130,6 +1188,7 @@ def create_app(settings: Settings | None = None, *, schema_only: bool = False) -
                     skip_reason=r["skip_reason"],
                     detail=r["detail"],
                     primary=r["is_primary"],
+                    duplicate_group=r["duplicate_group"],
                 )
                 for r in got["documents"]
             ],

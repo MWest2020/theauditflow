@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 ---
 
 # Configuration
@@ -61,6 +61,8 @@ tokens for scripts are part of `add-platform-foundation` and not built yet.
 | `TRIAGE_SELECT_PASSAGES` | `24` | With more candidates than this and a model for the `select` role, that model reads every candidate and keeps at most this many for triage; `0` switches selection off. See the [model choice](model-choice.md) |
 | `NEAR_DUPLICATE_THRESHOLD` | `0.80` | Jaccard over five-word shingles at or above which two documents form a version group |
 | `LLM_CACHE_SALT` | empty | Part of the cache key of model answers; the evaluation sets it per run |
+| `LLM_MONTHLY_BUDGET_USD` | `180` | What billed model calls (`anthropic`, later `bedrock`) may cost per calendar month (UTC) over every workspace of the instance, at list price (`prices.yaml` next to `LLM_MODELS_FILE`). At or above it a full scan or model step is refused (409 `monthly_budget`) and a running scan ends `partial: monthly_budget`; ingest-only scans always run. `theauditflow spend` prints the month's use |
+| `LLM_MONTHLY_CREDIT_USD` | `200` | The monthly credit the `spend` report line compares with; changes no behaviour |
 | `MASKING_SECRET` | none | Masking before the model ([ADR 0014](../explanation/adr/0014-personal-data-pseudonymised-before-model-calls.md)): at least 32 characters; each workspace's placeholder key is derived from it and the workspace id. Never logged or stored. Changing it changes every placeholder, so every masked request is asked again on the next scan |
 | `MASKING_NER_URL` | none | Our own OpenAnonymiser Light instance (`https`, or `http` to localhost or a cluster Service). Without it, or without `MASKING_SECRET`, an owner cannot switch masking on; `DATA_CLASS=customer` refuses to start without both |
 | `MASKING_NER_TIMEOUT_S` | `120` | Per call to the recogniser; one retry, then the scan stops `masking_unavailable` before any model call |
@@ -139,14 +141,14 @@ see [norm packs](norm-packs.md#adding-a-pack) and [retention and deletion](data-
 | Variable | Default | Meaning |
 |---|---|---|
 | `LLM_PROVIDER` | `fake` | `fake`, `claude_cli`, `anthropic`, `bedrock` (`bedrock` is not built yet) |
-| `ANTHROPIC_API_KEY` | none | The key for `anthropic`; required with it, never logged |
+| `ANTHROPIC_API_KEY` | none | The key for `anthropic`; the worker refuses to start without it; the API and `migrate` do not need it (give it to the worker only). Never logged |
 | `LLM_MODELS_FILE` | `models/profiles.yaml` | Model profiles: one model id per role. No model id appears in code |
 | `LLM_MODEL_PROFILE` | the file's `default` (`economy`) | `economy`: Haiku reads, summarises, compares, selects and prepares, Sonnet judges each requirement; `quality`: Sonnet for every role, no selection. Applies to `claude_cli` and `anthropic`. An unknown profile stops the start |
 | `LLM_MODEL_CLAIMS`, `_SUMMARIZE`, `_COMPARE`, `_SELECT`, `_TRIAGE`, `_PREPARE` | from the profile | Model id for one role, overriding the profile. `bedrock` takes its model ids only from these |
 | `LLM_REGION` | none | Bedrock region; must be in the EU for `DATA_CLASS=customer` |
 | `LLM_MODEL_NO_RETENTION` | `false` | The configured Bedrock model has no provider-side retention |
 
-Start-up rules: `claude_cli` and `anthropic` need `DATA_CLASS=synthetic`; `anthropic` also needs `ANTHROPIC_API_KEY`. `DATA_CLASS=customer`
+Start-up rules: `claude_cli` and `anthropic` need `DATA_CLASS=synthetic`; `anthropic` also needs `ANTHROPIC_API_KEY` in the worker (its provider refuses to start without it). `DATA_CLASS=customer`
 needs `bedrock` in an EU region with a model marked as having no retention, and cannot run in
 sample mode. `claude_cli` also refuses to start inside the container image. See
 [the model provider page](llm-provider.md).

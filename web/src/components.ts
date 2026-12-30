@@ -52,7 +52,8 @@ export function buildIndex(o: Overview): Index {
 
 export type Flash = { text: string; error?: boolean };
 export type Writes = {
-  startScan(): void;
+  startScan(mode?: "full" | "ingest", masking?: "on" | "off" | null): void;
+  startModelStep(scanId: string, masking: "on" | "off" | null): void;
   decideRequirement(key: string, state: S["RequirementDecisionRequest"]["state"], note: string, label: string): void;
   decideContradiction(id: string, status: S["ContradictionDecisionRequest"]["status"], note: string, label: string): void;
   changeAction(id: string, change: { text?: string; status?: "open" | "done" | "dropped" }): void;

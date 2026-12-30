@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 ---
 
 # Data model
@@ -22,7 +22,8 @@ own rows (`app.user_id`), so their workspaces can be listed.
 
 Global tables hold no tenant content: `workspace` (id, name, account, creator, plan and the operator's own token budget for it, migration `0004_workspace_plan.sql`; the tokens a subscription gets each month, `0006_token_allowance.sql`; who may read the full text of its own standards, `norm_text_readers`, `0009_norm_text_access.sql`), `account`,
 `app_user` (issuer, subject, e-mail, display name), `job` (ids and counters; the worker claims
-across workspaces) and `schema_migration`. A catalog test fails on any table that is neither in
+across workspaces), `model_spend` (the month's billed model cost per provider: USD, calls, tokens;
+amounts only, migration `0012_ingest_and_spend.sql`) and `schema_migration`. A catalog test fails on any table that is neither in
 that list (`theauditflow.db.GLOBAL_TABLES`) nor carries `workspace_id`, forced RLS and the policy.
 
 Not done yet: a separate owner role for migrations (the application role owns the tables and could
@@ -44,8 +45,13 @@ in principle switch RLS off); see the gaps in the platform-foundation change.
 | `proposal`, `action_proposal` | Requirement assessment per scan (state, reason code, basis, rationale, verified quotes as offsets, candidate and sent passage counts, dropped quotes, the model's answer when refused); proposed action text and interview questions |
 | `decision` | Decisions, notes and action changes, auditor confirmations (`field = confirmation`) and primary-document choices (`target_type = document`), each with the user and `basis` (what it was made on). Insert-only: a trigger refuses UPDATE and DELETE, except DELETE in the one transaction that deletes the whole workspace on request (`theauditflow delete-workspace`) |
 | `event` | Audit log: actor and actor id, action, object, outcome (`ok`, `denied`, or `refused` for a style or logo the API would not accept), request id; never content. Insert-only by trigger; only the retention job deletes, and never an event younger than 365 days |
-| `job` | Queue: one `source` job per source and one `analyse` job per scan; ids and counters only |
-| `llm_call`, `llm_result` | Every model call (role, provider, model id, prompt version, tokens, outcome, cached); accepted answers by request hash |
+| `job` | Queue: one `source` job per source, one `analyse` job per scan, and a `model` job for the model step of an ingest-only scan; ids and counters only |
+
+Since migration `0012_ingest_and_spend.sql` a `scan` also has its `mode` (`full`, or `ingest`: no model
+call, ends in state `ingested`), who started its model step and when, the per-scan masking choice, the
+model step's token estimate and its cost (`cost_usd`, the sum of its calls) ([ingest without a
+model](ingest-without-model.md)).
+| `llm_call`, `llm_result` | Every model call (role, provider, model id, prompt version, tokens, outcome, cached, cost at list price for billed providers); accepted answers by request hash |
 | `masking_entry` | The workspace's masking dictionary (term, type, pattern or literal, case, whole word) and never-mask list ([ADR 0014](../explanation/adr/0014-personal-data-pseudonymised-before-model-calls.md)). Append-only: a removal sets `removed_at`/`removed_by`, so a scan's "what the model saw" is computed again with the entries it used. Migration `0011_masking.sql`; deleted with the workspace |
 | `masking_detection` | The recogniser's spans per text hash and detector version: offsets and types, no text. A rescan asks the recogniser only for changed text; "what the model saw" needs no recogniser. Deleted with the workspace |
 | `workspace.masking`, `scan.masking` | The owner's choice (`off` by default, `on`); a scan's masking report: counts per type, layer, dictionary entry id and document id, the versions and entry ids used, refused requests, unknown references, placeholders restored that came back without a bracket, quotes dropped for cutting a placeholder. Never a masked value. No table maps values to placeholders: the reverse map lives in worker memory for one scan |

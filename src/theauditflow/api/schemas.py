@@ -486,6 +486,11 @@ class Capabilities(BaseModel):
     decisions_kept: Literal["memory", "database"]
     # What a scan here calls: "fake" replays the hand-written answers; "claude_cli" is a model.
     scan_provider: str = ""
+    # Where model calls go: "local" (nothing leaves the instance) or "cloud"; "" when this instance does
+    # not scan. With a cloud model the screen proposes masking when the instance can mask.
+    scan_location: Literal["local", "cloud", ""] = ""
+    masking_available: bool = False  # this instance has a masking key and a recogniser
+    masking_on: bool = False  # the owner switched masking on for this workspace: every scan masks
 
 
 class Scan(BaseModel):
@@ -638,6 +643,21 @@ class ScanStarted(BaseModel):
     state: Literal["queued"]
 
 
+class StartScanRequest(BaseModel):
+    """`full` reads and calls the model; `ingest` reads only, without any model call, and ends `ingested`
+    (the model step follows on request). `masking`: this scan's choice; none keeps the workspace setting.
+    `off` is refused when the owner switched masking on."""
+
+    mode: Literal["full", "ingest"] = "full"
+    masking: Literal["on", "off"] | None = None
+
+
+class ModelStepRequest(BaseModel):
+    """The model step of an ingested scan, with this scan's masking choice (none: the workspace setting)."""
+
+    masking: Literal["on", "off"] | None = None
+
+
 class ScanStep(BaseModel):
     step: Literal["extract", "dedup", "mask", "claims", "landscape", "contradictions", "triage", "prepare"]
     done: int
@@ -662,19 +682,26 @@ class ScanDocumentStatus(BaseModel):
     skip_reason: str | None
     detail: str | None  # why it was skipped or failed, in a few words
     primary: bool
+    duplicate_group: str | None = None  # the copy or version group it belongs to
 
 
 class ScanStatus(BaseModel):
     """A scan while it runs and after: step, counters per step, per source and per document."""
 
     id: str
-    state: Literal["queued", "running", "succeeded", "partial", "failed"]
+    state: Literal["queued", "running", "ingested", "succeeded", "partial", "failed"]
     step: str
     reason: str | None
     started_at: str
     finished_at: str | None
     started_by: str
     provider: str
+    mode: Literal["full", "ingest"] = "full"
+    model_requested_by: str | None = None  # who started the model step of an ingest scan
+    model_requested_at: str | None = None
+    masking_choice: Literal["on", "off"] | None = None
+    estimate_tokens: int | None = None  # the model step's estimate, before any call
+    cost_usd: float = 0.0  # billed model calls of this scan at list price
     steps: list[ScanStep]
     sources: list[ScanSourceStatus]
     documents: list[ScanDocumentStatus]
@@ -890,10 +917,12 @@ class MaskingTestResult(BaseModel):
 
 
 class MaskingReport(BaseModel):
-    """A scan's masking report: counts only, never a masked value."""
+    """A scan's masking report: counts only, never a masked value. `preview`: counted during an
+    ingest-only scan, nothing was sent."""
 
     scan_id: str
     enabled: bool
+    preview: bool = False
     stopped: str | None
     by_type: dict[str, int]
     by_layer: dict[str, int]

@@ -207,8 +207,8 @@ def test_anthropic_needs_key_and_synthetic_data(monkeypatch: pytest.MonkeyPatch)
     from theauditflow.llm.anthropic_api import AnthropicProvider
 
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    with pytest.raises(ConfigError, match="requires ANTHROPIC_API_KEY"):
-        api_settings(anthropic_api_key=None)
+    with pytest.raises(ConfigError, match="ANTHROPIC_API_KEY is not set"):  # the API process starts without it
+        AnthropicProvider(api_settings(anthropic_api_key=None))
     with pytest.raises(ConfigError, match="requires DATA_CLASS=synthetic"):
         api_settings(data_class="customer")
     p = AnthropicProvider(api_settings())  # a real client from the key; nothing is sent

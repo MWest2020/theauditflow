@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 ---
 
 # 0014: Direct identifiers are pseudonymised on our side before any model call
@@ -11,6 +11,26 @@ the owner switches; it is **off** by default, so no workspace changes unasked, a
 Masking page and the scan panel. When it is on, everything below applies and fails closed. The measured
 result is in [the evaluation](../../reference/eval-2026-12-26-pseudonymisation.md); the site claims
 nothing about masking until that evaluation passes.
+
+## Addendum, 30 December 2026: the choice at the model step
+
+The owner (29 December): ingestion without a model first, then the model step; with a cloud model a
+choice to mask or not (change `add-ingest-first`). The workspace setting above stays the owner's and
+stays the floor. In addition, whoever may scan chooses masking per scan when a full scan or the model
+step of an ingested scan starts (`scan.masking_choice`):
+
+- effective masking is the workspace setting **or** the scan's choice; an `off` choice on a workspace
+  whose owner switched masking on is refused (`masking_required`), so nobody below the owner lowers it;
+- an `on` choice on an instance that cannot mask is refused (`masking_unavailable`) rather than stopping
+  the scan later;
+- the screen proposes `on` whenever the model is in the cloud and the instance can mask; the API is
+  neutral (no choice: the workspace setting), so existing clients do not change;
+- an ingest-only scan never calls a model, so it needs no choice; it counts a preview with our own
+  recogniser (counts only, `preview: true` in the report), and its detections are cached, so the model
+  step does not run the recogniser again.
+
+Whether new workspaces should start with the setting on is still the owner's open question; this
+addendum does not change the default.
 
 ## Context
 

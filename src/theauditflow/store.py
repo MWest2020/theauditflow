@@ -229,6 +229,51 @@ def _ts(at: datetime | None) -> str:
 # --- scans ----------------------------------------------------------------------------------------
 
 
+class ScanRefused(Exception):
+    """A scan or model step that cannot start; `code` is the problem code the API returns (409)."""
+
+    def __init__(self, code: str, detail: str) -> None:
+        super().__init__(detail)
+        self.code, self.detail = code, detail
+
+
+def _scan_budget(db: Database, ws: uuid.UUID, settings: Settings) -> tuple[int, bool]:
+    """The scan's token budget from the workspace's plan, cut by what is left of its allowance."""
+    wp = get_workspace_plan(db, ws)
+    plan = wp.plan if wp else Plan.TRIAL
+    budget = budget_for(plan, wp.token_budget if wp else None, settings.plan_budgets(), settings.token_budget)
+    # Offers are capped on tokens across scans (src/theauditflow/allowance.py): with an allowance, the
+    # scan may use at most what is left of it, and stops cleanly when that runs out.
+    ensure_monthly(db, ws)
+    with db.tx(ws) as tx:
+        allowance = balance(tx)
+    if allowance.metered and allowance.remaining <= 0:
+        raise AllowanceExhausted(str(ws))
+    limited = allowance.metered and allowance.remaining < budget
+    return (allowance.remaining if limited else budget), limited
+
+
+def check_masking_choice(db: Database, ws: uuid.UUID, settings: Settings, choice: str | None) -> None:
+    """The per-scan masking choice never lowers the owner's setting (ADR 0014, addendum), and masking can
+    only be chosen where the instance can mask."""
+    from theauditflow.masking import store as masking_store
+    from theauditflow.masking.apply import available
+
+    if choice == "off" and masking_store.is_enabled(db, ws):
+        raise ScanRefused("masking_required", "The owner has switched masking on for this workspace.")
+    if choice == "on" and not available(settings):
+        raise ScanRefused("masking_unavailable", "This instance cannot mask: no masking key or no recogniser.")
+
+
+def _check_monthly(db: Database, settings: Settings) -> None:
+    from theauditflow.spend import MonthlyBudgetReached, check_budget
+
+    try:
+        check_budget(db, str(settings.llm_provider), settings.llm_monthly_budget_usd)
+    except MonthlyBudgetReached as exc:
+        raise ScanRefused("monthly_budget", f"{exc}; next month's budget is needed.") from None
+
+
 def start_scan(
     db: Database,
     ws: uuid.UUID,
@@ -238,30 +283,29 @@ def start_scan(
     actor: str,
     provider: str,
     actor_id: uuid.UUID | None = None,
+    mode: str = "full",
+    masking_choice: str | None = None,
 ) -> uuid.UUID:
     """Insert a scan and one job per source. Raises ActiveScan when one is queued or running.
 
-    The scan's token budget comes from the workspace's plan (src/theauditflow/plans.py)."""
+    `mode` `full` reads and calls the model; `ingest` reads only and ends `ingested`, and the model step
+    is started later (`request_model_step`), with its own masking choice. The scan's token budget comes
+    from the workspace's plan (src/theauditflow/plans.py)."""
+    if mode not in ("full", "ingest"):
+        raise ValueError(f"unknown scan mode {mode}")
+    if mode == "ingest":
+        masking_choice = None  # chosen at the model step
+    else:
+        check_masking_choice(db, ws, settings, masking_choice)
+        _check_monthly(db, settings)
     scan_id = uuid.uuid4()
-    wp = get_workspace_plan(db, ws)
-    plan = wp.plan if wp else Plan.TRIAL
-    budget = budget_for(plan, wp.token_budget if wp else None, settings.plan_budgets(), settings.token_budget)
-    # Offers are capped on tokens across scans (src/theauditflow/allowance.py): with an allowance, the
-    # scan may use at most what is left of it, and stops cleanly when that runs out.
-    ensure_monthly(db, ws)
-    with db.tx(ws) as tx:
-        allowance = balance(tx)
-    limited = allowance.metered and allowance.remaining < budget
-    if allowance.metered and allowance.remaining <= 0:
-        raise AllowanceExhausted(str(ws))
-    if limited:
-        budget = allowance.remaining
+    budget, limited = _scan_budget(db, ws, settings)
     try:
         with db.tx(ws) as tx:
             tx.execute(
                 "insert into scan (workspace_id, id, audit_id, state, step, provider, data_class, started_by, "
-                "token_budget, allowance_limited) values (%(ws)s, %(id)s, %(audit)s, 'queued', 'queued', "
-                "%(provider)s, %(dc)s, %(actor)s, %(budget)s, %(limited)s)",
+                "token_budget, allowance_limited, mode, masking_choice) values (%(ws)s, %(id)s, %(audit)s, "
+                "'queued', 'queued', %(provider)s, %(dc)s, %(actor)s, %(budget)s, %(limited)s, %(mode)s, %(mc)s)",
                 {
                     "id": scan_id,
                     "audit": audit.id,
@@ -270,6 +314,8 @@ def start_scan(
                     "actor": actor,
                     "budget": budget,
                     "limited": limited,
+                    "mode": mode,
+                    "mc": masking_choice,
                 },
             )
             for src in sources:
@@ -289,11 +335,56 @@ def start_scan(
                     "values (%(id)s, %(ws)s, %(scan)s, 'analyse', 'queued')",
                     {"id": uuid.uuid4(), "scan": scan_id},
                 )
-            event(tx, actor, "scan.start", "scan", str(scan_id), actor_id=actor_id)
+            event(tx, actor, "scan.start" if mode == "full" else "scan.ingest", "scan", str(scan_id), actor_id=actor_id)
     except psycopg.errors.UniqueViolation:
         active = active_scan(db, ws)
         raise ActiveScan(str(active or "")) from None
     return scan_id
+
+
+def request_model_step(
+    db: Database,
+    ws: uuid.UUID,
+    settings: Settings,
+    scan_id: uuid.UUID,
+    actor: str,
+    masking_choice: str | None,
+    actor_id: uuid.UUID | None = None,
+) -> None:
+    """Start the model step of the workspace's latest scan, when it was ingested without a model: the
+    scan is queued again and a `model` job runs the model roles on the passages the ingest stored."""
+    with db.tx(ws) as tx:
+        scan = tx.one("select id, state from scan where workspace_id = %(ws)s and id = %(id)s", {"id": scan_id})
+        newest = tx.one("select id from scan where workspace_id = %(ws)s order by started_at desc limit 1")
+    if scan is None:
+        raise LookupError(str(scan_id))
+    if scan["state"] != "ingested":
+        raise ScanRefused("not_ingested", "Only a scan that was ingested without a model can get its model step.")
+    if newest is None or newest["id"] != scan_id:
+        raise ScanRefused("not_latest", "A newer scan exists; start the model step on that one.")
+    check_masking_choice(db, ws, settings, masking_choice)
+    _check_monthly(db, settings)
+    budget, limited = _scan_budget(db, ws, settings)
+    try:
+        with db.tx(ws) as tx:
+            changed = tx.execute(
+                "update scan set state = 'queued', step = 'queued', reason = null, finished_at = null, "
+                "model_requested_at = now(), model_requested_by = %(actor)s, masking_choice = %(mc)s, "
+                "token_budget = %(budget)s, allowance_limited = %(limited)s "
+                "where workspace_id = %(ws)s and id = %(id)s and state = 'ingested'",
+                {"id": scan_id, "actor": actor, "mc": masking_choice, "budget": budget, "limited": limited},
+            )
+            if changed != 1:
+                raise ScanRefused("not_ingested", "The scan is no longer waiting for its model step.")
+            tx.execute(
+                "insert into job (id, workspace_id, scan_id, kind, state) "
+                "values (%(id)s, %(ws)s, %(scan)s, 'model', 'queued')",
+                {"id": uuid.uuid4(), "scan": scan_id},
+            )
+            event(tx, actor, "scan.model_step", "scan", str(scan_id), actor_id=actor_id)
+    except psycopg.errors.UniqueViolation:
+        active = active_scan(db, ws)
+        raise ActiveScan(str(active or "")) from None
 
 
 def active_scan(db: Database, ws: uuid.UUID) -> uuid.UUID | None:
@@ -314,7 +405,8 @@ def scan_status(db: Database, ws: uuid.UUID, scan_id: uuid.UUID) -> dict[str, An
             {"id": scan_id},
         )
         docs = tx.all(
-            "select sd.document_id, d.source_id, d.path, d.name, sd.status, sd.skip_reason, sd.detail, sd.is_primary "
+            "select sd.document_id, d.source_id, d.path, d.name, sd.status, sd.skip_reason, sd.detail, sd.is_primary, "
+            "sd.duplicate_group "
             "from scan_document sd join document d on d.workspace_id = sd.workspace_id and d.id = sd.document_id "
             "where sd.workspace_id = %(ws)s and sd.scan_id = %(id)s order by d.source_id, d.path",
             {"id": scan_id},
@@ -323,7 +415,7 @@ def scan_status(db: Database, ws: uuid.UUID, scan_id: uuid.UUID) -> dict[str, An
             "select count(*) filter (where not cached) as calls, count(*) filter (where cached) as cached, "
             "coalesce(sum(input_tokens) filter (where not cached), 0) as tin, "
             "coalesce(sum(output_tokens) filter (where not cached), 0) as tout, "
-            "count(*) filter (where outcome <> 'ok') as failed from llm_call "
+            "count(*) filter (where outcome <> 'ok') as failed, coalesce(sum(cost_usd), 0) as usd from llm_call "
             "where workspace_id = %(ws)s and scan_id = %(id)s",
             {"id": scan_id},
         )
@@ -336,7 +428,13 @@ def scan_status(db: Database, ws: uuid.UUID, scan_id: uuid.UUID) -> dict[str, An
 
 
 def latest_scan(db: Database, ws: uuid.UUID, finished_only: bool = True) -> dict[str, Any] | None:
-    states = ("succeeded", "partial") if finished_only else ("queued", "running", "succeeded", "partial", "failed")
+    # An ingested scan has no model results: the overview keeps the last analysed scan; the scan panel
+    # (finished_only=False) shows the ingested one, waiting for its model step.
+    states = (
+        ("succeeded", "partial")
+        if finished_only
+        else ("queued", "running", "ingested", "succeeded", "partial", "failed")
+    )
     with db.tx(ws) as tx:
         return tx.one(
             "select * from scan where workspace_id = %(ws)s and state = any(%(states)s) "
@@ -346,7 +444,7 @@ def latest_scan(db: Database, ws: uuid.UUID, finished_only: bool = True) -> dict
 
 
 def set_scan(tx: Tx, scan_id: uuid.UUID, **fields: Any) -> None:
-    allowed = {"state", "reason", "step", "progress", "prompt_versions", "finished_at"}
+    allowed = {"state", "reason", "step", "progress", "prompt_versions", "finished_at", "estimate_tokens"}
     if not fields or set(fields) - allowed:
         raise ValueError(f"unknown scan fields: {set(fields) - allowed}")
     sets = ", ".join(f"{k} = %({k})s" for k in fields)

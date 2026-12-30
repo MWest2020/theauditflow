@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-30
 ---
 
 # API
@@ -79,8 +79,9 @@ outcome `denied`. A workspace keeps at least one owner (409 `last_owner`).
 | `POST {ws}/contradictions/{contradiction_id}/confirmations` | confirm | As for requirements, on the contradiction's status |
 | `POST {ws}/audits/{audit_id}/actions/{action_id}/changes` | decide | Change an action's `text` and/or `status` (`open`, `done`, `dropped`) |
 | `POST {ws}/documents/{document_id}/primary` | decide | Use this member of a duplicate group as primary from the next scan (scan mode). 422 `not_in_group` for a document without copies or versions |
-| `POST {ws}/scans` | scan | Start a scan (scan mode only). 202 with the id; 409 `scan_active`, 409 `scans_off` in sample mode |
-| `GET {ws}/scans/{scan_id}`, `GET {ws}/scans/latest` | read | State, step, progress, per source and per document, model calls and tokens |
+| `POST {ws}/scans` | scan | Start a scan (scan mode only). Body optional: `mode` `full` (default) or `ingest` (read, dedup, masking preview and estimate, no model call; ends `ingested`), `masking` `on`/`off` for this scan (none: the workspace setting). 202 with the id; 409 `scan_active`, `scans_off` in sample mode, `masking_required` (`off` while the owner's setting is on), `masking_unavailable`, `monthly_budget`, `allowance_exhausted` |
+| `POST {ws}/scans/{scan_id}/model` | scan | The model step of the latest scan when it is `ingested`, body `{"masking": "on" | "off" | null}`. 202; 409 `not_ingested`, `not_latest`, `scan_active`, `masking_required`, `masking_unavailable`, `monthly_budget` ([ingest without a model](ingest-without-model.md)) |
+| `GET {ws}/scans/{scan_id}`, `GET {ws}/scans/latest` | read | State (`ingested` too), mode, step, progress, per source and per document (with its copy or version group), model calls, tokens, the model step's estimate and the scan's cost at list price (`cost_usd`) |
 | `GET {ws}/audits/{audit_id}/export.xlsx` | export | Seven-sheet workbook; every cell is text or a number, never a formula |
 | `POST /v1/session`, `DELETE /v1/session` | none | Local development sign-in (password mode) and sign-out |
 | `GET /healthz`, `GET /readyz` | none | Liveness and readiness |

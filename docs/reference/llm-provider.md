@@ -1,9 +1,12 @@
 ---
 status: current
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 ---
 
 # Model provider port
+
+Ingestion calls no model: reading, extraction, duplicates, the masking preview and the estimate are code,
+and an ingest-only scan stops there ([ingest without a model](ingest-without-model.md)).
 
 Every model call goes through one port, `LlmProvider.complete(LlmRequest) -> LlmResponse`
 (`src/theauditflow/llm/port.py`, [ADR 0003](../explanation/adr/0003-llm-provider-port-eu-default.md)).
@@ -87,9 +90,28 @@ round trip against this provider is in [the evaluation of 29 December](eval-2026
 | Where | Provider | Why |
 |---|---|---|
 | CI (`verify.sh`) | `fake` | Deterministic end-to-end check of the pipeline on the synthetic set |
-| Cluster (dev preview) | `fake` | No key there, and the subscription may not serve other people; `claude_cli` refuses the image |
+| Cluster (dev preview) | `anthropic` (since 30 December 2026) | Demo scans on the synthetic set, paid from the monthly API credit, under the monthly cap below; the key is a Kubernetes Secret in the worker only. Before, `fake`. `claude_cli` refuses the image |
 | Operator's machine | `claude_cli` | Development and the evaluation, synthetic data only, local database |
 | Operator's machine | `anthropic` | The masking round trip with a key, synthetic data only |
+
+## What a call costs, and the monthly cap
+
+`src/theauditflow/spend.py`, change `add-ingest-first`. Billed providers (`anthropic`, later `bedrock`)
+price every call at list price from `models/prices.yaml` (USD per million tokens, Haiku's step at
+100,000 prompt tokens; a model id not listed is priced at the most expensive entry, so the ledger errs
+high; a dated id is priced as the listed id it starts with). `fake` and `claude_cli` cost nothing.
+
+- **Per call** `llm_call.cost_usd`, **per scan** `scan.cost_usd` (shown in the scan panel and on
+  `GET {ws}/scans/{id}` as `cost_usd`), **per month** the global table `model_spend` (month, provider,
+  USD, calls, tokens: amounts only, no tenant content), written in the transaction that records the call.
+- **Cap** `LLM_MONTHLY_BUDGET_USD` (default 180, below the monthly credit of 200): at or above it a full
+  scan or model step is refused (409 `monthly_budget`); during a scan the caller adds its own calls to
+  the month's figure read at its start and stops when it reaches the cap (`partial: monthly_budget`).
+  Concurrent calls can overshoot by one call each. Ingest-only scans always run.
+- **Report line**: `theauditflow spend` (in the cluster: `kubectl -n lantri exec deploy/lantri-worker --
+  python -m theauditflow.cli spend --scans`) prints "<name> used USD x of the USD 200 monthly credit in
+  <month> (cap USD 180; n scans, m calls, t tokens)". The provider's console stays the truth; the ledger
+  is list price and errs high.
 
 ## Prompts and schemas
 

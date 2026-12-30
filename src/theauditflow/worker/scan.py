@@ -15,8 +15,10 @@ import json
 import threading
 import uuid
 from collections.abc import Sequence
+from decimal import Decimal
 from typing import Any
 
+from theauditflow import spend
 from theauditflow.analysis import pipeline as pl
 from theauditflow.analysis.dedup import DocText, apply_primary_choices, find_groups, text_sha256
 from theauditflow.analysis.prefilter import Bm25Index
@@ -28,7 +30,7 @@ from theauditflow.db import Database, Tx, jsonb
 from theauditflow.extract import EXTRACTOR_VERSION, addresses_model, extract_isolated, kind_of
 from theauditflow.llm.port import LlmError, LlmFailure, LlmProvider, LlmRequest, MaskingRefused
 from theauditflow.masking import store as masking_store
-from theauditflow.masking.apply import detector_from_settings, key_for, mask_inputs
+from theauditflow.masking.apply import available, detector_from_settings, key_for, mask_inputs
 from theauditflow.masking.detector import Detector, MaskingUnavailable
 from theauditflow.masking.guard import GuardedProvider
 from theauditflow.masking.mask import Masker, MaskingCollision
@@ -234,6 +236,10 @@ def _doc_status(
 # --- model calls: cache, budget, retry, record ----------------------------------------------------
 
 
+class MonthlyBudgetExhausted(pl.BudgetExhausted):
+    """The month's billed spend reached LLM_MONTHLY_BUDGET_USD during the scan."""
+
+
 class DbCaller:
     def __init__(
         self,
@@ -256,6 +262,14 @@ class DbCaller:
                 {"s": scan_id},
             )
         self.used = int(row["used"]) if row else 0
+        # Cost (src/theauditflow/spend.py): billed providers only. The month's spend is read once; this
+        # caller adds its own calls to it and stops at the cap.
+        self.billed = spend.billed(provider.name)
+        self.prices = spend.load_prices(settings.prices_file) if self.billed else None
+        self.cap = Decimal(str(settings.llm_monthly_budget_usd))
+        self.month_base = spend.month_spend(db).usd if self.billed else Decimal(0)
+        self.spent = Decimal(0)
+        self.monthly_stopped = False
 
     def restore(self, text: str, content: str) -> tuple[str, int]:
         """Model text back to the original values, from this request's placeholders (ADR 0014)."""
@@ -286,6 +300,9 @@ class DbCaller:
         with self.lock:
             if self.used + len(content) // 4 > self.budget:
                 raise pl.BudgetExhausted(f"{self.used} of {self.budget} tokens used")
+            if self.billed and self.month_base + self.spent >= self.cap:
+                self.monthly_stopped = True
+                raise MonthlyBudgetExhausted(f"USD {self.month_base + self.spent:.2f} of {self.cap:.2f} this month")
         if self.masker is not None:  # for the fake providers only: meta never leaves the process
             masker = self.masker
             meta = {**meta, "mask_text": lambda t: masker.mask(t, count=False).masked}
@@ -337,13 +354,24 @@ class DbCaller:
         assert last is not None
         raise last
 
+    def cost(self, role: str, model: str, tin: int, tout: int) -> Decimal:
+        """List price of one call; a failed call without a model id is priced as the role's model."""
+        if self.prices is None or (tin == 0 and tout == 0):
+            return Decimal(0)
+        return self.prices.cost(model or self.settings.model_for(role) or "", tin, tout)
+
     def _record(
         self, tx: Tx, p: Prompt, model: str, tin: int, tout: int, stop: str, outcome: str, cached: bool = False
     ) -> None:
+        usd = Decimal(0) if cached else self.cost(str(p.role), model, tin, tout)
+        if usd:
+            with self.lock:
+                self.spent += usd
+            spend.add_call(tx, self.provider.name, usd, tin, tout)
         tx.execute(
             "insert into llm_call (workspace_id, scan_id, role, provider, model_id, prompt_version, input_tokens, "
-            "output_tokens, stop_reason, outcome, cached) values (%(ws)s, %(s)s, %(r)s, %(p)s, %(m)s, %(pv)s, "
-            "%(ti)s, %(to)s, %(stop)s, %(o)s, %(c)s)",
+            "output_tokens, stop_reason, outcome, cached, cost_usd) values (%(ws)s, %(s)s, %(r)s, %(p)s, %(m)s, "
+            "%(pv)s, %(ti)s, %(to)s, %(stop)s, %(o)s, %(c)s, %(usd)s)",
             {
                 "s": self.scan_id,
                 "r": str(p.role),
@@ -355,6 +383,7 @@ class DbCaller:
                 "stop": stop,
                 "o": outcome,
                 "c": cached,
+                "usd": usd,
             },
         )
 
@@ -460,12 +489,20 @@ DETECTOR_OVERRIDE: Detector | None = None
 def run_analyse(
     db: Database, ws: uuid.UUID, scan_id: uuid.UUID, settings: Settings, provider: LlmProvider, packs: dict[str, Pack]
 ) -> str:
-    """Returns the final state: succeeded, partial or failed."""
+    """Returns the final state: succeeded, partial or failed; `ingested` for an ingest-only scan before
+    its model step."""
     with db.tx(ws) as tx:
         audit = get_audit(tx)
         scan = tx.one("select * from scan where workspace_id = %(ws)s and id = %(s)s", {"s": scan_id})
         for table in DERIVED:  # a retried job starts the analysis again; cached answers make that cheap
             tx.execute(f"delete from {table} where workspace_id = %(ws)s and scan_id = %(s)s", {"s": scan_id})  # noqa: S608
+        # Exact copies are marked by dedup below; a retried job or a model step after ingest finds them
+        # again from the same read documents.
+        tx.execute(
+            "update scan_document set status = 'read', skip_reason = null where workspace_id = %(ws)s "
+            "and scan_id = %(s)s and skip_reason = 'duplicate_exact'",
+            {"s": scan_id},
+        )
         set_scan(tx, scan_id, state="running", step="dedup", prompt_versions=versions())
         docs_rows = tx.all(
             "select sd.document_id, sd.version_id, sd.status, sd.skip_reason, d.name, d.media_type, d.modified, "
@@ -574,12 +611,18 @@ def run_analyse(
         with db.tx(ws) as tx:
             progress(tx, scan_id, name, done, total)
 
-    # Masking (ADR 0014), when the owner switched it on: every input masked before any model call, the
-    # guard in front of the provider. Masking that cannot run stops the scan here; nothing is sent.
+    # Ingest only (add-ingest-first): no model call. The scan ends `ingested` with what was read, the
+    # duplicates, a masking preview and the model step's estimate; the model step is a `model` job later.
+    if scan["mode"] == "ingest" and scan["model_requested_at"] is None:
+        return _finish_ingest(db, ws, scan_id, settings, provider, primaries, names, scope, step)
+
+    # Masking (ADR 0014), when the owner switched it on or this scan's model step chose it: every input
+    # masked before any model call, the guard in front of the provider. Masking that cannot run stops the
+    # scan here; nothing is sent.
     masker: Masker | None = None
     masking_report: dict[str, Any] | None = None
     guard: GuardedProvider | None = None
-    if masking_store.is_enabled(db, ws):
+    if masking_store.is_enabled(db, ws) or scan["masking_choice"] == "on":
         set_step(db, ws, scan_id, "mask")
         try:
             key = key_for(settings, ws)
@@ -606,6 +649,8 @@ def run_analyse(
     keep = selection_size(settings, provider.name)
     memory = DbSelectionMemory(db, ws, settings, provider.name)
     estimate = estimate_tokens(primaries, scope, settings.triage_max_passages, keep)
+    with db.tx(ws) as tx:
+        set_scan(tx, scan_id, estimate_tokens=estimate)
     # A budget cut by what is left of the allowance does not refuse the scan up front: it runs until the
     # allowance is used, the rest ends not assessed, and a later scan reuses what was read.
     if estimate > call.budget and not scan["allowance_limited"]:
@@ -625,7 +670,8 @@ def run_analyse(
         step("contradictions", 1, 1)
     except pl.BudgetExhausted as exc:
         _store_masking(db, ws, scan_id, _masking_summary(masking_report, masker, counters, guard))
-        _finish(db, ws, scan_id, "partial", f"budget_exhausted: {exc}")
+        code = "monthly_budget" if isinstance(exc, MonthlyBudgetExhausted) else "budget_exhausted"
+        _finish(db, ws, scan_id, "partial", f"{code}: {exc}")
         return "partial"
     with db.tx(ws) as tx:
         tx.many(
@@ -781,7 +827,7 @@ def run_analyse(
     failed_triage = sum(1 for p in proposals if p.reason_code in ("failed", "budget_exhausted", "masking_refused"))
     reasons = []
     if exhausted.is_set():
-        reasons.append("budget_exhausted")
+        reasons.append("monthly_budget" if call.monthly_stopped else "budget_exhausted")
     if counters.masking_refused:
         reasons.append(f"{counters.masking_refused} requests refused by the masking guard (masking_refused)")
     if counters.failed_calls:
@@ -797,6 +843,46 @@ def run_analyse(
     _store_masking(db, ws, scan_id, _masking_summary(masking_report, masker, counters, guard))
     _finish(db, ws, scan_id, state, note)
     return state
+
+
+def _finish_ingest(
+    db: Database,
+    ws: uuid.UUID,
+    scan_id: uuid.UUID,
+    settings: Settings,
+    provider: LlmProvider,
+    primaries: list[pl.DocInput],
+    names: dict[str, str],
+    scope: list[pl.ScopeItem],
+    step: Any,
+) -> str:
+    """Close an ingest-only scan: a masking preview with our own recogniser when the instance can mask
+    (counts only; its detections are cached, so the model step does not run the recogniser again), and
+    the token estimate of the model step. Nothing is sent to a model."""
+    report: dict[str, Any] | None = None
+    if available(settings):
+        set_step(db, ws, scan_id, "mask")
+        try:
+            key = key_for(settings, ws)
+            with db.tx(ws) as tx:
+                found_entries = masking_store.entries(tx)
+                dict_version = masking_store.version(tx)
+            detector = DETECTOR_OVERRIDE or detector_from_settings(settings)
+            step("mask", 0, sum(len(d.passages) for d in primaries))
+            m = mask_inputs(
+                db, ws, key, found_entries, detector, primaries, names, scope, lambda d, t: step("mask", d, t)
+            )
+            report = {**m.report, "dictionary_version": dict_version, **m.masker.report()}
+        except (MaskingUnavailable, MaskingCollision) as exc:
+            report = {"stopped": "masking_collision" if isinstance(exc, MaskingCollision) else "masking_unavailable"}
+        report = {**report, "enabled": False, "preview": True}
+    keep = selection_size(settings, provider.name)
+    estimate = estimate_tokens(primaries, scope, settings.triage_max_passages, keep)
+    with db.tx(ws) as tx:
+        set_scan(tx, scan_id, estimate_tokens=estimate)
+    _store_masking(db, ws, scan_id, report)
+    _finish(db, ws, scan_id, "ingested", None)
+    return "ingested"
 
 
 def _masking_summary(
@@ -832,8 +918,9 @@ def set_step(db: Database, ws: uuid.UUID, scan_id: uuid.UUID, name: str) -> None
 def _finish(db: Database, ws: uuid.UUID, scan_id: uuid.UUID, state: str, reason: str | None) -> None:
     with db.tx(ws) as tx:
         tx.execute(
-            "update scan set state = %(st)s, reason = %(r)s, step = 'done', finished_at = now() "
-            "where workspace_id = %(ws)s and id = %(s)s",
+            "update scan set state = %(st)s, reason = %(r)s, step = 'done', finished_at = now(), "
+            "cost_usd = (select coalesce(sum(cost_usd), 0) from llm_call where workspace_id = %(ws)s "
+            "and scan_id = %(s)s) where workspace_id = %(ws)s and id = %(s)s",
             {"st": state, "r": reason, "s": scan_id},
         )
 

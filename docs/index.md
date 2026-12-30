@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-30
 ---
 
 # theauditflow
@@ -19,7 +19,8 @@ xlsx export read from it.
 - [Product site](reference/site.md): six static pages in Dutch and English under `/site/`, behind the login until the owner says it may be public
 - [Cost per scan and the pricing model](reference/pricing-cost-model.md): model cost and duration per scan measured on a real-size synthetic set, per model profile; rescans; the offers capped on tokens with their margin; retention; bring-your-own-key design note
 - [Which model for which role](reference/model-choice.md): the model mixes tried against the evaluation thresholds, and why Haiku reads and selects while Sonnet judges
-- [Model provider port](reference/llm-provider.md) and the `claude -p` worker
+- [Model provider port](reference/llm-provider.md) and the `claude -p` worker; the cost ledger and the monthly cap
+- [Ingest without a model](reference/ingest-without-model.md): what ingestion does without a model, what a model would add there, and the model step with its masking choice
 - [Source connectors](reference/connectors.md): read-only Drive, Nextcloud and folder, allow-list, preflight
 - [API](reference/api.md): endpoints, scans, append-only decisions, writes from a browser
 - [Readiness rule](reference/glance-rule.md): how the overview decides in control, not yet or unknown per standard

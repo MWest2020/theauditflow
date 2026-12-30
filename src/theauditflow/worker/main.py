@@ -96,7 +96,7 @@ def run_job(
                 if src is None:
                     raise RuntimeError(f"source {job['source_id']} is no longer configured")
                 run_source(db, ws, scan_id, src)  # type: ignore[arg-type]
-            else:
+            else:  # `analyse`, or `model`: the model step of an ingested scan
                 own = packs_for(db, ws, packs)  # type: ignore[arg-type]
                 run_analyse(db, ws, scan_id, settings, provider, own)  # type: ignore[arg-type]
     except Exception as exc:
@@ -104,7 +104,7 @@ def run_job(
         print(f"worker: job {job['id']} ({job['kind']}) failed: {detail}", file=sys.stderr)
         traceback.print_exc()
         final = queue.failed(db, job, detail)
-        if final and job["kind"] == "analyse":
+        if final and job["kind"] in ("analyse", "model"):
             fail_scan(db, ws, scan_id, f"failed: {detail[:200]}")  # type: ignore[arg-type]
         return
     queue.done(db, job)

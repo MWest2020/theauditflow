@@ -357,6 +357,16 @@
             "title": "Manage Style",
             "type": "boolean"
           },
+          "masking_available": {
+            "default": false,
+            "title": "Masking Available",
+            "type": "boolean"
+          },
+          "masking_on": {
+            "default": false,
+            "title": "Masking On",
+            "type": "boolean"
+          },
           "plan_audit": {
             "default": false,
             "title": "Plan Audit",
@@ -378,6 +388,16 @@
               "viewer"
             ],
             "title": "Role",
+            "type": "string"
+          },
+          "scan_location": {
+            "default": "",
+            "enum": [
+              "local",
+              "cloud",
+              ""
+            ],
+            "title": "Scan Location",
             "type": "string"
           },
           "scan_provider": {
@@ -1562,7 +1582,7 @@
         "type": "object"
       },
       "MaskingReport": {
-        "description": "A scan's masking report: counts only, never a masked value.",
+        "description": "A scan's masking report: counts only, never a masked value. `preview`: counted during an\ningest-only scan, nothing was sent.",
         "properties": {
           "by_document": {
             "additionalProperties": {
@@ -1618,6 +1638,11 @@
           "placeholders": {
             "title": "Placeholders",
             "type": "integer"
+          },
+          "preview": {
+            "default": false,
+            "title": "Preview",
+            "type": "boolean"
           },
           "quotes_cut_by_placeholder": {
             "title": "Quotes Cut By Placeholder",
@@ -1858,6 +1883,28 @@
           "role"
         ],
         "title": "MemberRequest",
+        "type": "object"
+      },
+      "ModelStepRequest": {
+        "description": "The model step of an ingested scan, with this scan's masking choice (none: the workspace setting).",
+        "properties": {
+          "masking": {
+            "anyOf": [
+              {
+                "enum": [
+                  "on",
+                  "off"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Masking"
+          }
+        },
+        "title": "ModelStepRequest",
         "type": "object"
       },
       "ModelView": {
@@ -3323,6 +3370,17 @@
             ],
             "title": "Detail"
           },
+          "duplicate_group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duplicate Group"
+          },
           "id": {
             "title": "Id",
             "type": "string"
@@ -3464,12 +3522,28 @@
             "title": "Cached Calls",
             "type": "integer"
           },
+          "cost_usd": {
+            "default": 0.0,
+            "title": "Cost Usd",
+            "type": "number"
+          },
           "documents": {
             "items": {
               "$ref": "#/components/schemas/ScanDocumentStatus"
             },
             "title": "Documents",
             "type": "array"
+          },
+          "estimate_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate Tokens"
           },
           "failed_calls": {
             "title": "Failed Calls",
@@ -3508,12 +3582,58 @@
               }
             ]
           },
+          "masking_choice": {
+            "anyOf": [
+              {
+                "enum": [
+                  "on",
+                  "off"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Masking Choice"
+          },
+          "mode": {
+            "default": "full",
+            "enum": [
+              "full",
+              "ingest"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
           "model_ids": {
             "additionalProperties": {
               "type": "string"
             },
             "title": "Model Ids",
             "type": "object"
+          },
+          "model_requested_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Requested At"
+          },
+          "model_requested_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Requested By"
           },
           "output_tokens": {
             "title": "Output Tokens",
@@ -3553,6 +3673,7 @@
             "enum": [
               "queued",
               "running",
+              "ingested",
               "succeeded",
               "partial",
               "failed"
@@ -4067,6 +4188,37 @@
           "starter"
         ],
         "title": "StandardsList",
+        "type": "object"
+      },
+      "StartScanRequest": {
+        "description": "`full` reads and calls the model; `ingest` reads only, without any model call, and ends `ingested`\n(the model step follows on request). `masking`: this scan's choice; none keeps the workspace setting.\n`off` is refused when the owner switched masking on.",
+        "properties": {
+          "masking": {
+            "anyOf": [
+              {
+                "enum": [
+                  "on",
+                  "off"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Masking"
+          },
+          "mode": {
+            "default": "full",
+            "enum": [
+              "full",
+              "ingest"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "title": "StartScanRequest",
         "type": "object"
       },
       "StarterPack": {
@@ -7261,6 +7413,23 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/StartScanRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "202": {
             "content": {
@@ -7625,6 +7794,135 @@
         "summary": "Get Scan Masking",
         "tags": [
           "masking"
+        ]
+      }
+    },
+    "/v1/workspaces/{workspace_id}/scans/{scan_id}/model": {
+      "post": {
+        "description": "The model step of an ingested scan: the model roles run on what the ingest read.",
+        "operationId": "post_model_step_v1_workspaces__workspace_id__scans__scan_id__model_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scan_id",
+            "required": true,
+            "schema": {
+              "title": "Scan Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ModelStepRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanStarted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Model Step",
+        "tags": [
+          "scans"
         ]
       }
     },

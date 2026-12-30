@@ -485,6 +485,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/workspaces/{workspace_id}/scans/{scan_id}/model": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Model Step
+         * @description The model step of an ingested scan: the model roles run on what the ingest read.
+         */
+        post: operations["post_model_step_v1_workspaces__workspace_id__scans__scan_id__model_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/workspaces/{workspace_id}/scope": {
         parameters: {
             query?: never;
@@ -759,6 +779,16 @@ export interface components {
              */
             manage_style: boolean;
             /**
+             * Masking Available
+             * @default false
+             */
+            masking_available: boolean;
+            /**
+             * Masking On
+             * @default false
+             */
+            masking_on: boolean;
+            /**
              * Plan Audit
              * @default false
              */
@@ -772,6 +802,12 @@ export interface components {
              * @enum {string}
              */
             role: "owner" | "consultant" | "auditor" | "viewer";
+            /**
+             * Scan Location
+             * @default
+             * @enum {string}
+             */
+            scan_location: "local" | "cloud" | "";
             /**
              * Scan Provider
              * @default
@@ -1219,7 +1255,8 @@ export interface components {
         };
         /**
          * MaskingReport
-         * @description A scan's masking report: counts only, never a masked value.
+         * @description A scan's masking report: counts only, never a masked value. `preview`: counted during an
+         *     ingest-only scan, nothing was sent.
          */
         MaskingReport: {
             /** By Document */
@@ -1248,6 +1285,11 @@ export interface components {
             never_mask_used: number;
             /** Placeholders */
             placeholders: number;
+            /**
+             * Preview
+             * @default false
+             */
+            preview: boolean;
             /** Quotes Cut By Placeholder */
             quotes_cut_by_placeholder: number;
             /** Refused Requests */
@@ -1331,6 +1373,14 @@ export interface components {
              * @enum {string}
              */
             role: "owner" | "consultant" | "auditor" | "viewer";
+        };
+        /**
+         * ModelStepRequest
+         * @description The model step of an ingested scan, with this scan's masking choice (none: the workspace setting).
+         */
+        ModelStepRequest: {
+            /** Masking */
+            masking?: ("on" | "off") | null;
         };
         /**
          * ModelView
@@ -1854,6 +1904,8 @@ export interface components {
         ScanDocumentStatus: {
             /** Detail */
             detail: string | null;
+            /** Duplicate Group */
+            duplicate_group?: string | null;
             /** Id */
             id: string;
             /** Name */
@@ -1907,8 +1959,15 @@ export interface components {
         ScanStatus: {
             /** Cached Calls */
             cached_calls: number;
+            /**
+             * Cost Usd
+             * @default 0
+             */
+            cost_usd: number;
             /** Documents */
             documents: components["schemas"]["ScanDocumentStatus"][];
+            /** Estimate Tokens */
+            estimate_tokens?: number | null;
             /** Failed Calls */
             failed_calls: number;
             /** Finished At */
@@ -1920,10 +1979,22 @@ export interface components {
             /** Llm Calls */
             llm_calls: number;
             masking?: components["schemas"]["MaskingReport"] | null;
+            /** Masking Choice */
+            masking_choice?: ("on" | "off") | null;
+            /**
+             * Mode
+             * @default full
+             * @enum {string}
+             */
+            mode: "full" | "ingest";
             /** Model Ids */
             model_ids: {
                 [key: string]: string;
             };
+            /** Model Requested At */
+            model_requested_at?: string | null;
+            /** Model Requested By */
+            model_requested_by?: string | null;
             /** Output Tokens */
             output_tokens: number;
             /** Provider */
@@ -1940,7 +2011,7 @@ export interface components {
              * State
              * @enum {string}
              */
-            state: "queued" | "running" | "succeeded" | "partial" | "failed";
+            state: "queued" | "running" | "ingested" | "succeeded" | "partial" | "failed";
             /** Step */
             step: string;
             /** Steps */
@@ -2116,6 +2187,22 @@ export interface components {
             own: components["schemas"]["OwnStandardInfo"][];
             /** Starter */
             starter: components["schemas"]["StarterPack"][];
+        };
+        /**
+         * StartScanRequest
+         * @description `full` reads and calls the model; `ingest` reads only, without any model call, and ends `ingested`
+         *     (the model step follows on request). `masking`: this scan's choice; none keeps the workspace setting.
+         *     `off` is refused when the owner switched masking on.
+         */
+        StartScanRequest: {
+            /** Masking */
+            masking?: ("on" | "off") | null;
+            /**
+             * Mode
+             * @default full
+             * @enum {string}
+             */
+            mode: "full" | "ingest";
         };
         /**
          * StarterPack
@@ -4042,7 +4129,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["StartScanRequest"] | null;
+            };
+        };
         responses: {
             /** @description Successful Response */
             202: {
@@ -4270,6 +4361,82 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_model_step_v1_workspaces__workspace_id__scans__scan_id__model_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scan_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ModelStepRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScanStarted"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflict */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

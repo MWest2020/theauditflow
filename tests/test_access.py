@@ -57,6 +57,7 @@ def _calls(c: WsClient, target: str) -> list[tuple[str, str, str, dict[str, Any]
         ("GET", "{W}/scans/latest", f"{ws}/scans/latest", None),
         ("GET", "{W}/scans/{scan_id}", f"{ws}/scans/{uuid.uuid4()}", None),
         ("POST", "{W}/scans", f"{ws}/scans", None),
+        ("POST", "{W}/scans/{scan_id}/model", f"{ws}/scans/{uuid.uuid4()}/model", {"masking": None}),
         ("GET", "{W}/audits/{audit_id}/export.xlsx", f"{ws}/audits/{a}/export.xlsx", None),
         (
             "POST",

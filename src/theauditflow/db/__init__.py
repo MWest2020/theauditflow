@@ -21,8 +21,9 @@ from psycopg import sql
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
-# Global: no tenant content. `job` holds ids and counters only and is claimed across workspaces.
-GLOBAL_TABLES = frozenset({"workspace", "schema_migration", "account", "app_user", "job"})
+# Global: no tenant content. `job` holds ids and counters only and is claimed across workspaces;
+# `model_spend` holds the month's billed amounts per provider (src/theauditflow/spend.py).
+GLOBAL_TABLES = frozenset({"workspace", "schema_migration", "account", "app_user", "job", "model_spend"})
 MIGRATION_LOCK = 7_204_118_301  # pg_advisory_lock key: one migrator at a time
 
 Row = dict[str, Any]

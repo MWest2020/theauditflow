@@ -52,6 +52,7 @@ def report_of(sid: uuid.UUID, r: dict[str, Any]) -> s.MaskingReport:
     return s.MaskingReport(
         scan_id=str(sid),
         enabled=bool(r.get("enabled")),
+        preview=bool(r.get("preview")),
         stopped=r.get("stopped"),
         by_type=r.get("by_type", {}),
         by_layer=r.get("by_layer", {}),

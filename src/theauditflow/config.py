@@ -289,6 +289,12 @@ class Settings(SourceSettings):
     # words, the default) or `bm25` (weighted, length-corrected, with a code-built context line). The
     # default changes only on measured end recall (docs/reference/eval-2026-12-26-passage-recall.md).
     triage_prefilter: str = Field("count", pattern=r"^(count|bm25)$")
+    # What billed model calls may cost per calendar month (UTC), over every workspace of this instance
+    # (src/theauditflow/spend.py). At or above the cap a cloud scan or model step is refused and a running
+    # scan stops as partial; ingest-only scans always run. The credit is what the report line compares
+    # with. Prices per model id: `prices.yaml` next to LLM_MODELS_FILE.
+    llm_monthly_budget_usd: float = Field(180.0, ge=0)
+    llm_monthly_credit_usd: float = Field(200.0, ge=0)
     # Part of the cache key for model answers: the evaluation sets it per run, so runs are independent.
     llm_cache_salt: str = ""
     # Near duplicates: Jaccard over five-word shingles at or above this joins a version group.
@@ -331,6 +337,15 @@ class Settings(SourceSettings):
 
     def demo_owner_list(self) -> list[str]:
         return [u.strip().lower() for u in self.demo_workspace_owners.split(",") if u.strip()]
+
+    @property
+    def prices_file(self) -> Path:
+        return self.llm_models_file.parent / "prices.yaml"
+
+    @property
+    def provider_location(self) -> str:
+        """Where model calls go: `local` (fake: nothing leaves the instance) or `cloud`."""
+        return "local" if self.llm_provider is LlmProviderKind.FAKE else "cloud"
 
     def model_for(self, role: str) -> str | None:
         value = getattr(self, f"llm_model_{role}", None)
@@ -399,8 +414,8 @@ def startup_problems(s: Settings) -> list[str]:
         s.data_class is not DataClass.SYNTHETIC
     ):
         out.append(f"LLM_PROVIDER={s.llm_provider} requires DATA_CLASS=synthetic")
-    if s.llm_provider is LlmProviderKind.ANTHROPIC and s.anthropic_api_key is None:
-        out.append("LLM_PROVIDER=anthropic requires ANTHROPIC_API_KEY")
+    # The API key is checked where it is used: the provider refuses to start without it, and the worker
+    # builds the provider at start. The API and the migrate step need no key (dev cluster: worker only).
     if s.data_class is DataClass.CUSTOMER:
         if s.llm_provider is not LlmProviderKind.BEDROCK:
             out.append("DATA_CLASS=customer requires LLM_PROVIDER=bedrock")

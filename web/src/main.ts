@@ -477,6 +477,15 @@ function poll(id: string): void {
   }, 2000);
 }
 
+async function followScan(id: string, text: string): Promise<void> {
+  const got = await api.GET("/v1/workspaces/{workspace_id}/scans/{scan_id}", { params: { path: { ...wsPath(), scan_id: id } } });
+  scan = got.data ?? null;
+  flash = { text };
+  redrawScan();
+  announce(text);
+  poll(id);
+}
+
 async function loadScan(): Promise<void> {
   scan = null;
   if (!overview?.capabilities.scan_provider) return;
@@ -486,18 +495,21 @@ async function loadScan(): Promise<void> {
 }
 
 const write: Writes = {
-  async startScan() {
-    const { data, response, error } = await api.POST("/v1/workspaces/{workspace_id}/scans", { params: { path: wsPath() } });
+  async startScan(mode = "full", masking = null) {
+    const { data, response, error } = await api.POST("/v1/workspaces/{workspace_id}/scans", { params: { path: wsPath() }, body: { mode, masking } });
     if (!response.ok || !data) {
       if (response.status === 409) await loadScan();
       return fail(problem(error, t.scan.startFailed));
     }
-    const got = await api.GET("/v1/workspaces/{workspace_id}/scans/{scan_id}", { params: { path: { ...wsPath(), scan_id: data.id } } });
-    scan = got.data ?? null;
-    flash = { text: t.scan.startedFlash };
-    redrawScan();
-    announce(t.scan.startedFlash);
-    poll(data.id);
+    await followScan(data.id, mode === "ingest" ? t.scan.ingestStartedFlash : t.scan.startedFlash);
+  },
+  async startModelStep(scanId, masking) {
+    const { data, response, error } = await api.POST("/v1/workspaces/{workspace_id}/scans/{scan_id}/model", { params: { path: { ...wsPath(), scan_id: scanId } }, body: { masking } });
+    if (!response.ok || !data) {
+      if (response.status === 409) await loadScan();
+      return fail(problem(error, t.scan.startFailed));
+    }
+    await followScan(data.id, t.scan.modelStartedFlash);
   },
   async decideRequirement(key, state, note, label) {
     if (!overview) return;
