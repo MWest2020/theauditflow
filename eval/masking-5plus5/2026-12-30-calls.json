@@ -1,0 +1,203 @@
+[
+ {
+  "attempts_by_role_and_outcome": {
+   "claims:ok": 14,
+   "compare:ok": 14,
+   "prepare:ok": 22,
+   "prepare:schema": 5,
+   "select:ok": 27,
+   "summarize:ok": 18,
+   "triage:ok": 27
+  },
+  "cost_usd": 0.322382,
+  "masking": "on",
+  "placeholders": 38,
+  "refused_requests": 0,
+  "scan_id": "52560114-9589-4fe6-903e-5fb3dded5b10",
+  "seconds": 212.2,
+  "state": "succeeded",
+  "unbracketed_restored": 0,
+  "unknown_references": 0
+ },
+ {
+  "attempts_by_role_and_outcome": {
+   "claims:ok": 14,
+   "compare:ok": 16,
+   "prepare:ok": 22,
+   "prepare:schema": 1,
+   "select:ok": 27,
+   "summarize:ok": 18,
+   "triage:ok": 27
+  },
+  "cost_usd": 0.304647,
+  "masking": "off",
+  "placeholders": null,
+  "refused_requests": null,
+  "scan_id": "57b70119-cd9c-4bea-9329-d774adf00f5e",
+  "seconds": 203.0,
+  "state": "succeeded",
+  "unbracketed_restored": null,
+  "unknown_references": null
+ },
+ {
+  "attempts_by_role_and_outcome": {
+   "claims:ok": 14,
+   "compare:ok": 15,
+   "prepare:ok": 22,
+   "prepare:schema": 1,
+   "select:ok": 27,
+   "summarize:ok": 18,
+   "triage:ok": 27
+  },
+  "cost_usd": 0.313267,
+  "masking": "on",
+  "placeholders": 38,
+  "refused_requests": 0,
+  "scan_id": "639b5bf4-a2a6-4b25-9ba7-60bb14f70740",
+  "seconds": 202.1,
+  "state": "succeeded",
+  "unbracketed_restored": 0,
+  "unknown_references": 0
+ },
+ {
+  "attempts_by_role_and_outcome": {
+   "claims:ok": 14,
+   "compare:ok": 16,
+   "prepare:ok": 22,
+   "prepare:schema": 7,
+   "select:ok": 27,
+   "summarize:ok": 18,
+   "triage:ok": 27
+  },
+  "cost_usd": 0.29423,
+  "masking": "off",
+  "placeholders": null,
+  "refused_requests": null,
+  "scan_id": "e78e9d59-7151-43a5-b6a9-cf81ff7a5768",
+  "seconds": 195.9,
+  "state": "succeeded",
+  "unbracketed_restored": null,
+  "unknown_references": null
+ },
+ {
+  "attempts_by_role_and_outcome": {
+   "claims:ok": 14,
+   "compare:ok": 14,
+   "prepare:ok": 22,
+   "prepare:schema": 5,
+   "select:ok": 27,
+   "summarize:ok": 18,
+   "triage:ok": 27
+  },
+  "cost_usd": 0.314446,
+  "masking": "on",
+  "placeholders": 38,
+  "refused_requests": 0,
+  "scan_id": "ab3b6bd2-7d75-42f0-8a83-7d57791dc2e3",
+  "seconds": 205.0,
+  "state": "succeeded",
+  "unbracketed_restored": 0,
+  "unknown_references": 0
+ },
+ {
+  "attempts_by_role_and_outcome": {
+   "claims:ok": 14,
+   "compare:ok": 14,
+   "prepare:ok": 22,
+   "prepare:schema": 5,
+   "select:ok": 27,
+   "summarize:ok": 19,
+   "summarize:schema": 2,
+   "triage:ok": 27
+  },
+  "cost_usd": 0.302571,
+  "masking": "off",
+  "placeholders": null,
+  "refused_requests": null,
+  "scan_id": "51fc8f64-819d-4602-b876-48c237d359d9",
+  "seconds": 193.6,
+  "state": "succeeded",
+  "unbracketed_restored": null,
+  "unknown_references": null
+ },
+ {
+  "attempts_by_role_and_outcome": {
+   "claims:ok": 14,
+   "compare:ok": 15,
+   "prepare:ok": 22,
+   "prepare:schema": 6,
+   "select:ok": 27,
+   "summarize:ok": 18,
+   "triage:ok": 27
+  },
+  "cost_usd": 0.31056,
+  "masking": "on",
+  "placeholders": 38,
+  "refused_requests": 0,
+  "scan_id": "fcc6456b-1258-4f03-bc8c-10177ed4d1fa",
+  "seconds": 198.0,
+  "state": "succeeded",
+  "unbracketed_restored": 0,
+  "unknown_references": 0
+ },
+ {
+  "attempts_by_role_and_outcome": {
+   "claims:ok": 14,
+   "compare:ok": 16,
+   "prepare:ok": 22,
+   "prepare:schema": 6,
+   "select:ok": 27,
+   "summarize:ok": 18,
+   "triage:ok": 27
+  },
+  "cost_usd": 0.301639,
+  "masking": "off",
+  "placeholders": null,
+  "refused_requests": null,
+  "scan_id": "8fcc699b-8399-408f-b73e-1208446f27f6",
+  "seconds": 196.4,
+  "state": "succeeded",
+  "unbracketed_restored": null,
+  "unknown_references": null
+ },
+ {
+  "attempts_by_role_and_outcome": {
+   "claims:ok": 14,
+   "compare:ok": 17,
+   "prepare:ok": 22,
+   "prepare:schema": 6,
+   "select:ok": 27,
+   "summarize:ok": 19,
+   "triage:ok": 27
+  },
+  "cost_usd": 0.320218,
+  "masking": "on",
+  "placeholders": 38,
+  "refused_requests": 0,
+  "scan_id": "4be59089-88ef-4587-9381-6327b9503760",
+  "seconds": 209.1,
+  "state": "succeeded",
+  "unbracketed_restored": 0,
+  "unknown_references": 0
+ },
+ {
+  "attempts_by_role_and_outcome": {
+   "claims:ok": 14,
+   "compare:ok": 16,
+   "prepare:ok": 22,
+   "prepare:schema": 5,
+   "select:ok": 27,
+   "summarize:ok": 18,
+   "triage:ok": 27
+  },
+  "cost_usd": 0.308543,
+  "masking": "off",
+  "placeholders": null,
+  "refused_requests": null,
+  "scan_id": "27e8ec8b-39bf-4266-b68a-97264cae4910",
+  "seconds": 203.4,
+  "state": "succeeded",
+  "unbracketed_restored": null,
+  "unknown_references": null
+ }
+]

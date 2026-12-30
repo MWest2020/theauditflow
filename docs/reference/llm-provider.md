@@ -119,7 +119,10 @@ unreadable, 1 image skipped, 1 copy; preview 38 placeholders; estimate 461,359 t
 130 calls, 446,566 tokens, USD 0.31 at list price (triage on Sonnet USD 0.26 of it), 198 seconds, 27
 requirements assessed (5 conform, 15 minor, 2 major, 5 to ask), 6 contradictions, 0 requests refused by
 the masking guard. It ended `partial`: 2 of 22 preparation calls failed the schema check twice (8
-failed attempts, Haiku writing actions over 300 characters, as in the evaluation of 29 December).
+failed attempts, Haiku writing actions over 300 characters, as in the evaluation of 29 December). Since
+image `sha-8b5fa39` the retry carries the check's errors: in ten scans the same day all 49 attempts that
+failed the check passed on their retry and every scan ended `succeeded` ([masking on against off, five
+runs each](eval-2026-12-30-masking-5plus5.md)).
 
 ## Prompts and schemas
 
