@@ -93,7 +93,8 @@ storing it, and SHALL replace any other placeholder-shaped string by "[unknown r
 it. A placeholder of that request that the model returns with one or both brackets lost SHALL be
 restored too, and counted separately, only when its type and code are exactly those of a placeholder
 the request carried; any other unbracketed code of a known type SHALL become "[unknown reference]" and be
-counted. Serves FO-009, FO-015.
+counted, except an unbracketed code without a digit, which SHALL be left as written: a type word, a hyphen
+and a ten-letter word (`PROJECT-MANAGEMENT`) is an ordinary hyphenated word. Serves FO-009, FO-015.
 
 #### Scenario: An interview question naming a person
 
@@ -115,6 +116,11 @@ counted. Serves FO-009, FO-015.
 - **WHEN** the model writes `PERSON-K7Q2XD9M3A` in an answer to a request that did not carry that placeholder
 - **THEN** the stored text says "[unknown reference]" there and the scan record counts one
 
+#### Scenario: A hyphenated word in capitals
+
+- **WHEN** the model writes "PROJECT-MANAGEMENT" and the request carried no such placeholder
+- **THEN** the stored text says "PROJECT-MANAGEMENT" and nothing is counted
+
 #### Scenario: A placeholder from another request
 
 - **WHEN** a triage answer for one requirement names a placeholder that was only in another requirement's request
@@ -129,6 +135,12 @@ other layer runs. Serves no id (threat model T22).
 
 - **WHEN** a document contains the literal text `[PERSON-K7Q2XD9M3A]`
 - **THEN** the request carries a `[PLACEHOLDER_LIKE-…]` placeholder there, and restoration gives back the document's own text
+
+#### Scenario: An ordinary hyphenated word
+
+- **WHEN** a document contains "project-management" or "project-documenten"
+- **THEN** the request carries the word as written: an unbracketed code counts as planted only when its ten
+  characters hold a digit
 
 ### Requirement: Masking that cannot run stops the scan before any model call
 

@@ -4,6 +4,7 @@ offset map, quotes under masking, restoration, the provider-port guard and the r
 from __future__ import annotations
 
 import json
+import re
 from typing import Any
 
 import httpx
@@ -253,7 +254,7 @@ def test_an_unbracketed_code_from_another_request_is_not_restored() -> None:
     for answer in (f"Ask {b[1:-1]} too", f"Ask {b[1:-1]}] too", f"Ask [{b[1:-1]} too"):
         assert m.restore_counted(answer, req) == ("Ask [unknown reference] too", 1, 0), answer
     # a well-formed code the mask never issued, without brackets
-    assert m.restore_counted("Ask PERSON-ABCDEFGHJK's manager", req) == ("Ask [unknown reference]'s manager", 1, 0)
+    assert m.restore_counted("Ask PERSON-ABCDEFGH2K's manager", req) == ("Ask [unknown reference]'s manager", 1, 0)
     # the same code under another type is another placeholder
     assert m.restore_counted(f"Ask ORG-{b[1:-1].split('-', 1)[1]}", f"request with {b}")[1] == 1
     assert m.report()["unknown_references"] == 5 and m.report()["unbracketed_restored"] == 0
@@ -282,6 +283,110 @@ def test_a_document_cannot_supply_an_unbracketed_or_half_bracketed_code() -> Non
         assert "[PLACEHOLDER_LIKE-" in out.masked, planted
         # the model copies the passage: the planted text comes back as the document's own characters
         assert m.restore(out.masked, out.masked)[0] == out.original, planted
+
+
+# Ordinary hyphenated words whose first part is a placeholder type and whose second part has ten letters:
+# the shape of a bare code. None of them may be masked as planted or restored as a reference.
+HYPHENATED_EN = (
+    "project-management",
+    "project-governance",
+    "project-onboarding",
+    "project-milestones",
+    "project-leadership",
+    "project-dashboards",
+    "system-monitoring",
+    "system-components",
+    "system-boundaries",
+    "system-privileges",
+    "email-encryption",
+    "email-signatures",
+    "email-forwarding",
+    "phone-conference",
+    "address-validation",
+    "address-management",
+    "org-management",
+)
+HYPHENATED_NL = (
+    "project-documenten",
+    "project-uitvoering",
+    "project-resultaten",
+    "project-management",
+    "phone-gesprekken",
+    "system-beheerders",
+    "org-afdelingen",
+)
+# Hyphenated words that never had the shape (a type word with a shorter or longer second part, or no type
+# word): controls.
+HYPHENATED_OTHER = (
+    "system-hardening",
+    "email-retention",
+    "org-structure",
+    "project-organisatie",
+    "postcode-gebieden",
+    "email-adressen",
+    "risk-management",
+    "self-assessment",
+    "e-mailadres",
+    "back-upbeleid",
+    "risico-analyse",
+)
+
+
+def _variants(word: str) -> list[str]:
+    return [word, word.title(), word.upper(), f"{word}-plan", f"{word.upper()}'s"]
+
+
+@pytest.mark.parametrize("word", HYPHENATED_EN + HYPHENATED_NL + HYPHENATED_OTHER)
+def test_hyphenated_words_are_not_codes(word: str) -> None:
+    m = masker()
+    for w in _variants(word):
+        text = f"De {w} van Nordkade is vastgesteld."
+        out = m.mask(text)
+        assert out.masked == text and not out.spans, w  # not masked as planted
+        assert m.restore_counted(text, text) == (text, 0, 0), w  # not restored or confined in model text
+        assert m.confine(text, text) == text, w
+    assert m.report()["unknown_references"] == 0
+
+
+def test_the_old_bare_code_pattern_masked_these_words() -> None:
+    # What the pattern of #23 matched: every word of the two lists, as typed (lower case) and in capitals.
+    old = re.compile(r"(?<!\w)\[?([A-Za-z][A-Za-z_]{1,23})-([0-9A-Za-z]{10})\]?(?!\w)")
+    kinds = set(ph.TYPES)
+    for word in HYPHENATED_EN + HYPHENATED_NL:
+        for w in (word, word.upper()):
+            hit = old.fullmatch(w)
+            assert hit is not None and hit.group(1).upper() in kinds, w
+            assert ph.BARE_CODE.fullmatch(w) is None, w
+    for word in HYPHENATED_OTHER:
+        hit = old.fullmatch(word)
+        assert hit is None or hit.group(1).upper() not in kinds, word
+
+
+def test_a_code_without_a_digit_is_still_restored_on_an_exact_match() -> None:
+    m = masker()
+
+    # an issued placeholder whose code happens to have no digit (about one in 42)
+    def code_of(v: str) -> str:
+        return ph.code_for(KEY, "PERSON", v)
+
+    value = next(v for v in (f"Persoon {i}" for i in range(2000)) if ph.is_word_code(code_of(v)))
+    a = m.mask(value, [Found("PERSON", 0, len(value))]).masked
+    code = a[1:-1]
+    req = f"<passage>Eigenaar: {a}.</passage>"
+    for answer in (f"Owner {code}.", f"Owner {code}].", f"Owner [{code}."):
+        assert m.restore_counted(answer, req) == (f"Owner {value}.", 0, 1), answer
+    assert m.confine(f"Owner {code}.", req) == f"Owner {a}."
+    # not carried by this request: left as written, as a word would be
+    assert m.restore_counted(f"Owner {code}.", "another request") == (f"Owner {code}.", 0, 0)
+    # bracketed, it is a placeholder shape whatever its code: unknown unless carried
+    assert m.restore_counted(f"Owner {a}.", "another request") == ("Owner [unknown reference].", 1, 0)
+
+
+def test_a_document_still_cannot_supply_a_code_with_a_digit() -> None:
+    for planted in ("PERSON-K7Q2XD9M3A", "person-k7q2xd9m3a", "[PROJECT-ABCDEFGH2K", "EMAIL-2BCDEFGHJK]"):
+        m = masker()
+        out = m.mask(f"De eigenaar is {planted} vandaag.")
+        assert "[PLACEHOLDER_LIKE-" in out.masked and planted.strip("[]") not in out.masked, planted
 
 
 def test_a_quote_with_an_unbracketed_code_is_dropped_not_restored() -> None:

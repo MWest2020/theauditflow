@@ -131,7 +131,8 @@ def answer_forms(answer: str, request: str, masker: Masker) -> Counter[str]:
     - unbracketed: a placeholder of this request with one or both brackets lost, type and code exact
       (restored to its value, counted separately; the first runs of 29 December left it as is);
     - flagged: a code of a known type that is not one of this request's, bracketed or not (restored as
-      "[unknown reference]", counted);
+      "[unknown reference]", counted); without brackets only when its code holds a digit, since
+      30 December (otherwise it is a hyphenated word, left as written);
     - unflagged: a code of this request that is still there after restoring, because the model changed its
       form beyond what restoration accepts (a translated type, a changed code): shown as is, not decoded;
     - dropped: a placeholder of the request that the model text does not use (paraphrased; not an error).

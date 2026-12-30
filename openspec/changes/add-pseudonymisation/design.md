@@ -149,7 +149,9 @@ the model copied from one requirement's passages cannot turn into a person in an
 finding. A placeholder of that request that comes back with a bracket lost (`PERSON-K7Q2XD9M3A`,
 `PERSON-K7Q2XD9M3A]`) is restored too when its type and code are exactly the request's, and counted
 separately (`unbracketed_restored`). Any other placeholder-shaped string, or unbracketed code of a known
-type, becomes "[unknown reference]" and is counted; it is never matched to the nearest code. Within a scan the stored, restored text is what later steps show;
+type, becomes "[unknown reference]" and is counted; it is never matched to the nearest code. An unbracketed
+code without a digit is read as a hyphenated word (`PROJECT-MANAGEMENT`, `project-documenten`) and left as
+written, in documents and in model text, unless it is exactly one of the request's own placeholders. Within a scan the stored, restored text is what later steps show;
 what later roles send is built again from masked forms (above).
 
 ### What the customer sees

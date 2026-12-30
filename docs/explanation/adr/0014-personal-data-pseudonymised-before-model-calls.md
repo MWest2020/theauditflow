@@ -103,6 +103,12 @@ The threat model had no row for this (now T21).
   carried model text is confined), so only the model's own copy of the request's placeholder can match.
   An unbracketed code of a known type that the request did not carry becomes "[unknown reference]" and
   is counted, like a bracketed one.
+- **A hyphenated word is not a code** (30 December). An unbracketed code counts as one, in a document or in
+  model text, only when its ten characters hold a digit: otherwise `project-management`,
+  `email-signatures`, `project-documenten` and the like (a type word, a hyphen, ten letters) were masked as
+  planted, and in capitals became "[unknown reference]". About one issued code in 42 has no digit
+  ((22/32)^10); it is still restored on an exact same-request match, and a document that holds one without
+  brackets is left as written, which is safe because matching it needs the workspace key.
 - **Fail loud.** Detection unavailable, a timeout, or a residual hit stops the call; the scan record
   and the screen say why. No silent fallback to fewer layers.
 - **Data class.** `customer` requires an instance that can mask (a key secret and a recogniser), or the

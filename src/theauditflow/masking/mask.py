@@ -31,6 +31,7 @@ from theauditflow.masking.placeholders import (
     TYPES,
     UNBRACKETED,
     UNKNOWN_REFERENCE,
+    is_word_code,
     normalised,
     placeholder_for,
 )
@@ -244,9 +245,10 @@ class Masker:
         return hits
 
     def _reference(self, m: re.Match[str], request: str) -> tuple[str, str | None]:
-        """What a `_MODEL_REFERENCE` match in model text is: ("other", None) when not of a known type (left
-        as written); ("own", placeholder) when it is exactly a placeholder this request carried, bracketed
-        or with a bracket lost; ("unknown", None) for any other code of a known type."""
+        """What a `_MODEL_REFERENCE` match in model text is: ("other", None) when not of a known type, or
+        when unbracketed without a digit in the code (a hyphenated word), left as written; ("own",
+        placeholder) when it is exactly a placeholder this request carried, bracketed or with a bracket
+        lost; ("unknown", None) for any other code of a known type."""
         s = m.group(0)
         if m.group("code") is None:  # bracketed: any placeholder shape
             if s[1:].split("-", 1)[0].upper() not in self.kinds:
@@ -258,6 +260,8 @@ class Masker:
             full = f"[{m.group('type')}-{m.group('code')}]"
         if full in self.surface and full in request:
             return "own", full
+        if m.group("code") is not None and is_word_code(m.group("code")):
+            return "other", None  # a hyphenated word in capitals (PROJECT-MANAGEMENT), not a code
         return "unknown", None
 
     def confine(self, text: str, request: str) -> str:

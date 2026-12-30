@@ -42,7 +42,8 @@ def test_answer_forms_tell_intact_unbracketed_flagged_unflagged_and_dropped() ->
     assert answer_forms(f"[person-{code[:6]}] owns it.", req, m)["flagged"] == 1
     assert +answer_forms(f"PERSON-{code} owns it.", req, m) == {"unbracketed": 1, "dropped": 1}
     assert +answer_forms(f"PERSON-{code}] owns it.", req, m) == {"unbracketed": 1, "dropped": 1}
-    assert answer_forms("PERSON-ABCDEFGHJK owns it.", req, m)["flagged"] == 1  # not this request's code
+    assert answer_forms("PERSON-ABCDEFGH2K owns it.", req, m)["flagged"] == 1  # not this request's code
+    assert answer_forms("PERSON-ABCDEFGHJK owns it.", req, m)["flagged"] == 0  # no digit: a hyphenated word
     assert answer_forms(f"[PERSOON-{code}] owns it.", req, m)["unflagged"] == 1
     assert residue([f"x {person} y", "[unknown reference]"], {code}) == {
         "placeholders": 1,
