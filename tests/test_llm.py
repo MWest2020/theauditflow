@@ -227,8 +227,9 @@ def test_anthropic_sends_the_correction_after_our_prompt() -> None:
     sent = client.sent[0]
     assert sent["system"] == [  # after the cache breakpoint, so the retry still reads our prompt from the cache
         {"type": "text", "text": "sys", "cache_control": {"type": "ephemeral"}},
-        {"type": "text", "text": "fix $.state"},
+        {"type": "text", "text": "\n\nfix $.state"},
     ]
+    assert "".join(b["text"] for b in sent["system"]) == replace(REQ, correction="fix $.state").system_prompt  # type: ignore[attr-defined]
     assert sent["messages"] == [{"role": "user", "content": "doc text"}]  # the user turn is unchanged
 
 

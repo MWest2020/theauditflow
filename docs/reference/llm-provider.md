@@ -113,7 +113,9 @@ evaluation's own process; when that is gone for 15 minutes, the deployment's wor
 direct calls. A workspace has one active scan, so a batch evaluation keeps the demo workspace busy meanwhile.
 A batch that was sent is billed even when the process that sent it stops; its id is printed, to cancel it by
 hand. Those costs are in the provider's console, not in the ledger. `--no-batch` makes direct calls.
-Not yet run against the API: the first batch evaluation has to confirm the discount in the console.
+Tried on 30 December with one batch of two small requests: it ended after five minutes, both answers fitted
+the schema, the usage named the `batch` tier, and one request read the cache entry the other wrote. No
+evaluation has run this way yet; the first one has to confirm the discount in the console.
 
 Smoke test: `LLM_PROVIDER=anthropic ANTHROPIC_API_KEY=... uv run theauditflow worker --smoke`. The masked
 round trip against this provider is in [the evaluation of 29 December](eval-2026-12-29-masking-roundtrip.md).

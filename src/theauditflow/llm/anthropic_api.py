@@ -60,7 +60,7 @@ def request_params(req: LlmRequest, settings: Settings) -> dict[str, Any]:
         raise ConfigError(f"no model id configured for role {req.role} (LLM_MODEL_{req.role.upper()})")
     system: list[dict[str, Any]] = [{"type": "text", "text": req.system, "cache_control": CACHE}]
     if req.correction:  # after the breakpoint, so a retry still reads our prompt from the cache
-        system.append({"type": "text", "text": req.correction})
+        system.append({"type": "text", "text": req.system_prompt[len(req.system) :]})  # its blank line included
     content: str | list[dict[str, Any]] = req.user_content
     if 0 < req.shared_chars < len(req.user_content):
         content = [

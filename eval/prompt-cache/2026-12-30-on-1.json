@@ -1,0 +1,126 @@
+{
+ "batch": false,
+ "cache_read_tokens": 279715,
+ "cache_write_tokens": 25460,
+ "cached_calls": 0,
+ "calls": 127,
+ "calls_by_role": {
+  "claims": {
+   "attempts": 14,
+   "cache_read": 20388,
+   "cache_write": 3398,
+   "cost_usd": 0.011292,
+   "input": 30811,
+   "output": 19918
+  },
+  "compare": {
+   "attempts": 15,
+   "cache_read": 12207,
+   "cache_write": 1878,
+   "cost_usd": 0.004432,
+   "input": 36183,
+   "output": 3733
+  },
+  "prepare": {
+   "attempts": 27,
+   "cache_read": 15850,
+   "cache_write": 1268,
+   "cost_usd": 0.004561,
+   "input": 29240,
+   "output": 6065
+  },
+  "select": {
+   "attempts": 27,
+   "cache_read": 188700,
+   "cache_write": 15096,
+   "cost_usd": 0.006599,
+   "input": 205609,
+   "output": 5290
+  },
+  "summarize": {
+   "attempts": 17,
+   "cache_read": 7770,
+   "cache_write": 1036,
+   "cost_usd": 0.006341,
+   "input": 18346,
+   "output": 10359
+  },
+  "triage": {
+   "attempts": 27,
+   "cache_read": 34800,
+   "cache_write": 2784,
+   "cost_usd": 0.190241,
+   "input": 61057,
+   "output": 13286
+  }
+ },
+ "claims": {
+  "gold": 36.0,
+  "precision": 0.37894736842105264,
+  "predicted": 95.0,
+  "recall": 0.9722222222222222,
+  "recall_same_topic": 0.8611111111111112
+ },
+ "contradictions": 5,
+ "cost_usd": 0.223466,
+ "d1_n4_reported": false,
+ "exact_gold": 19,
+ "failed_calls": 6,
+ "masking": "on",
+ "must_not_conform_hit": 0,
+ "not_assessed": 0,
+ "planted": 5,
+ "planted_found": 5,
+ "planted_hits": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "C5": true
+ },
+ "quotes_per_requirement": 2.1481481481481484,
+ "requirements": 27,
+ "scan_id": "7671f642-6422-48fc-8f79-8d33028dfced",
+ "seconds": 194.885249,
+ "state": "partial",
+ "state_of": {
+  "iso27001-2022:5.2": "conform",
+  "iso27001-2022:6.1.2": "minor",
+  "iso27001-2022:6.1.3": "minor",
+  "iso27001-2022:9.2": "major",
+  "iso27001-2022:9.3": "minor",
+  "iso27001-2022:A.5.1": "conform",
+  "iso27001-2022:A.5.15": "minor",
+  "iso27001-2022:A.5.18": "minor",
+  "iso27001-2022:A.5.24": "minor",
+  "iso27001-2022:A.5.30": "unclear_interview",
+  "iso27001-2022:A.6.3": "conform",
+  "iso27001-2022:A.8.13": "minor",
+  "iso27001-2022:A.8.15": "unclear_interview",
+  "iso27001-2022:A.8.24": "unclear_interview",
+  "iso27001-2022:A.8.28": "unclear_interview",
+  "iso9001-2015:10.2": "minor",
+  "iso9001-2015:4.3": "conform",
+  "iso9001-2015:5.2": "minor",
+  "iso9001-2015:6.2": "minor",
+  "iso9001-2015:7.2": "minor",
+  "iso9001-2015:7.5.3": "minor",
+  "iso9001-2015:8.2.1": "minor",
+  "iso9001-2015:8.4.1": "minor",
+  "iso9001-2015:8.7": "unclear_interview",
+  "iso9001-2015:9.1.2": "conform",
+  "iso9001-2015:9.2": "major",
+  "iso9001-2015:9.3": "minor"
+ },
+ "states": {
+  "conform": 5,
+  "major": 2,
+  "minor": 15,
+  "unclear_interview": 5
+ },
+ "tokens": 439897,
+ "tokens_in": 381246,
+ "tokens_out": 58651,
+ "unexpected_contradictions": 0,
+ "within_accepted": 24
+}
