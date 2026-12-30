@@ -287,12 +287,14 @@ def start_scan(
     actor_id: uuid.UUID | None = None,
     mode: str = "full",
     masking_choice: str | None = None,
+    cache_salt: str | None = None,
 ) -> uuid.UUID:
     """Insert a scan and one job per source. Raises ActiveScan when one is queued or running.
 
     `mode` `full` reads and calls the model; `ingest` reads only and ends `ingested`, and the model step
     is started later (`request_model_step`), with its own masking choice. The scan's token budget comes
-    from the workspace's plan (src/theauditflow/plans.py)."""
+    from the workspace's plan (src/theauditflow/plans.py). `cache_salt` replaces the instance's
+    LLM_CACHE_SALT for this scan's model answers (the evaluation: every run asks the model again)."""
     if mode not in ("full", "ingest"):
         raise ValueError(f"unknown scan mode {mode}")
     if mode == "ingest":
@@ -306,8 +308,9 @@ def start_scan(
         with db.tx(ws) as tx:
             tx.execute(
                 "insert into scan (workspace_id, id, audit_id, state, step, provider, data_class, started_by, "
-                "token_budget, allowance_limited, mode, masking_choice) values (%(ws)s, %(id)s, %(audit)s, "
-                "'queued', 'queued', %(provider)s, %(dc)s, %(actor)s, %(budget)s, %(limited)s, %(mode)s, %(mc)s)",
+                "token_budget, allowance_limited, mode, masking_choice, cache_salt) values (%(ws)s, %(id)s, %(audit)s, "
+                "'queued', 'queued', %(provider)s, %(dc)s, %(actor)s, %(budget)s, %(limited)s, %(mode)s, %(mc)s, "
+                "%(salt)s)",
                 {
                     "id": scan_id,
                     "audit": audit.id,
@@ -318,6 +321,7 @@ def start_scan(
                     "limited": limited,
                     "mode": mode,
                     "mc": masking_choice,
+                    "salt": cache_salt,
                 },
             )
             for src in sources:

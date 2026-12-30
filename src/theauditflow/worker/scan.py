@@ -251,8 +251,11 @@ class DbCaller:
         settings: Settings,
         budget: int,
         masker: Masker | None = None,
+        salt: str | None = None,
     ) -> None:
         self.db, self.ws, self.scan_id, self.provider, self.settings = db, ws, scan_id, provider, settings
+        # The scan's own cache salt (the evaluation) or the instance's.
+        self.salt = salt if salt is not None else settings.llm_cache_salt
         self.budget = budget
         self.masker = masker
         self.lock = threading.Lock()
@@ -283,8 +286,9 @@ class DbCaller:
 
     def _key(self, p: Prompt, content: str) -> str:
         model = self.settings.model_for(str(p.role)) or ""
-        salt = self.settings.llm_cache_salt
-        body = json.dumps([self.provider.name, model, salt, p.version, p.system, p.schema, content], ensure_ascii=False)
+        body = json.dumps(
+            [self.provider.name, model, self.salt, p.version, p.system, p.schema, content], ensure_ascii=False
+        )
         return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
     def __call__(self, p: Prompt, content: str, meta: dict[str, Any]) -> dict[str, Any]:
@@ -399,9 +403,10 @@ class DbSelectionMemory:
     """The select role's earlier decisions, per workspace (table selection_memory). The key carries the
     provider, the select model and the cache salt, so another model or an evaluation run starts fresh."""
 
-    def __init__(self, db: Database, ws: uuid.UUID, settings: Settings, provider: str) -> None:
+    def __init__(self, db: Database, ws: uuid.UUID, settings: Settings, provider: str, salt: str | None = None) -> None:
         self.db, self.ws = db, ws
-        self.prefix = f"{provider}|{settings.model_for('select') or ''}|{settings.llm_cache_salt}|"
+        salt = salt if salt is not None else settings.llm_cache_salt
+        self.prefix = f"{provider}|{settings.model_for('select') or ''}|{salt}|"
 
     def get(self, key: str) -> dict[str, bool] | None:
         with self.db.tx(self.ws) as tx:
@@ -662,11 +667,11 @@ def run_analyse(
         masking_report = {**m.report, "dictionary_version": dict_version}
         guard = GuardedProvider(provider, masker)
         provider = guard
-    call = DbCaller(db, ws, scan_id, provider, settings, int(scan["token_budget"]), masker)
+    call = DbCaller(db, ws, scan_id, provider, settings, int(scan["token_budget"]), masker, scan["cache_salt"])
     workers = settings.llm_concurrency
 
     keep = selection_size(settings, provider.name)
-    memory = DbSelectionMemory(db, ws, settings, provider.name)
+    memory = DbSelectionMemory(db, ws, settings, provider.name, scan["cache_salt"])
     estimate = estimate_tokens(primaries, scope, settings.triage_max_passages, keep)
     with db.tx(ws) as tx:
         set_scan(tx, scan_id, estimate_tokens=estimate)

@@ -6,8 +6,12 @@ Runs are independent: each gets its own cache salt, so a second run asks the mod
 every run shares the first run's salt, as a rescan of unchanged documents does: later runs are answered
 from the stored model answers (the systematic part of the variance check, notebooks/04-variance.ipynb).
 With `salt` the runs reuse an earlier evaluation's salt in the same database: only requests that changed
-(a new prompt version) are asked again.
-For the operator's machine (claude_cli) or CI (fake); never in the cluster.
+(a new prompt version) are asked again. The salt is the scan's own (`scan.cache_salt`), so a run is
+answered the same way whichever worker runs its jobs. `masking` sets each run's masking choice.
+For the operator's machine (claude_cli) or CI (fake); in the dev cluster with the billed provider only on
+the operator's word, under the monthly cap (`kubectl exec` into the worker deployment, then
+`python -m theauditflow.cli eval --runs 5 --masking on --out /tmp/eval.md --dump /tmp/runs`: the
+deployment's own worker may run some of the jobs, so a run waits for its scan to end, not for its queue).
 """
 
 from __future__ import annotations
@@ -66,6 +70,9 @@ class Run:
     models: dict[str, str]
     gold_of: dict[str, str] = field(default_factory=dict)  # pipeline document id -> gold id
     cached_calls: int = 0  # model requests answered from the stored answers
+    cost_usd: float = 0.0  # billed providers, list price (src/theauditflow/spend.py)
+    seconds: float = 0.0  # from the scan's start to its end
+    masking: str | None = None  # the run's masking choice
 
     def states(self) -> dict[str, str]:
         return {r.key: str(r.proposed_state) for r in self.overview.triage.requirements}
@@ -84,14 +91,27 @@ def _gold_ids(o: s.Overview, files: dict[str, str]) -> dict[str, str]:
     return out
 
 
-def run_once(db: Database, settings: Settings, label: str) -> Run:
+WAIT_S = 3600  # another worker may be running one of the run's jobs
+
+
+def run_once(db: Database, settings: Settings, label: str, salt: str | None = None, masking: str | None = None) -> Run:
     sources = configured_sources(settings)
     audit = seed(db, settings, sources)
     provider = provider_from_settings(settings)
     packs = load_packs(settings.normpack_dir)
-    scan_id = start_scan(db, DEMO_WORKSPACE, settings, audit, sources, f"eval:{label}", provider.name)
+    scan_id = start_scan(
+        db,
+        DEMO_WORKSPACE,
+        settings,
+        audit,
+        sources,
+        f"eval:{label}",
+        provider.name,
+        masking_choice=masking,
+        cache_salt=salt,
+    )
     drain(db, settings, provider, packs, sources, f"eval-{label}")
-    state = wait_idle(db, DEMO_WORKSPACE, scan_id, 10)
+    state = wait_idle(db, DEMO_WORKSPACE, scan_id, WAIT_S)
     caps = s.read_only_capabilities("database")
     o = scan_overview(db, DEMO_WORKSPACE, packs, settings.display_name, "", DecisionLog(), caps, provider.name)
     if o.scan.id != str(scan_id):
@@ -107,7 +127,11 @@ def run_once(db: Database, settings: Settings, label: str) -> Run:
             "and p.ordinal = c.ordinal where c.workspace_id = %(ws)s and c.scan_id = %(s)s",
             {"s": scan_id},
         )
-        scan = tx.one("select token_budget from scan where workspace_id = %(ws)s and id = %(s)s", {"s": scan_id})
+        scan = tx.one(
+            "select token_budget, cost_usd, extract(epoch from finished_at - started_at) as seconds "
+            "from scan where workspace_id = %(ws)s and id = %(s)s",
+            {"s": scan_id},
+        )
     return Run(
         scan_id=str(scan_id),
         state=state,
@@ -121,6 +145,9 @@ def run_once(db: Database, settings: Settings, label: str) -> Run:
         budget=int(scan["token_budget"]) if scan else 0,
         models={r["role"]: r["model_id"] for r in status.get("models", [])},
         gold_of=gold_of,
+        cost_usd=float(scan["cost_usd"] or 0) if scan else 0.0,
+        seconds=float(scan["seconds"] or 0) if scan else 0.0,
+        masking=masking,
     )
 
 
@@ -277,6 +304,45 @@ def evaluate(runs: list[Run], gold: dict[str, Any], expected: dict[str, Any]) ->
         )
     )
     return checks, extra_stats
+
+
+def run_metrics(run: Run, gold: dict[str, Any], expected: dict[str, Any]) -> dict[str, Any]:
+    """One run's numbers on the demo set, without any text: what the comparison of runs (masking on against
+    off, run-to-run spread) is computed from."""
+    hits, extra, d1_n4 = contradiction_hits(run, expected)
+    states = run.states()
+    reqs = {f"{p}:{c}": r for p, rr in expected["requirements"].items() for c, r in rr.items()}
+    must_not = [f"{p}:{c}" for p, cl in expected["must_not_be_conform"].items() for c in cl]
+    shown = run.overview.triage.requirements
+    counts: dict[str, int] = {}
+    for st in states.values():
+        counts[st] = counts.get(st, 0) + 1
+    return {
+        "scan_id": run.scan_id,
+        "masking": run.masking,
+        "state": run.state,
+        "planted_found": sum(1 for v in hits.values() if v),
+        "planted": len(hits),
+        "planted_hits": {k: bool(v) for k, v in hits.items()},
+        "unexpected_contradictions": len(extra),
+        "contradictions": len(run.overview.contradictions),
+        "d1_n4_reported": d1_n4,
+        "requirements": len(reqs),
+        "within_accepted": sum(1 for k, x in reqs.items() if states.get(k) in x["accepted"]),
+        "exact_gold": sum(1 for k in reqs if states.get(k) == _gold_state(gold, k)),
+        "must_not_conform_hit": sum(1 for k in must_not if states.get(k) == "conform"),
+        "not_assessed": sum(1 for k in reqs if states.get(k) == "not_assessed"),
+        "states": dict(sorted(counts.items())),
+        "quotes_per_requirement": sum(len(r.quotes) for r in shown) / len(shown) if shown else 0.0,
+        "claims": claim_scores(run, gold_claims(gold)),
+        "tokens": run.tokens_in + run.tokens_out,
+        "calls": run.calls,
+        "failed_calls": run.failed,
+        "cached_calls": run.cached_calls,
+        "cost_usd": run.cost_usd,
+        "seconds": run.seconds,
+        "state_of": dict(sorted(states.items())),
+    }
 
 
 def _is_9001_pair(run: Run, cid: str) -> bool:
@@ -457,6 +523,7 @@ def main(
     dump: Path | None = None,
     cached: bool = False,
     salt: str | None = None,
+    masking: str | None = None,
 ) -> int:
     if settings.database_url is None:
         print("eval: DATABASE_URL is not set (use a local database)")
@@ -467,12 +534,15 @@ def main(
     salt = salt or uuid.uuid4().hex[:8]
     runs = []
     for i in range(1, runs_n + 1):
-        run_settings = settings.model_copy(update={"llm_cache_salt": f"eval-{salt}-{1 if cached else i}"})
         print(f"eval: run {i} of {runs_n}", flush=True)
-        runs.append(run_once(db, run_settings, f"{salt}-{i}"))
-        print(f"eval: run {i} {runs[-1].state}, {runs[-1].calls} calls", flush=True)
+        runs.append(run_once(db, settings, f"{salt}-{i}", f"eval-{salt}-{1 if cached else i}", masking))
+        r = runs[-1]
+        print(f"eval: run {i} {r.state}, {r.calls} calls, USD {r.cost_usd:.4f}, {r.seconds:.0f} s", flush=True)
         if dump is not None:
-            dump_run(runs[-1], dump / f"run-{i}.json")
+            dump_run(r, dump / f"run-{i}.json")
+            if expected.get("kind") != "framework":
+                path = dump / f"metrics-{i}.json"
+                path.write_text(json.dumps(run_metrics(r, gold, expected), indent=1, sort_keys=True), encoding="utf-8")
     provider = "fake (gold answers)" if settings.llm_provider is LlmProviderKind.FAKE else str(settings.llm_provider)
     day = datetime.now(UTC).date().isoformat()
     if expected.get("kind") == "framework":

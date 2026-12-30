@@ -51,6 +51,10 @@ Since migration `0012_ingest_and_spend.sql` a `scan` also has its `mode` (`full`
 call, ends in state `ingested`), who started its model step and when, the per-scan masking choice, the
 model step's token estimate and its cost (`cost_usd`, the sum of its calls) ([ingest without a
 model](ingest-without-model.md)).
+Since migration `0013_scan_cache_salt.sql` a `scan` can carry its own `cache_salt`, which replaces the
+instance's `LLM_CACHE_SALT` in that scan's request cache and selection memory keys. Only the evaluation
+sets it (`eval-<salt>-<run>`), so each run asks the model again whichever worker runs its jobs; null for
+every other scan.
 | `llm_call`, `llm_result` | Every model call (role, provider, model id, prompt version, tokens, outcome, cached, cost at list price for billed providers); accepted answers by request hash |
 | `masking_entry` | The workspace's masking dictionary (term, type, pattern or literal, case, whole word) and never-mask list ([ADR 0014](../explanation/adr/0014-personal-data-pseudonymised-before-model-calls.md)). Append-only: a removal sets `removed_at`/`removed_by`, so a scan's "what the model saw" is computed again with the entries it used. Migration `0011_masking.sql`; deleted with the workspace |
 | `masking_detection` | The recogniser's spans per text hash and detector version: offsets and types, no text. A rescan asks the recogniser only for changed text; "what the model saw" needs no recogniser. Deleted with the workspace |

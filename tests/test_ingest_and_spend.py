@@ -7,10 +7,12 @@ cloud scans and stops a running one."""
 
 from __future__ import annotations
 
+import json
 import re
 import uuid
 from collections.abc import Callable
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -427,3 +429,38 @@ def test_the_correction_lists_every_error_and_no_values() -> None:
     assert all(f"- {e}" in note for e in errs)
     assert "SECRET" not in note and "PRIVATE" not in note and "abcdef" not in note  # paths and limits only
 
+
+# --- the scan's own cache salt (the evaluation) ---------------------------------------------------
+
+
+def test_each_evaluation_run_asks_again_whichever_worker_runs_it(
+    db: Database, scan_settings: Settings, tmp_path: Path
+) -> None:
+    from theauditflow.evaluation import main as evaluate
+
+    assert evaluate(scan_settings, 2, tmp_path / "r.md", tmp_path / "runs", salt="s1") in (0, 1)
+    with db.tx(DEMO_WORKSPACE) as tx:
+        rows = tx.all(
+            "select s.cache_salt, count(c.*) filter (where c.cached) as cached, count(c.*) as calls from scan s "
+            "join llm_call c on c.workspace_id = s.workspace_id and c.scan_id = s.id "
+            "where s.workspace_id = %(ws)s group by s.id, s.cache_salt order by s.cache_salt",
+        )
+    assert [(r["cache_salt"], r["cached"]) for r in rows] == [("eval-s1-1", 0), ("eval-s1-2", 0)]
+    m = json.loads((tmp_path / "runs" / "metrics-2.json").read_text(encoding="utf-8"))
+    assert m["planted_found"] == m["planted"] > 0 and m["calls"] == rows[1]["calls"] and m["seconds"] > 0
+
+    def strings(v: Any) -> list[str]:
+        if isinstance(v, dict):
+            return [x for k, w in v.items() for x in [k, *strings(w)]]
+        return [v] if isinstance(v, str) else []
+
+    assert max(len(x) for x in strings(m)) <= 40  # numbers, ids and states only: no model or document text
+    # the same salt again: every request is answered from the stored answers, also by another worker
+    sources = configured_sources(scan_settings)
+    audit = seed(db, scan_settings, sources)
+    sid = start_scan(db, DEMO_WORKSPACE, scan_settings, audit, sources, "t", "fake", cache_salt="eval-s1-1")
+    drain(db, scan_settings, provider_from_settings(scan_settings), load_packs(scan_settings.normpack_dir), sources)
+    assert queue.wait_idle(db, DEMO_WORKSPACE, sid, 5) == "succeeded"
+    with db.tx(DEMO_WORKSPACE) as tx:
+        again = tx.one("select bool_and(cached) as all_cached from llm_call where scan_id = %(s)s", {"s": sid})
+    assert again is not None and again["all_cached"]
