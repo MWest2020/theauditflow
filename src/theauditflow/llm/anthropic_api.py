@@ -22,7 +22,7 @@ from typing import Any
 import anthropic
 
 from theauditflow.config import ConfigError, DataClass, Settings
-from theauditflow.llm.port import LlmError, LlmFailure, LlmRequest, LlmResponse
+from theauditflow.llm.port import LlmError, LlmFailure, LlmRequest, LlmResponse, schema_failure
 from theauditflow.llm.schema import schema_errors
 
 THINKING_HEADROOM = 12_000
@@ -67,7 +67,7 @@ class AnthropicProvider:
             msg = self.client.messages.create(
                 model=model,
                 max_tokens=req.max_output_tokens + THINKING_HEADROOM,
-                system=req.system,
+                system=req.system_prompt,
                 messages=[{"role": "user", "content": req.user_content}],
                 output_config={"format": {"type": "json_schema", "schema": api_schema(req.json_schema)}},
             )
@@ -104,5 +104,5 @@ def parse_message(msg: Any, req: LlmRequest) -> LlmResponse:
         raise LlmError(LlmFailure.SCHEMA, "the answer is not an object", tin, tout)
     errs = schema_errors(parsed, req.json_schema)
     if errs:
-        raise LlmError(LlmFailure.SCHEMA, "; ".join(errs[:3]), tin, tout)
+        raise schema_failure(errs, tin, tout)
     return LlmResponse(parsed=parsed, input_tokens=tin, output_tokens=tout, stop_reason=stop, model_id=str(msg.model))

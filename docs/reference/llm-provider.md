@@ -141,7 +141,13 @@ What code does with an answer, whatever the provider:
 - triage: `minor` or `major` on absence becomes `unclear_interview` unless documented information is
   required; `conform` or a quote-based gap without a verified quote becomes
   `not_assessed: quote_unverified` (the model's answer is kept in the scan record, not shown);
-- a cut-off or schema-failing answer is retried once, then counted as failed;
+- a cut-off or schema-failing answer is retried once, then counted as failed. The retry of a
+  schema-failing answer carries the check's own errors (`port.correction_note`), after our system prompt:
+  "Your previous answer to this request failed the schema check with these errors: - $.action: too long
+  (412 characters, at most 300) ...". The errors name a path and a limit, never the answer's values, so
+  no text the request did not carry goes back; the user message is unchanged, and the answer is cached
+  under the original request. Both attempts are recorded in `llm_call` and priced in the ledger, and the
+  token budget and monthly cap are checked again before the retry;
 - accepted answers are cached by a hash of provider, model, prompt version, prompt, schema and
   content, so a retried job or an unchanged document costs nothing; every call is recorded in
   `llm_call` with tokens and outcome. The content holds the requirement's own wording, so a new pack

@@ -14,7 +14,7 @@ from typing import Any
 import yaml
 
 from theauditflow.analysis.quotes import normalise, verify_quote
-from theauditflow.llm.port import LlmError, LlmFailure, LlmRequest, LlmResponse, Role
+from theauditflow.llm.port import LlmRequest, LlmResponse, Role, schema_failure
 from theauditflow.llm.schema import schema_errors
 
 
@@ -70,7 +70,7 @@ class GoldProvider:
         parsed = handler(req.meta)
         errs = schema_errors(parsed, req.json_schema)
         if errs:
-            raise LlmError(LlmFailure.SCHEMA, "; ".join(errs[:3]))
+            raise schema_failure(errs)
         return LlmResponse(parsed, len(req.user_content) // 4, 60, "end_turn", "fake")
 
     # claims: every gold quote of this document, labelled with the topic it is listed under

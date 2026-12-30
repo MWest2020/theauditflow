@@ -7,7 +7,7 @@ import json
 from collections.abc import Mapping
 from typing import Any
 
-from theauditflow.llm.port import LlmError, LlmFailure, LlmRequest, LlmResponse
+from theauditflow.llm.port import LlmError, LlmFailure, LlmRequest, LlmResponse, schema_failure
 from theauditflow.llm.schema import schema_errors
 
 
@@ -33,7 +33,7 @@ class FakeProvider:
         parsed = dict(answer)
         errs = schema_errors(parsed, req.json_schema)
         if errs:
-            raise LlmError(LlmFailure.SCHEMA, "; ".join(errs[:3]))
+            raise schema_failure(errs)
         return LlmResponse(
             parsed=parsed,
             input_tokens=len(req.user_content) // 4,

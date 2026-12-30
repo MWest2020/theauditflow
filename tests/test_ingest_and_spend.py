@@ -24,7 +24,8 @@ from theauditflow.api.app import create_app
 from theauditflow.config import Settings
 from theauditflow.connectors import configured_sources
 from theauditflow.db import Database
-from theauditflow.llm.port import LlmProvider, LlmRequest, LlmResponse
+from theauditflow.llm.port import LlmProvider, LlmRequest, LlmResponse, Role, correction_note, schema_failure
+from theauditflow.llm.schema import schema_errors
 from theauditflow.llm.select import provider_from_settings
 from theauditflow.masking import store as ms
 from theauditflow.masking.detector import DownDetector, StaticDetector
@@ -336,3 +337,93 @@ def test_the_cap_stops_a_running_scan(db: Database, scan_settings: Settings) -> 
     assert "USD" not in row["reason"]
     assert 1 <= provider.calls <= scan_settings.llm_concurrency  # a call per worker at most past the cap
     assert month_total(db) >= Decimal(180)
+
+
+# --- the one retry after a schema-failing answer --------------------------------------------------
+
+
+class TooLongOnce:
+    """A billed provider whose first answer to each `prepare` request has an action over its limit, as
+    Haiku wrote in the evaluation of 29 December; the retry gets the gold answer."""
+
+    name = "anthropic"
+
+    def __init__(self, inner: LlmProvider, tokens: tuple[int, int] = (100, 50)) -> None:
+        self.inner, self.tokens = inner, tokens
+        self.sent: list[LlmRequest] = []
+        self.errors: dict[str, list[str]] = {}
+
+    def complete(self, req: LlmRequest) -> LlmResponse:
+        self.sent.append(req)
+        res = self.inner.complete(req)
+        if req.role is not Role.PREPARE or req.user_content in self.errors:
+            return res
+        bad = {**res.parsed, "action": "x" * 301}
+        errs = schema_errors(bad, req.json_schema)
+        self.errors[req.user_content] = errs
+        raise schema_failure(errs, *self.tokens)
+
+
+def test_a_schema_failing_answer_is_retried_once_with_the_check_errors(db: Database, scan_settings: Settings) -> None:
+    provider = TooLongOnce(provider_from_settings(scan_settings))
+    state, sid = run(db, scan_settings, provider)
+    assert state == "succeeded", scan_row(db, sid)["reason"]
+    prepare = [r for r in provider.sent if r.role is Role.PREPARE]
+    first = [r for r in prepare if not r.correction]
+    retries = [r for r in prepare if r.correction]
+    assert first and len(retries) == len(first) == len(provider.errors)  # exactly one retry per request
+    for r in retries:
+        errs = provider.errors[r.user_content]
+        assert errs == ["$.action: too long (301 characters, at most 300)"]
+        assert all(e in r.correction for e in errs)  # the check's own errors, verbatim
+        assert r.system_prompt == f"{r.system}\n\n{r.correction}" and r.user_content.count("x" * 301) == 0
+    # the cost ledger counts both calls: the failed attempt and the retry
+    with db.tx(DEMO_WORKSPACE) as tx:
+        rows = tx.all(
+            "select outcome, cost_usd from llm_call where scan_id = %(s)s and role = 'prepare' and not cached",
+            {"s": sid},
+        )
+        total = tx.one("select count(*) as n, sum(cost_usd) as usd from llm_call where scan_id = %(s)s", {"s": sid})
+    assert total is not None
+    failed = [r for r in rows if r["outcome"] == "schema"]
+    assert len(failed) == len(first) and all(r["cost_usd"] > 0 for r in rows)
+    assert len([r for r in rows if r["outcome"] == "ok"]) == len(retries)
+    assert scan_row(db, sid)["cost_usd"] == total["usd"] == month_total(db)
+    with db.global_tx() as conn:
+        m = conn.execute("select calls from model_spend").fetchone()
+    assert m is not None and m["calls"] == len(provider.sent)
+
+
+def test_the_retry_respects_the_monthly_cap(db: Database, scan_settings: Settings) -> None:
+    # A failed attempt that costs about USD 5 brings the month from 175 to the cap: its retry is not made.
+    set_month(db, "175")
+    provider = TooLongOnce(provider_from_settings(scan_settings), tokens=(1000, 500_000))
+    state, sid = run(db, scan_settings, provider)
+    row = scan_row(db, sid)
+    assert state == "partial" and "monthly_budget" in row["reason"], row["reason"]
+    assert provider.errors and not [r for r in provider.sent if r.correction]
+    assert month_total(db) >= Decimal(180)
+
+
+def test_the_correction_lists_every_error_and_no_values() -> None:
+    schema = {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["state", "items"],
+        "properties": {
+            "state": {"type": "string", "enum": ["conform", "minor"]},
+            "items": {"type": "array", "maxItems": 2, "items": {"type": "string", "maxLength": 5}},
+        },
+    }
+    answer = {"state": "SECRET-VALUE", "items": ["abcdef", "a", "b"], "PRIVATE-KEY": 1}
+    errs = schema_errors(answer, schema)
+    assert errs == [
+        "$: 1 property(ies) not allowed; allowed are ['items', 'state']",
+        "$.state: not one of the allowed values ['conform', 'minor']",
+        "$.items: too many items (3, at most 2)",
+        "$.items[0]: too long (6 characters, at most 5)",
+    ]
+    note = correction_note(schema_failure(errs))
+    assert all(f"- {e}" in note for e in errs)
+    assert "SECRET" not in note and "PRIVATE" not in note and "abcdef" not in note  # paths and limits only
+

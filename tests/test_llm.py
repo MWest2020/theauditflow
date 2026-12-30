@@ -213,3 +213,25 @@ def test_anthropic_needs_key_and_synthetic_data(monkeypatch: pytest.MonkeyPatch)
         api_settings(data_class="customer")
     p = AnthropicProvider(api_settings())  # a real client from the key; nothing is sent
     assert p.name == "anthropic"
+
+
+def test_anthropic_sends_the_correction_after_our_prompt() -> None:
+    from dataclasses import replace
+
+    from theauditflow.llm.anthropic_api import AnthropicProvider
+
+    client = _Client(_Msg('{"state": "minor"}'))
+    AnthropicProvider(api_settings(), client=client).complete(replace(REQ, correction="fix $.state"))
+    sent = client.sent[0]
+    assert sent["system"] == "sys\n\nfix $.state"
+    assert sent["messages"] == [{"role": "user", "content": "doc text"}]  # the user turn is unchanged
+
+
+def test_schema_failures_carry_every_error() -> None:
+    from theauditflow.llm.anthropic_api import AnthropicProvider
+
+    with pytest.raises(LlmError) as e:
+        AnthropicProvider(api_settings(), client=_Client(_Msg('{"state": "maybe"}'))).complete(REQ)
+    assert e.value.extra["schema_errors"] == [
+        "$.state: not one of the allowed values ['conform', 'minor', 'major', 'unclear_interview']"
+    ]

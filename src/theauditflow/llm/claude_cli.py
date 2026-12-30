@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from theauditflow.config import ConfigError, DataClass, Settings
-from theauditflow.llm.port import LlmError, LlmFailure, LlmRequest, LlmResponse
+from theauditflow.llm.port import LlmError, LlmFailure, LlmRequest, LlmResponse, schema_failure
 from theauditflow.llm.schema import schema_errors
 
 IMAGE_MARKER_ENV = "THEAUDITFLOW_IMAGE"  # set in the Dockerfile
@@ -55,7 +55,7 @@ class ClaudeCliProvider:
             "--strict-mcp-config",
             "--no-session-persistence",
             "--system-prompt",
-            req.system,
+            req.system_prompt,
             "--output-format",
             "json",
             "--json-schema",
@@ -110,7 +110,7 @@ def parse_cli_output(code: int, stdout: str, stderr: str, req: LlmRequest) -> Ll
         raise LlmError(LlmFailure.SCHEMA, "no structured_output in the answer", tin, tout)
     errs = schema_errors(parsed, req.json_schema)
     if errs:
-        raise LlmError(LlmFailure.SCHEMA, "; ".join(errs[:3]), tin, tout)
+        raise schema_failure(errs, tin, tout)
     model_ids = list((out.get("modelUsage") or {}).keys())
     return LlmResponse(
         parsed=parsed,

@@ -15,6 +15,7 @@ import json
 import threading
 import uuid
 from collections.abc import Sequence
+from dataclasses import replace
 from decimal import Decimal
 from typing import Any
 
@@ -28,7 +29,7 @@ from theauditflow.connectors import ConfiguredSource
 from theauditflow.connectors.base import FetchFailed, SkipReason, SourceStopped
 from theauditflow.db import Database, Tx, jsonb
 from theauditflow.extract import EXTRACTOR_VERSION, addresses_model, extract_isolated, kind_of
-from theauditflow.llm.port import LlmError, LlmFailure, LlmProvider, LlmRequest, MaskingRefused
+from theauditflow.llm.port import LlmError, LlmFailure, LlmProvider, LlmRequest, MaskingRefused, correction_note
 from theauditflow.masking import store as masking_store
 from theauditflow.masking.apply import available, detector_from_settings, key_for, mask_inputs
 from theauditflow.masking.detector import Detector, MaskingUnavailable
@@ -297,13 +298,6 @@ class DbCaller:
                 self._record(tx, p, hit["model_id"], 0, 0, "end_turn", "ok", cached=True)
                 parsed: dict[str, Any] = hit["parsed"]
                 return parsed
-        with self.lock:
-            if self.used + len(content) // 4 > self.budget:
-                raise pl.BudgetExhausted(f"{self.used} of {self.budget} tokens used")
-            if self.billed and self.month_base + self.spent >= self.cap:
-                self.monthly_stopped = True
-                # No amounts in the scan's reason: the month's total spans every workspace.
-                raise MonthlyBudgetExhausted("this instance's monthly model budget is used up")
         if self.masker is not None:  # for the fake providers only: meta never leaves the process
             masker = self.masker
             meta = {**meta, "mask_text": lambda t: masker.mask(t, count=False).masked}
@@ -317,6 +311,7 @@ class DbCaller:
         )
         last: LlmError | None = None
         for _attempt in range(2):  # one retry for a cut-off or schema-failing answer
+            self._check_budget(content)  # the retry is a paid call too: the caps apply to it
             try:
                 res = self.provider.complete(req)
             except MaskingRefused:
@@ -331,6 +326,8 @@ class DbCaller:
                     self._record(tx, p, "", exc.input_tokens, exc.output_tokens, str(exc.failure), str(exc.failure))
                 if exc.failure not in (LlmFailure.TRUNCATED, LlmFailure.SCHEMA, LlmFailure.TIMEOUT):
                     raise
+                # A schema-failing answer is asked again with the check's own errors; the others as they were.
+                req = replace(req, correction=correction_note(exc) if exc.failure is LlmFailure.SCHEMA else "")
                 continue
             with self.lock:
                 self.used += res.input_tokens + res.output_tokens
@@ -354,6 +351,15 @@ class DbCaller:
             return res.parsed
         assert last is not None
         raise last
+
+    def _check_budget(self, content: str) -> None:
+        with self.lock:
+            if self.used + len(content) // 4 > self.budget:
+                raise pl.BudgetExhausted(f"{self.used} of {self.budget} tokens used")
+            if self.billed and self.month_base + self.spent >= self.cap:
+                self.monthly_stopped = True
+                # No amounts in the scan's reason: the month's total spans every workspace.
+                raise MonthlyBudgetExhausted("this instance's monthly model budget is used up")
 
     def cost(self, role: str, model: str, tin: int, tout: int) -> Decimal:
         """List price of one call; a failed call without a model id is priced as the role's model."""

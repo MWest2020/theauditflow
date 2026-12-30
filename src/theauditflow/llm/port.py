@@ -34,6 +34,14 @@ class LlmRequest:
     # What the request is about, in structured form (document, topic, requirement, passage and claim ids).
     # Never sent to a real provider; used by the fake provider and for the call record.
     meta: dict[str, Any] = field(default_factory=dict, compare=False)
+    # On the one retry after a schema-failing answer: our own note listing the schema check's errors
+    # (paths and limits, never the model's or a document's text). Providers send it after `system`.
+    correction: str = ""
+
+    @property
+    def system_prompt(self) -> str:
+        """The system prompt as sent: ours, plus the correction on a retry."""
+        return f"{self.system}\n\n{self.correction}" if self.correction else self.system
 
 
 @dataclass(frozen=True)
@@ -63,6 +71,30 @@ class LlmError(Exception):
 
     def __str__(self) -> str:
         return f"{self.failure}: {self.detail}"
+
+
+def schema_failure(errors: list[str], input_tokens: int = 0, output_tokens: int = 0) -> LlmError:
+    """A `schema` failure that carries every error of the check, for the retry's correction."""
+    return LlmError(LlmFailure.SCHEMA, "; ".join(errors[:3]), input_tokens, output_tokens, {"schema_errors": errors})
+
+
+MAX_CORRECTION_ERRORS = 12
+
+
+def correction_note(exc: LlmError) -> str:
+    """Our note for the one retry after a schema-failing answer: the check's own errors, one per line."""
+    errors = list(exc.extra.get("schema_errors") or ([exc.detail] if exc.detail else []))
+    if not errors:
+        return ""
+    shown = errors[:MAX_CORRECTION_ERRORS]
+    more = len(errors) - len(shown)
+    lines = "\n".join(f"- {e}" for e in shown) + (f"\n- and {more} more" if more > 0 else "")
+    return (
+        "Your previous answer to this request failed the schema check with these errors:\n"
+        f"{lines}\n"
+        "Answer the same request again, in full, so that every field meets the schema: shorten text "
+        "that is too long, keep lists within their size, and use only the allowed values."
+    )
 
 
 class MaskingRefused(Exception):
