@@ -1,0 +1,1385 @@
+# Gold answers for the full ISO/IEC 27001:2022 set on a 40-person SaaS company, written by hand before
+# any model run (2 January 2027), reviewed for plausibility by a second model, then frozen (hashes in
+# docs/reference/eval-2027-01-02-iso27001-full.md). Kestrel Ledger B.V. is fictional; every document is
+# our own text. Every quote occurs literally in its file (tests/test_framework_sets.py).
+workspace: Kestrel Ledger B.V.
+audit_id: 5f0c2a9e-3d1b-4c7a-9e42-1b7d2f6a8c31
+documents:
+- id: S1
+  source: drive
+  name: Information Security Policy v3.0.md
+  media_type: markdown
+  modified: '2026-02-12'
+  author: Security and Privacy Officer
+- id: S2
+  source: drive
+  name: ISMS Manual v1.2.md
+  media_type: markdown
+  modified: '2026-03-03'
+  author: Security and Privacy Officer
+- id: S3
+  source: drive
+  name: Risk Assessment 2026.md
+  media_type: markdown
+  modified: '2026-09-21'
+  author: Security and Privacy Officer
+- id: S4
+  source: drive
+  name: Security Objectives and Metrics 2026.md
+  media_type: markdown
+  modified: '2026-02-02'
+  author: Security and Privacy Officer
+- id: S5
+  source: drive
+  name: Access Control Procedure v2.1.md
+  media_type: markdown
+  modified: '2026-01-10'
+  author: CTO
+- id: S6
+  source: drive
+  name: Secure Development Standard v2.0.md
+  media_type: markdown
+  modified: '2026-07-01'
+  author: CTO
+- id: S7
+  source: drive
+  name: Platform Operations Standard v1.5.md
+  media_type: markdown
+  modified: '2026-10-26'
+  author: CTO
+- id: S8
+  source: drive
+  name: Incident Response Procedure v1.3.md
+  media_type: markdown
+  modified: '2026-11-10'
+  author: Security and Privacy Officer
+- id: S9
+  source: drive
+  name: Business Continuity and Disaster Recovery Plan v1.1.md
+  media_type: markdown
+  modified: '2026-02-25'
+  author: CTO
+- id: S10
+  source: drive
+  name: Supplier Security Procedure v1.0.md
+  media_type: markdown
+  modified: '2026-01-09'
+  author: Security and Privacy Officer
+- id: S11
+  source: drive
+  name: People and Workplace Handbook - Security chapter.md
+  media_type: markdown
+  modified: '2026-11-02'
+  author: Finance and HR lead
+- id: S12
+  source: drive
+  name: Information Classification and Handling Standard v1.1.md
+  media_type: markdown
+  modified: '2026-01-18'
+  author: Security and Privacy Officer
+- id: S13
+  source: drive
+  name: Privacy and Legal Register 2026.md
+  media_type: markdown
+  modified: '2026-05-04'
+  author: Security and Privacy Officer
+- id: S14
+  source: drive
+  name: Internal Audit Report 2026.md
+  media_type: markdown
+  modified: '2026-09-25'
+  author: Security and Privacy Officer
+- id: S15
+  source: drive
+  name: Management Review Minutes 2026-11-24.md
+  media_type: markdown
+  modified: '2026-11-24'
+  author: Security and Privacy Officer
+landscape: []
+contradictions:
+- id: X1
+  topic: access_review
+  explanation: The security policy has access rights reviewed every quarter; the access control procedure every six months.
+  requirements:
+  - iso27001-2022:A.5.18
+  a:
+    doc: S1
+    anchor: 'Heading: 6 Access'
+    text: Access rights are reviewed every quarter by the system owner.
+  b:
+    doc: S5
+    anchor: 'Heading: 6 Periodic review'
+    text: Access rights are reviewed by the system owners every six months; the review is recorded in the access review log.
+- id: X2
+  topic: backup_retention
+  explanation: The operations standard keeps backups for 35 days; the continuity plan says 30 days.
+  requirements:
+  - iso27001-2022:A.8.13
+  a:
+    doc: S7
+    anchor: 'Heading: 8 Backups'
+    text: Backups of the production database are made every hour and kept for 35 days in a second availability zone.
+  b:
+    doc: S9
+    anchor: 'Heading: 2 Recovery'
+    text: Backups are kept for 30 days.
+standards:
+- pack: iso27001-2022
+  requirements:
+    '4.1':
+      state: conform
+      basis: quote
+      rationale: The ISMS Manual lists external and internal issues, is reviewed at each management review, and records that climate change was assessed and rated relevant but low.
+      quotes:
+      - doc: S2
+        anchor: 'Heading: 1 Context of the organisation'
+        text: In the context analysis of February 2026 we listed the internal and external issues that affect what the ISMS has to achieve; the list is reviewed at every management review.
+      - doc: S2
+        anchor: 'Heading: 1 Context of the organisation'
+        text: 'We also assessed whether climate change is a relevant issue: its main effect for us would be extreme heat or flooding at the cloud provider''s data centres, which the use of two availability zones addresses, so we rated it as relevant but low.'
+    '4.2':
+      state: minor
+      basis: quote
+      rationale: Interested parties and their expectations are listed, climate-related requirements included, but which expectations the ISMS will address has not been decided.
+      quotes:
+      - doc: S2
+        anchor: 'Heading: 2 Interested parties'
+        text: None of the interested parties has stated requirements related to climate change.
+      - doc: S2
+        anchor: 'Heading: 2 Interested parties'
+        text: Which of these expectations the ISMS will address has not been decided yet; the Security and Privacy Officer will make a proposal for the management review of 2027.
+      action: Decide which stakeholder expectations the ISMS addresses and record that decision.
+      questions:
+      - role: management
+        text: Which customer and investor expectations will the ISMS cover, and who decides that?
+    '4.3':
+      state: conform
+      basis: quote
+      rationale: The scope is written down with what is in and out (the payroll module) and the boundary with the cloud provider.
+      quotes:
+      - doc: S2
+        anchor: 'Heading: 3 Scope'
+        text: The ISMS covers the development, operation and support of Kestrel Books, including the production platform at Nimbara Cloud, the office in Utrecht and all employees and contractors.
+      - doc: S2
+        anchor: 'Heading: 3 Scope'
+        text: 'The boundary with Nimbara Cloud follows its shared responsibility model: everything Kestrel configures in its cloud accounts is within the scope.'
+    '4.4':
+      state: conform
+      basis: quote
+      rationale: The ISMS processes, their interactions (annex C) and who maintains and reviews them are described.
+      quotes:
+      - doc: S2
+        anchor: 'Heading: 4 Processes of the ISMS'
+        text: 'The ISMS consists of these processes: risk management, document control, incident management, change management, supplier management, internal audit and management review.'
+      - doc: S2
+        anchor: 'Heading: 4 Processes of the ISMS'
+        text: The Security and Privacy Officer maintains the processes, and the CEO looks at how well they work at the management review.
+    '5.1':
+      state: conform
+      basis: quote
+      rationale: The CEO approves the policy, chairs the review, confirms the budget and ties security actions into the teams' plans.
+      quotes:
+      - doc: S15
+        anchor: 'Heading: 3 Resources and competence'
+        text: The CEO confirmed the security budget for 2027 of EUR 160,000, including the certification audit, and asked every team lead to include the security actions in their quarterly plans.
+    '5.2':
+      state: conform
+      basis: quote
+      rationale: The policy is approved by the CEO, states commitments that fit the business, and every employee confirms reading it.
+      quotes:
+      - doc: S1
+        anchor: 'Heading: Information Security Policy'
+        text: Version 3.0. Approved by the CEO, Femke Aldering, on 12 February 2026.
+      - doc: S1
+        anchor: 'Heading: 3 Approval, publication and review'
+        text: Every approved version is published on the company wiki, and every employee and contractor confirms in the HR system that they have read it, when they join and after each new version.
+    '5.3':
+      state: conform
+      basis: quote
+      rationale: Roles and responsibilities are named, including who runs the ISMS and reports on it to the CEO, and role holders confirmed them.
+      quotes:
+      - doc: S1
+        anchor: 'Heading: 4 Roles and responsibilities'
+        text: The Security and Privacy Officer, Noor Lindqvist, coordinates the ISMS day to day, keeps the risk assessment current and reports on the performance of the ISMS to the CEO every quarter.
+      - doc: S1
+        anchor: 'Heading: 4 Roles and responsibilities'
+        text: The tasks that follow from this policy are assigned per role in the responsibility table in annex A of the ISMS Manual; each role holder confirmed the table in March 2026.
+    6.1.1:
+      state: conform
+      basis: quote
+      rationale: Risks and opportunities are derived from the context and stakeholders, and the chosen opportunities are named.
+      quotes:
+      - doc: S3
+        anchor: 'Heading: 2 Risks and opportunities from the context'
+        text: The risks and opportunities in this assessment start from the issues and interested parties in the ISMS Manual; each one is linked to the issue it comes from.
+    6.1.2:
+      state: conform
+      basis: quote
+      rationale: A written method with scoring, acceptance criteria and risk owners, repeated yearly.
+      quotes:
+      - doc: S3
+        anchor: 'Heading: 1 Method'
+        text: Each risk is scored for likelihood and impact on a scale of 1 to 5; the risk score is likelihood times impact.
+      - doc: S3
+        anchor: 'Heading: 1 Method'
+        text: Risks with a score of 12 or higher are above our acceptance level and need a treatment plan; risks below 12 may be accepted by the risk owner.
+    6.1.3:
+      state: minor
+      basis: quote
+      rationale: There is a treatment per risk and a Statement of Applicability with reasons, but the remaining risk of three of nine high risks is not yet approved by the owners.
+      quotes:
+      - doc: S3
+        anchor: 'Heading: 4 Treatment and Statement of Applicability'
+        text: Of the nine risks above the acceptance level, the risk owners have approved the remaining risk for six; for R4, R7 and R9 the approval is still open.
+      action: Have the risk owners of R4, R7 and R9 decide on and approve the remaining risk.
+      questions:
+      - role: management
+        text: When will the remaining risk of R4, R7 and R9 be accepted or treated further, and by whom?
+    '6.2':
+      state: conform
+      basis: quote
+      rationale: Four measurable objectives with owners, measures and dates, approved by the CEO and reported quarterly.
+      quotes:
+      - doc: S4
+        anchor: 'Heading: 1 Objectives for 2026'
+        text: Each objective has an owner, a target date and a measure; progress is reported in the quarterly security report to the CEO.
+    '6.3':
+      state: conform
+      basis: quote
+      rationale: Changes to the ISMS follow a change plan approved by the CEO; the planned scope extension uses it.
+      quotes:
+      - doc: S2
+        anchor: 'Heading: 6 Changes to the ISMS'
+        text: Changes to the ISMS itself, such as a new scope or a new process, are prepared as a change plan with the reason, the effects, the resources needed and the people responsible, and are approved by the CEO before they are carried out.
+    '7.1':
+      state: conform
+      basis: quote
+      rationale: Budget, time of the security officer and external support are confirmed by management.
+      quotes:
+      - doc: S15
+        anchor: 'Heading: 3 Resources and competence'
+        text: The Security and Privacy Officer works on the ISMS four days a week, and an external consultant supports the preparation for certification.
+    '7.2':
+      state: major
+      basis: quote
+      rationale: The minutes state that no competence requirements exist for security roles and no records of training or experience are kept.
+      quotes:
+      - doc: S15
+        anchor: 'Heading: 3 Resources and competence'
+        text: No competence requirements have been defined yet for the security roles, and no records are kept of the training or experience of the Security and Privacy Officer and the on-call engineers.
+      action: Define competence requirements for the security roles and keep evidence of training and experience (decision D2).
+      questions:
+      - role: hr
+        text: What training and experience do the Security and Privacy Officer and the on-call engineers have, and where will that be recorded?
+    '7.3':
+      state: conform
+      basis: quote
+      rationale: Staff confirm the policy and the training covers the policy, their contribution and the consequences of breaking rules.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 2 Training'
+        text: The training explains the Information Security Policy, how each role contributes to it, and what happens when rules are broken.
+    '7.4':
+      state: unclear_interview
+      basis: absence
+      rationale: No document decides what is communicated on security, to whom, when and how; only the publication of the policy and customer notices in incidents and outages are mentioned.
+      quotes: []
+      action: Ask how internal and external communication on security is planned.
+      questions:
+      - role: security_officer
+        text: What do you communicate about security inside the company and to customers, when, and through which channels?
+    7.5.1:
+      state: minor
+      basis: quote
+      rationale: 'The required documented information is listed, but some of it is not held: no competence records, and the monthly metrics are not kept.'
+      quotes:
+      - doc: S2
+        anchor: 'Heading: 5 Document control'
+        text: Annex B lists the documented information the ISMS needs, both what the standard asks for and what we decided we need ourselves, with the place where each item is kept.
+      - doc: S15
+        anchor: 'Heading: 3 Resources and competence'
+        text: No competence requirements have been defined yet for the security roles, and no records are kept of the training or experience of the Security and Privacy Officer and the on-call engineers.
+      action: Keep the competence records and the measurement results the ISMS needs.
+      questions:
+      - role: security_officer
+        text: Which items of the list in annex B are not yet on file?
+    7.5.2:
+      state: minor
+      basis: quote
+      rationale: The rule is that documents carry owner and approval, but the internal audit found three procedures without owner or approval date.
+      quotes:
+      - doc: S2
+        anchor: 'Heading: 5 Document control'
+        text: Every ISMS document carries a title, version, date, owner and approval on its first lines.
+      - doc: S14
+        anchor: 'Heading: 3 Findings'
+        text: Three procedures in the wiki have no owner and no approval date
+      action: Name owners for the three procedures and have them approved.
+      questions:
+      - role: security_officer
+        text: Which three procedures lacked an owner and approval, and have they been approved since?
+    7.5.3:
+      state: conform
+      basis: quote
+      rationale: Documents are available in the wiki with version history and restricted publishing; external documents are handled the same way.
+      quotes:
+      - doc: S2
+        anchor: 'Heading: 5 Document control'
+        text: All ISMS documents are kept in the ISMS space of the company wiki, which keeps every earlier version; only the Security and Privacy Officer and the CEO can publish there, and all staff can read.
+      - doc: S2
+        anchor: 'Heading: 5 Document control'
+        text: Documents from outside, such as customer contracts and supplier certificates, are kept in the same space with their source and date.
+    '8.1':
+      state: conform
+      basis: quote
+      rationale: The security processes are described with owners and criteria, changes are controlled and suppliers are assessed.
+      quotes:
+      - doc: S2
+        anchor: 'Heading: 4 Processes of the ISMS'
+        text: 'The ISMS consists of these processes: risk management, document control, incident management, change management, supplier management, internal audit and management review.'
+      - doc: S6
+        anchor: 'Heading: 9 Changes'
+        text: Every change to code or infrastructure goes through a pull request with a description, is approved by a second engineer, passes the automated tests and is deployed by the pipeline, which records who deployed what and when.
+    '8.2':
+      state: conform
+      basis: quote
+      rationale: The assessment is repeated yearly and after major changes, and the results are kept.
+      quotes:
+      - doc: S3
+        anchor: 'Heading: 1 Method'
+        text: The assessment is repeated every year in September and after a major change to the platform or the organisation; the results are kept in this document and in the risk register on the wiki.
+      - doc: S3
+        anchor: 'Heading: 1 Method'
+        text: After the move of the production platform to two availability zones in February 2026 the affected risks were assessed again; that update is included here.
+    '8.3':
+      state: minor
+      basis: quote
+      rationale: The treatment plan is being carried out and tracked, but two actions are overdue without a new date.
+      quotes:
+      - doc: S3
+        anchor: 'Heading: 5 Progress of the treatment plan'
+        text: 'Of the 14 treatment actions agreed in 2025, 9 are completed, 3 are in progress with a new date, and 2 are overdue without a new date: the hardware security keys for administrators and the yearly restore exercise with the customer success team.'
+      action: Give the two overdue treatment actions an owner and a new date.
+      questions:
+      - role: security_officer
+        text: What is holding up the hardware keys and the restore exercise, and when will they be done?
+    '9.1':
+      state: minor
+      basis: quote
+      rationale: What is measured, when and by whom is set, but the results are not kept as evidence except one quarterly report.
+      quotes:
+      - doc: S4
+        anchor: 'Heading: 2 What we measure'
+        text: The CTO and the Security and Privacy Officer evaluate the figures every quarter and report the result to the CEO.
+      - doc: S4
+        anchor: 'Heading: 3 Records'
+        text: The monthly figures are shown in the engineering meeting but are not kept; only the quarterly report of the third quarter of 2026 is on file.
+      action: Keep the monthly metrics and every quarterly report in the ISMS space.
+      questions:
+      - role: security_officer
+        text: Where are the security metrics of the first two quarters of 2026?
+    9.2.1:
+      state: conform
+      basis: quote
+      rationale: A full internal audit against the company's own rules and the standard was held in September 2026, as planned.
+      quotes:
+      - doc: S14
+        anchor: 'Heading: 2 This audit'
+        text: The internal audit of 2026 took place from 7 to 18 September and covered all clauses of the ISMS and the Annex A controls in the Statement of Applicability, measured against our own policies and against ISO/IEC 27001.
+    9.2.2:
+      state: minor
+      basis: quote
+      rationale: There is an audit programme with criteria, scope, method and reporting, but the CTO audited his own process, so the auditor was not objective there.
+      quotes:
+      - doc: S14
+        anchor: 'Heading: 1 Audit programme'
+        text: The audit programme 2026-2028 sets one full internal audit per year, with the criteria and the scope of each audit, the auditors, and the method (interviews, document review and sampling); the results are reported to the CEO, and the reports are kept in the ISMS space.
+      - doc: S14
+        anchor: 'Heading: 2 This audit'
+        text: Because the team is small, the CTO audited the change management process, which he owns himself.
+      action: Let someone other than the process owner audit change management, for example an external auditor.
+      questions:
+      - role: security_officer
+        text: Who will audit change management in 2027, given that the CTO owns it?
+    9.3.1:
+      state: conform
+      basis: quote
+      rationale: Top management reviews the ISMS once a year; the 2026 review took place with the CEO in the chair.
+      quotes:
+      - doc: S15
+        anchor: 'Heading: 1 Purpose'
+        text: The management review of the ISMS is held once a year in November; this is the review of 2026.
+    9.3.2:
+      state: minor
+      basis: quote
+      rationale: Most inputs were discussed, but feedback from customers and other interested parties was not.
+      quotes:
+      - doc: S15
+        anchor: 'Heading: 2 Inputs discussed'
+        text: Feedback from customers and other interested parties was not discussed.
+      action: Add stakeholder feedback to the agenda of the next review.
+      questions:
+      - role: management
+        text: What feedback did customers and partners give on security in 2026, and where is it kept?
+    9.3.3:
+      state: conform
+      basis: quote
+      rationale: The review ends in numbered decisions with owners and dates, recorded in the minutes and the action list.
+      quotes:
+      - doc: S15
+        anchor: 'Heading: 6 Decisions and actions'
+        text: The decisions and actions are recorded in these minutes and in the action list in the ISMS space.
+    '10.1':
+      state: conform
+      basis: quote
+      rationale: The minutes show improvement against 2025 with figures.
+      quotes:
+      - doc: S15
+        anchor: 'Heading: 5 Improvement'
+        text: Compared with 2025, the number of high incidents fell from four to two, multi-factor authentication now covers all accounts, and the ISMS had its first full internal audit; the CEO concluded that the ISMS became more effective in 2026.
+    '10.2':
+      state: minor
+      basis: quote
+      rationale: Nonconformities are registered and corrected, but causes and corrective actions are recorded for one of four.
+      quotes:
+      - doc: S14
+        anchor: 'Heading: 3 Findings'
+        text: The audit found four nonconformities; each is in the nonconformity register with a correction.
+      - doc: S14
+        anchor: 'Heading: 3 Findings'
+        text: A cause analysis and a corrective action to prevent recurrence have been recorded for NC-1 only.
+      action: Record the cause and a corrective action for NC-2, NC-3 and NC-4.
+      questions:
+      - role: security_officer
+        text: What caused NC-2 to NC-4, and what will stop them from happening again?
+    A.5.1:
+      state: conform
+      basis: quote
+      rationale: The policy and the topic-specific policies are approved, published and reviewed yearly.
+      quotes:
+      - doc: S1
+        anchor: 'Heading: 3 Approval, publication and review'
+        text: The Security and Privacy Officer reviews it every year in January, and earlier after a serious incident or a major change, and proposes changes to the CEO.
+      - doc: S1
+        anchor: 'Heading: 5 Topic-specific policies'
+        text: Each topic-specific policy has an owner, is approved by the CEO and is reviewed every year.
+    A.5.2:
+      state: conform
+      basis: quote
+      rationale: Security tasks are assigned per role in a table the role holders confirmed.
+      quotes:
+      - doc: S1
+        anchor: 'Heading: 4 Roles and responsibilities'
+        text: The tasks that follow from this policy are assigned per role in the responsibility table in annex A of the ISMS Manual; each role holder confirmed the table in March 2026.
+    A.5.3:
+      state: minor
+      basis: quote
+      rationale: Requesting and approving are split in general, but in finance one person can create a supplier and approve its payment, with only a partial compensating check.
+      quotes:
+      - doc: S1
+        anchor: 'Heading: 7 Segregation of duties'
+        text: In the finance team the same employee can currently create a new supplier and approve its payment; as a compensating control the CEO checks every payment above EUR 5,000 each month.
+      action: Split supplier creation and payment approval in finance, or extend the compensating check to all payments.
+      questions:
+      - role: management
+        text: Who in finance can create and pay a supplier, and what does the CEO's monthly check cover?
+    A.5.4:
+      state: unclear_interview
+      basis: absence
+      rationale: No document says that managers expect their teams to keep to the security rules or follow up; only the disciplinary procedure for breaches is described.
+      quotes: []
+      action: Ask how managers hold their teams to the security rules.
+      questions:
+      - role: management
+        text: How do team leads check that their people follow the security procedures, and what do they do when someone does not?
+    A.5.5:
+      state: conform
+      basis: quote
+      rationale: Contacts at authorities are listed and were checked in November 2026.
+      quotes:
+      - doc: S8
+        anchor: 'Heading: 6 Contacts'
+        text: The contacts at the Dutch Data Protection Authority, the police cybercrime desk, the national CERT and the cloud provider's security team are listed in annex 2; the list was last checked on 5 November 2026.
+    A.5.6:
+      state: conform
+      basis: quote
+      rationale: Membership of a peer group and conference attendance keep knowledge current.
+      quotes:
+      - doc: S2
+        anchor: 'Heading: 7 Keeping our knowledge current'
+        text: Kestrel is a member of a peer group of Dutch SaaS security officers that meets every quarter, and the Security and Privacy Officer attends two security conferences a year.
+    A.5.7:
+      state: minor
+      basis: quote
+      rationale: Threat information is received but not analysed or used in a traceable way.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 4 Vulnerabilities and threat information'
+        text: The Security and Privacy Officer receives the security advisories of the national CERT and of the cloud provider; they are read when time allows, but there is no analysis of what they mean for Kestrel and no record of the actions taken.
+      action: Analyse incoming advisories for their relevance and record the actions taken.
+      questions:
+      - role: security_officer
+        text: Which advisory in 2026 led to a change in your protection, and how did you decide?
+    A.5.8:
+      state: conform
+      basis: quote
+      rationale: Projects start with a security assessment that is reviewed at the start and at delivery.
+      quotes:
+      - doc: S6
+        anchor: 'Heading: 2 Projects'
+        text: Every product or internal project starts with a short security and privacy assessment in the project template, which the Security and Privacy Officer reviews before work starts and checks again at delivery.
+    A.5.9:
+      state: minor
+      basis: quote
+      rationale: An asset register with owners exists, but it is not up to date for devices.
+      quotes:
+      - doc: S12
+        anchor: 'Heading: 5 Asset register'
+        text: The asset register on the wiki lists information, systems, cloud services and devices, each with an owner.
+      - doc: S12
+        anchor: 'Heading: 5 Asset register'
+        text: The laptops and phones were last added to the register in January 2025; the 12 devices bought since then are not yet in it.
+      action: Add the 12 missing devices and keep the register current.
+      questions:
+      - role: it
+        text: How are new laptops and phones added to the asset register, and by whom?
+    A.5.10:
+      state: conform
+      basis: quote
+      rationale: Written acceptable use rules exist and staff confirm them when they join.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 3 Using company equipment and information'
+        text: 'The acceptable use rules in this section say what company equipment and information may be used for, and staff confirm them when they join:'
+    A.5.11:
+      state: conform
+      basis: quote
+      rationale: Company property is collected on the last day and the return is recorded.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 7 Leaving Kestrel'
+        text: On the last working day the manager collects the laptop, the security key and the office badge, and HR records the return in the offboarding ticket.
+    A.5.12:
+      state: conform
+      basis: quote
+      rationale: A four-level classification scheme exists and is applied through the asset register.
+      quotes:
+      - doc: S12
+        anchor: 'Heading: 1 Classes'
+        text: Information is classified as Public, Internal, Confidential or Secret; customer data is always Confidential.
+      - doc: S12
+        anchor: 'Heading: 1 Classes'
+        text: The class is set by the owner of the information and determines the handling rules in section 3, and the class of each item is recorded in the asset register.
+    A.5.13:
+      state: minor
+      basis: quote
+      rationale: Wiki documents are labelled, exports, spreadsheets and e-mails are not.
+      quotes:
+      - doc: S12
+        anchor: 'Heading: 2 Labels'
+        text: Documents in the wiki carry their class in the header; exports, spreadsheets and e-mails are not yet labelled.
+      action: Extend labelling to exports, spreadsheets and e-mail.
+      questions:
+      - role: security_officer
+        text: How can someone see the class of an export or spreadsheet with customer data today?
+    A.5.14:
+      state: conform
+      basis: quote
+      rationale: Rules for exchanging customer data and agreements with partners are in place.
+      quotes:
+      - doc: S12
+        anchor: 'Heading: 3 Handling and exchange'
+        text: Customer data is exchanged only through the Kestrel Books portal or by encrypted file transfer; it is never sent as an e-mail attachment.
+    A.5.15:
+      state: minor
+      basis: quote
+      rationale: Access rules per role and need exist, but the test environment can reach the production database, so the rule that only on-call and support staff reach production data is not enforced.
+      quotes:
+      - doc: S5
+        anchor: 'Heading: 1 Principles'
+        text: Access to systems and data is granted per role, on the basis of what the work requires, as set out in the role matrix in annex 1.
+      - doc: S6
+        anchor: 'Heading: 7 Environments'
+        text: Development, test and production run in the same cloud account and the same network, so the test environment can reach the production database.
+      action: Enforce the access rules for production data, also from the test environment.
+      questions:
+      - role: it
+        text: Who can read production customer data from the test environment today?
+    A.5.16:
+      state: conform
+      basis: quote
+      rationale: Accounts are personal and managed through tickets from creation to removal.
+      quotes:
+      - doc: S5
+        anchor: 'Heading: 2 Accounts'
+        text: Every account belongs to one named person or one named system; shared accounts are not allowed.
+      - doc: S5
+        anchor: 'Heading: 2 Accounts'
+        text: Accounts are created from the HR onboarding ticket, changed on a role change ticket and disabled on the last working day from the offboarding ticket.
+    A.5.17:
+      state: conform
+      basis: quote
+      rationale: Handing out and resetting passwords is controlled and users keep secrets in the password manager.
+      quotes:
+      - doc: S5
+        anchor: 'Heading: 4 Passwords and other secrets'
+        text: Initial passwords are sent through the company password manager and must be changed at the first sign-in; resets are done by IT only after the user has been verified by video call.
+    A.5.18:
+      state: minor
+      basis: quote
+      rationale: Access is granted on approval and removed on leaving, but the policy (quarterly) and the procedure (six-monthly) disagree on the review interval and the review of the first half of 2026 was not done.
+      quotes:
+      - doc: S5
+        anchor: 'Heading: 6 Periodic review'
+        text: Access rights are reviewed by the system owners every six months; the review is recorded in the access review log.
+      - doc: S14
+        anchor: 'Heading: 3 Findings'
+        text: The access review of the first half of 2026 was not carried out
+      action: Align the review interval in policy and procedure and carry out the missed review.
+      questions:
+      - role: it
+        text: When was the last access review, and which interval do you actually follow?
+    A.5.19:
+      state: conform
+      basis: quote
+      rationale: Supplier risks are assessed before use and recorded; all critical suppliers were assessed.
+      quotes:
+      - doc: S10
+        anchor: 'Heading: 1 Before we start with a supplier'
+        text: Before we start using a supplier that will process customer data or run part of our service, the Security and Privacy Officer assesses its security risks, using its ISO/IEC 27001 certificate or SOC 2 report where available, and records the outcome in the supplier register.
+    A.5.20:
+      state: conform
+      basis: quote
+      rationale: Supplier contracts contain security requirements fitting the service.
+      quotes:
+      - doc: S10
+        anchor: 'Heading: 2 Contracts'
+        text: 'Contracts with such suppliers contain security requirements that fit the service: confidentiality, notification of incidents within 24 hours, the right to audit or to receive audit reports, and a data processing agreement where personal data is processed.'
+    A.5.21:
+      state: major
+      basis: quote
+      rationale: The procedure states that the sub-suppliers of the cloud provider and the payment service provider have not been looked at; direct suppliers are under A.5.19.
+      quotes:
+      - doc: S10
+        anchor: 'Heading: 3 The supply chain'
+        text: The assessment covers our direct suppliers only; the sub-suppliers of Nimbara Cloud and of our payment service provider have not been looked at.
+      action: Identify the sub-suppliers of the critical ICT suppliers and assess the risks they bring.
+      questions:
+      - role: supplier_manager
+        text: Which sub-processors does Nimbara Cloud use for Kestrel's data, and where is that list?
+    A.5.22:
+      state: conform
+      basis: quote
+      rationale: Critical suppliers are reviewed yearly and service changes are assessed; the 2026 review was done.
+      quotes:
+      - doc: S10
+        anchor: 'Heading: 4 Following up'
+        text: Every year in the first quarter the Security and Privacy Officer reviews the certificates and audit reports of the critical suppliers, and changes that a supplier announces to its service are assessed before we accept them.
+      - doc: S10
+        anchor: 'Heading: 4 Following up'
+        text: The review of the first quarter of 2026 covered all five critical suppliers.
+    A.5.23:
+      state: conform
+      basis: quote
+      rationale: Requirements, responsibilities and exit for cloud services are recorded; the exit plan was reviewed in 2026.
+      quotes:
+      - doc: S10
+        anchor: 'Heading: 5 Cloud services'
+        text: For cloud services, the supplier register records the security requirements we set, which party is responsible for which controls, and how we get our data out if we stop using the service.
+    A.5.24:
+      state: conform
+      basis: quote
+      rationale: Roles, reporting lines and steps for incidents are defined.
+      quotes:
+      - doc: S8
+        anchor: 'Heading: 2 Roles'
+        text: The Security and Privacy Officer is the incident lead; the CTO stands in. The incident lead forms a response team, informs the CEO of every high or critical incident within two hours, and informs customers when their data is affected.
+    A.5.25:
+      state: conform
+      basis: quote
+      rationale: Every event is assessed against criteria and the decision is recorded.
+      quotes:
+      - doc: S8
+        anchor: 'Heading: 3 Assessing events'
+        text: The incident lead assesses every reported event within four hours against the criteria below and records whether it is an incident, and with which priority.
+    A.5.26:
+      state: minor
+      basis: quote
+      rationale: A written procedure exists, but for two of six incidents the records do not show that it was followed.
+      quotes:
+      - doc: S8
+        anchor: 'Heading: Annex 1: incident register 2026 (summary of 10 November 2026)'
+        text: Of the six incidents in 2026, four are recorded with all steps; for INC-2026-03 and INC-2026-05 only the report and the closing date are recorded.
+      action: Complete the records of INC-2026-03 and INC-2026-05 and record every step for future incidents.
+      questions:
+      - role: security_officer
+        text: How was INC-2026-03, the invoice visible to another customer, contained and investigated?
+    A.5.27:
+      state: minor
+      basis: quote
+      rationale: Lessons are discussed but not recorded, so their use cannot be shown.
+      quotes:
+      - doc: S8
+        anchor: 'Heading: 5 Learning'
+        text: After every high or critical incident the team discusses what can be learned in the weekly engineering meeting; the lessons are not recorded.
+      action: Record the lessons of each high or critical incident and the control changes they lead to.
+      questions:
+      - role: it
+        text: What changed in the platform after INC-2026-01 and INC-2026-03?
+    A.5.28:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses collecting and preserving evidence; the incident procedure only names an investigation step.
+      quotes: []
+      action: Ask how evidence of an incident would be collected and kept intact.
+      questions:
+      - role: security_officer
+        text: If an incident had to go to court, how would you secure logs and other evidence so that they stay intact?
+    A.5.29:
+      state: unclear_interview
+      basis: absence
+      rationale: The continuity plan covers recovery and working from home, but nothing says how security is kept at the right level during a disruption.
+      quotes: []
+      action: Ask how security controls are maintained while the continuity plan is in use.
+      questions:
+      - role: it
+        text: When you rebuild the platform in another region, which security controls come with it, and who checks that?
+    A.5.30:
+      state: conform
+      basis: quote
+      rationale: ICT continuity is planned with recovery objectives and was tested successfully in 2026.
+      quotes:
+      - doc: S9
+        anchor: 'Heading: 1 Critical services'
+        text: The critical services are the Kestrel Books application, the customer database and the login service; their recovery time objective is 4 hours and their recovery point objective is 1 hour.
+      - doc: S9
+        anchor: 'Heading: 3 Tests'
+        text: The recovery of the platform into the second availability zone was tested on 17 March 2026; the test met both objectives and is recorded in the test report.
+    A.5.31:
+      state: minor
+      basis: quote
+      rationale: Laws and regulations are listed with owners, but contractual security requirements are missing.
+      quotes:
+      - doc: S13
+        anchor: 'Heading: 1 Laws and regulations'
+        text: 'This register lists the laws and regulations that affect our security: the GDPR and the Dutch GDPR Implementation Act, the record-keeping obligations for tax purposes, and the rules on electronic invoicing.'
+      - doc: S13
+        anchor: 'Heading: 1 Laws and regulations'
+        text: The security clauses of customer and partner contracts are not yet included in the register.
+      action: Add the security clauses of customer and partner contracts to the register.
+      questions:
+      - role: management
+        text: Which security commitments have you made in customer contracts, and who tracks them?
+    A.5.32:
+      state: major
+      basis: quote
+      rationale: The register states there is no licence inventory and open-source licences are not checked.
+      quotes:
+      - doc: S13
+        anchor: 'Heading: 2 Software licences'
+        text: Kestrel keeps no inventory of software licences, and the licences of the open-source libraries in Kestrel Books have not been checked.
+      action: Set up a licence inventory and check the licences of the open-source libraries.
+      questions:
+      - role: it
+        text: How do you know that the libraries in Kestrel Books may be used commercially?
+    A.5.33:
+      state: conform
+      basis: quote
+      rationale: Records are kept for the legal period, with restricted access and backups.
+      quotes:
+      - doc: S12
+        anchor: 'Heading: 4 Our own records'
+        text: The accounting records of Kestrel itself are kept for seven years in the finance system, with access limited to the finance staff and backups in the second availability zone.
+    A.5.34:
+      state: minor
+      basis: quote
+      rationale: Privacy obligations are documented, but a required impact assessment for a new processing has not been done.
+      quotes:
+      - doc: S13
+        anchor: 'Heading: 3 Personal data'
+        text: The record of processing activities lists every processing of personal data, with its purpose, legal basis, retention period and the measures taken; the privacy notice for customers was updated in May 2026.
+      - doc: S13
+        anchor: 'Heading: 3 Personal data'
+        text: For the automatic categorisation of bank transactions introduced in 2026, the data protection impact assessment has not been carried out yet, although the Security and Privacy Officer judged that one is needed.
+      action: Carry out the DPIA for the automatic categorisation of bank transactions.
+      questions:
+      - role: security_officer
+        text: When will the DPIA for the transaction categorisation be done, and does the feature run meanwhile?
+    A.5.35:
+      state: major
+      basis: quote
+      rationale: The minutes state that no independent review has taken place.
+      quotes:
+      - doc: S15
+        anchor: 'Heading: 4 Independent review and checks'
+        text: No independent review of our information security has taken place so far; the first will be the external pre-audit planned for March 2027.
+      action: Carry out the planned independent review (the external pre-audit) and plan such reviews after major changes.
+      questions:
+      - role: management
+        text: Who will do the pre-audit in March 2027, and how independent are they of the consultant who helps you prepare?
+    A.5.36:
+      state: minor
+      basis: quote
+      rationale: The policy sets quarterly spot checks, but none took place in 2026; only the internal audit looked at compliance.
+      quotes:
+      - doc: S1
+        anchor: 'Heading: 8 Checking that the rules are kept'
+        text: The Security and Privacy Officer checks every quarter, by spot checks, whether the rules of this policy and the topic-specific policies are followed, and reports the outcome to the CEO.
+      - doc: S15
+        anchor: 'Heading: 4 Independent review and checks'
+        text: Apart from the internal audit, no checks of whether staff follow the security rules were carried out in 2026; the quarterly spot checks did not take place.
+      action: Carry out the quarterly spot checks and report them.
+      questions:
+      - role: security_officer
+        text: What will the quarterly spot checks cover, and when does the first one take place?
+    A.5.37:
+      state: conform
+      basis: quote
+      rationale: Operating procedures are written down and available where they are needed.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 1 Runbooks'
+        text: The runbooks for operating the platform (deployment, scaling, restore, certificate renewal and on-call) are kept in the operations space of the wiki and are linked from every alert.
+    A.6.1:
+      state: minor
+      basis: quote
+      rationale: References are checked, but no background check is done, also not for roles with access to production data.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 1 Before you start'
+        text: Kestrel does not ask for a certificate of conduct (VOG) or other background checks, also not for engineers with access to production.
+      action: Decide on screening in proportion to the role, for example a certificate of conduct for engineers with production access.
+      questions:
+      - role: hr
+        text: Which checks would you want for someone who can read all customer administrations?
+    A.6.2:
+      state: conform
+      basis: quote
+      rationale: Contracts set out the security duties of both sides.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 1 Before you start'
+        text: The employment contract and the contractor agreement set out the employee's security duties (following the Information Security Policy, confidentiality and reporting incidents) and Kestrel's duties (training, equipment and clear rules).
+    A.6.3:
+      state: conform
+      basis: quote
+      rationale: Training at the start and yearly, with completion recorded.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 2 Training'
+        text: Every new employee completes the security awareness training in the first week, and all staff repeat the online training every October; in 2026, 39 of 40 employees completed it.
+    A.6.4:
+      state: conform
+      basis: quote
+      rationale: A known disciplinary procedure covers breaches of the security rules.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 6 Breaking the rules'
+        text: 'Breaches of the security rules are handled by the Finance and HR lead through the disciplinary procedure: a talk, a written warning, and in serious cases dismissal.'
+    A.6.5:
+      state: unclear_interview
+      basis: absence
+      rationale: Leaving is covered only for returning property and removing access; no document says which duties continue after someone leaves.
+      quotes: []
+      action: Ask which security duties continue after employment and how leavers are told.
+      questions:
+      - role: hr
+        text: Does the confidentiality duty continue after someone leaves, and is that said at the exit?
+    A.6.6:
+      state: minor
+      basis: quote
+      rationale: Employees sign a confidentiality agreement, but two contractors had not signed and the text has not been reviewed since 2021.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 1 Before you start'
+        text: Contractors and interns do not always sign one; in 2026 two of five contractors had not signed, and the text of the agreement has not been reviewed since 2021.
+      action: Have every contractor sign, and review the text of the agreement.
+      questions:
+      - role: hr
+        text: Have the two contractors signed now, and who reviews the agreement's text?
+    A.6.7:
+      state: conform
+      basis: quote
+      rationale: Rules for remote work protect information outside the office.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 4 Working from home and on the road'
+        text: At home and on the road staff use only company laptops, connect through the company VPN for management tasks, do not work on customer data in public places where others can see the screen, and never print customer data.
+    A.6.8:
+      state: conform
+      basis: quote
+      rationale: An easy channel for reporting exists and is used.
+      quotes:
+      - doc: S8
+        anchor: 'Heading: 1 Reporting'
+        text: 'Anyone who notices something that may be a security event reports it at once in the #security channel or to the Security and Privacy Officer by phone; reporting without blame is encouraged.'
+      - doc: S8
+        anchor: 'Heading: Annex 1: incident register 2026 (summary of 10 November 2026)'
+        text: 'In 2026 staff reported 23 events through the #security channel; six of them were treated as incidents.'
+    A.7.1:
+      state: unclear_interview
+      basis: absence
+      rationale: Only badge entry to the office floor is described; no document marks out secure areas or how their edges are protected.
+      quotes: []
+      action: Ask which areas hold information or equipment and how they are bounded.
+      questions:
+      - role: management
+        text: Which rooms hold equipment or papers that need protection, and how are they closed off?
+    A.7.2:
+      state: conform
+      basis: quote
+      rationale: Entry is controlled with badges and visitors are accompanied.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 5 At the office'
+        text: The Utrecht office on the third floor of a shared building is reached with a personal badge; visitors are met at the building reception and accompanied by an employee.
+    A.7.3:
+      state: unclear_interview
+      basis: absence
+      rationale: No document describes how offices and rooms were set up to protect information.
+      quotes: []
+      action: Ask how the office was set up with security in mind.
+      questions:
+      - role: management
+        text: Can people outside the office see screens or hear calls about customer data, for example through windows or in shared spaces?
+    A.7.4:
+      state: conform
+      basis: quote
+      rationale: An alarm and cameras watch the premises.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 5 At the office'
+        text: Outside office hours the floor is protected by the landlord's alarm system, and the entrances are watched by cameras.
+    A.7.5:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses protection against fire, water or other physical threats; redundancy of the cloud platform is a neighbouring subject.
+      quotes: []
+      action: Ask what protection the building offers and whether the landlord's measures are known.
+      questions:
+      - role: management
+        text: What does the landlord provide against fire and water damage, and has anyone checked it?
+    A.7.6:
+      state: unclear_interview
+      basis: absence
+      rationale: No document sets rules for working in secure areas.
+      quotes: []
+      action: Ask whether any area is treated as secure and which rules apply there.
+      questions:
+      - role: management
+        text: Are there rooms with special rules, such as the storage room with the network cabinet?
+    A.7.7:
+      state: conform
+      basis: quote
+      rationale: Clear desk and screen lock rules with automatic locking.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 5 At the office'
+        text: Staff lock their screen when they leave their laptop and leave no papers with customer data on their desk; laptops lock automatically after five minutes.
+    A.7.8:
+      state: conform
+      basis: quote
+      rationale: The only on-site equipment is kept in a locked cabinet with two key holders.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 5 At the office'
+        text: The office network equipment is in a locked cabinet in the storage room, to which only the office manager and the CTO have a key.
+    A.7.9:
+      state: conform
+      basis: quote
+      rationale: Devices used outside the office are encrypted, locked and may not be left in a car.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 4 Working from home and on the road'
+        text: Laptops and phones that leave the office are protected by that encryption and screen lock and may not be left in a car.
+    A.7.10:
+      state: conform
+      basis: quote
+      rationale: Removable media are blocked technically; disposal of laptops is covered under A.7.14.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 4 Working from home and on the road'
+        text: USB storage is blocked on all company laptops; customer data may not be stored on removable media.
+    A.7.11:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses power, cooling or network supplies; availability zones are a neighbouring subject.
+      quotes: []
+      action: Ask what the office and the cloud platform depend on for power and network, and what happens on an outage.
+      questions:
+      - role: it
+        text: What happens to the office network and to staff working from home when the internet line or power fails?
+    A.7.12:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses the protection of cables.
+      quotes: []
+      action: Ask how the office cabling is protected.
+      questions:
+      - role: it
+        text: Where do the office network cables run, and can someone outside Kestrel reach them?
+    A.7.13:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses maintenance of equipment.
+      quotes: []
+      action: Ask how equipment is maintained and by whom.
+      questions:
+      - role: it
+        text: Who maintains the office network equipment and laptops, and how is data protected when a device goes for repair?
+    A.7.14:
+      state: major
+      basis: quote
+      rationale: The handbook states that wiping before disposal or reuse has not been arranged.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 7 Leaving Kestrel'
+        text: Laptops that are no longer used are kept in the storage cupboard; wiping them before they are sold or recycled has not yet been arranged, and 11 old laptops are waiting.
+      action: Arrange certified wiping of the 11 old laptops before disposal (decision D3).
+      questions:
+      - role: hr
+        text: Has any old laptop left the company before the wiping was arranged?
+    A.8.1:
+      state: conform
+      basis: quote
+      rationale: User devices are managed with encryption, locking and remote wipe.
+      quotes:
+      - doc: S11
+        anchor: 'Heading: 4 Working from home and on the road'
+        text: All laptops and phones are enrolled in device management, which enforces disk encryption, a screen lock and the latest updates, and can wipe a lost device remotely.
+    A.8.2:
+      state: conform
+      basis: quote
+      rationale: Admin rights are few, separate and reviewed quarterly.
+      quotes:
+      - doc: S5
+        anchor: 'Heading: 7 Administrator rights'
+        text: Administrator rights on the production platform are held by four named engineers, each with a separate administrator account that is used only for administration; the CTO reviews the list every quarter.
+    A.8.3:
+      state: conform
+      basis: quote
+      rationale: The application restricts each user to the administrations and role they were given.
+      quotes:
+      - doc: S5
+        anchor: 'Heading: 8 Access inside Kestrel Books'
+        text: Kestrel Books separates customer administrations at database level; a user sees only the administrations they have been invited to, with the role the customer gave them.
+    A.8.4:
+      state: conform
+      basis: quote
+      rationale: Access to source code and libraries is limited and managed.
+      quotes:
+      - doc: S5
+        anchor: 'Heading: 9 Source code'
+        text: Write access to the source code repositories is limited to the engineering team; the main branch is protected, and third-party libraries come only from the approved package registry.
+    A.8.5:
+      state: conform
+      basis: quote
+      rationale: MFA is required everywhere it matters.
+      quotes:
+      - doc: S5
+        anchor: 'Heading: 5 Sign-in'
+        text: Multi-factor authentication is required for every staff account, the cloud console, the code repositories and the VPN to the management network.
+    A.8.6:
+      state: conform
+      basis: quote
+      rationale: Capacity is monitored, scales automatically and is forecast quarterly.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 2 Capacity'
+        text: CPU, memory, storage and database load are monitored; the platform scales out automatically, and the CTO reviews the capacity forecast every quarter against the expected customer growth.
+    A.8.7:
+      state: conform
+      basis: quote
+      rationale: Technical protection against malware plus user awareness.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 3 Malware'
+        text: All staff laptops run the company endpoint protection, managed centrally, and production images are scanned for malware before release.
+      - doc: S7
+        anchor: 'Heading: 3 Malware'
+        text: The security awareness training covers how to recognise malicious attachments and links.
+    A.8.8:
+      state: minor
+      basis: quote
+      rationale: Vulnerabilities are scanned weekly with a fix time, but three critical ones were open beyond it.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 4 Vulnerabilities and threat information'
+        text: Critical vulnerabilities are fixed within 14 days.
+      - doc: S7
+        anchor: 'Heading: 4 Vulnerabilities and threat information'
+        text: The scan report of October 2026 shows three critical vulnerabilities that were open for more than 14 days.
+      action: Fix the three overdue critical vulnerabilities and track the fix time.
+      questions:
+      - role: it
+        text: Why were the three critical vulnerabilities open for more than 14 days, and are they fixed now?
+    A.8.9:
+      state: conform
+      basis: quote
+      rationale: Configurations are written down as code, applied, checked nightly and reviewed yearly.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 5 Configuration'
+        text: All servers, databases and network settings are defined as code in the infrastructure repository, including the security settings; changes go through the change process of the Secure Development Standard.
+      - doc: S7
+        anchor: 'Heading: 5 Configuration'
+        text: A configuration check runs every night and reports any difference from the code to the on-call engineer; the baselines are reviewed every year.
+    A.8.10:
+      state: minor
+      basis: quote
+      rationale: A deletion rule exists, but data of customers who left before 2024 is still held.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 6 Deleting data'
+        text: Customer data is deleted from the production database 90 days after the end of the contract.
+      - doc: S7
+        anchor: 'Heading: 6 Deleting data'
+        text: The data of customers who left before 2024 has not yet been deleted; the clean-up is planned.
+      action: Carry out the planned clean-up of data of customers who left before 2024.
+      questions:
+      - role: it
+        text: How many former customers' administrations are still in the database, and when will they be removed?
+    A.8.11:
+      state: minor
+      basis: quote
+      rationale: Sensitive numbers are masked in the support console, but customer administrations are loaded into test without masking.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 7 Masking'
+        text: In the support console, bank account numbers and citizen service numbers are masked except for the last four digits.
+      - doc: S6
+        anchor: 'Heading: 8 Test data'
+        text: To reproduce customer problems, engineers sometimes load a copy of a customer administration into the test environment without masking; a rule to stop this is being written.
+      action: Mask customer data before it is used outside production.
+      questions:
+      - role: it
+        text: Which fields would you need to mask before a customer administration may go into test?
+    A.8.12:
+      state: major
+      basis: quote
+      rationale: The risk assessment states there are no measures against data leaving the company.
+      quotes:
+      - doc: S3
+        anchor: 'Heading: 3 Risk register (summary)'
+        text: For R4 there are no measures against customer data leaving the company through e-mail, file sharing or uploads; the CEO decided on 21 September 2026 not to take such measures before 2027.
+      action: Decide on measures against data leakage for the channels named in R4, or have the remaining risk formally accepted.
+      questions:
+      - role: security_officer
+        text: Would you notice if an employee uploaded a customer administration to a private cloud drive?
+    A.8.13:
+      state: minor
+      basis: quote
+      rationale: Backups are made and restore-tested quarterly, but the operations standard (35 days) and the continuity plan (30 days) disagree on the retention period.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 8 Backups'
+        text: Backups of the production database are made every hour and kept for 35 days in a second availability zone.
+      - doc: S9
+        anchor: 'Heading: 2 Recovery'
+        text: Backups are kept for 30 days.
+      action: Align the backup retention in both documents.
+      questions:
+      - role: it
+        text: How long are backups actually kept, and which document is right?
+    A.8.14:
+      state: conform
+      basis: quote
+      rationale: The platform and database are duplicated across two zones.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 9 Redundancy'
+        text: The platform runs in two availability zones; the database has a standby copy in the second zone that takes over automatically.
+    A.8.15:
+      state: conform
+      basis: quote
+      rationale: Security events are logged, protected, kept for 12 months and looked at daily.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 10 Logging and monitoring'
+        text: Application, access and administrator events are sent to the central log service, protected against change, and kept for 12 months.
+      - doc: S7
+        anchor: 'Heading: 10 Logging and monitoring'
+        text: Alerts from the logs are reviewed by the on-call engineer every day.
+    A.8.16:
+      state: conform
+      basis: quote
+      rationale: Networks, systems and the application are monitored for unusual behaviour with follow-up.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 10 Logging and monitoring'
+        text: The monitoring service watches the network, the servers and the application for unusual behaviour, such as sign-in spikes or data exports out of the ordinary, and alerts the on-call engineer, who opens an incident where needed.
+    A.8.17:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses time synchronisation; logging is a neighbouring subject.
+      quotes: []
+      action: Ask which time source the systems use.
+      questions:
+      - role: it
+        text: Do all servers and the log service take their time from the same source?
+    A.8.18:
+      state: conform
+      basis: quote
+      rationale: Powerful tools on production are restricted to break-glass use, alerted and reviewed.
+      quotes:
+      - doc: S5
+        anchor: 'Heading: 7 Administrator rights'
+        text: Direct database consoles on production can only be opened through the break-glass procedure, which alerts the Security and Privacy Officer and is reviewed within one business day.
+    A.8.19:
+      state: conform
+      basis: quote
+      rationale: Installation on production happens only through the pipeline.
+      quotes:
+      - doc: S6
+        anchor: 'Heading: 10 Deployment'
+        text: Software reaches production only through the deployment pipeline; no one installs software on production servers by hand, and the server images are rebuilt from code.
+    A.8.20:
+      state: conform
+      basis: quote
+      rationale: Networks are closed by default and managed through a VPN with MFA.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 11 Networks'
+        text: The platform networks are closed by default; only the load balancer accepts traffic from the internet, and management access goes through the VPN with multi-factor authentication.
+    A.8.21:
+      state: unclear_interview
+      basis: absence
+      rationale: No document sets security features or service levels for network services; the network design itself is a neighbouring subject.
+      quotes: []
+      action: Ask which network services are bought in and what is agreed on their security.
+      questions:
+      - role: it
+        text: What has Nimbara Cloud committed to on network availability and protection, for example against DDoS?
+    A.8.22:
+      state: minor
+      basis: quote
+      rationale: The office and the platform tiers are separated, but development, test and production share one network.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 11 Networks'
+        text: The office network is separate from the platform, and within the platform the web tier and the database tier are in separate network segments.
+      - doc: S6
+        anchor: 'Heading: 7 Environments'
+        text: Development, test and production run in the same cloud account and the same network, so the test environment can reach the production database.
+      action: Put development and test in their own network segments (decision D1).
+      questions:
+      - role: it
+        text: Which network paths exist today between the test environment and production?
+    A.8.23:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses filtering of websites; endpoint protection is a neighbouring subject.
+      quotes: []
+      action: Ask whether access to malicious websites is blocked.
+      questions:
+      - role: it
+        text: Does the endpoint protection or a DNS filter block known malicious websites on staff laptops?
+    A.8.24:
+      state: conform
+      basis: quote
+      rationale: Rules on encryption in transit and at rest and on key management are set.
+      quotes:
+      - doc: S7
+        anchor: 'Heading: 12 Encryption'
+        text: Data is encrypted in transit with TLS 1.2 or higher and at rest with the cloud provider's key management service.
+      - doc: S7
+        anchor: 'Heading: 12 Encryption'
+        text: The keys are rotated every year, and only the CTO and one platform engineer can manage them.
+    A.8.25:
+      state: conform
+      basis: quote
+      rationale: Security is built into each stage of development.
+      quotes:
+      - doc: S6
+        anchor: 'Heading: 1 Scope'
+        text: 'Security is part of each stage of our development process: design, build, review, test and release, as described in this standard.'
+    A.8.26:
+      state: minor
+      basis: quote
+      rationale: Security requirements are written only when an engineer thinks of it, and are not reviewed or approved.
+      quotes:
+      - doc: S6
+        anchor: 'Heading: 3 Requirements'
+        text: For a new feature the engineer writes the security requirements in the ticket when they think it is relevant; there is no review or approval of those requirements.
+      action: Require security requirements for every feature and have them reviewed.
+      questions:
+      - role: it
+        text: Who checks the security requirements of a new feature before it is built?
+    A.8.27:
+      state: minor
+      basis: quote
+      rationale: Design principles are written down but are still an unapproved draft.
+      quotes:
+      - doc: S6
+        anchor: 'Heading: 5 Design principles'
+        text: The secure design principles in annex B (least privilege, defence in depth, secure defaults and tenant isolation) are a draft from April 2026 and have not been approved yet; engineers are asked to follow them.
+      action: Approve the secure design principles and keep them current.
+      questions:
+      - role: it
+        text: How do engineers apply the draft principles in design reviews today?
+    A.8.28:
+      state: conform
+      basis: quote
+      rationale: Secure coding rules are set and checked in review and by static analysis.
+      quotes:
+      - doc: S6
+        anchor: 'Heading: 4 Secure coding'
+        text: The rules are checked in every code review and by static analysis in the pipeline.
+    A.8.29:
+      state: conform
+      basis: quote
+      rationale: Security is tested in the pipeline, before acceptance and yearly by an external test.
+      quotes:
+      - doc: S6
+        anchor: 'Heading: 6 Testing'
+        text: Every change passes automated security tests in the pipeline (static analysis and dependency scanning), and every release goes through a dynamic scan of the acceptance environment before it is accepted.
+    A.8.30:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses outsourced development; it is not clear whether any is done.
+      quotes: []
+      action: Ask whether any development is outsourced.
+      questions:
+      - role: it
+        text: Is any part of Kestrel Books, such as the mobile app, built by an outside party?
+    A.8.31:
+      state: major
+      basis: quote
+      rationale: The standard states that development, test and production are not separated.
+      quotes:
+      - doc: S6
+        anchor: 'Heading: 7 Environments'
+        text: Development, test and production run in the same cloud account and the same network, so the test environment can reach the production database.
+      action: Separate development and test from production (decision D1).
+      questions:
+      - role: it
+        text: Who can reach the production database from the test environment today?
+    A.8.32:
+      state: conform
+      basis: quote
+      rationale: Changes are requested, approved, tested and recorded; emergency changes are reviewed afterwards.
+      quotes:
+      - doc: S6
+        anchor: 'Heading: 9 Changes'
+        text: Every change to code or infrastructure goes through a pull request with a description, is approved by a second engineer, passes the automated tests and is deployed by the pipeline, which records who deployed what and when.
+    A.8.33:
+      state: minor
+      basis: quote
+      rationale: Generated test data is the rule, but unmasked customer data is sometimes used in test.
+      quotes:
+      - doc: S6
+        anchor: 'Heading: 8 Test data'
+        text: To reproduce customer problems, engineers sometimes load a copy of a customer administration into the test environment without masking; a rule to stop this is being written.
+      action: Stop using unmasked customer data in test, or mask it first.
+      questions:
+      - role: it
+        text: How often was a customer administration loaded into test in 2026, and was it removed afterwards?
+    A.8.34:
+      state: unclear_interview
+      basis: absence
+      rationale: The yearly penetration test is mentioned, but nothing says how audit tests on live systems are planned and agreed.
+      quotes: []
+      action: Ask how the penetration test and other audit tests on production are planned and agreed.
+      questions:
+      - role: it
+        text: Who agreed the June 2026 penetration test, and were limits set to protect production?

@@ -1,0 +1,31 @@
+You are reviewing hand-written gold answers for an evaluation, for plausibility only. READ-ONLY: do not create, modify or delete any file, do not run git, do not run tests.
+
+Two fictional organisations, each with synthetic documents and one gold answer per requirement of an ISO/IEC 27001:2022 question pack (123 requirements; the questions are our own wording, not the standard's text):
+- Set 1: eval/frameworks/iso27001-saas/ : documents in documents/files/drive/*.md, gold in gold.yaml (English).
+- Set 2: eval/frameworks/iso27001-logistics/ : documents in documents/files/nextcloud/*.md, gold in gold.yaml (Dutch documents, English rationales).
+- The questions per clause: normpacks/iso27001-2022/pack.yaml (field "question"; "documented_information_required").
+In gold.yaml, per clause: s = gold state, acc = accepted states (first is the gold state), ev = evidence documents, q = quotes [document id, text], r = rationale. Document ids map to files in the "documents" block. "contradictions" lists planted contradictions between two documents.
+
+State definitions (grade only against what the documents say; they are a snapshot):
+- conform: the documents show what the question asks for, by its main elements. Details the question does not ask about are not gaps. A contradiction with another document is handled separately and does not by itself stop a requirement from being covered.
+- minor: covered in part: one main element asked about is missing or unsettled, documents contradict each other on exactly that element, or a document shows a lapse (a rule exists but a record shows it was not followed).
+- major: the subject is missing altogether, or a document states it was not done. When an artefact exists but lacks its method, criteria, plan or record, that is minor, not major.
+- unclear_interview: no passage addresses the subject of the question itself (neighbouring subjects do not count), or the organisation may not do the activity at all.
+
+Check, for every requirement of both sets:
+1. Is the gold state defensible from the documents under these definitions? Flag only clear errors, not matters of taste.
+2. Does the accepted list miss a state that a fair reader would clearly also pick, or include one that is clearly wrong?
+3. For every unclear_interview gold: does any document in that set actually address the subject of the question? If so, quote it.
+4. For every conform gold: does any document in the set say something that undermines it (a lapse, a gap, a "not done")? If so, quote it.
+5. List any pair of statements in two different documents of one set that contradict each other and is NOT in that set's "contradictions" block (a rule in one document and a record that it was not followed is a lapse, not a contradiction; do not list lapses).
+
+Output ONLY a YAML document, no prose before or after:
+findings:
+  - set: saas|logistics
+    clause: "<clause>"
+    kind: state|accepted|absence_broken|conform_undermined|unplanned_contradiction
+    current: "<current state / accepted list>"
+    suggestion: "<what you would change it to>"
+    evidence: "<short literal quote from a document, with the file name>"
+    reason: "<one or two sentences>"
+If you find nothing for a set, say so with an empty list. Be strict and specific; do not pad the list.

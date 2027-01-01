@@ -1,0 +1,1489 @@
+# Gold answers for the full ISO/IEC 27001:2022 set on a 200-person logistics company, written by hand
+# before any model run (2 January 2027), reviewed for plausibility by a second model, then frozen (hashes
+# in docs/reference/eval-2027-01-02-iso27001-full.md). Brinkvaart Logistiek B.V. is fictional; every
+# document is our own text, in Dutch. Every quote occurs literally in its file (tests/test_framework_sets.py).
+workspace: Brinkvaart Logistiek B.V.
+audit_id: 8d3e6b14-72a9-4f0e-b5c3-9a0f4e2d7b58
+documents:
+- id: L1
+  source: nextcloud
+  name: Informatiebeveiligingsbeleid 2023.md
+  media_type: markdown
+  modified: '2023-03-14'
+  author: Security Officer
+- id: L2
+  source: nextcloud
+  name: Context en scope van het ISMS.md
+  media_type: markdown
+  modified: '2026-02-09'
+  author: IT-manager
+- id: L3
+  source: nextcloud
+  name: Risicoanalyse 2024 en behandelplan.md
+  media_type: markdown
+  modified: '2026-11-20'
+  author: Security Officer
+- id: L4
+  source: nextcloud
+  name: Jaarplan informatiebeveiliging 2026.md
+  media_type: markdown
+  modified: '2026-01-20'
+  author: IT-manager
+- id: L5
+  source: nextcloud
+  name: Procedure toegangsbeheer.md
+  media_type: markdown
+  modified: '2026-12-18'
+  author: IT-manager
+- id: L6
+  source: nextcloud
+  name: Fysieke beveiliging Tilburg en Venlo (concept).md
+  media_type: markdown
+  modified: '2026-06-01'
+  author: Operationeel manager
+- id: L7
+  source: nextcloud
+  name: ICT-beheerhandboek Kaderveld ICT.md
+  media_type: markdown
+  modified: '2026-12-20'
+  author: IT-manager
+- id: L8
+  source: nextcloud
+  name: Incidentprocedure en incidentregister 2026.md
+  media_type: markdown
+  modified: '2026-12-01'
+  author: IT-manager
+- id: L9
+  source: nextcloud
+  name: Bedrijfscontinuiteitsplan.md
+  media_type: markdown
+  modified: '2025-05-12'
+  author: IT-manager
+- id: L10
+  source: nextcloud
+  name: Leveranciersbeleid en leveranciersregister.md
+  media_type: markdown
+  modified: '2026-03-03'
+  author: IT-manager
+- id: L11
+  source: nextcloud
+  name: Personeelshandboek - hoofdstuk 6 Informatiebeveiliging.md
+  media_type: markdown
+  modified: '2026-09-07'
+  author: HR-manager
+- id: L12
+  source: nextcloud
+  name: Privacy en wettelijke eisen.md
+  media_type: markdown
+  modified: '2026-06-16'
+  author: Privacycoördinator
+- id: L13
+  source: nextcloud
+  name: Evaluatie project TMS 2026.md
+  media_type: markdown
+  modified: '2026-06-30'
+  author: Operationeel manager
+- id: L14
+  source: nextcloud
+  name: Verslag directiebeoordeling 2026.md
+  media_type: markdown
+  modified: '2026-12-15'
+  author: IT-manager
+landscape: []
+contradictions:
+- id: X1
+  topic: backup_retention
+  explanation: The ICT operations handbook keeps server backups for 30 days; the continuity plan keeps the WMS backups for 14 days.
+  requirements:
+  - iso27001-2022:A.8.13
+  a:
+    doc: L7
+    anchor: 'Heading: 7 Back-ups'
+    text: Kaderveld ICT maakt elke nacht een back-up van de servers en bewaart die 30 dagen op een aparte locatie.
+  b:
+    doc: L9
+    anchor: 'Heading: 2 Uitwijk'
+    text: De back-ups van het WMS worden 14 dagen bewaard.
+- id: X2
+  topic: incident_reporting
+  explanation: The incident procedure has incidents reported to the service desk within 24 hours; the staff handbook says within 72 hours to the line manager.
+  requirements:
+  - iso27001-2022:A.6.8
+  - iso27001-2022:A.5.24
+  a:
+    doc: L8
+    anchor: 'Heading: 1 Melden'
+    text: Medewerkers melden een mogelijk beveiligingsincident direct, en uiterlijk binnen 24 uur, bij de servicedesk via telefoon of e-mail.
+  b:
+    doc: L11
+    anchor: 'Heading: 6.5 Melden'
+    text: Een vermoedelijk beveiligingsincident meld je binnen 72 uur bij je leidinggevende.
+standards:
+- pack: iso27001-2022
+  requirements:
+    '4.1':
+      state: minor
+      basis: quote
+      rationale: External and internal issues are listed, but whether climate change is a relevant issue has not been assessed.
+      quotes:
+      - doc: L2
+        anchor: 'Heading: 1 Onderwerpen die ertoe doen'
+        text: De klimaatwijziging is bij deze analyse niet meegenomen; of zij een relevant onderwerp is, is nog niet beoordeeld.
+      action: Assess whether climate change is a relevant issue for the ISMS and record the outcome.
+      questions:
+      - role: management
+        text: Could heat, storms or flooding affect the warehouses or the server room, and has anyone looked at that?
+    '4.2':
+      state: conform
+      basis: quote
+      rationale: Stakeholders and their expectations are listed with whether the ISMS covers them, including a climate-related expectation.
+      quotes:
+      - doc: L2
+        anchor: 'Heading: 2 Belanghebbenden'
+        text: Per belanghebbende staat in de tabel welke verwachtingen het ISMS afdekt.
+      - doc: L2
+        anchor: 'Heading: 2 Belanghebbenden'
+        text: Twee grote verladers vragen om rapportage over de CO2-uitstoot van de ritten; dat valt buiten het ISMS, maar is als klimaatgerelateerde verwachting genoteerd.
+    '4.3':
+      state: minor
+      basis: quote
+      rationale: The scope is written down, but the interfaces with the managed service provider are not described.
+      quotes:
+      - doc: L2
+        anchor: 'Heading: 3 Scope'
+        text: De raakvlakken met Kaderveld ICT, dat het netwerk en de werkplekken beheert, zijn nog niet beschreven.
+      action: Describe the boundary and dependencies with Kaderveld ICT in the scope.
+      questions:
+      - role: it
+        text: Which security tasks does Kaderveld ICT carry out, and which stay with Brinkvaart?
+    '4.4':
+      state: minor
+      basis: quote
+      rationale: 'The ISMS processes are defined with their interactions, but not all of them run: no internal audit in 2026 and reporting to management stopped.'
+      quotes:
+      - doc: L2
+        anchor: 'Heading: 4 Processen'
+        text: Het ISMS bestaat uit de processen risicomanagement, incidentbeheer, wijzigingsbeheer, leveranciersbeheer, interne audit en directiebeoordeling; per proces zijn eigenaar, werkwijze en samenhang met de andere processen beschreven in bijlage 1.
+      - doc: L14
+        anchor: 'Heading: 3 Bevindingen'
+        text: In 2026 is geen interne audit van het ISMS uitgevoerd.
+      action: Run every ISMS process that is defined, starting with internal audit and reporting.
+      questions:
+      - role: management
+        text: Which ISMS processes actually ran in 2026?
+    '5.1':
+      state: minor
+      basis: quote
+      rationale: Management sets a budget and puts security on its agenda, but has not decided on the staffing asked for, the Security Officer role is vacant and the policy has not been reviewed since 2023.
+      quotes:
+      - doc: L14
+        anchor: 'Heading: 4 Besluiten'
+        text: De directie stelt voor 2027 een budget van EUR 240.000 beschikbaar voor informatiebeveiliging en maakt informatiebeveiliging een vast agendapunt van het maandelijkse managementoverleg.
+      - doc: L14
+        anchor: 'Heading: 3 Bevindingen'
+        text: Voor de certificering in 2027 is volgens de IT-manager minimaal een halve fte extra nodig; de directie heeft daarover nog geen besluit genomen.
+      action: Decide on the staffing for the ISMS and fill the Security Officer role.
+      questions:
+      - role: management
+        text: How does the board support the IT manager while the Security Officer role is vacant?
+    '5.2':
+      state: conform
+      basis: quote
+      rationale: A policy approved by management, fitting the business, published to staff; its overdue review is under A.5.1.
+      quotes:
+      - doc: L1
+        anchor: 'Heading: 1 Vaststelling'
+        text: Dit beleid is op 14 maart 2023 vastgesteld door de directie.
+      - doc: L1
+        anchor: 'Heading: 1 Vaststelling'
+        text: Het beleid staat op het intranet; nieuwe medewerkers tekenen bij indiensttreding voor ontvangst.
+    '5.3':
+      state: minor
+      basis: quote
+      rationale: Roles are assigned in the policy, but the Security Officer role is vacant and reporting on the ISMS to management has stopped.
+      quotes:
+      - doc: L14
+        anchor: 'Heading: 3 Bevindingen'
+        text: De functie van Security Officer is sinds 1 september 2026 vacant; de IT-manager neemt de taken waar naast zijn eigen werk, en de rapportage aan de directie over het ISMS ligt sindsdien stil.
+      action: Fill the Security Officer role and restart the reporting to management (decision B1).
+      questions:
+      - role: management
+        text: Who reports to you on the ISMS until the Security Officer is appointed?
+    6.1.1:
+      state: conform
+      basis: quote
+      rationale: Risks and opportunities come from the context and stakeholder analysis; certification is the opportunity acted on.
+      quotes:
+      - doc: L3
+        anchor: 'Heading: 2 Herkomst van de risico''s'
+        text: De risico's en kansen zijn afgeleid van de onderwerpen en belanghebbenden in het document Context en scope; per risico staat waar het vandaan komt.
+    6.1.2:
+      state: conform
+      basis: quote
+      rationale: A written method with scoring, owners and acceptance criteria; whether it is repeated is under 8.2.
+      quotes:
+      - doc: L3
+        anchor: 'Heading: 1 Methode'
+        text: Elk risico krijgt een score voor kans en gevolg van 1 tot 4; de risicoscore is kans maal gevolg.
+      - doc: L3
+        anchor: 'Heading: 1 Methode'
+        text: Risico's met een score van 9 of hoger moeten worden behandeld; lagere risico's mag de risico-eigenaar accepteren.
+    6.1.3:
+      state: minor
+      basis: quote
+      rationale: A measure per high risk is chosen, but there is no Statement of Applicability and no acceptance of remaining risk.
+      quotes:
+      - doc: L3
+        anchor: 'Heading: 4 Behandeling'
+        text: De Verklaring van Toepasselijkheid is nog niet opgesteld, en de restrisico's zijn niet door de risico-eigenaren geaccepteerd.
+      action: Draw up the Statement of Applicability and have the risk owners accept the remaining risks.
+      questions:
+      - role: management
+        text: Who decides which remaining risks Brinkvaart accepts, and when will that be done?
+    '6.2':
+      state: minor
+      basis: quote
+      rationale: Objectives exist but are not measurable and have no owners or dates.
+      quotes:
+      - doc: L4
+        anchor: 'Heading: 1 Doelstellingen'
+        text: Voor deze doelstellingen zijn geen meetbare streefwaarden, eigenaren of termijnen vastgelegd.
+      action: Make the objectives measurable with owners and dates.
+      questions:
+      - role: management
+        text: How would you know at the end of 2027 whether the security objectives were met?
+    '6.3':
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses how changes to the ISMS itself are planned.
+      quotes: []
+      action: Ask how changes to the ISMS are planned and carried out.
+      questions:
+      - role: management
+        text: When the ISMS changes, for example when the new Security Officer starts, how is that planned?
+    '7.1':
+      state: minor
+      basis: quote
+      rationale: A budget is set, but the staffing that the IT manager says is needed has not been decided and the Security Officer role is vacant.
+      quotes:
+      - doc: L14
+        anchor: 'Heading: 3 Bevindingen'
+        text: Voor de certificering in 2027 is volgens de IT-manager minimaal een halve fte extra nodig; de directie heeft daarover nog geen besluit genomen.
+      action: Decide on the extra staffing needed for the ISMS.
+      questions:
+      - role: management
+        text: Who will do the ISMS work in 2027 if the extra half FTE is not granted?
+    '7.2':
+      state: conform
+      basis: quote
+      rationale: Required knowledge is defined in job profiles and training records are kept.
+      quotes:
+      - doc: L11
+        anchor: 'Heading: 6.1 Voor je begint'
+        text: Voor de IT-medewerkers en de privacycoördinator staat in de functieprofielen welke kennis van informatiebeveiliging nodig is; gevolgde opleidingen en certificaten worden bijgehouden in het HR-systeem.
+    '7.3':
+      state: conform
+      basis: quote
+      rationale: The introduction explains the policy, each person's contribution and the consequences; recurring training is under A.6.3.
+      quotes:
+      - doc: L11
+        anchor: 'Heading: 6.3 Introductie en training'
+        text: In de introductie voor nieuwe medewerkers wordt het informatiebeveiligingsbeleid uitgelegd, wat ieders bijdrage is en wat de gevolgen zijn van het overtreden van de regels.
+    '7.4':
+      state: unclear_interview
+      basis: absence
+      rationale: No document decides what is communicated on security, when, to whom and how; only informing shippers in a disruption is mentioned.
+      quotes: []
+      action: Ask how communication on security is planned.
+      questions:
+      - role: management
+        text: How do you tell drivers, warehouse staff and shippers about security matters, and who decides that?
+    7.5.1:
+      state: minor
+      basis: quote
+      rationale: 'The required documented information is listed, but several items do not exist: no Statement of Applicability, no audit programme, no nonconformity records.'
+      quotes:
+      - doc: L2
+        anchor: 'Heading: 5 Documenten'
+        text: In bijlage 2 staat welke gedocumenteerde informatie het ISMS nodig heeft, zowel wat de norm vraagt als wat Brinkvaart zelf nodig vindt, met de plaats waar het wordt bewaard.
+      - doc: L3
+        anchor: 'Heading: 4 Behandeling'
+        text: De Verklaring van Toepasselijkheid is nog niet opgesteld, en de restrisico's zijn niet door de risico-eigenaren geaccepteerd.
+      action: 'Produce the missing documented information: Statement of Applicability, audit programme, nonconformity register.'
+      questions:
+      - role: it
+        text: Which items of the list in bijlage 2 exist today?
+    7.5.2:
+      state: minor
+      basis: quote
+      rationale: Documents must be approved before use, but the physical security document is an unapproved draft in use.
+      quotes:
+      - doc: L2
+        anchor: 'Heading: 5 Documenten'
+        text: Elk ISMS-document heeft een titel, versie, datum en eigenaar en wordt vóór gebruik goedgekeurd door de directie.
+      - doc: L6
+        anchor: 'Heading: Fysieke beveiliging locaties Tilburg en Venlo'
+        text: 'Versie 0.9. Status: concept, nog niet goedgekeurd. Dit document wordt sinds juni 2026 al gebruikt door de receptie en de bewaking.'
+      action: Approve the physical security document or stop using the draft.
+      questions:
+      - role: management
+        text: Which other ISMS documents are in use without approval?
+    7.5.3:
+      state: conform
+      basis: quote
+      rationale: Documents are kept available with versions and restricted changes; external documents too.
+      quotes:
+      - doc: L2
+        anchor: 'Heading: 5 Documenten'
+        text: De documenten van het ISMS staan in de map ISMS op SharePoint, waar eerdere versies bewaard blijven en alleen de IT-manager en de directie mogen wijzigen.
+      - doc: L2
+        anchor: 'Heading: 5 Documenten'
+        text: Documenten van buiten, zoals klantcontracten en certificaten van leveranciers, worden in dezelfde map bewaard met bron en datum.
+    '8.1':
+      state: minor
+      basis: quote
+      rationale: Processes and changes are controlled, but the largest outsourced process, the work of Kaderveld ICT, has no security requirements or described boundary.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 11 Wijzigingen'
+        text: Wijzigingen aan servers, netwerk en applicaties worden aangevraagd bij de servicedesk, beoordeeld en goedgekeurd door het wijzigingsoverleg van Brinkvaart en Kaderveld ICT, getest waar dat kan, en vastgelegd in het wijzigingslog.
+      - doc: L10
+        anchor: 'Heading: 2 Het contract'
+        text: Het contract met Kaderveld ICT stamt uit 2019 en bevat geen beveiligingseisen.
+      action: Set and monitor security requirements for the outsourced IT management.
+      questions:
+      - role: it
+        text: How do you check that Kaderveld ICT carries out its security tasks?
+    '8.2':
+      state: major
+      basis: quote
+      rationale: The document states that the planned repeat was not done and no assessment followed the new TMS.
+      quotes:
+      - doc: L3
+        anchor: 'Heading: 5 Voortgang (aantekening van de IT-manager, november 2026)'
+        text: De voor 2025 geplande herhaling van de risicoanalyse is niet uitgevoerd, en ook na de invoering van het nieuwe TMS in 2026 is geen nieuwe risicoanalyse gedaan.
+      action: Repeat the risk assessment, including the new TMS, and plan it yearly.
+      questions:
+      - role: it
+        text: Which risks have changed since 2024, for example with the TMS in the cloud?
+    '8.3':
+      state: minor
+      basis: quote
+      rationale: The treatment plan is partly carried out; seven of twelve measures are overdue.
+      quotes:
+      - doc: L3
+        anchor: 'Heading: 5 Voortgang (aantekening van de IT-manager, november 2026)'
+        text: Van de 12 maatregelen uit het behandelplan zijn er 5 uitgevoerd; de andere 7 zijn over hun datum heen.
+      action: Set new dates and owners for the seven overdue measures.
+      questions:
+      - role: it
+        text: Which of the seven overdue measures matter most, and when will they be done?
+    '9.1':
+      state: minor
+      basis: quote
+      rationale: What to measure is decided, but nothing was collected, evaluated or reported in 2026.
+      quotes:
+      - doc: L4
+        anchor: 'Heading: 2 Wat we meten'
+        text: We meten het aantal incidenten, de deelname aan de training, de resultaten van de kwetsbaarheidsscans en de beschikbaarheid van het WMS.
+      - doc: L4
+        anchor: 'Heading: 2 Wat we meten'
+        text: Over 2026 zijn deze cijfers niet verzameld en niet gerapporteerd aan de directie.
+      action: Collect the chosen measures, evaluate them and report them to management.
+      questions:
+      - role: it
+        text: Who will collect the security figures in 2027, and how often will management see them?
+    9.2.1:
+      state: major
+      basis: quote
+      rationale: The minutes state that no internal audit took place in 2026.
+      quotes:
+      - doc: L14
+        anchor: 'Heading: 3 Bevindingen'
+        text: In 2026 is geen interne audit van het ISMS uitgevoerd.
+      action: Carry out an internal audit of the whole ISMS before certification (decision B2).
+      questions:
+      - role: management
+        text: Who will carry out the first internal audit, and how independent are they?
+    9.2.2:
+      state: major
+      basis: quote
+      rationale: The minutes state that there is no audit programme.
+      quotes:
+      - doc: L14
+        anchor: 'Heading: 3 Bevindingen'
+        text: Een auditprogramma is nog niet opgesteld.
+      action: Draw up an audit programme with frequency, criteria, scope, auditors and reporting (decision B2).
+      questions:
+      - role: it
+        text: What will the audit programme cover, and who may audit the IT processes you run yourself?
+    9.3.1:
+      state: conform
+      basis: quote
+      rationale: Management reviews the ISMS once a year; the 2026 review took place.
+      quotes:
+      - doc: L14
+        anchor: 'Heading: 1 Doel'
+        text: De directiebeoordeling van het ISMS wordt elk jaar in december gehouden; dit is die van 2026.
+    9.3.2:
+      state: minor
+      basis: quote
+      rationale: Several inputs were discussed, but audit results and stakeholder feedback were not.
+      quotes:
+      - doc: L14
+        anchor: 'Heading: 2 Besproken'
+        text: Resultaten van audits en terugkoppeling van klanten en andere belanghebbenden waren er niet of zijn niet besproken.
+      action: Include audit results and feedback from shippers in the next review.
+      questions:
+      - role: management
+        text: What did shippers say about security in 2026, for example the one that had you audited?
+    9.3.3:
+      state: conform
+      basis: quote
+      rationale: The review ends in decisions with owners and dates, and the minutes are kept.
+      quotes:
+      - doc: L14
+        anchor: 'Heading: 4 Besluiten'
+        text: De besluiten staan hierboven met eigenaar en datum; dit verslag wordt bewaard in de map ISMS.
+    '10.1':
+      state: minor
+      basis: quote
+      rationale: Improvement actions exist, but two thirds of last year's were postponed without a date.
+      quotes:
+      - doc: L14
+        anchor: 'Heading: 3 Bevindingen'
+        text: Van de 9 verbeteracties uit de directiebeoordeling van 2025 zijn er 3 afgerond; de andere 6 zijn zonder nieuwe datum doorgeschoven.
+      action: Give the six postponed improvement actions new dates and owners.
+      questions:
+      - role: management
+        text: Why were six of the nine improvement actions of 2025 not done?
+    '10.2':
+      state: major
+      basis: quote
+      rationale: The minutes state that nonconformities and corrective actions are not recorded.
+      quotes:
+      - doc: L14
+        anchor: 'Heading: 3 Bevindingen'
+        text: Er is geen register van afwijkingen en corrigerende maatregelen; afwijkingen worden niet apart vastgelegd.
+      action: Start a register of nonconformities with causes and corrective actions.
+      questions:
+      - role: it
+        text: What happens today when a procedure turns out not to have been followed?
+    A.5.1:
+      state: minor
+      basis: quote
+      rationale: The policy is approved and published, but it has not been reviewed since 2023 although it prescribes a yearly review.
+      quotes:
+      - doc: L1
+        anchor: 'Heading: 1 Vaststelling'
+        text: Het beleid wordt elk jaar door de directie herzien.
+      - doc: L14
+        anchor: 'Heading: 3 Bevindingen'
+        text: Het informatiebeveiligingsbeleid is sinds de vaststelling in maart 2023 niet herzien, terwijl het beleid een jaarlijkse herziening voorschrijft.
+      action: Review the policy now and then every year (decision B3).
+      questions:
+      - role: management
+        text: What has changed since 2023 that the policy should reflect?
+    A.5.2:
+      state: conform
+      basis: quote
+      rationale: Security tasks are assigned per role and confirmed by the role holders.
+      quotes:
+      - doc: L1
+        anchor: 'Heading: 4 Rollen en taken'
+        text: De taken op het gebied van informatiebeveiliging zijn per rol vastgelegd in de tabel hieronder; elke medewerker met een rol heeft die taak schriftelijk bevestigd.
+    A.5.3:
+      state: minor
+      basis: quote
+      rationale: Access approval is split, but in planning one person can create a customer and approve its invoices without any check.
+      quotes:
+      - doc: L5
+        anchor: 'Heading: 9 Functiescheiding'
+        text: In de afdeling Planning kan dezelfde medewerker een nieuwe klant aanmaken en de facturen aan die klant goedkeuren; dit is als risico geaccepteerd zonder aanvullende controle.
+      action: Split customer creation and invoice approval, or add a compensating check.
+      questions:
+      - role: management
+        text: Who checks invoices approved by the planner who created the customer?
+    A.5.4:
+      state: conform
+      basis: quote
+      rationale: Managers discuss compliance with their staff and address breaches.
+      quotes:
+      - doc: L11
+        anchor: 'Heading: 6.6 Naleving en overtredingen'
+        text: Leidinggevenden bespreken in het jaargesprek of hun medewerkers de beveiligingsregels naleven en spreken medewerkers direct aan als dat niet gebeurt.
+    A.5.5:
+      state: unclear_interview
+      basis: absence
+      rationale: No document lists contacts at authorities; handing evidence to the police is a neighbouring subject.
+      quotes: []
+      action: Ask whether a current list of contacts at authorities exists.
+      questions:
+      - role: it
+        text: Whom do you call at the police or the Data Protection Authority after a cyberattack or a data breach, and where is that number?
+    A.5.6:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses contact with security forums or sector groups.
+      quotes: []
+      action: Ask how the organisation keeps its security knowledge current.
+      questions:
+      - role: it
+        text: Are you in touch with other logistics companies or a sector group about cyber threats?
+    A.5.7:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses gathering threat information; vulnerability scans are a neighbouring subject.
+      quotes: []
+      action: Ask whether threat information is gathered and used.
+      questions:
+      - role: it
+        text: How do you hear about new attacks on transport companies, such as fake transport orders, and what do you do with that?
+    A.5.8:
+      state: minor
+      basis: quote
+      rationale: The project template has a security section, but the largest project of 2026 skipped it.
+      quotes:
+      - doc: L13
+        anchor: 'Heading: 2 Informatiebeveiliging in het project'
+        text: Het projectplan van Brinkvaart heeft een paragraaf over informatiebeveiliging die bij de start moet worden ingevuld.
+      - doc: L13
+        anchor: 'Heading: 2 Informatiebeveiliging in het project'
+        text: Bij de invoering van het TMS is die paragraaf niet ingevuld en zijn de beveiligingsrisico's van het project niet bekeken.
+      action: Check that the security section is filled in at the start of each project.
+      questions:
+      - role: management
+        text: Who checks at the start of a project that the security section has been filled in?
+    A.5.9:
+      state: minor
+      basis: quote
+      rationale: An asset list exists, but many items lack an owner and information is not listed.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 2 Bedrijfsmiddelen'
+        text: Voor ongeveer 40 procent van de bedrijfsmiddelen is geen eigenaar bij Brinkvaart ingevuld, en informatie (zoals klantgegevens en vrachtdocumenten) staat niet op de lijst.
+      action: Name owners for all assets and add the information assets.
+      questions:
+      - role: it
+        text: Who owns the handscanners and tablets, and who owns the customer data in the WMS?
+    A.5.10:
+      state: conform
+      basis: quote
+      rationale: Written rules of use exist and every employee signs them.
+      quotes:
+      - doc: L11
+        anchor: 'Heading: 6.2 Gedragsregels'
+        text: De gedragsregels in deze paragraaf zeggen waarvoor bedrijfsmiddelen en informatie gebruikt mogen worden; elke medewerker tekent ze bij indiensttreding.
+    A.5.11:
+      state: minor
+      basis: quote
+      rationale: There is a return rule, but seven departed drivers kept their tablets.
+      quotes:
+      - doc: L11
+        anchor: 'Heading: 6.7 Vertrek'
+        text: Bij vertrek levert de medewerker laptop, telefoon, tankpas, sleutels en toegangspas in bij de leidinggevende.
+      - doc: L11
+        anchor: 'Heading: 6.7 Vertrek'
+        text: In 2026 leverden zeven vertrokken chauffeurs hun tablet niet in.
+      action: Add the tablets to the exit list and recover or block the seven missing ones.
+      questions:
+      - role: operations
+        text: Have the seven tablets been blocked or recovered?
+    A.5.12:
+      state: major
+      basis: quote
+      rationale: The annual plan states there is no classification scheme.
+      quotes:
+      - doc: L4
+        anchor: 'Heading: 4 Classificatie'
+        text: Brinkvaart heeft nog geen schema om informatie naar gevoeligheid in te delen, en informatie wordt niet gelabeld; een schema staat voor 2027 op de planning.
+      action: Draw up and apply a classification scheme.
+      questions:
+      - role: it
+        text: Which information would you treat as most sensitive today, and how do staff know?
+    A.5.13:
+      state: major
+      basis: quote
+      rationale: The annual plan states that information is not labelled.
+      quotes:
+      - doc: L4
+        anchor: 'Heading: 4 Classificatie'
+        text: Brinkvaart heeft nog geen schema om informatie naar gevoeligheid in te delen, en informatie wordt niet gelabeld; een schema staat voor 2027 op de planning.
+      action: Label information once the classification scheme exists.
+      questions:
+      - role: it
+        text: How would a warehouse employee know that a packing list is confidential?
+    A.5.14:
+      state: minor
+      basis: quote
+      rationale: E-mail has a rule, but the main channel, EDI with shippers, has no security agreements.
+      quotes:
+      - doc: L12
+        anchor: 'Heading: 4 Uitwisselen van gegevens'
+        text: Voor e-mail geldt dat vertrouwelijke bijlagen versleuteld worden verzonden.
+      - doc: L12
+        anchor: 'Heading: 4 Uitwisselen van gegevens'
+        text: Voor de uitwisseling van orders en statusberichten met verladers via EDI zijn geen afspraken over beveiliging vastgelegd.
+      action: Agree security arrangements for the EDI exchange with shippers.
+      questions:
+      - role: it
+        text: How are the EDI messages with shippers protected, and is that agreed with them?
+    A.5.15:
+      state: conform
+      basis: quote
+      rationale: Access rules by role and business need, with an authorisation matrix.
+      quotes:
+      - doc: L5
+        anchor: 'Heading: 1 Uitgangspunt'
+        text: Toegang tot systemen wordt per functie toegekend volgens de autorisatiematrix, op basis van wat iemand voor zijn werk nodig heeft.
+    A.5.16:
+      state: minor
+      basis: quote
+      rationale: Office systems have personal accounts, but the warehouse handscanners use shared accounts, so actions cannot be traced to a person.
+      quotes:
+      - doc: L5
+        anchor: 'Heading: 2 Accounts'
+        text: De handscanners in het magazijn gebruiken één gedeeld account per ploeg, zodat niet te zien is welke medewerker een handeling heeft gedaan.
+      action: Give every handscanner user a personal log-in.
+      questions:
+      - role: operations
+        text: How would you find out who booked a missing pallet out on a handscanner?
+    A.5.17:
+      state: minor
+      basis: quote
+      rationale: Handing out and resetting passwords is controlled, but shared passwords are in use and one was found on a note at the loading dock.
+      quotes:
+      - doc: L5
+        anchor: 'Heading: 4 Wachtwoorden'
+        text: Nieuwe wachtwoorden worden persoonlijk of via sms aan de medewerker gegeven en moeten bij de eerste aanmelding worden gewijzigd; de servicedesk reset een wachtwoord pas na controle van de identiteit.
+      - doc: L8
+        anchor: 'Heading: Bijlage: incidentregister 2026 (samenvatting)'
+        text: Gedeeld wachtwoord van de handscanners op een briefje bij de laadkade
+      action: End the shared passwords and repeat the rule on keeping passwords secret.
+      questions:
+      - role: operations
+        text: How do warehouse staff get the handscanner password today?
+    A.5.18:
+      state: minor
+      basis: quote
+      rationale: Access is approved, reviewed every six months and blocked on leaving, but the administrator rights have never been reviewed.
+      quotes:
+      - doc: L5
+        anchor: 'Heading: 6 Periodieke controle'
+        text: De eigenaren van de systemen controleren elk half jaar alle toegangsrechten; de laatste controles waren in juni en december 2026 en zijn vastgelegd.
+      - doc: L5
+        anchor: 'Heading: 7 Beheerrechten'
+        text: De beheerders van Kaderveld ICT gebruiken samen één gedeeld domeinbeheerdersaccount, en de beheerrechten zijn nooit gecontroleerd.
+      action: Include the administrator rights in the six-monthly review.
+      questions:
+      - role: it
+        text: Why were the administrator rights left out of the June and December reviews?
+    A.5.19:
+      state: minor
+      basis: quote
+      rationale: Supplier risks are assessed before contracting, but the most critical IT supplier was never assessed.
+      quotes:
+      - doc: L10
+        anchor: 'Heading: 1 Voor het contract'
+        text: Voordat Brinkvaart een leverancier inschakelt die toegang krijgt tot systemen of klantgegevens, beoordeelt de IT-manager de beveiligingsrisico's van die leverancier en legt de uitkomst vast in het leveranciersregister.
+      - doc: L10
+        anchor: 'Heading: Leveranciersregister (samenvatting)'
+        text: '| Kaderveld ICT B.V. | Beheer van netwerk, servers en werkplekken | Nee (contract uit 2019) |'
+      action: Assess the security risks of Kaderveld ICT.
+      questions:
+      - role: it
+        text: What would happen if Kaderveld ICT's own systems were breached?
+    A.5.20:
+      state: minor
+      basis: quote
+      rationale: New contracts contain security requirements, but the contract with the most important IT supplier does not.
+      quotes:
+      - doc: L10
+        anchor: 'Heading: 2 Het contract'
+        text: Nieuwe contracten bevatten sinds 2025 een bijlage met beveiligingseisen.
+      - doc: L10
+        anchor: 'Heading: 2 Het contract'
+        text: Het contract met Kaderveld ICT stamt uit 2019 en bevat geen beveiligingseisen.
+      action: Add security requirements to the contract with Kaderveld ICT.
+      questions:
+      - role: it
+        text: What has Kaderveld ICT committed to on security, if not in the contract?
+    A.5.21:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses the sub-suppliers of ICT suppliers.
+      quotes: []
+      action: Ask whether the sub-suppliers of the TMS and the IT provider are known.
+      questions:
+      - role: it
+        text: Which parties does RouteWolk use to host the TMS, and does Kaderveld ICT use subcontractors?
+    A.5.22:
+      state: major
+      basis: quote
+      rationale: The supplier policy states that suppliers and their service changes are not reviewed after contracting.
+      quotes:
+      - doc: L10
+        anchor: 'Heading: 3 Na het contract'
+        text: Na het afsluiten van een contract worden leveranciers niet meer op hun beveiliging beoordeeld, en wijzigingen in hun dienstverlening worden niet beoordeeld.
+      action: Review critical suppliers at set times and assess service changes.
+      questions:
+      - role: it
+        text: When did you last look at how Kaderveld ICT or RouteWolk handle security?
+    A.5.23:
+      state: minor
+      basis: quote
+      rationale: Some requirements were set for the cloud TMS, but there is no exit plan.
+      quotes:
+      - doc: L13
+        anchor: 'Heading: 3 Clouddienst'
+        text: Het TMS RouteWolk is een clouddienst; bij de keuze zijn eisen gesteld aan beschikbaarheid en aan de opslag van gegevens in de EU.
+      - doc: L13
+        anchor: 'Heading: 3 Clouddienst'
+        text: 'Er is geen exitplan: niet vastgelegd is hoe Brinkvaart zijn gegevens terugkrijgt als het contract stopt.'
+      action: Agree an exit plan for the TMS.
+      questions:
+      - role: it
+        text: In which format would you get the planning data back if RouteWolk stopped?
+    A.5.24:
+      state: minor
+      basis: quote
+      rationale: Roles and steps are defined, but the procedure (service desk) and the handbook (line manager) name different people to tell.
+      quotes:
+      - doc: L8
+        anchor: 'Heading: 2 Rollen'
+        text: Bij een beveiligingsincident is de IT-manager incidentcoördinator; hij stelt een incidentteam samen, informeert de directie binnen vier uur bij een ernstig incident en betrekt de privacycoördinator als persoonsgegevens zijn geraakt.
+      - doc: L11
+        anchor: 'Heading: 6.5 Melden'
+        text: Een vermoedelijk beveiligingsincident meld je binnen 72 uur bij je leidinggevende.
+      action: Name one reporting line in both documents.
+      questions:
+      - role: operations
+        text: Whom does a warehouse employee tell first about a suspected incident?
+    A.5.25:
+      state: minor
+      basis: quote
+      rationale: Events are assessed, but without criteria for what counts as an incident.
+      quotes:
+      - doc: L8
+        anchor: 'Heading: 3 Beoordelen'
+        text: De servicedesk beslist per melding of het om een beveiligingsincident gaat; vaste criteria daarvoor zijn er niet.
+      action: Set criteria for classifying events as incidents.
+      questions:
+      - role: it
+        text: How does the service desk decide whether a call about a strange e-mail or a lost pass is a security incident?
+    A.5.26:
+      state: conform
+      basis: quote
+      rationale: Incidents are handled by the written steps and the register shows this for all eight.
+      quotes:
+      - doc: L8
+        anchor: 'Heading: 4 Afhandelen'
+        text: Alle acht incidenten van 2026 zijn met alle stappen vastgelegd in het register.
+    A.5.27:
+      state: major
+      basis: quote
+      rationale: The procedure states that no evaluation is held and no lessons are recorded.
+      quotes:
+      - doc: L8
+        anchor: 'Heading: 6 Na het incident'
+        text: Na incidenten wordt geen evaluatie gehouden en worden geen lessen vastgelegd.
+      action: Evaluate incidents and record the lessons and the control changes.
+      questions:
+      - role: it
+        text: What changed after the ransomware on a pc in September?
+    A.5.28:
+      state: conform
+      basis: quote
+      rationale: Evidence is secured with a record of who collected it and handed over only to police or a lawyer.
+      quotes:
+      - doc: L8
+        anchor: 'Heading: 5 Veiligstellen'
+        text: Bij diefstal, inbraak of een vermoeden van fraude stelt de IT-manager camerabeelden en logbestanden veilig op een aparte schijf, legt vast wie ze wanneer heeft verzameld, en draagt ze alleen over aan de politie of een advocaat.
+    A.5.29:
+      state: minor
+      basis: quote
+      rationale: The continuity plan has a paper fallback, but does not say how security is kept during the disruption.
+      quotes:
+      - doc: L9
+        anchor: 'Heading: 3 Werken bij een storing'
+        text: Hoe die papieren documenten met klantgegevens tijdens een storing worden beveiligd, is niet beschreven.
+      action: Describe how information is protected while the paper fallback is in use.
+      questions:
+      - role: operations
+        text: Where do the paper packing lists go during an outage, and who collects them afterwards?
+    A.5.30:
+      state: minor
+      basis: quote
+      rationale: ICT continuity is planned with a recovery time, but the fallback has never been tested.
+      quotes:
+      - doc: L9
+        anchor: 'Heading: 2 Uitwijk'
+        text: Voor het WMS geldt een hersteltijd van 8 uur; bij uitval van de serverruimte in Tilburg start Kaderveld ICT het WMS op de uitwijkserver in Venlo.
+      - doc: L9
+        anchor: 'Heading: 2 Uitwijk'
+        text: De uitwijk naar Venlo is nog nooit getest.
+      action: Test the fallback of the WMS to Venlo.
+      questions:
+      - role: it
+        text: How sure are you that the WMS runs in Venlo within 8 hours?
+    A.5.31:
+      state: minor
+      basis: quote
+      rationale: Laws and contract terms are listed with owners, but whether the Dutch cybersecurity act applies has not been assessed.
+      quotes:
+      - doc: L12
+        anchor: 'Heading: 1 Wetten en contracten'
+        text: Het overzicht van wettelijke en contractuele eisen noemt de AVG, de fiscale bewaarplicht, de regels voor het bewaren van tachograafgegevens en de beveiligingseisen uit de contracten met de vijf grootste verladers.
+      - doc: L12
+        anchor: 'Heading: 1 Wetten en contracten'
+        text: Of de Cyberbeveiligingswet op Brinkvaart van toepassing is, is nog niet beoordeeld.
+      action: Assess whether the Cyberbeveiligingswet applies and add it if so.
+      questions:
+      - role: management
+        text: Has anyone checked whether Brinkvaart falls under the Cyberbeveiligingswet as a transport company?
+    A.5.32:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses software licences or intellectual property.
+      quotes: []
+      action: Ask how software licences are managed.
+      questions:
+      - role: it
+        text: Who keeps track of the licences for the office software and the WMS?
+    A.5.33:
+      state: conform
+      basis: quote
+      rationale: Important records are kept for the legal period with restricted access and backups.
+      quotes:
+      - doc: L12
+        anchor: 'Heading: 2 Bewaren'
+        text: De financiële administratie en de vrachtdocumenten worden zeven jaar bewaard in het ERP-systeem en het documentarchief, met toegang alleen voor de administratie en een dagelijkse back-up.
+    A.5.34:
+      state: minor
+      basis: quote
+      rationale: A processing register exists, but no DPIA was done for the GPS tracking of drivers.
+      quotes:
+      - doc: L12
+        anchor: 'Heading: 3 Persoonsgegevens'
+        text: Het verwerkingsregister beschrijft de verwerkingen van persoonsgegevens van medewerkers, chauffeurs en contactpersonen bij klanten, met doel, grondslag en maatregelen.
+      - doc: L12
+        anchor: 'Heading: 3 Persoonsgegevens'
+        text: Voor de GPS-volging van de vrachtwagens, waarmee ook de locatie van de chauffeurs wordt vastgelegd, is geen DPIA uitgevoerd.
+      action: Carry out a DPIA for the GPS tracking.
+      questions:
+      - role: management
+        text: Do the drivers know that their location is recorded, and who may see it?
+    A.5.35:
+      state: minor
+      basis: quote
+      rationale: An independent audit took place in 2026, but at a customer's request; no independent review is planned by Brinkvaart itself or after major changes such as the TMS.
+      quotes:
+      - doc: L14
+        anchor: 'Heading: 3 Bevindingen'
+        text: In mei 2026 voerde een extern bureau in opdracht van een grote verlader een onafhankelijke audit uit op de informatiebeveiliging van Brinkvaart; het rapport is besproken in deze vergadering.
+      action: Plan independent reviews at set times and after major changes.
+      questions:
+      - role: management
+        text: Will there be an independent review after the Security Officer is appointed or the network is split?
+    A.5.36:
+      state: unclear_interview
+      basis: absence
+      rationale: No document describes regular checks that the rules are followed; the cleaning service's report on unattended documents is a neighbouring subject.
+      quotes: []
+      action: Ask whether compliance with the security rules is checked.
+      questions:
+      - role: management
+        text: Who checks whether the rules are followed in the warehouse and in planning, and how often?
+    A.5.37:
+      state: conform
+      basis: quote
+      rationale: Operating procedures are written down and available to the IT staff.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 1 Werkinstructies'
+        text: De werkinstructies voor het beheer van servers, netwerk, back-ups en werkplekken staan in dit handboek en in de kennisbank van Kaderveld ICT, waar de IT-medewerkers van Brinkvaart ook toegang toe hebben.
+    A.6.1:
+      state: minor
+      basis: quote
+      rationale: Drivers and office staff are screened, but warehouse temps are not, even with valuable shipments.
+      quotes:
+      - doc: L11
+        anchor: 'Heading: 6.1 Voor je begint'
+        text: Van chauffeurs en kantoormedewerkers vraagt Brinkvaart vóór indiensttreding een Verklaring Omtrent het Gedrag (VOG).
+      - doc: L11
+        anchor: 'Heading: 6.1 Voor je begint'
+        text: Uitzendkrachten in het magazijn worden niet gescreend, ook niet als zij met waardevolle zendingen werken.
+      action: Screen temps in proportion to their work, for example through the agency.
+      questions:
+      - role: hr
+        text: What does the temp agency check before sending people to the warehouse?
+    A.6.2:
+      state: conform
+      basis: quote
+      rationale: Contracts set out the security duties of both sides.
+      quotes:
+      - doc: L11
+        anchor: 'Heading: 6.1 Voor je begint'
+        text: De arbeidsovereenkomst verwijst naar de gedragsregels en het informatiebeveiligingsbeleid, en beschrijft de plichten van de medewerker en wat Brinkvaart daar tegenover stelt.
+    A.6.3:
+      state: minor
+      basis: quote
+      rationale: Office staff are trained yearly, but drivers and warehouse staff had no training in 2026.
+      quotes:
+      - doc: L11
+        anchor: 'Heading: 6.3 Introductie en training'
+        text: Kantoormedewerkers volgen elk jaar een e-learning over informatiebeveiliging.
+      - doc: L11
+        anchor: 'Heading: 6.3 Introductie en training'
+        text: Chauffeurs en magazijnmedewerkers hebben in 2026 geen training over informatiebeveiliging gehad.
+      action: Give drivers and warehouse staff a short recurring security training.
+      questions:
+      - role: hr
+        text: How do drivers learn to spot a fake transport order or a phishing message on their tablet?
+    A.6.4:
+      state: conform
+      basis: quote
+      rationale: A known disciplinary procedure applies to security breaches.
+      quotes:
+      - doc: L11
+        anchor: 'Heading: 6.6 Naleving en overtredingen'
+        text: 'Wie de beveiligingsregels overtreedt, krijgt te maken met de disciplinaire procedure: een gesprek, een schriftelijke waarschuwing en bij ernstige overtredingen ontslag.'
+    A.6.5:
+      state: unclear_interview
+      basis: absence
+      rationale: Leaving is covered only for returning property and blocking accounts; no document says which duties continue afterwards.
+      quotes: []
+      action: Ask which security duties continue after someone leaves and how they are told.
+      questions:
+      - role: hr
+        text: Is a leaving planner told that the confidentiality on customer data continues?
+    A.6.6:
+      state: conform
+      basis: quote
+      rationale: Everyone signs a confidentiality agreement and its text is reviewed yearly.
+      quotes:
+      - doc: L11
+        anchor: 'Heading: 6.1 Voor je begint'
+        text: Alle medewerkers, uitzendkrachten en externe monteurs tekenen een geheimhoudingsverklaring; de HR-manager beoordeelt de tekst elk jaar en deed dat voor het laatst in januari 2026.
+    A.6.7:
+      state: conform
+      basis: quote
+      rationale: Rules for home working exist; the missing MFA on the VPN is under A.8.5.
+      quotes:
+      - doc: L11
+        anchor: 'Heading: 6.4 Thuis en onderweg'
+        text: Planners en kantoormedewerkers mogen thuiswerken op een laptop van de zaak, via de VPN-verbinding, en zorgen dat huisgenoten geen klantgegevens kunnen zien.
+    A.6.8:
+      state: minor
+      basis: quote
+      rationale: There is a reporting channel, but the procedure (24 hours, service desk) and the handbook (72 hours, line manager) disagree.
+      quotes:
+      - doc: L8
+        anchor: 'Heading: 1 Melden'
+        text: Medewerkers melden een mogelijk beveiligingsincident direct, en uiterlijk binnen 24 uur, bij de servicedesk via telefoon of e-mail.
+      - doc: L11
+        anchor: 'Heading: 6.5 Melden'
+        text: Een vermoedelijk beveiligingsincident meld je binnen 72 uur bij je leidinggevende.
+      action: Align the reporting time and channel in both documents.
+      questions:
+      - role: operations
+        text: What does a driver actually do when he suspects something, and whom does he call?
+    A.7.1:
+      state: conform
+      basis: quote
+      rationale: Sites are fenced and zones are defined with their own closed access.
+      quotes:
+      - doc: L6
+        anchor: 'Heading: 1 Zones'
+        text: Het terrein in Tilburg is omheind en heeft één toegangspoort; het magazijn, het kantoor en de serverruimte zijn aparte zones met elk een eigen afgesloten toegang.
+    A.7.2:
+      state: conform
+      basis: quote
+      rationale: Entry to zones is controlled with personal passes and visitors are accompanied.
+      quotes:
+      - doc: L6
+        anchor: 'Heading: 2 Toegang'
+        text: Medewerkers komen de zones binnen met een persoonlijke toegangspas die alleen toegang geeft tot de zones die ze voor hun werk nodig hebben; bezoekers melden zich bij de receptie, krijgen een bezoekerspas en worden begeleid.
+    A.7.3:
+      state: conform
+      basis: quote
+      rationale: The server room and planning office were set up to protect what is in them.
+      quotes:
+      - doc: L6
+        anchor: 'Heading: 3 Inrichting'
+        text: De serverruimte in Tilburg ligt binnen het kantoorgebouw, heeft geen ramen en staat niet op de plattegrond bij de receptie; de planningsafdeling is niet vanaf de straat in te zien.
+    A.7.4:
+      state: conform
+      basis: quote
+      rationale: Cameras and an alarm with a response service watch both sites.
+      quotes:
+      - doc: L6
+        anchor: 'Heading: 4 Bewaking'
+        text: Beide terreinen worden 24 uur per dag bewaakt met camera's en een inbraakalarm dat doorgeschakeld is naar een beveiligingsbedrijf, dat bij een melding binnen 15 minuten ter plaatse is.
+    A.7.5:
+      state: minor
+      basis: quote
+      rationale: There is some fire protection, but no suppression system and nothing against water damage.
+      quotes:
+      - doc: L6
+        anchor: 'Heading: 5 Brand en water'
+        text: De serverruimte heeft rookmelders en een handblusser, maar geen automatische blusinstallatie; tegen waterschade zijn geen maatregelen genomen.
+      action: Decide on fire suppression and water protection for the server room.
+      questions:
+      - role: it
+        text: What would happen to the WMS server if a pipe burst above the server room?
+    A.7.6:
+      state: conform
+      basis: quote
+      rationale: Rules for working in the server room exist.
+      quotes:
+      - doc: L6
+        anchor: 'Heading: 6 Werken in de serverruimte'
+        text: In de serverruimte werkt niemand alleen, bezoekers en monteurs komen er alleen onder begeleiding van een IT-medewerker, en elk bezoek wordt in het logboek bij de deur geschreven.
+    A.7.7:
+      state: minor
+      basis: quote
+      rationale: A clear desk rule exists, but documents were left out and pcs were unlocked in planning.
+      quotes:
+      - doc: L11
+        anchor: 'Heading: 6.2 Gedragsregels'
+        text: Wie zijn werkplek verlaat, vergrendelt de computer en laat geen documenten met klant- of personeelsgegevens op het bureau liggen.
+      - doc: L6
+        anchor: 'Heading: 8 Werkplekken'
+        text: In oktober 2026 meldde de schoonmaakdienst dat op de planningsafdeling vrachtdocumenten met klantgegevens onbeheerd op bureaus lagen en dat vier pc's niet waren vergrendeld.
+      action: Remind planning of the clear desk rule and check it.
+      questions:
+      - role: operations
+        text: Has anything changed in planning since the cleaning service's report in October?
+    A.7.8:
+      state: conform
+      basis: quote
+      rationale: Equipment is placed in locked racks and out of harm's way.
+      quotes:
+      - doc: L6
+        anchor: 'Heading: 7 Apparatuur'
+        text: De servers en netwerkapparatuur staan in afgesloten rekken in de serverruimte; de netwerkkast in Venlo hangt afgesloten in het kantoor, buiten het bereik van heftrucks.
+    A.7.9:
+      state: conform
+      basis: quote
+      rationale: Tablets and laptops used off site are encrypted, locked and kept out of sight.
+      quotes:
+      - doc: L11
+        anchor: 'Heading: 6.4 Thuis en onderweg'
+        text: De tablets in de cabines zijn versleuteld, vergrendelen na twee minuten en worden bij het parkeren buiten het terrein uit het zicht opgeborgen; laptops van de zaak worden nooit onbeheerd in een auto achtergelaten.
+    A.7.10:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses storage media such as USB sticks; disposal of pcs is under A.7.14.
+      quotes: []
+      action: Ask how USB sticks and other media are handled.
+      questions:
+      - role: it
+        text: Can staff use USB sticks on their pc, and what happens to old backup media?
+    A.7.11:
+      state: minor
+      basis: quote
+      rationale: Power and cooling in Tilburg are protected, but Venlo depends on a single internet line.
+      quotes:
+      - doc: L6
+        anchor: 'Heading: 7 Apparatuur'
+        text: De serverruimte heeft een UPS die de servers 30 minuten van stroom voorziet en een noodstroomaggregaat dat na 1 minuut overneemt; de koeling is dubbel uitgevoerd.
+      - doc: L9
+        anchor: 'Heading: 2 Uitwijk'
+        text: Voor de internetverbinding in Tilburg is er een tweede lijn van een andere provider; Venlo heeft één internetlijn, zodat het magazijn daar stilvalt als die lijn uitvalt.
+      action: Protect Venlo against the loss of its internet line.
+      questions:
+      - role: it
+        text: Is there a UPS for the network cabinet in Venlo?
+    A.7.12:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses the protection of cables.
+      quotes: []
+      action: Ask how power and network cables are protected.
+      questions:
+      - role: it
+        text: Where do the network cables run in the warehouse, and can they be damaged by forklifts?
+    A.7.13:
+      state: conform
+      basis: quote
+      rationale: Supporting equipment is maintained on schedule by the supplier, under supervision.
+      quotes:
+      - doc: L6
+        anchor: 'Heading: 7 Apparatuur'
+        text: De UPS, het aggregaat en de koeling worden twee keer per jaar onderhouden door de leverancier onder een onderhoudscontract; monteurs werken alleen onder begeleiding.
+    A.7.14:
+      state: major
+      basis: quote
+      rationale: The handbook states that equipment goes to a buyer without its data being wiped.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 6 Werkplekken en laptops'
+        text: Afgeschreven pc's en handscanners worden zonder de gegevens te wissen meegegeven aan een opkoper.
+      action: Wipe or destroy storage before equipment leaves the company.
+      questions:
+      - role: it
+        text: How many pcs and handscanners went to the buyer in 2026, and what was on them?
+    A.8.1:
+      state: minor
+      basis: quote
+      rationale: Devices are encrypted and lock, but they cannot be wiped remotely because they are not managed.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 6 Werkplekken en laptops'
+        text: Laptops en telefoons zijn niet opgenomen in een beheersysteem, zodat een verloren apparaat niet op afstand kan worden gewist.
+      action: Enrol laptops and phones in device management with remote wipe.
+      questions:
+      - role: it
+        text: What did you do when the tablet was stolen in March?
+    A.8.2:
+      state: minor
+      basis: quote
+      rationale: Admin rights are limited to a few people, but the provider shares one domain admin account and the rights were never reviewed.
+      quotes:
+      - doc: L5
+        anchor: 'Heading: 7 Beheerrechten'
+        text: De beheerders van Kaderveld ICT gebruiken samen één gedeeld domeinbeheerdersaccount, en de beheerrechten zijn nooit gecontroleerd.
+      action: Give each administrator a personal admin account and review admin rights regularly.
+      questions:
+      - role: it
+        text: How many people at Kaderveld ICT know the domain admin password?
+    A.8.3:
+      state: conform
+      basis: quote
+      rationale: The applications restrict what each user sees by role.
+      quotes:
+      - doc: L5
+        anchor: 'Heading: 8 Rechten binnen de applicaties'
+        text: In het WMS en het TMS bepaalt de rol van de gebruiker welke klanten, orders en functies hij ziet; een planner van de ene klantgroep ziet de orders van een andere klantgroep niet.
+    A.8.4:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses access to source code; Brinkvaart does not appear to develop software itself.
+      quotes: []
+      action: Ask whether Brinkvaart holds source code, for example of the EDI connections.
+      questions:
+      - role: it
+        text: Who holds the source code of the EDI connections, and who can change it?
+    A.8.5:
+      state: major
+      basis: quote
+      rationale: The procedure states that there is no multi-factor authentication for VPN, webmail or admin accounts.
+      quotes:
+      - doc: L5
+        anchor: 'Heading: 5 Aanmelden'
+        text: Voor de VPN-verbinding, de webmail en de beheeraccounts is nog geen meerfactorauthenticatie ingevoerd; dit staat gepland voor 2027.
+      action: Introduce multi-factor authentication for VPN, webmail and admin accounts (decision B4).
+      questions:
+      - role: it
+        text: What protects the VPN today if a planner's password is phished?
+    A.8.6:
+      state: conform
+      basis: quote
+      rationale: Capacity is monitored, reported and extended in time.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 3 Capaciteit'
+        text: Kaderveld ICT bewaakt de schijfruimte, het geheugen en de belasting van de servers en het netwerk, rapporteert daarover maandelijks, en breidt uit zodra een grens van 80 procent wordt bereikt of de groei dat voorspelt.
+    A.8.7:
+      state: minor
+      basis: quote
+      rationale: Technical malware protection is in place, but drivers and warehouse staff were not taught how to avoid malware.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 4 Virussen en updates'
+        text: Op alle servers en werkplekken draait een centraal beheerde virusscanner, en e-mail wordt gefilterd op schadelijke bijlagen en links.
+      - doc: L11
+        anchor: 'Heading: 6.3 Introductie en training'
+        text: Chauffeurs en magazijnmedewerkers hebben in 2026 geen training over informatiebeveiliging gehad.
+      action: Include malware awareness in a short training for drivers and warehouse staff.
+      questions:
+      - role: operations
+        text: What would a driver do with an unexpected attachment on the tablet?
+    A.8.8:
+      state: conform
+      basis: quote
+      rationale: Patching with a fix time for critical updates and quarterly vulnerability scans.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 4 Virussen en updates'
+        text: Kaderveld ICT installeert elke maand de beveiligingsupdates op servers en werkplekken, kritieke updates binnen 72 uur, en laat elk kwartaal een kwetsbaarheidsscan uitvoeren waarvan het rapport naar de IT-manager gaat.
+    A.8.9:
+      state: major
+      basis: quote
+      rationale: The handbook states that no configurations are recorded.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 5 Configuratie'
+        text: Er zijn geen vastgelegde standaardconfiguraties voor servers, werkplekken en netwerkapparatuur; elke beheerder richt systemen in op zijn eigen manier.
+      action: Record and apply baseline configurations and check them.
+      questions:
+      - role: it
+        text: How would you know that a server was set up differently from the others?
+    A.8.10:
+      state: major
+      basis: quote
+      rationale: The document states that data is not deleted and no retention period is set.
+      quotes:
+      - doc: L12
+        anchor: 'Heading: 2 Bewaren'
+        text: Gegevens van vertrokken chauffeurs en oud-klanten worden niet verwijderd uit het TMS en het ERP-systeem; een bewaartermijn is daarvoor niet vastgesteld.
+      action: Set retention periods and delete data that is no longer needed.
+      questions:
+      - role: hr
+        text: How long after a driver leaves is his data still in the TMS?
+    A.8.11:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses masking or pseudonymising data.
+      quotes: []
+      action: Ask whether sensitive data is masked anywhere.
+      questions:
+      - role: it
+        text: Do reports for shippers or the TMS show driver names or locations that could be masked?
+    A.8.12:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses measures against data leaking out.
+      quotes: []
+      action: Ask whether anything stops customer data from leaving the company.
+      questions:
+      - role: it
+        text: Would you notice if someone mailed the whole customer list to a private address?
+    A.8.13:
+      state: minor
+      basis: quote
+      rationale: Backups are made and restore-tested each quarter, but the handbook (30 days) and the continuity plan (14 days) disagree on the retention.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 7 Back-ups'
+        text: Kaderveld ICT maakt elke nacht een back-up van de servers en bewaart die 30 dagen op een aparte locatie.
+      - doc: L9
+        anchor: 'Heading: 2 Uitwijk'
+        text: De back-ups van het WMS worden 14 dagen bewaard.
+      action: Align the backup retention in both documents.
+      questions:
+      - role: it
+        text: How long are the WMS backups actually kept?
+    A.8.14:
+      state: minor
+      basis: quote
+      rationale: Tilburg has a second line and a fallback server exists, but Venlo depends on a single internet line.
+      quotes:
+      - doc: L9
+        anchor: 'Heading: 2 Uitwijk'
+        text: Voor de internetverbinding in Tilburg is er een tweede lijn van een andere provider; Venlo heeft één internetlijn, zodat het magazijn daar stilvalt als die lijn uitvalt.
+      action: Add a second internet connection in Venlo or accept the risk explicitly.
+      questions:
+      - role: operations
+        text: What happens in Venlo when the internet line is down for a day?
+    A.8.15:
+      state: minor
+      basis: quote
+      rationale: Events are logged and kept, but nobody looks at the logs.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 8 Logging en bewaking'
+        text: Aanmeldingen, beheerhandelingen en firewallmeldingen worden centraal verzameld en 6 maanden bewaard.
+      - doc: L7
+        anchor: 'Heading: 8 Logging en bewaking'
+        text: Niemand bekijkt deze logbestanden regelmatig; ze worden alleen gebruikt als er al een incident is.
+      action: Have someone review the logs regularly.
+      questions:
+      - role: it
+        text: Who would notice many failed log-ins on the VPN at night?
+    A.8.16:
+      state: major
+      basis: quote
+      rationale: The handbook states that there is no monitoring for unusual behaviour.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 8 Logging en bewaking'
+        text: Er is geen bewaking op afwijkend gedrag van netwerk, systemen of gebruikers.
+      action: Set up monitoring for unusual behaviour with follow-up.
+      questions:
+      - role: it
+        text: How was the ransomware on the pc in September noticed?
+    A.8.17:
+      state: conform
+      basis: quote
+      rationale: Systems take their time from one reliable source.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 8 Logging en bewaking'
+        text: Alle servers en netwerkapparatuur halen hun tijd van de domeincontroller, die zijn tijd krijgt van een externe tijdbron.
+    A.8.18:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses tools that can bypass system controls.
+      quotes: []
+      action: Ask how powerful system tools are controlled.
+      questions:
+      - role: it
+        text: Which tools can Kaderveld ICT use on the WMS database directly, and is that logged?
+    A.8.19:
+      state: minor
+      basis: quote
+      rationale: Installation on servers is controlled, but planners can install software on their own pcs.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 6 Werkplekken en laptops'
+        text: Software op servers wordt alleen door Kaderveld ICT geïnstalleerd na een goedgekeurde wijziging.
+      - doc: L7
+        anchor: 'Heading: 6 Werkplekken en laptops'
+        text: Medewerkers van de planning hebben lokale beheerrechten op hun pc en kunnen zelf software installeren.
+      action: Remove local admin rights from planning pcs.
+      questions:
+      - role: it
+        text: Why do the planners need local admin rights?
+    A.8.20:
+      state: conform
+      basis: quote
+      rationale: The network is protected by a managed firewall that is reviewed; the missing segmentation is under A.8.22.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 9 Netwerk'
+        text: Het netwerk is afgeschermd met een firewall die Kaderveld ICT beheert; alleen de verbindingen die nodig zijn staan open, en de instellingen worden elk half jaar doorgelopen.
+    A.8.21:
+      state: conform
+      basis: quote
+      rationale: Security features and service levels of the network services are agreed and monitored.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 9 Netwerk'
+        text: Met de internetproviders is een servicecontract met een hersteltijd van 4 uur en bescherming tegen DDoS-aanvallen afgesproken; Kaderveld ICT controleert maandelijks of de afspraken worden gehaald.
+    A.8.22:
+      state: major
+      basis: quote
+      rationale: The handbook states that office, warehouse and guest networks are one network without separation.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 9 Netwerk'
+        text: Het kantoornetwerk, het magazijnnetwerk met de handscanners en het gastennetwerk vormen samen één netwerk, zonder scheiding.
+      action: Separate the office, warehouse and guest networks (decision B5).
+      questions:
+      - role: it
+        text: Can a visitor on the guest Wi-Fi reach the WMS server today?
+    A.8.23:
+      state: conform
+      basis: quote
+      rationale: A web filter blocks known malicious websites.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 9 Netwerk'
+        text: Internetverkeer van werkplekken loopt via een filter van Kaderveld ICT dat bekende schadelijke en ongewenste websites blokkeert.
+    A.8.24:
+      state: minor
+      basis: quote
+      rationale: Encryption is used, but there are no rules for when to use it or for key management.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 10 Versleuteling'
+        text: Verbindingen met het TMS en de SFTP-server zijn versleuteld, en de schijven van laptops zijn versleuteld met BitLocker.
+      - doc: L7
+        anchor: 'Heading: 10 Versleuteling'
+        text: Er zijn geen regels voor wanneer versleuteling nodig is of voor het beheer van sleutels; de herstelsleutels van BitLocker staan in een spreadsheet op de schijf van de IT-afdeling.
+      action: Write rules for encryption and key management, and move the recovery keys to a protected store.
+      questions:
+      - role: it
+        text: Who can open the spreadsheet with the BitLocker recovery keys?
+    A.8.25:
+      state: unclear_interview
+      basis: absence
+      rationale: No document sets rules for secure development; the EDI connections are built by a supplier (A.8.30).
+      quotes: []
+      action: Ask whether any development is done and under which rules.
+      questions:
+      - role: it
+        text: Does Brinkvaart build or change any software itself, such as reports or scripts?
+    A.8.26:
+      state: major
+      basis: quote
+      rationale: The project evaluation states that no security requirements were set for the TMS.
+      quotes:
+      - doc: L13
+        anchor: 'Heading: 2 Informatiebeveiliging in het project'
+        text: Bij de aanschaf van het TMS zijn geen beveiligingseisen opgesteld of goedgekeurd; de keuze is gemaakt op functionaliteit en prijs.
+      action: Set and approve security requirements before buying or building an application.
+      questions:
+      - role: management
+        text: Which security requirements will you set for the next application you buy?
+    A.8.27:
+      state: unclear_interview
+      basis: absence
+      rationale: No document sets principles for designing secure systems.
+      quotes: []
+      action: Ask whether design principles exist for systems and connections.
+      questions:
+      - role: it
+        text: What security principles did Datavlecht follow in designing the EDI connections?
+    A.8.28:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses secure coding; Brinkvaart does not appear to write code itself.
+      quotes: []
+      action: Ask whether Brinkvaart writes code itself.
+      questions:
+      - role: it
+        text: Is there any code written by Brinkvaart staff, for example scripts on the servers?
+    A.8.29:
+      state: major
+      basis: quote
+      rationale: The supplier policy states that delivered connections are not security tested before use.
+      quotes:
+      - doc: L10
+        anchor: 'Heading: 4 Ontwikkeling door derden'
+        text: Brinkvaart test de opgeleverde koppelingen alleen op hun werking; een beveiligingstest vóór ingebruikname vindt niet plaats.
+      action: Security test the EDI connections before they go live.
+      questions:
+      - role: it
+        text: How do you know an EDI connection cannot be used to read another shipper's orders?
+    A.8.30:
+      state: minor
+      basis: quote
+      rationale: Outsourced development has functional requirements and confidentiality, but no security requirements and no security check of the result.
+      quotes:
+      - doc: L10
+        anchor: 'Heading: 4 Ontwikkeling door derden'
+        text: De EDI-koppelingen met klanten worden gebouwd door Datavlecht B.V.; in de opdracht staan de functionele eisen en een geheimhoudingsplicht.
+      - doc: L10
+        anchor: 'Heading: 4 Ontwikkeling door derden'
+        text: Brinkvaart test de opgeleverde koppelingen alleen op hun werking; een beveiligingstest vóór ingebruikname vindt niet plaats.
+      action: Add security requirements to the assignment and check the delivered work on security.
+      questions:
+      - role: it
+        text: What security requirements are in the assignment to Datavlecht?
+    A.8.31:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses separating development, test and production.
+      quotes: []
+      action: Ask where changes and connections are tested before production.
+      questions:
+      - role: it
+        text: Is there a test environment for the WMS and the EDI connections, separate from production?
+    A.8.32:
+      state: conform
+      basis: quote
+      rationale: Changes are requested, assessed, approved, tested where possible and recorded.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 11 Wijzigingen'
+        text: Wijzigingen aan servers, netwerk en applicaties worden aangevraagd bij de servicedesk, beoordeeld en goedgekeurd door het wijzigingsoverleg van Brinkvaart en Kaderveld ICT, getest waar dat kan, en vastgelegd in het wijzigingslog.
+    A.8.33:
+      state: unclear_interview
+      basis: absence
+      rationale: No document addresses test data.
+      quotes: []
+      action: Ask which data is used to test connections and updates.
+      questions:
+      - role: it
+        text: Are new EDI connections tested with real orders and addresses?
+    A.8.34:
+      state: conform
+      basis: quote
+      rationale: The penetration test on live systems was agreed with management and planned to avoid disruption.
+      quotes:
+      - doc: L7
+        anchor: 'Heading: 12 Penetratietest'
+        text: De penetratietest van december 2026 is vooraf afgestemd met de directie en Kaderveld ICT, uitgevoerd buiten de piekuren van het magazijn en beperkt tot de afgesproken systemen.

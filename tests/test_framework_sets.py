@@ -88,11 +88,14 @@ def test_gold_answers_pass_the_framework_evaluation(
     from theauditflow.evaluation import main as evaluate
 
     folders = sorted({rel.split("/", 1)[0] for rel in _load(d)[1]["files"].values()})
+    # A set with a large scope names the token budget per scan its runs need (TOKEN_BUDGET for a real run).
+    budget = _load(d)[1].get("token_budget")
     settings = make_settings(
         data_mode="scan",
         sample_dir=d,
         folder_source_enabled=True,
         folder_source_path=",".join(str(d / "documents" / "files" / f) for f in folders),
+        **({"token_budget": int(budget)} if budget else {}),
     )
     out = tmp_path / "report.md"
     assert evaluate(settings, 1, out) == 0

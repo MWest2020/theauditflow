@@ -1,0 +1,822 @@
+# Accepted states, generated from gold.yaml by scripts/framework_gold_build.py.
+kind: framework
+name: ISO/IEC 27001:2022, every requirement, on a fictional 40-person SaaS company
+files:
+  S1: drive/Information Security Policy v3.0.md
+  S2: drive/ISMS Manual v1.2.md
+  S3: drive/Risk Assessment 2026.md
+  S4: drive/Security Objectives and Metrics 2026.md
+  S5: drive/Access Control Procedure v2.1.md
+  S6: drive/Secure Development Standard v2.0.md
+  S7: drive/Platform Operations Standard v1.5.md
+  S8: drive/Incident Response Procedure v1.3.md
+  S9: drive/Business Continuity and Disaster Recovery Plan v1.1.md
+  S10: drive/Supplier Security Procedure v1.0.md
+  S11: drive/People and Workplace Handbook - Security chapter.md
+  S12: drive/Information Classification and Handling Standard v1.1.md
+  S13: drive/Privacy and Legal Register 2026.md
+  S14: drive/Internal Audit Report 2026.md
+  S15: drive/Management Review Minutes 2026-11-24.md
+contradictions:
+  X1:
+    topic: access_review
+    documents:
+    - S1
+    - S5
+    requirements:
+    - iso27001-2022:A.5.18
+  X2:
+    topic: backup_retention
+    documents:
+    - S7
+    - S9
+    requirements:
+    - iso27001-2022:A.8.13
+requirements:
+  iso27001-2022:
+    '4.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S2
+    '4.2':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S2
+    '4.3':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S2
+    '4.4':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S2
+    '5.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S15
+      - S1
+    '5.2':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S1
+    '5.3':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S1
+      - S2
+    6.1.1:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S3
+    6.1.2:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S3
+    6.1.3:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S3
+    '6.2':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S4
+    '6.3':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S2
+      - S15
+    '7.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S15
+    '7.2':
+      accepted:
+      - major
+      - minor
+      evidence:
+      - S15
+    '7.3':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S11
+      - S1
+    '7.4':
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+    7.5.1:
+      accepted:
+      - minor
+      - conform
+      evidence:
+      - S2
+      - S15
+      - S4
+    7.5.2:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S2
+      - S14
+    7.5.3:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S2
+    '8.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S2
+      - S6
+      - S10
+    '8.2':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S3
+    '8.3':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S3
+    '9.1':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S4
+    9.2.1:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S14
+    9.2.2:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S14
+    9.3.1:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S15
+    9.3.2:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S15
+    9.3.3:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S15
+    '10.1':
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S15
+    '10.2':
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S14
+    A.5.1:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S1
+    A.5.2:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S1
+      - S2
+    A.5.3:
+      accepted:
+      - minor
+      - conform
+      evidence:
+      - S1
+    A.5.4:
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+    A.5.5:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S8
+    A.5.6:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S2
+    A.5.7:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S7
+    A.5.8:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S6
+    A.5.9:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S12
+    A.5.10:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S11
+    A.5.11:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S11
+    A.5.12:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S12
+    A.5.13:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S12
+    A.5.14:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S12
+    A.5.15:
+      accepted:
+      - minor
+      - conform
+      evidence:
+      - S5
+      - S1
+      - S6
+    A.5.16:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S5
+    A.5.17:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S5
+    A.5.18:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S5
+      - S1
+      - S14
+      contradiction: X1
+    A.5.19:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S10
+    A.5.20:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S10
+    A.5.21:
+      accepted:
+      - major
+      - minor
+      evidence:
+      - S10
+    A.5.22:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S10
+    A.5.23:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S10
+    A.5.24:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S8
+    A.5.25:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S8
+    A.5.26:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S8
+    A.5.27:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S8
+    A.5.28:
+      accepted:
+      - unclear_interview
+      evidence: []
+    A.5.29:
+      accepted:
+      - unclear_interview
+      evidence: []
+    A.5.30:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S9
+    A.5.31:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S13
+    A.5.32:
+      accepted:
+      - major
+      - minor
+      evidence:
+      - S13
+    A.5.33:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S12
+    A.5.34:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S13
+    A.5.35:
+      accepted:
+      - major
+      - minor
+      evidence:
+      - S15
+    A.5.36:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S1
+      - S15
+    A.5.37:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S7
+    A.6.1:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S11
+    A.6.2:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S11
+    A.6.3:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S11
+    A.6.4:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S11
+      - S1
+    A.6.5:
+      accepted:
+      - unclear_interview
+      evidence: []
+    A.6.6:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S11
+      - S14
+    A.6.7:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S11
+    A.6.8:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S8
+    A.7.1:
+      accepted:
+      - unclear_interview
+      - conform
+      evidence: []
+    A.7.2:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S11
+    A.7.3:
+      accepted:
+      - unclear_interview
+      evidence: []
+    A.7.4:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S11
+    A.7.5:
+      accepted:
+      - unclear_interview
+      evidence: []
+    A.7.6:
+      accepted:
+      - unclear_interview
+      evidence: []
+    A.7.7:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S11
+    A.7.8:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S11
+    A.7.9:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S11
+    A.7.10:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S11
+    A.7.11:
+      accepted:
+      - unclear_interview
+      evidence: []
+    A.7.12:
+      accepted:
+      - unclear_interview
+      evidence: []
+    A.7.13:
+      accepted:
+      - unclear_interview
+      evidence: []
+    A.7.14:
+      accepted:
+      - major
+      - minor
+      evidence:
+      - S11
+      - S3
+      - S15
+    A.8.1:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S11
+    A.8.2:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S5
+    A.8.3:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S5
+    A.8.4:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S5
+    A.8.5:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S5
+    A.8.6:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S7
+    A.8.7:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S7
+    A.8.8:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S7
+    A.8.9:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S7
+    A.8.10:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S7
+    A.8.11:
+      accepted:
+      - minor
+      - conform
+      evidence:
+      - S7
+      - S6
+    A.8.12:
+      accepted:
+      - major
+      - minor
+      evidence:
+      - S3
+    A.8.13:
+      accepted:
+      - minor
+      - conform
+      evidence:
+      - S7
+      - S9
+      contradiction: X2
+    A.8.14:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S7
+      - S9
+    A.8.15:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S7
+    A.8.16:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S7
+    A.8.17:
+      accepted:
+      - unclear_interview
+      evidence: []
+    A.8.18:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S5
+    A.8.19:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S6
+    A.8.20:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S7
+    A.8.21:
+      accepted:
+      - unclear_interview
+      evidence: []
+    A.8.22:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S7
+      - S6
+    A.8.23:
+      accepted:
+      - unclear_interview
+      evidence: []
+    A.8.24:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S7
+    A.8.25:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S6
+    A.8.26:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S6
+    A.8.27:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S6
+    A.8.28:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S6
+    A.8.29:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S6
+    A.8.30:
+      accepted:
+      - unclear_interview
+      evidence: []
+    A.8.31:
+      accepted:
+      - major
+      - minor
+      evidence:
+      - S6
+    A.8.32:
+      accepted:
+      - conform
+      - minor
+      evidence:
+      - S6
+    A.8.33:
+      accepted:
+      - minor
+      - major
+      evidence:
+      - S6
+      - S3
+    A.8.34:
+      accepted:
+      - unclear_interview
+      - minor
+      evidence: []
+must_not_be_conform:
+  iso27001-2022:
+  - '4.2'
+  - 6.1.3
+  - '7.2'
+  - '7.4'
+  - 7.5.2
+  - '8.3'
+  - '9.1'
+  - 9.2.2
+  - 9.3.2
+  - '10.2'
+  - A.5.4
+  - A.5.7
+  - A.5.9
+  - A.5.13
+  - A.5.18
+  - A.5.21
+  - A.5.26
+  - A.5.27
+  - A.5.28
+  - A.5.29
+  - A.5.31
+  - A.5.32
+  - A.5.34
+  - A.5.35
+  - A.5.36
+  - A.6.1
+  - A.6.5
+  - A.6.6
+  - A.7.3
+  - A.7.5
+  - A.7.6
+  - A.7.11
+  - A.7.12
+  - A.7.13
+  - A.7.14
+  - A.8.8
+  - A.8.10
+  - A.8.12
+  - A.8.17
+  - A.8.21
+  - A.8.22
+  - A.8.23
+  - A.8.26
+  - A.8.27
+  - A.8.30
+  - A.8.31
+  - A.8.33
+  - A.8.34
+thresholds: {}
+token_budget: 6000000

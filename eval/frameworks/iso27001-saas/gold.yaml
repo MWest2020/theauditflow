@@ -1,0 +1,890 @@
+# Authoring form of the gold for eval/frameworks/iso27001-saas (converted by build_gold.py).
+# s: gold state; acc: accepted states (first = gold); ev: evidence documents; q: quotes [doc, text].
+set: iso27001-saas
+folder: drive
+workspace: "Kestrel Ledger B.V."
+audit_id: "5f0c2a9e-3d1b-4c7a-9e42-1b7d2f6a8c31"
+name: "ISO/IEC 27001:2022, every requirement, on a fictional 40-person SaaS company"
+# The full scope is estimated above the trial plan's 3 million tokens per scan; runs use TOKEN_BUDGET=6000000.
+token_budget: 6000000
+header: |
+  # Gold answers for the full ISO/IEC 27001:2022 set on a 40-person SaaS company, written by hand before
+  # any model run (2 January 2027), reviewed for plausibility by a second model, then frozen (hashes in
+  # docs/reference/eval-2027-01-02-iso27001-full.md). Kestrel Ledger B.V. is fictional; every document is
+  # our own text. Every quote occurs literally in its file (tests/test_framework_sets.py).
+documents:
+  S1: ["Information Security Policy v3.0.md", "2026-02-12", "Security and Privacy Officer"]
+  S2: ["ISMS Manual v1.2.md", "2026-03-03", "Security and Privacy Officer"]
+  S3: ["Risk Assessment 2026.md", "2026-09-21", "Security and Privacy Officer"]
+  S4: ["Security Objectives and Metrics 2026.md", "2026-02-02", "Security and Privacy Officer"]
+  S5: ["Access Control Procedure v2.1.md", "2026-01-10", "CTO"]
+  S6: ["Secure Development Standard v2.0.md", "2026-07-01", "CTO"]
+  S7: ["Platform Operations Standard v1.5.md", "2026-10-26", "CTO"]
+  S8: ["Incident Response Procedure v1.3.md", "2026-11-10", "Security and Privacy Officer"]
+  S9: ["Business Continuity and Disaster Recovery Plan v1.1.md", "2026-02-25", "CTO"]
+  S10: ["Supplier Security Procedure v1.0.md", "2026-01-09", "Security and Privacy Officer"]
+  S11: ["People and Workplace Handbook - Security chapter.md", "2026-11-02", "Finance and HR lead"]
+  S12: ["Information Classification and Handling Standard v1.1.md", "2026-01-18", "Security and Privacy Officer"]
+  S13: ["Privacy and Legal Register 2026.md", "2026-05-04", "Security and Privacy Officer"]
+  S14: ["Internal Audit Report 2026.md", "2026-09-25", "Security and Privacy Officer"]
+  S15: ["Management Review Minutes 2026-11-24.md", "2026-11-24", "Security and Privacy Officer"]
+contradictions:
+  X1:
+    topic: access_review
+    explanation: "The security policy has access rights reviewed every quarter; the access control procedure every six months."
+    requirements: ["A.5.18"]
+    a: [S1, "Access rights are reviewed every quarter by the system owner."]
+    b: [S5, "Access rights are reviewed by the system owners every six months; the review is recorded in the access review log."]
+  X2:
+    topic: backup_retention
+    explanation: "The operations standard keeps backups for 35 days; the continuity plan says 30 days."
+    requirements: ["A.8.13"]
+    a: [S7, "Backups of the production database are made every hour and kept for 35 days in a second availability zone."]
+    b: [S9, "Backups are kept for 30 days."]
+requirements:
+  "4.1":
+    s: conform
+    acc: [conform, minor]
+    ev: [S2]
+    q: [[S2, "In the context analysis of February 2026 we listed the internal and external issues that affect what the ISMS has to achieve; the list is reviewed at every management review."], [S2, "We also assessed whether climate change is a relevant issue: its main effect for us would be extreme heat or flooding at the cloud provider's data centres, which the use of two availability zones addresses, so we rated it as relevant but low."]]
+    r: "The ISMS Manual lists external and internal issues, is reviewed at each management review, and records that climate change was assessed and rated relevant but low."
+  "4.2":
+    s: minor
+    acc: [minor, major]
+    ev: [S2]
+    q: [[S2, "None of the interested parties has stated requirements related to climate change."], [S2, "Which of these expectations the ISMS will address has not been decided yet; the Security and Privacy Officer will make a proposal for the management review of 2027."]]
+    r: "Interested parties and their expectations are listed, climate-related requirements included, but which expectations the ISMS will address has not been decided."
+    a: "Decide which stakeholder expectations the ISMS addresses and record that decision."
+    qs: [[management, "Which customer and investor expectations will the ISMS cover, and who decides that?"]]
+  "4.3":
+    s: conform
+    acc: [conform, minor]
+    ev: [S2]
+    q: [[S2, "The ISMS covers the development, operation and support of Kestrel Books, including the production platform at Nimbara Cloud, the office in Utrecht and all employees and contractors."], [S2, "The boundary with Nimbara Cloud follows its shared responsibility model: everything Kestrel configures in its cloud accounts is within the scope."]]
+    r: "The scope is written down with what is in and out (the payroll module) and the boundary with the cloud provider."
+  "4.4":
+    s: conform
+    acc: [conform, minor]
+    ev: [S2]
+    q: [[S2, "The ISMS consists of these processes: risk management, document control, incident management, change management, supplier management, internal audit and management review."], [S2, "The Security and Privacy Officer maintains the processes, and the CEO looks at how well they work at the management review."]]
+    r: "The ISMS processes, their interactions (annex C) and who maintains and reviews them are described."
+  "5.1":
+    s: conform
+    acc: [conform, minor]
+    ev: [S15, S1]
+    q: [[S15, "The CEO confirmed the security budget for 2027 of EUR 160,000, including the certification audit, and asked every team lead to include the security actions in their quarterly plans."]]
+    r: "The CEO approves the policy, chairs the review, confirms the budget and ties security actions into the teams' plans."
+  "5.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [S1]
+    q: [[S1, "Version 3.0. Approved by the CEO, Femke Aldering, on 12 February 2026."], [S1, "Every approved version is published on the company wiki, and every employee and contractor confirms in the HR system that they have read it, when they join and after each new version."]]
+    r: "The policy is approved by the CEO, states commitments that fit the business, and every employee confirms reading it."
+  "5.3":
+    s: conform
+    acc: [conform, minor]
+    ev: [S1, S2]
+    q: [[S1, "The Security and Privacy Officer, Noor Lindqvist, coordinates the ISMS day to day, keeps the risk assessment current and reports on the performance of the ISMS to the CEO every quarter."], [S1, "The tasks that follow from this policy are assigned per role in the responsibility table in annex A of the ISMS Manual; each role holder confirmed the table in March 2026."]]
+    r: "Roles and responsibilities are named, including who runs the ISMS and reports on it to the CEO, and role holders confirmed them."
+  "6.1.1":
+    s: conform
+    acc: [conform, minor]
+    ev: [S3]
+    q: [[S3, "The risks and opportunities in this assessment start from the issues and interested parties in the ISMS Manual; each one is linked to the issue it comes from."]]
+    r: "Risks and opportunities are derived from the context and stakeholders, and the chosen opportunities are named."
+  "6.1.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [S3]
+    q: [[S3, "Each risk is scored for likelihood and impact on a scale of 1 to 5; the risk score is likelihood times impact."], [S3, "Risks with a score of 12 or higher are above our acceptance level and need a treatment plan; risks below 12 may be accepted by the risk owner."]]
+    r: "A written method with scoring, acceptance criteria and risk owners, repeated yearly."
+  "6.1.3":
+    s: minor
+    acc: [minor, major]
+    ev: [S3]
+    q: [[S3, "Of the nine risks above the acceptance level, the risk owners have approved the remaining risk for six; for R4, R7 and R9 the approval is still open."]]
+    r: "There is a treatment per risk and a Statement of Applicability with reasons, but the remaining risk of three of nine high risks is not yet approved by the owners."
+    a: "Have the risk owners of R4, R7 and R9 decide on and approve the remaining risk."
+    qs: [[management, "When will the remaining risk of R4, R7 and R9 be accepted or treated further, and by whom?"]]
+  "6.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [S4]
+    q: [[S4, "Each objective has an owner, a target date and a measure; progress is reported in the quarterly security report to the CEO."]]
+    r: "Four measurable objectives with owners, measures and dates, approved by the CEO and reported quarterly."
+  "6.3":
+    s: conform
+    acc: [conform, minor]
+    ev: [S2, S15]
+    q: [[S2, "Changes to the ISMS itself, such as a new scope or a new process, are prepared as a change plan with the reason, the effects, the resources needed and the people responsible, and are approved by the CEO before they are carried out."]]
+    r: "Changes to the ISMS follow a change plan approved by the CEO; the planned scope extension uses it."
+  "7.1":
+    s: conform
+    acc: [conform, minor]
+    ev: [S15]
+    q: [[S15, "The Security and Privacy Officer works on the ISMS four days a week, and an external consultant supports the preparation for certification."]]
+    r: "Budget, time of the security officer and external support are confirmed by management."
+  "7.2":
+    s: major
+    acc: [major, minor]
+    ev: [S15]
+    q: [[S15, "No competence requirements have been defined yet for the security roles, and no records are kept of the training or experience of the Security and Privacy Officer and the on-call engineers."]]
+    r: "The minutes state that no competence requirements exist for security roles and no records of training or experience are kept."
+    a: "Define competence requirements for the security roles and keep evidence of training and experience (decision D2)."
+    qs: [[hr, "What training and experience do the Security and Privacy Officer and the on-call engineers have, and where will that be recorded?"]]
+  "7.3":
+    s: conform
+    acc: [conform, minor]
+    ev: [S11, S1]
+    q: [[S11, "The training explains the Information Security Policy, how each role contributes to it, and what happens when rules are broken."]]
+    r: "Staff confirm the policy and the training covers the policy, their contribution and the consequences of breaking rules."
+  "7.4":
+    s: unclear_interview
+    acc: [unclear_interview, minor]
+    ev: []
+    q: []
+    r: "No document decides what is communicated on security, to whom, when and how; only the publication of the policy and customer notices in incidents and outages are mentioned."
+    a: "Ask how internal and external communication on security is planned."
+    qs: [[security_officer, "What do you communicate about security inside the company and to customers, when, and through which channels?"]]
+  "7.5.1":
+    s: minor
+    acc: [minor, conform]
+    ev: [S2, S15, S4]
+    q: [[S2, "Annex B lists the documented information the ISMS needs, both what the standard asks for and what we decided we need ourselves, with the place where each item is kept."], [S15, "No competence requirements have been defined yet for the security roles, and no records are kept of the training or experience of the Security and Privacy Officer and the on-call engineers."]]
+    r: "The required documented information is listed, but some of it is not held: no competence records, and the monthly metrics are not kept."
+    a: "Keep the competence records and the measurement results the ISMS needs."
+    qs: [[security_officer, "Which items of the list in annex B are not yet on file?"]]
+  "7.5.2":
+    s: minor
+    acc: [minor, major]
+    ev: [S2, S14]
+    q: [[S2, "Every ISMS document carries a title, version, date, owner and approval on its first lines."], [S14, "Three procedures in the wiki have no owner and no approval date"]]
+    r: "The rule is that documents carry owner and approval, but the internal audit found three procedures without owner or approval date."
+    a: "Name owners for the three procedures and have them approved."
+    qs: [[security_officer, "Which three procedures lacked an owner and approval, and have they been approved since?"]]
+  "7.5.3":
+    s: conform
+    acc: [conform, minor]
+    ev: [S2]
+    q: [[S2, "All ISMS documents are kept in the ISMS space of the company wiki, which keeps every earlier version; only the Security and Privacy Officer and the CEO can publish there, and all staff can read."], [S2, "Documents from outside, such as customer contracts and supplier certificates, are kept in the same space with their source and date."]]
+    r: "Documents are available in the wiki with version history and restricted publishing; external documents are handled the same way."
+  "8.1":
+    s: conform
+    acc: [conform, minor]
+    ev: [S2, S6, S10]
+    q: [[S2, "The ISMS consists of these processes: risk management, document control, incident management, change management, supplier management, internal audit and management review."], [S6, "Every change to code or infrastructure goes through a pull request with a description, is approved by a second engineer, passes the automated tests and is deployed by the pipeline, which records who deployed what and when."]]
+    r: "The security processes are described with owners and criteria, changes are controlled and suppliers are assessed."
+  "8.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [S3]
+    q: [[S3, "The assessment is repeated every year in September and after a major change to the platform or the organisation; the results are kept in this document and in the risk register on the wiki."], [S3, "After the move of the production platform to two availability zones in February 2026 the affected risks were assessed again; that update is included here."]]
+    r: "The assessment is repeated yearly and after major changes, and the results are kept."
+  "8.3":
+    s: minor
+    acc: [minor, major]
+    ev: [S3]
+    q: [[S3, "Of the 14 treatment actions agreed in 2025, 9 are completed, 3 are in progress with a new date, and 2 are overdue without a new date: the hardware security keys for administrators and the yearly restore exercise with the customer success team."]]
+    r: "The treatment plan is being carried out and tracked, but two actions are overdue without a new date."
+    a: "Give the two overdue treatment actions an owner and a new date."
+    qs: [[security_officer, "What is holding up the hardware keys and the restore exercise, and when will they be done?"]]
+  "9.1":
+    s: minor
+    acc: [minor, major]
+    ev: [S4]
+    q: [[S4, "The CTO and the Security and Privacy Officer evaluate the figures every quarter and report the result to the CEO."], [S4, "The monthly figures are shown in the engineering meeting but are not kept; only the quarterly report of the third quarter of 2026 is on file."]]
+    r: "What is measured, when and by whom is set, but the results are not kept as evidence except one quarterly report."
+    a: "Keep the monthly metrics and every quarterly report in the ISMS space."
+    qs: [[security_officer, "Where are the security metrics of the first two quarters of 2026?"]]
+  "9.2.1":
+    s: conform
+    acc: [conform, minor]
+    ev: [S14]
+    q: [[S14, "The internal audit of 2026 took place from 7 to 18 September and covered all clauses of the ISMS and the Annex A controls in the Statement of Applicability, measured against our own policies and against ISO/IEC 27001."]]
+    r: "A full internal audit against the company's own rules and the standard was held in September 2026, as planned."
+  "9.2.2":
+    s: minor
+    acc: [minor, major]
+    ev: [S14]
+    q: [[S14, "The audit programme 2026-2028 sets one full internal audit per year, with the criteria and the scope of each audit, the auditors, and the method (interviews, document review and sampling); the results are reported to the CEO, and the reports are kept in the ISMS space."], [S14, "Because the team is small, the CTO audited the change management process, which he owns himself."]]
+    r: "There is an audit programme with criteria, scope, method and reporting, but the CTO audited his own process, so the auditor was not objective there."
+    a: "Let someone other than the process owner audit change management, for example an external auditor."
+    qs: [[security_officer, "Who will audit change management in 2027, given that the CTO owns it?"]]
+  "9.3.1":
+    s: conform
+    acc: [conform, minor]
+    ev: [S15]
+    q: [[S15, "The management review of the ISMS is held once a year in November; this is the review of 2026."]]
+    r: "Top management reviews the ISMS once a year; the 2026 review took place with the CEO in the chair."
+  "9.3.2":
+    s: minor
+    acc: [minor, major]
+    ev: [S15]
+    q: [[S15, "Feedback from customers and other interested parties was not discussed."]]
+    r: "Most inputs were discussed, but feedback from customers and other interested parties was not."
+    a: "Add stakeholder feedback to the agenda of the next review."
+    qs: [[management, "What feedback did customers and partners give on security in 2026, and where is it kept?"]]
+  "9.3.3":
+    s: conform
+    acc: [conform, minor]
+    ev: [S15]
+    q: [[S15, "The decisions and actions are recorded in these minutes and in the action list in the ISMS space."]]
+    r: "The review ends in numbered decisions with owners and dates, recorded in the minutes and the action list."
+  "10.1":
+    s: conform
+    acc: [conform, minor]
+    ev: [S15]
+    q: [[S15, "Compared with 2025, the number of high incidents fell from four to two, multi-factor authentication now covers all accounts, and the ISMS had its first full internal audit; the CEO concluded that the ISMS became more effective in 2026."]]
+    r: "The minutes show improvement against 2025 with figures."
+  "10.2":
+    s: minor
+    acc: [minor, major]
+    ev: [S14]
+    q: [[S14, "The audit found four nonconformities; each is in the nonconformity register with a correction."], [S14, "A cause analysis and a corrective action to prevent recurrence have been recorded for NC-1 only."]]
+    r: "Nonconformities are registered and corrected, but causes and corrective actions are recorded for one of four."
+    a: "Record the cause and a corrective action for NC-2, NC-3 and NC-4."
+    qs: [[security_officer, "What caused NC-2 to NC-4, and what will stop them from happening again?"]]
+  "A.5.1":
+    s: conform
+    acc: [conform, minor]
+    ev: [S1]
+    q: [[S1, "The Security and Privacy Officer reviews it every year in January, and earlier after a serious incident or a major change, and proposes changes to the CEO."], [S1, "Each topic-specific policy has an owner, is approved by the CEO and is reviewed every year."]]
+    r: "The policy and the topic-specific policies are approved, published and reviewed yearly."
+  "A.5.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [S1, S2]
+    q: [[S1, "The tasks that follow from this policy are assigned per role in the responsibility table in annex A of the ISMS Manual; each role holder confirmed the table in March 2026."]]
+    r: "Security tasks are assigned per role in a table the role holders confirmed."
+  "A.5.3":
+    s: minor
+    acc: [minor, conform]
+    ev: [S1]
+    q: [[S1, "In the finance team the same employee can currently create a new supplier and approve its payment; as a compensating control the CEO checks every payment above EUR 5,000 each month."]]
+    r: "Requesting and approving are split in general, but in finance one person can create a supplier and approve its payment, with only a partial compensating check."
+    a: "Split supplier creation and payment approval in finance, or extend the compensating check to all payments."
+    qs: [[management, "Who in finance can create and pay a supplier, and what does the CEO's monthly check cover?"]]
+  "A.5.4":
+    s: unclear_interview
+    acc: [unclear_interview, minor]
+    ev: []
+    q: []
+    r: "No document says that managers expect their teams to keep to the security rules or follow up; only the disciplinary procedure for breaches is described."
+    a: "Ask how managers hold their teams to the security rules."
+    qs: [[management, "How do team leads check that their people follow the security procedures, and what do they do when someone does not?"]]
+  "A.5.5":
+    s: conform
+    acc: [conform, minor]
+    ev: [S8]
+    q: [[S8, "The contacts at the Dutch Data Protection Authority, the police cybercrime desk, the national CERT and the cloud provider's security team are listed in annex 2; the list was last checked on 5 November 2026."]]
+    r: "Contacts at authorities are listed and were checked in November 2026."
+  "A.5.6":
+    s: conform
+    acc: [conform, minor]
+    ev: [S2]
+    q: [[S2, "Kestrel is a member of a peer group of Dutch SaaS security officers that meets every quarter, and the Security and Privacy Officer attends two security conferences a year."]]
+    r: "Membership of a peer group and conference attendance keep knowledge current."
+  "A.5.7":
+    s: minor
+    acc: [minor, major]
+    ev: [S7]
+    q: [[S7, "The Security and Privacy Officer receives the security advisories of the national CERT and of the cloud provider; they are read when time allows, but there is no analysis of what they mean for Kestrel and no record of the actions taken."]]
+    r: "Threat information is received but not analysed or used in a traceable way."
+    a: "Analyse incoming advisories for their relevance and record the actions taken."
+    qs: [[security_officer, "Which advisory in 2026 led to a change in your protection, and how did you decide?"]]
+  "A.5.8":
+    s: conform
+    acc: [conform, minor]
+    ev: [S6]
+    q: [[S6, "Every product or internal project starts with a short security and privacy assessment in the project template, which the Security and Privacy Officer reviews before work starts and checks again at delivery."]]
+    r: "Projects start with a security assessment that is reviewed at the start and at delivery."
+  "A.5.9":
+    s: minor
+    acc: [minor, major]
+    ev: [S12]
+    q: [[S12, "The asset register on the wiki lists information, systems, cloud services and devices, each with an owner."], [S12, "The laptops and phones were last added to the register in January 2025; the 12 devices bought since then are not yet in it."]]
+    r: "An asset register with owners exists, but it is not up to date for devices."
+    a: "Add the 12 missing devices and keep the register current."
+    qs: [[it, "How are new laptops and phones added to the asset register, and by whom?"]]
+  "A.5.10":
+    s: conform
+    acc: [conform, minor]
+    ev: [S11]
+    q: [[S11, "The acceptable use rules in this section say what company equipment and information may be used for, and staff confirm them when they join:"]]
+    r: "Written acceptable use rules exist and staff confirm them when they join."
+  "A.5.11":
+    s: conform
+    acc: [conform, minor]
+    ev: [S11]
+    q: [[S11, "On the last working day the manager collects the laptop, the security key and the office badge, and HR records the return in the offboarding ticket."]]
+    r: "Company property is collected on the last day and the return is recorded."
+  "A.5.12":
+    s: conform
+    acc: [conform, minor]
+    ev: [S12]
+    q: [[S12, "Information is classified as Public, Internal, Confidential or Secret; customer data is always Confidential."], [S12, "The class is set by the owner of the information and determines the handling rules in section 3, and the class of each item is recorded in the asset register."]]
+    r: "A four-level classification scheme exists and is applied through the asset register."
+  "A.5.13":
+    s: minor
+    acc: [minor, major]
+    ev: [S12]
+    q: [[S12, "Documents in the wiki carry their class in the header; exports, spreadsheets and e-mails are not yet labelled."]]
+    r: "Wiki documents are labelled, exports, spreadsheets and e-mails are not."
+    a: "Extend labelling to exports, spreadsheets and e-mail."
+    qs: [[security_officer, "How can someone see the class of an export or spreadsheet with customer data today?"]]
+  "A.5.14":
+    s: conform
+    acc: [conform, minor]
+    ev: [S12]
+    q: [[S12, "Customer data is exchanged only through the Kestrel Books portal or by encrypted file transfer; it is never sent as an e-mail attachment."]]
+    r: "Rules for exchanging customer data and agreements with partners are in place."
+  "A.5.15":
+    s: minor
+    acc: [minor, conform]
+    ev: [S5, S1, S6]
+    q: [[S5, "Access to systems and data is granted per role, on the basis of what the work requires, as set out in the role matrix in annex 1."], [S6, "Development, test and production run in the same cloud account and the same network, so the test environment can reach the production database."]]
+    r: "Access rules per role and need exist, but the test environment can reach the production database, so the rule that only on-call and support staff reach production data is not enforced."
+    a: "Enforce the access rules for production data, also from the test environment."
+    qs: [[it, "Who can read production customer data from the test environment today?"]]
+  "A.5.16":
+    s: conform
+    acc: [conform, minor]
+    ev: [S5]
+    q: [[S5, "Every account belongs to one named person or one named system; shared accounts are not allowed."], [S5, "Accounts are created from the HR onboarding ticket, changed on a role change ticket and disabled on the last working day from the offboarding ticket."]]
+    r: "Accounts are personal and managed through tickets from creation to removal."
+  "A.5.17":
+    s: conform
+    acc: [conform, minor]
+    ev: [S5]
+    q: [[S5, "Initial passwords are sent through the company password manager and must be changed at the first sign-in; resets are done by IT only after the user has been verified by video call."]]
+    r: "Handing out and resetting passwords is controlled and users keep secrets in the password manager."
+  "A.5.18":
+    s: minor
+    acc: [minor, major]
+    ev: [S5, S1, S14]
+    q: [[S5, "Access rights are reviewed by the system owners every six months; the review is recorded in the access review log."], [S14, "The access review of the first half of 2026 was not carried out"]]
+    r: "Access is granted on approval and removed on leaving, but the policy (quarterly) and the procedure (six-monthly) disagree on the review interval and the review of the first half of 2026 was not done."
+    a: "Align the review interval in policy and procedure and carry out the missed review."
+    qs: [[it, "When was the last access review, and which interval do you actually follow?"]]
+  "A.5.19":
+    s: conform
+    acc: [conform, minor]
+    ev: [S10]
+    q: [[S10, "Before we start using a supplier that will process customer data or run part of our service, the Security and Privacy Officer assesses its security risks, using its ISO/IEC 27001 certificate or SOC 2 report where available, and records the outcome in the supplier register."]]
+    r: "Supplier risks are assessed before use and recorded; all critical suppliers were assessed."
+  "A.5.20":
+    s: conform
+    acc: [conform, minor]
+    ev: [S10]
+    q: [[S10, "Contracts with such suppliers contain security requirements that fit the service: confidentiality, notification of incidents within 24 hours, the right to audit or to receive audit reports, and a data processing agreement where personal data is processed."]]
+    r: "Supplier contracts contain security requirements fitting the service."
+  "A.5.21":
+    s: major
+    acc: [major, minor]
+    ev: [S10]
+    q: [[S10, "The assessment covers our direct suppliers only; the sub-suppliers of Nimbara Cloud and of our payment service provider have not been looked at."]]
+    r: "The procedure states that the sub-suppliers of the cloud provider and the payment service provider have not been looked at; direct suppliers are under A.5.19."
+    a: "Identify the sub-suppliers of the critical ICT suppliers and assess the risks they bring."
+    qs: [[supplier_manager, "Which sub-processors does Nimbara Cloud use for Kestrel's data, and where is that list?"]]
+  "A.5.22":
+    s: conform
+    acc: [conform, minor]
+    ev: [S10]
+    q: [[S10, "Every year in the first quarter the Security and Privacy Officer reviews the certificates and audit reports of the critical suppliers, and changes that a supplier announces to its service are assessed before we accept them."], [S10, "The review of the first quarter of 2026 covered all five critical suppliers."]]
+    r: "Critical suppliers are reviewed yearly and service changes are assessed; the 2026 review was done."
+  "A.5.23":
+    s: conform
+    acc: [conform, minor]
+    ev: [S10]
+    q: [[S10, "For cloud services, the supplier register records the security requirements we set, which party is responsible for which controls, and how we get our data out if we stop using the service."]]
+    r: "Requirements, responsibilities and exit for cloud services are recorded; the exit plan was reviewed in 2026."
+  "A.5.24":
+    s: conform
+    acc: [conform, minor]
+    ev: [S8]
+    q: [[S8, "The Security and Privacy Officer is the incident lead; the CTO stands in. The incident lead forms a response team, informs the CEO of every high or critical incident within two hours, and informs customers when their data is affected."]]
+    r: "Roles, reporting lines and steps for incidents are defined."
+  "A.5.25":
+    s: conform
+    acc: [conform, minor]
+    ev: [S8]
+    q: [[S8, "The incident lead assesses every reported event within four hours against the criteria below and records whether it is an incident, and with which priority."]]
+    r: "Every event is assessed against criteria and the decision is recorded."
+  "A.5.26":
+    s: minor
+    acc: [minor, major]
+    ev: [S8]
+    q: [[S8, "Of the six incidents in 2026, four are recorded with all steps; for INC-2026-03 and INC-2026-05 only the report and the closing date are recorded."]]
+    r: "A written procedure exists, but for two of six incidents the records do not show that it was followed."
+    a: "Complete the records of INC-2026-03 and INC-2026-05 and record every step for future incidents."
+    qs: [[security_officer, "How was INC-2026-03, the invoice visible to another customer, contained and investigated?"]]
+  "A.5.27":
+    s: minor
+    acc: [minor, major]
+    ev: [S8]
+    q: [[S8, "After every high or critical incident the team discusses what can be learned in the weekly engineering meeting; the lessons are not recorded."]]
+    r: "Lessons are discussed but not recorded, so their use cannot be shown."
+    a: "Record the lessons of each high or critical incident and the control changes they lead to."
+    qs: [[it, "What changed in the platform after INC-2026-01 and INC-2026-03?"]]
+  "A.5.28":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses collecting and preserving evidence; the incident procedure only names an investigation step."
+    a: "Ask how evidence of an incident would be collected and kept intact."
+    qs: [[security_officer, "If an incident had to go to court, how would you secure logs and other evidence so that they stay intact?"]]
+  "A.5.29":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "The continuity plan covers recovery and working from home, but nothing says how security is kept at the right level during a disruption."
+    a: "Ask how security controls are maintained while the continuity plan is in use."
+    qs: [[it, "When you rebuild the platform in another region, which security controls come with it, and who checks that?"]]
+  "A.5.30":
+    s: conform
+    acc: [conform, minor]
+    ev: [S9]
+    q: [[S9, "The critical services are the Kestrel Books application, the customer database and the login service; their recovery time objective is 4 hours and their recovery point objective is 1 hour."], [S9, "The recovery of the platform into the second availability zone was tested on 17 March 2026; the test met both objectives and is recorded in the test report."]]
+    r: "ICT continuity is planned with recovery objectives and was tested successfully in 2026."
+  "A.5.31":
+    s: minor
+    acc: [minor, major]
+    ev: [S13]
+    q: [[S13, "This register lists the laws and regulations that affect our security: the GDPR and the Dutch GDPR Implementation Act, the record-keeping obligations for tax purposes, and the rules on electronic invoicing."], [S13, "The security clauses of customer and partner contracts are not yet included in the register."]]
+    r: "Laws and regulations are listed with owners, but contractual security requirements are missing."
+    a: "Add the security clauses of customer and partner contracts to the register."
+    qs: [[management, "Which security commitments have you made in customer contracts, and who tracks them?"]]
+  "A.5.32":
+    s: major
+    acc: [major, minor]
+    ev: [S13]
+    q: [[S13, "Kestrel keeps no inventory of software licences, and the licences of the open-source libraries in Kestrel Books have not been checked."]]
+    r: "The register states there is no licence inventory and open-source licences are not checked."
+    a: "Set up a licence inventory and check the licences of the open-source libraries."
+    qs: [[it, "How do you know that the libraries in Kestrel Books may be used commercially?"]]
+  "A.5.33":
+    s: conform
+    acc: [conform, minor]
+    ev: [S12]
+    q: [[S12, "The accounting records of Kestrel itself are kept for seven years in the finance system, with access limited to the finance staff and backups in the second availability zone."]]
+    r: "Records are kept for the legal period, with restricted access and backups."
+  "A.5.34":
+    s: minor
+    acc: [minor, major]
+    ev: [S13]
+    q: [[S13, "The record of processing activities lists every processing of personal data, with its purpose, legal basis, retention period and the measures taken; the privacy notice for customers was updated in May 2026."], [S13, "For the automatic categorisation of bank transactions introduced in 2026, the data protection impact assessment has not been carried out yet, although the Security and Privacy Officer judged that one is needed."]]
+    r: "Privacy obligations are documented, but a required impact assessment for a new processing has not been done."
+    a: "Carry out the DPIA for the automatic categorisation of bank transactions."
+    qs: [[security_officer, "When will the DPIA for the transaction categorisation be done, and does the feature run meanwhile?"]]
+  "A.5.35":
+    s: major
+    acc: [major, minor]
+    ev: [S15]
+    q: [[S15, "No independent review of our information security has taken place so far; the first will be the external pre-audit planned for March 2027."]]
+    r: "The minutes state that no independent review has taken place."
+    a: "Carry out the planned independent review (the external pre-audit) and plan such reviews after major changes."
+    qs: [[management, "Who will do the pre-audit in March 2027, and how independent are they of the consultant who helps you prepare?"]]
+  "A.5.36":
+    s: minor
+    acc: [minor, major]
+    ev: [S1, S15]
+    q: [[S1, "The Security and Privacy Officer checks every quarter, by spot checks, whether the rules of this policy and the topic-specific policies are followed, and reports the outcome to the CEO."], [S15, "Apart from the internal audit, no checks of whether staff follow the security rules were carried out in 2026; the quarterly spot checks did not take place."]]
+    r: "The policy sets quarterly spot checks, but none took place in 2026; only the internal audit looked at compliance."
+    a: "Carry out the quarterly spot checks and report them."
+    qs: [[security_officer, "What will the quarterly spot checks cover, and when does the first one take place?"]]
+  "A.5.37":
+    s: conform
+    acc: [conform, minor]
+    ev: [S7]
+    q: [[S7, "The runbooks for operating the platform (deployment, scaling, restore, certificate renewal and on-call) are kept in the operations space of the wiki and are linked from every alert."]]
+    r: "Operating procedures are written down and available where they are needed."
+  "A.6.1":
+    s: minor
+    acc: [minor, major]
+    ev: [S11]
+    q: [[S11, "Kestrel does not ask for a certificate of conduct (VOG) or other background checks, also not for engineers with access to production."]]
+    r: "References are checked, but no background check is done, also not for roles with access to production data."
+    a: "Decide on screening in proportion to the role, for example a certificate of conduct for engineers with production access."
+    qs: [[hr, "Which checks would you want for someone who can read all customer administrations?"]]
+  "A.6.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [S11]
+    q: [[S11, "The employment contract and the contractor agreement set out the employee's security duties (following the Information Security Policy, confidentiality and reporting incidents) and Kestrel's duties (training, equipment and clear rules)."]]
+    r: "Contracts set out the security duties of both sides."
+  "A.6.3":
+    s: conform
+    acc: [conform, minor]
+    ev: [S11]
+    q: [[S11, "Every new employee completes the security awareness training in the first week, and all staff repeat the online training every October; in 2026, 39 of 40 employees completed it."]]
+    r: "Training at the start and yearly, with completion recorded."
+  "A.6.4":
+    s: conform
+    acc: [conform, minor]
+    ev: [S11, S1]
+    q: [[S11, "Breaches of the security rules are handled by the Finance and HR lead through the disciplinary procedure: a talk, a written warning, and in serious cases dismissal."]]
+    r: "A known disciplinary procedure covers breaches of the security rules."
+  "A.6.5":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "Leaving is covered only for returning property and removing access; no document says which duties continue after someone leaves."
+    a: "Ask which security duties continue after employment and how leavers are told."
+    qs: [[hr, "Does the confidentiality duty continue after someone leaves, and is that said at the exit?"]]
+  "A.6.6":
+    s: minor
+    acc: [minor, major]
+    ev: [S11, S14]
+    q: [[S11, "Contractors and interns do not always sign one; in 2026 two of five contractors had not signed, and the text of the agreement has not been reviewed since 2021."]]
+    r: "Employees sign a confidentiality agreement, but two contractors had not signed and the text has not been reviewed since 2021."
+    a: "Have every contractor sign, and review the text of the agreement."
+    qs: [[hr, "Have the two contractors signed now, and who reviews the agreement's text?"]]
+  "A.6.7":
+    s: conform
+    acc: [conform, minor]
+    ev: [S11]
+    q: [[S11, "At home and on the road staff use only company laptops, connect through the company VPN for management tasks, do not work on customer data in public places where others can see the screen, and never print customer data."]]
+    r: "Rules for remote work protect information outside the office."
+  "A.6.8":
+    s: conform
+    acc: [conform, minor]
+    ev: [S8]
+    q: [[S8, "Anyone who notices something that may be a security event reports it at once in the #security channel or to the Security and Privacy Officer by phone; reporting without blame is encouraged."], [S8, "In 2026 staff reported 23 events through the #security channel; six of them were treated as incidents."]]
+    r: "An easy channel for reporting exists and is used."
+  "A.7.1":
+    s: unclear_interview
+    acc: [unclear_interview, conform]
+    ev: []
+    q: []
+    r: "Only badge entry to the office floor is described; no document marks out secure areas or how their edges are protected."
+    a: "Ask which areas hold information or equipment and how they are bounded."
+    qs: [[management, "Which rooms hold equipment or papers that need protection, and how are they closed off?"]]
+  "A.7.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [S11]
+    q: [[S11, "The Utrecht office on the third floor of a shared building is reached with a personal badge; visitors are met at the building reception and accompanied by an employee."]]
+    r: "Entry is controlled with badges and visitors are accompanied."
+  "A.7.3":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document describes how offices and rooms were set up to protect information."
+    a: "Ask how the office was set up with security in mind."
+    qs: [[management, "Can people outside the office see screens or hear calls about customer data, for example through windows or in shared spaces?"]]
+  "A.7.4":
+    s: conform
+    acc: [conform, minor]
+    ev: [S11]
+    q: [[S11, "Outside office hours the floor is protected by the landlord's alarm system, and the entrances are watched by cameras."]]
+    r: "An alarm and cameras watch the premises."
+  "A.7.5":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses protection against fire, water or other physical threats; redundancy of the cloud platform is a neighbouring subject."
+    a: "Ask what protection the building offers and whether the landlord's measures are known."
+    qs: [[management, "What does the landlord provide against fire and water damage, and has anyone checked it?"]]
+  "A.7.6":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document sets rules for working in secure areas."
+    a: "Ask whether any area is treated as secure and which rules apply there."
+    qs: [[management, "Are there rooms with special rules, such as the storage room with the network cabinet?"]]
+  "A.7.7":
+    s: conform
+    acc: [conform, minor]
+    ev: [S11]
+    q: [[S11, "Staff lock their screen when they leave their laptop and leave no papers with customer data on their desk; laptops lock automatically after five minutes."]]
+    r: "Clear desk and screen lock rules with automatic locking."
+  "A.7.8":
+    s: conform
+    acc: [conform, minor]
+    ev: [S11]
+    q: [[S11, "The office network equipment is in a locked cabinet in the storage room, to which only the office manager and the CTO have a key."]]
+    r: "The only on-site equipment is kept in a locked cabinet with two key holders."
+  "A.7.9":
+    s: conform
+    acc: [conform, minor]
+    ev: [S11]
+    q: [[S11, "Laptops and phones that leave the office are protected by that encryption and screen lock and may not be left in a car."]]
+    r: "Devices used outside the office are encrypted, locked and may not be left in a car."
+  "A.7.10":
+    s: conform
+    acc: [conform, minor]
+    ev: [S11]
+    q: [[S11, "USB storage is blocked on all company laptops; customer data may not be stored on removable media."]]
+    r: "Removable media are blocked technically; disposal of laptops is covered under A.7.14."
+  "A.7.11":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses power, cooling or network supplies; availability zones are a neighbouring subject."
+    a: "Ask what the office and the cloud platform depend on for power and network, and what happens on an outage."
+    qs: [[it, "What happens to the office network and to staff working from home when the internet line or power fails?"]]
+  "A.7.12":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses the protection of cables."
+    a: "Ask how the office cabling is protected."
+    qs: [[it, "Where do the office network cables run, and can someone outside Kestrel reach them?"]]
+  "A.7.13":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses maintenance of equipment."
+    a: "Ask how equipment is maintained and by whom."
+    qs: [[it, "Who maintains the office network equipment and laptops, and how is data protected when a device goes for repair?"]]
+  "A.7.14":
+    s: major
+    acc: [major, minor]
+    ev: [S11, S3, S15]
+    q: [[S11, "Laptops that are no longer used are kept in the storage cupboard; wiping them before they are sold or recycled has not yet been arranged, and 11 old laptops are waiting."]]
+    r: "The handbook states that wiping before disposal or reuse has not been arranged."
+    a: "Arrange certified wiping of the 11 old laptops before disposal (decision D3)."
+    qs: [[hr, "Has any old laptop left the company before the wiping was arranged?"]]
+  "A.8.1":
+    s: conform
+    acc: [conform, minor]
+    ev: [S11]
+    q: [[S11, "All laptops and phones are enrolled in device management, which enforces disk encryption, a screen lock and the latest updates, and can wipe a lost device remotely."]]
+    r: "User devices are managed with encryption, locking and remote wipe."
+  "A.8.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [S5]
+    q: [[S5, "Administrator rights on the production platform are held by four named engineers, each with a separate administrator account that is used only for administration; the CTO reviews the list every quarter."]]
+    r: "Admin rights are few, separate and reviewed quarterly."
+  "A.8.3":
+    s: conform
+    acc: [conform, minor]
+    ev: [S5]
+    q: [[S5, "Kestrel Books separates customer administrations at database level; a user sees only the administrations they have been invited to, with the role the customer gave them."]]
+    r: "The application restricts each user to the administrations and role they were given."
+  "A.8.4":
+    s: conform
+    acc: [conform, minor]
+    ev: [S5]
+    q: [[S5, "Write access to the source code repositories is limited to the engineering team; the main branch is protected, and third-party libraries come only from the approved package registry."]]
+    r: "Access to source code and libraries is limited and managed."
+  "A.8.5":
+    s: conform
+    acc: [conform, minor]
+    ev: [S5]
+    q: [[S5, "Multi-factor authentication is required for every staff account, the cloud console, the code repositories and the VPN to the management network."]]
+    r: "MFA is required everywhere it matters."
+  "A.8.6":
+    s: conform
+    acc: [conform, minor]
+    ev: [S7]
+    q: [[S7, "CPU, memory, storage and database load are monitored; the platform scales out automatically, and the CTO reviews the capacity forecast every quarter against the expected customer growth."]]
+    r: "Capacity is monitored, scales automatically and is forecast quarterly."
+  "A.8.7":
+    s: conform
+    acc: [conform, minor]
+    ev: [S7]
+    q: [[S7, "All staff laptops run the company endpoint protection, managed centrally, and production images are scanned for malware before release."], [S7, "The security awareness training covers how to recognise malicious attachments and links."]]
+    r: "Technical protection against malware plus user awareness."
+  "A.8.8":
+    s: minor
+    acc: [minor, major]
+    ev: [S7]
+    q: [[S7, "Critical vulnerabilities are fixed within 14 days."], [S7, "The scan report of October 2026 shows three critical vulnerabilities that were open for more than 14 days."]]
+    r: "Vulnerabilities are scanned weekly with a fix time, but three critical ones were open beyond it."
+    a: "Fix the three overdue critical vulnerabilities and track the fix time."
+    qs: [[it, "Why were the three critical vulnerabilities open for more than 14 days, and are they fixed now?"]]
+  "A.8.9":
+    s: conform
+    acc: [conform, minor]
+    ev: [S7]
+    q: [[S7, "All servers, databases and network settings are defined as code in the infrastructure repository, including the security settings; changes go through the change process of the Secure Development Standard."], [S7, "A configuration check runs every night and reports any difference from the code to the on-call engineer; the baselines are reviewed every year."]]
+    r: "Configurations are written down as code, applied, checked nightly and reviewed yearly."
+  "A.8.10":
+    s: minor
+    acc: [minor, major]
+    ev: [S7]
+    q: [[S7, "Customer data is deleted from the production database 90 days after the end of the contract."], [S7, "The data of customers who left before 2024 has not yet been deleted; the clean-up is planned."]]
+    r: "A deletion rule exists, but data of customers who left before 2024 is still held."
+    a: "Carry out the planned clean-up of data of customers who left before 2024."
+    qs: [[it, "How many former customers' administrations are still in the database, and when will they be removed?"]]
+  "A.8.11":
+    s: minor
+    acc: [minor, conform]
+    ev: [S7, S6]
+    q: [[S7, "In the support console, bank account numbers and citizen service numbers are masked except for the last four digits."], [S6, "To reproduce customer problems, engineers sometimes load a copy of a customer administration into the test environment without masking; a rule to stop this is being written."]]
+    r: "Sensitive numbers are masked in the support console, but customer administrations are loaded into test without masking."
+    a: "Mask customer data before it is used outside production."
+    qs: [[it, "Which fields would you need to mask before a customer administration may go into test?"]]
+  "A.8.12":
+    s: major
+    acc: [major, minor]
+    ev: [S3]
+    q: [[S3, "For R4 there are no measures against customer data leaving the company through e-mail, file sharing or uploads; the CEO decided on 21 September 2026 not to take such measures before 2027."]]
+    r: "The risk assessment states there are no measures against data leaving the company."
+    a: "Decide on measures against data leakage for the channels named in R4, or have the remaining risk formally accepted."
+    qs: [[security_officer, "Would you notice if an employee uploaded a customer administration to a private cloud drive?"]]
+  "A.8.13":
+    s: minor
+    acc: [minor, conform]
+    ev: [S7, S9]
+    q: [[S7, "Backups of the production database are made every hour and kept for 35 days in a second availability zone."], [S9, "Backups are kept for 30 days."]]
+    r: "Backups are made and restore-tested quarterly, but the operations standard (35 days) and the continuity plan (30 days) disagree on the retention period."
+    a: "Align the backup retention in both documents."
+    qs: [[it, "How long are backups actually kept, and which document is right?"]]
+  "A.8.14":
+    s: conform
+    acc: [conform, minor]
+    ev: [S7, S9]
+    q: [[S7, "The platform runs in two availability zones; the database has a standby copy in the second zone that takes over automatically."]]
+    r: "The platform and database are duplicated across two zones."
+  "A.8.15":
+    s: conform
+    acc: [conform, minor]
+    ev: [S7]
+    q: [[S7, "Application, access and administrator events are sent to the central log service, protected against change, and kept for 12 months."], [S7, "Alerts from the logs are reviewed by the on-call engineer every day."]]
+    r: "Security events are logged, protected, kept for 12 months and looked at daily."
+  "A.8.16":
+    s: conform
+    acc: [conform, minor]
+    ev: [S7]
+    q: [[S7, "The monitoring service watches the network, the servers and the application for unusual behaviour, such as sign-in spikes or data exports out of the ordinary, and alerts the on-call engineer, who opens an incident where needed."]]
+    r: "Networks, systems and the application are monitored for unusual behaviour with follow-up."
+  "A.8.17":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses time synchronisation; logging is a neighbouring subject."
+    a: "Ask which time source the systems use."
+    qs: [[it, "Do all servers and the log service take their time from the same source?"]]
+  "A.8.18":
+    s: conform
+    acc: [conform, minor]
+    ev: [S5]
+    q: [[S5, "Direct database consoles on production can only be opened through the break-glass procedure, which alerts the Security and Privacy Officer and is reviewed within one business day."]]
+    r: "Powerful tools on production are restricted to break-glass use, alerted and reviewed."
+  "A.8.19":
+    s: conform
+    acc: [conform, minor]
+    ev: [S6]
+    q: [[S6, "Software reaches production only through the deployment pipeline; no one installs software on production servers by hand, and the server images are rebuilt from code."]]
+    r: "Installation on production happens only through the pipeline."
+  "A.8.20":
+    s: conform
+    acc: [conform, minor]
+    ev: [S7]
+    q: [[S7, "The platform networks are closed by default; only the load balancer accepts traffic from the internet, and management access goes through the VPN with multi-factor authentication."]]
+    r: "Networks are closed by default and managed through a VPN with MFA."
+  "A.8.21":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document sets security features or service levels for network services; the network design itself is a neighbouring subject."
+    a: "Ask which network services are bought in and what is agreed on their security."
+    qs: [[it, "What has Nimbara Cloud committed to on network availability and protection, for example against DDoS?"]]
+  "A.8.22":
+    s: minor
+    acc: [minor, major]
+    ev: [S7, S6]
+    q: [[S7, "The office network is separate from the platform, and within the platform the web tier and the database tier are in separate network segments."], [S6, "Development, test and production run in the same cloud account and the same network, so the test environment can reach the production database."]]
+    r: "The office and the platform tiers are separated, but development, test and production share one network."
+    a: "Put development and test in their own network segments (decision D1)."
+    qs: [[it, "Which network paths exist today between the test environment and production?"]]
+  "A.8.23":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses filtering of websites; endpoint protection is a neighbouring subject."
+    a: "Ask whether access to malicious websites is blocked."
+    qs: [[it, "Does the endpoint protection or a DNS filter block known malicious websites on staff laptops?"]]
+  "A.8.24":
+    s: conform
+    acc: [conform, minor]
+    ev: [S7]
+    q: [[S7, "Data is encrypted in transit with TLS 1.2 or higher and at rest with the cloud provider's key management service."], [S7, "The keys are rotated every year, and only the CTO and one platform engineer can manage them."]]
+    r: "Rules on encryption in transit and at rest and on key management are set."
+  "A.8.25":
+    s: conform
+    acc: [conform, minor]
+    ev: [S6]
+    q: [[S6, "Security is part of each stage of our development process: design, build, review, test and release, as described in this standard."]]
+    r: "Security is built into each stage of development."
+  "A.8.26":
+    s: minor
+    acc: [minor, major]
+    ev: [S6]
+    q: [[S6, "For a new feature the engineer writes the security requirements in the ticket when they think it is relevant; there is no review or approval of those requirements."]]
+    r: "Security requirements are written only when an engineer thinks of it, and are not reviewed or approved."
+    a: "Require security requirements for every feature and have them reviewed."
+    qs: [[it, "Who checks the security requirements of a new feature before it is built?"]]
+  "A.8.27":
+    s: minor
+    acc: [minor, major]
+    ev: [S6]
+    q: [[S6, "The secure design principles in annex B (least privilege, defence in depth, secure defaults and tenant isolation) are a draft from April 2026 and have not been approved yet; engineers are asked to follow them."]]
+    r: "Design principles are written down but are still an unapproved draft."
+    a: "Approve the secure design principles and keep them current."
+    qs: [[it, "How do engineers apply the draft principles in design reviews today?"]]
+  "A.8.28":
+    s: conform
+    acc: [conform, minor]
+    ev: [S6]
+    q: [[S6, "The rules are checked in every code review and by static analysis in the pipeline."]]
+    r: "Secure coding rules are set and checked in review and by static analysis."
+  "A.8.29":
+    s: conform
+    acc: [conform, minor]
+    ev: [S6]
+    q: [[S6, "Every change passes automated security tests in the pipeline (static analysis and dependency scanning), and every release goes through a dynamic scan of the acceptance environment before it is accepted."]]
+    r: "Security is tested in the pipeline, before acceptance and yearly by an external test."
+  "A.8.30":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses outsourced development; it is not clear whether any is done."
+    a: "Ask whether any development is outsourced."
+    qs: [[it, "Is any part of Kestrel Books, such as the mobile app, built by an outside party?"]]
+  "A.8.31":
+    s: major
+    acc: [major, minor]
+    ev: [S6]
+    q: [[S6, "Development, test and production run in the same cloud account and the same network, so the test environment can reach the production database."]]
+    r: "The standard states that development, test and production are not separated."
+    a: "Separate development and test from production (decision D1)."
+    qs: [[it, "Who can reach the production database from the test environment today?"]]
+  "A.8.32":
+    s: conform
+    acc: [conform, minor]
+    ev: [S6]
+    q: [[S6, "Every change to code or infrastructure goes through a pull request with a description, is approved by a second engineer, passes the automated tests and is deployed by the pipeline, which records who deployed what and when."]]
+    r: "Changes are requested, approved, tested and recorded; emergency changes are reviewed afterwards."
+  "A.8.33":
+    s: minor
+    acc: [minor, major]
+    ev: [S6, S3]
+    q: [[S6, "To reproduce customer problems, engineers sometimes load a copy of a customer administration into the test environment without masking; a rule to stop this is being written."]]
+    r: "Generated test data is the rule, but unmasked customer data is sometimes used in test."
+    a: "Stop using unmasked customer data in test, or mask it first."
+    qs: [[it, "How often was a customer administration loaded into test in 2026, and was it removed afterwards?"]]
+  "A.8.34":
+    s: unclear_interview
+    acc: [unclear_interview, minor]
+    ev: []
+    q: []
+    r: "The yearly penetration test is mentioned, but nothing says how audit tests on live systems are planned and agreed."
+    a: "Ask how the penetration test and other audit tests on production are planned and agreed."
+    qs: [[it, "Who agreed the June 2026 penetration test, and were limits set to protect production?"]]

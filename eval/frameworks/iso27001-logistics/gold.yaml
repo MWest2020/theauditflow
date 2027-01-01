@@ -1,0 +1,951 @@
+# Authoring form of the gold for eval/frameworks/iso27001-logistics (converted by scripts/framework_gold_build.py).
+# s: gold state; acc: accepted states (first = gold); ev: evidence documents; q: quotes [doc, text].
+set: iso27001-logistics
+folder: nextcloud
+workspace: "Brinkvaart Logistiek B.V."
+audit_id: "8d3e6b14-72a9-4f0e-b5c3-9a0f4e2d7b58"
+name: "ISO/IEC 27001:2022, every requirement, on a fictional 200-person logistics company"
+# The full scope is estimated above the trial plan's 3 million tokens per scan; runs use TOKEN_BUDGET=6000000.
+token_budget: 6000000
+header: |
+  # Gold answers for the full ISO/IEC 27001:2022 set on a 200-person logistics company, written by hand
+  # before any model run (2 January 2027), reviewed for plausibility by a second model, then frozen (hashes
+  # in docs/reference/eval-2027-01-02-iso27001-full.md). Brinkvaart Logistiek B.V. is fictional; every
+  # document is our own text, in Dutch. Every quote occurs literally in its file (tests/test_framework_sets.py).
+documents:
+  L1: ["Informatiebeveiligingsbeleid 2023.md", "2023-03-14", "Security Officer"]
+  L2: ["Context en scope van het ISMS.md", "2026-02-09", "IT-manager"]
+  L3: ["Risicoanalyse 2024 en behandelplan.md", "2026-11-20", "Security Officer"]
+  L4: ["Jaarplan informatiebeveiliging 2026.md", "2026-01-20", "IT-manager"]
+  L5: ["Procedure toegangsbeheer.md", "2026-12-18", "IT-manager"]
+  L6: ["Fysieke beveiliging Tilburg en Venlo (concept).md", "2026-06-01", "Operationeel manager"]
+  L7: ["ICT-beheerhandboek Kaderveld ICT.md", "2026-12-20", "IT-manager"]
+  L8: ["Incidentprocedure en incidentregister 2026.md", "2026-12-01", "IT-manager"]
+  L9: ["Bedrijfscontinuiteitsplan.md", "2025-05-12", "IT-manager"]
+  L10: ["Leveranciersbeleid en leveranciersregister.md", "2026-03-03", "IT-manager"]
+  L11: ["Personeelshandboek - hoofdstuk 6 Informatiebeveiliging.md", "2026-09-07", "HR-manager"]
+  L12: ["Privacy en wettelijke eisen.md", "2026-06-16", "Privacycoördinator"]
+  L13: ["Evaluatie project TMS 2026.md", "2026-06-30", "Operationeel manager"]
+  L14: ["Verslag directiebeoordeling 2026.md", "2026-12-15", "IT-manager"]
+contradictions:
+  X1:
+    topic: backup_retention
+    explanation: "The ICT operations handbook keeps server backups for 30 days; the continuity plan keeps the WMS backups for 14 days."
+    requirements: ["A.8.13"]
+    a: [L7, "Kaderveld ICT maakt elke nacht een back-up van de servers en bewaart die 30 dagen op een aparte locatie."]
+    b: [L9, "De back-ups van het WMS worden 14 dagen bewaard."]
+  X2:
+    topic: incident_reporting
+    explanation: "The incident procedure has incidents reported to the service desk within 24 hours; the staff handbook says within 72 hours to the line manager."
+    requirements: ["A.6.8", "A.5.24"]
+    a: [L8, "Medewerkers melden een mogelijk beveiligingsincident direct, en uiterlijk binnen 24 uur, bij de servicedesk via telefoon of e-mail."]
+    b: [L11, "Een vermoedelijk beveiligingsincident meld je binnen 72 uur bij je leidinggevende."]
+requirements:
+  "4.1":
+    s: minor
+    acc: [minor, major]
+    ev: [L2]
+    q: [[L2, "De klimaatwijziging is bij deze analyse niet meegenomen; of zij een relevant onderwerp is, is nog niet beoordeeld."]]
+    r: "External and internal issues are listed, but whether climate change is a relevant issue has not been assessed."
+    a: "Assess whether climate change is a relevant issue for the ISMS and record the outcome."
+    qs: [[management, "Could heat, storms or flooding affect the warehouses or the server room, and has anyone looked at that?"]]
+  "4.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [L2]
+    q: [[L2, "Per belanghebbende staat in de tabel welke verwachtingen het ISMS afdekt."], [L2, "Twee grote verladers vragen om rapportage over de CO2-uitstoot van de ritten; dat valt buiten het ISMS, maar is als klimaatgerelateerde verwachting genoteerd."]]
+    r: "Stakeholders and their expectations are listed with whether the ISMS covers them, including a climate-related expectation."
+  "4.3":
+    s: minor
+    acc: [minor, major]
+    ev: [L2]
+    q: [[L2, "De raakvlakken met Kaderveld ICT, dat het netwerk en de werkplekken beheert, zijn nog niet beschreven."]]
+    r: "The scope is written down, but the interfaces with the managed service provider are not described."
+    a: "Describe the boundary and dependencies with Kaderveld ICT in the scope."
+    qs: [[it, "Which security tasks does Kaderveld ICT carry out, and which stay with Brinkvaart?"]]
+  "4.4":
+    s: minor
+    acc: [minor, conform]
+    ev: [L2, L14]
+    q: [[L2, "Het ISMS bestaat uit de processen risicomanagement, incidentbeheer, wijzigingsbeheer, leveranciersbeheer, interne audit en directiebeoordeling; per proces zijn eigenaar, werkwijze en samenhang met de andere processen beschreven in bijlage 1."], [L14, "In 2026 is geen interne audit van het ISMS uitgevoerd."]]
+    r: "The ISMS processes are defined with their interactions, but not all of them run: no internal audit in 2026 and reporting to management stopped."
+    a: "Run every ISMS process that is defined, starting with internal audit and reporting."
+    qs: [[management, "Which ISMS processes actually ran in 2026?"]]
+  "5.1":
+    s: minor
+    acc: [minor, conform]
+    ev: [L14]
+    q: [[L14, "De directie stelt voor 2027 een budget van EUR 240.000 beschikbaar voor informatiebeveiliging en maakt informatiebeveiliging een vast agendapunt van het maandelijkse managementoverleg."], [L14, "Voor de certificering in 2027 is volgens de IT-manager minimaal een halve fte extra nodig; de directie heeft daarover nog geen besluit genomen."]]
+    r: "Management sets a budget and puts security on its agenda, but has not decided on the staffing asked for, the Security Officer role is vacant and the policy has not been reviewed since 2023."
+    a: "Decide on the staffing for the ISMS and fill the Security Officer role."
+    qs: [[management, "How does the board support the IT manager while the Security Officer role is vacant?"]]
+  "5.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [L1]
+    q: [[L1, "Dit beleid is op 14 maart 2023 vastgesteld door de directie."], [L1, "Het beleid staat op het intranet; nieuwe medewerkers tekenen bij indiensttreding voor ontvangst."]]
+    r: "A policy approved by management, fitting the business, published to staff; its overdue review is under A.5.1."
+  "5.3":
+    s: minor
+    acc: [minor, major]
+    ev: [L14, L1]
+    q: [[L14, "De functie van Security Officer is sinds 1 september 2026 vacant; de IT-manager neemt de taken waar naast zijn eigen werk, en de rapportage aan de directie over het ISMS ligt sindsdien stil."]]
+    r: "Roles are assigned in the policy, but the Security Officer role is vacant and reporting on the ISMS to management has stopped."
+    a: "Fill the Security Officer role and restart the reporting to management (decision B1)."
+    qs: [[management, "Who reports to you on the ISMS until the Security Officer is appointed?"]]
+  "6.1.1":
+    s: conform
+    acc: [conform, minor]
+    ev: [L3]
+    q: [[L3, "De risico's en kansen zijn afgeleid van de onderwerpen en belanghebbenden in het document Context en scope; per risico staat waar het vandaan komt."]]
+    r: "Risks and opportunities come from the context and stakeholder analysis; certification is the opportunity acted on."
+  "6.1.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [L3]
+    q: [[L3, "Elk risico krijgt een score voor kans en gevolg van 1 tot 4; de risicoscore is kans maal gevolg."], [L3, "Risico's met een score van 9 of hoger moeten worden behandeld; lagere risico's mag de risico-eigenaar accepteren."]]
+    r: "A written method with scoring, owners and acceptance criteria; whether it is repeated is under 8.2."
+  "6.1.3":
+    s: minor
+    acc: [minor, major]
+    ev: [L3]
+    q: [[L3, "De Verklaring van Toepasselijkheid is nog niet opgesteld, en de restrisico's zijn niet door de risico-eigenaren geaccepteerd."]]
+    r: "A measure per high risk is chosen, but there is no Statement of Applicability and no acceptance of remaining risk."
+    a: "Draw up the Statement of Applicability and have the risk owners accept the remaining risks."
+    qs: [[management, "Who decides which remaining risks Brinkvaart accepts, and when will that be done?"]]
+  "6.2":
+    s: minor
+    acc: [minor, major]
+    ev: [L4]
+    q: [[L4, "Voor deze doelstellingen zijn geen meetbare streefwaarden, eigenaren of termijnen vastgelegd."]]
+    r: "Objectives exist but are not measurable and have no owners or dates."
+    a: "Make the objectives measurable with owners and dates."
+    qs: [[management, "How would you know at the end of 2027 whether the security objectives were met?"]]
+  "6.3":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses how changes to the ISMS itself are planned."
+    a: "Ask how changes to the ISMS are planned and carried out."
+    qs: [[management, "When the ISMS changes, for example when the new Security Officer starts, how is that planned?"]]
+  "7.1":
+    s: minor
+    acc: [minor, major]
+    ev: [L14]
+    q: [[L14, "Voor de certificering in 2027 is volgens de IT-manager minimaal een halve fte extra nodig; de directie heeft daarover nog geen besluit genomen."]]
+    r: "A budget is set, but the staffing that the IT manager says is needed has not been decided and the Security Officer role is vacant."
+    a: "Decide on the extra staffing needed for the ISMS."
+    qs: [[management, "Who will do the ISMS work in 2027 if the extra half FTE is not granted?"]]
+  "7.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [L11]
+    q: [[L11, "Voor de IT-medewerkers en de privacycoördinator staat in de functieprofielen welke kennis van informatiebeveiliging nodig is; gevolgde opleidingen en certificaten worden bijgehouden in het HR-systeem."]]
+    r: "Required knowledge is defined in job profiles and training records are kept."
+  "7.3":
+    s: conform
+    acc: [conform, minor]
+    ev: [L11, L1]
+    q: [[L11, "In de introductie voor nieuwe medewerkers wordt het informatiebeveiligingsbeleid uitgelegd, wat ieders bijdrage is en wat de gevolgen zijn van het overtreden van de regels."]]
+    r: "The introduction explains the policy, each person's contribution and the consequences; recurring training is under A.6.3."
+  "7.4":
+    s: unclear_interview
+    acc: [unclear_interview, minor]
+    ev: []
+    q: []
+    r: "No document decides what is communicated on security, when, to whom and how; only informing shippers in a disruption is mentioned."
+    a: "Ask how communication on security is planned."
+    qs: [[management, "How do you tell drivers, warehouse staff and shippers about security matters, and who decides that?"]]
+  "7.5.1":
+    s: minor
+    acc: [minor, major]
+    ev: [L2, L3, L14]
+    q: [[L2, "In bijlage 2 staat welke gedocumenteerde informatie het ISMS nodig heeft, zowel wat de norm vraagt als wat Brinkvaart zelf nodig vindt, met de plaats waar het wordt bewaard."], [L3, "De Verklaring van Toepasselijkheid is nog niet opgesteld, en de restrisico's zijn niet door de risico-eigenaren geaccepteerd."]]
+    r: "The required documented information is listed, but several items do not exist: no Statement of Applicability, no audit programme, no nonconformity records."
+    a: "Produce the missing documented information: Statement of Applicability, audit programme, nonconformity register."
+    qs: [[it, "Which items of the list in bijlage 2 exist today?"]]
+  "7.5.2":
+    s: minor
+    acc: [minor, major]
+    ev: [L2, L6]
+    q: [[L2, "Elk ISMS-document heeft een titel, versie, datum en eigenaar en wordt vóór gebruik goedgekeurd door de directie."], [L6, "Versie 0.9. Status: concept, nog niet goedgekeurd. Dit document wordt sinds juni 2026 al gebruikt door de receptie en de bewaking."]]
+    r: "Documents must be approved before use, but the physical security document is an unapproved draft in use."
+    a: "Approve the physical security document or stop using the draft."
+    qs: [[management, "Which other ISMS documents are in use without approval?"]]
+  "7.5.3":
+    s: conform
+    acc: [conform, minor]
+    ev: [L2]
+    q: [[L2, "De documenten van het ISMS staan in de map ISMS op SharePoint, waar eerdere versies bewaard blijven en alleen de IT-manager en de directie mogen wijzigen."], [L2, "Documenten van buiten, zoals klantcontracten en certificaten van leveranciers, worden in dezelfde map bewaard met bron en datum."]]
+    r: "Documents are kept available with versions and restricted changes; external documents too."
+  "8.1":
+    s: minor
+    acc: [minor, major]
+    ev: [L2, L7, L10]
+    q: [[L7, "Wijzigingen aan servers, netwerk en applicaties worden aangevraagd bij de servicedesk, beoordeeld en goedgekeurd door het wijzigingsoverleg van Brinkvaart en Kaderveld ICT, getest waar dat kan, en vastgelegd in het wijzigingslog."], [L10, "Het contract met Kaderveld ICT stamt uit 2019 en bevat geen beveiligingseisen."]]
+    r: "Processes and changes are controlled, but the largest outsourced process, the work of Kaderveld ICT, has no security requirements or described boundary."
+    a: "Set and monitor security requirements for the outsourced IT management."
+    qs: [[it, "How do you check that Kaderveld ICT carries out its security tasks?"]]
+  "8.2":
+    s: major
+    acc: [major, minor]
+    ev: [L3]
+    q: [[L3, "De voor 2025 geplande herhaling van de risicoanalyse is niet uitgevoerd, en ook na de invoering van het nieuwe TMS in 2026 is geen nieuwe risicoanalyse gedaan."]]
+    r: "The document states that the planned repeat was not done and no assessment followed the new TMS."
+    a: "Repeat the risk assessment, including the new TMS, and plan it yearly."
+    qs: [[it, "Which risks have changed since 2024, for example with the TMS in the cloud?"]]
+  "8.3":
+    s: minor
+    acc: [minor, major]
+    ev: [L3]
+    q: [[L3, "Van de 12 maatregelen uit het behandelplan zijn er 5 uitgevoerd; de andere 7 zijn over hun datum heen."]]
+    r: "The treatment plan is partly carried out; seven of twelve measures are overdue."
+    a: "Set new dates and owners for the seven overdue measures."
+    qs: [[it, "Which of the seven overdue measures matter most, and when will they be done?"]]
+  "9.1":
+    s: minor
+    acc: [minor, major]
+    ev: [L4]
+    q: [[L4, "We meten het aantal incidenten, de deelname aan de training, de resultaten van de kwetsbaarheidsscans en de beschikbaarheid van het WMS."], [L4, "Over 2026 zijn deze cijfers niet verzameld en niet gerapporteerd aan de directie."]]
+    r: "What to measure is decided, but nothing was collected, evaluated or reported in 2026."
+    a: "Collect the chosen measures, evaluate them and report them to management."
+    qs: [[it, "Who will collect the security figures in 2027, and how often will management see them?"]]
+  "9.2.1":
+    s: major
+    acc: [major, minor]
+    ev: [L14]
+    q: [[L14, "In 2026 is geen interne audit van het ISMS uitgevoerd."]]
+    r: "The minutes state that no internal audit took place in 2026."
+    a: "Carry out an internal audit of the whole ISMS before certification (decision B2)."
+    qs: [[management, "Who will carry out the first internal audit, and how independent are they?"]]
+  "9.2.2":
+    s: major
+    acc: [major, minor]
+    ev: [L14]
+    q: [[L14, "Een auditprogramma is nog niet opgesteld."]]
+    r: "The minutes state that there is no audit programme."
+    a: "Draw up an audit programme with frequency, criteria, scope, auditors and reporting (decision B2)."
+    qs: [[it, "What will the audit programme cover, and who may audit the IT processes you run yourself?"]]
+  "9.3.1":
+    s: conform
+    acc: [conform, minor]
+    ev: [L14]
+    q: [[L14, "De directiebeoordeling van het ISMS wordt elk jaar in december gehouden; dit is die van 2026."]]
+    r: "Management reviews the ISMS once a year; the 2026 review took place."
+  "9.3.2":
+    s: minor
+    acc: [minor, major]
+    ev: [L14]
+    q: [[L14, "Resultaten van audits en terugkoppeling van klanten en andere belanghebbenden waren er niet of zijn niet besproken."]]
+    r: "Several inputs were discussed, but audit results and stakeholder feedback were not."
+    a: "Include audit results and feedback from shippers in the next review."
+    qs: [[management, "What did shippers say about security in 2026, for example the one that had you audited?"]]
+  "9.3.3":
+    s: conform
+    acc: [conform, minor]
+    ev: [L14]
+    q: [[L14, "De besluiten staan hierboven met eigenaar en datum; dit verslag wordt bewaard in de map ISMS."]]
+    r: "The review ends in decisions with owners and dates, and the minutes are kept."
+  "10.1":
+    s: minor
+    acc: [minor, major]
+    ev: [L14]
+    q: [[L14, "Van de 9 verbeteracties uit de directiebeoordeling van 2025 zijn er 3 afgerond; de andere 6 zijn zonder nieuwe datum doorgeschoven."]]
+    r: "Improvement actions exist, but two thirds of last year's were postponed without a date."
+    a: "Give the six postponed improvement actions new dates and owners."
+    qs: [[management, "Why were six of the nine improvement actions of 2025 not done?"]]
+  "10.2":
+    s: major
+    acc: [major, minor]
+    ev: [L14]
+    q: [[L14, "Er is geen register van afwijkingen en corrigerende maatregelen; afwijkingen worden niet apart vastgelegd."]]
+    r: "The minutes state that nonconformities and corrective actions are not recorded."
+    a: "Start a register of nonconformities with causes and corrective actions."
+    qs: [[it, "What happens today when a procedure turns out not to have been followed?"]]
+  "A.5.1":
+    s: minor
+    acc: [minor, major]
+    ev: [L1, L14]
+    q: [[L1, "Het beleid wordt elk jaar door de directie herzien."], [L14, "Het informatiebeveiligingsbeleid is sinds de vaststelling in maart 2023 niet herzien, terwijl het beleid een jaarlijkse herziening voorschrijft."]]
+    r: "The policy is approved and published, but it has not been reviewed since 2023 although it prescribes a yearly review."
+    a: "Review the policy now and then every year (decision B3)."
+    qs: [[management, "What has changed since 2023 that the policy should reflect?"]]
+  "A.5.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [L1]
+    q: [[L1, "De taken op het gebied van informatiebeveiliging zijn per rol vastgelegd in de tabel hieronder; elke medewerker met een rol heeft die taak schriftelijk bevestigd."]]
+    r: "Security tasks are assigned per role and confirmed by the role holders."
+  "A.5.3":
+    s: minor
+    acc: [minor, major]
+    ev: [L5]
+    q: [[L5, "In de afdeling Planning kan dezelfde medewerker een nieuwe klant aanmaken en de facturen aan die klant goedkeuren; dit is als risico geaccepteerd zonder aanvullende controle."]]
+    r: "Access approval is split, but in planning one person can create a customer and approve its invoices without any check."
+    a: "Split customer creation and invoice approval, or add a compensating check."
+    qs: [[management, "Who checks invoices approved by the planner who created the customer?"]]
+  "A.5.4":
+    s: conform
+    acc: [conform, minor]
+    ev: [L11]
+    q: [[L11, "Leidinggevenden bespreken in het jaargesprek of hun medewerkers de beveiligingsregels naleven en spreken medewerkers direct aan als dat niet gebeurt."]]
+    r: "Managers discuss compliance with their staff and address breaches."
+  "A.5.5":
+    s: unclear_interview
+    acc: [unclear_interview, minor]
+    ev: []
+    q: []
+    r: "No document lists contacts at authorities; handing evidence to the police is a neighbouring subject."
+    a: "Ask whether a current list of contacts at authorities exists."
+    qs: [[it, "Whom do you call at the police or the Data Protection Authority after a cyberattack or a data breach, and where is that number?"]]
+  "A.5.6":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses contact with security forums or sector groups."
+    a: "Ask how the organisation keeps its security knowledge current."
+    qs: [[it, "Are you in touch with other logistics companies or a sector group about cyber threats?"]]
+  "A.5.7":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses gathering threat information; vulnerability scans are a neighbouring subject."
+    a: "Ask whether threat information is gathered and used."
+    qs: [[it, "How do you hear about new attacks on transport companies, such as fake transport orders, and what do you do with that?"]]
+  "A.5.8":
+    s: minor
+    acc: [minor, major]
+    ev: [L13]
+    q: [[L13, "Het projectplan van Brinkvaart heeft een paragraaf over informatiebeveiliging die bij de start moet worden ingevuld."], [L13, "Bij de invoering van het TMS is die paragraaf niet ingevuld en zijn de beveiligingsrisico's van het project niet bekeken."]]
+    r: "The project template has a security section, but the largest project of 2026 skipped it."
+    a: "Check that the security section is filled in at the start of each project."
+    qs: [[management, "Who checks at the start of a project that the security section has been filled in?"]]
+  "A.5.9":
+    s: minor
+    acc: [minor, major]
+    ev: [L7]
+    q: [[L7, "Voor ongeveer 40 procent van de bedrijfsmiddelen is geen eigenaar bij Brinkvaart ingevuld, en informatie (zoals klantgegevens en vrachtdocumenten) staat niet op de lijst."]]
+    r: "An asset list exists, but many items lack an owner and information is not listed."
+    a: "Name owners for all assets and add the information assets."
+    qs: [[it, "Who owns the handscanners and tablets, and who owns the customer data in the WMS?"]]
+  "A.5.10":
+    s: conform
+    acc: [conform, minor]
+    ev: [L11]
+    q: [[L11, "De gedragsregels in deze paragraaf zeggen waarvoor bedrijfsmiddelen en informatie gebruikt mogen worden; elke medewerker tekent ze bij indiensttreding."]]
+    r: "Written rules of use exist and every employee signs them."
+  "A.5.11":
+    s: minor
+    acc: [minor, major]
+    ev: [L11]
+    q: [[L11, "Bij vertrek levert de medewerker laptop, telefoon, tankpas, sleutels en toegangspas in bij de leidinggevende."], [L11, "In 2026 leverden zeven vertrokken chauffeurs hun tablet niet in."]]
+    r: "There is a return rule, but seven departed drivers kept their tablets."
+    a: "Add the tablets to the exit list and recover or block the seven missing ones."
+    qs: [[operations, "Have the seven tablets been blocked or recovered?"]]
+  "A.5.12":
+    s: major
+    acc: [major, minor]
+    ev: [L4]
+    q: [[L4, "Brinkvaart heeft nog geen schema om informatie naar gevoeligheid in te delen, en informatie wordt niet gelabeld; een schema staat voor 2027 op de planning."]]
+    r: "The annual plan states there is no classification scheme."
+    a: "Draw up and apply a classification scheme."
+    qs: [[it, "Which information would you treat as most sensitive today, and how do staff know?"]]
+  "A.5.13":
+    s: major
+    acc: [major, minor]
+    ev: [L4]
+    q: [[L4, "Brinkvaart heeft nog geen schema om informatie naar gevoeligheid in te delen, en informatie wordt niet gelabeld; een schema staat voor 2027 op de planning."]]
+    r: "The annual plan states that information is not labelled."
+    a: "Label information once the classification scheme exists."
+    qs: [[it, "How would a warehouse employee know that a packing list is confidential?"]]
+  "A.5.14":
+    s: minor
+    acc: [minor, major]
+    ev: [L12]
+    q: [[L12, "Voor e-mail geldt dat vertrouwelijke bijlagen versleuteld worden verzonden."], [L12, "Voor de uitwisseling van orders en statusberichten met verladers via EDI zijn geen afspraken over beveiliging vastgelegd."]]
+    r: "E-mail has a rule, but the main channel, EDI with shippers, has no security agreements."
+    a: "Agree security arrangements for the EDI exchange with shippers."
+    qs: [[it, "How are the EDI messages with shippers protected, and is that agreed with them?"]]
+  "A.5.15":
+    s: conform
+    acc: [conform, minor]
+    ev: [L5]
+    q: [[L5, "Toegang tot systemen wordt per functie toegekend volgens de autorisatiematrix, op basis van wat iemand voor zijn werk nodig heeft."]]
+    r: "Access rules by role and business need, with an authorisation matrix."
+  "A.5.16":
+    s: minor
+    acc: [minor, major]
+    ev: [L5]
+    q: [[L5, "De handscanners in het magazijn gebruiken één gedeeld account per ploeg, zodat niet te zien is welke medewerker een handeling heeft gedaan."]]
+    r: "Office systems have personal accounts, but the warehouse handscanners use shared accounts, so actions cannot be traced to a person."
+    a: "Give every handscanner user a personal log-in."
+    qs: [[operations, "How would you find out who booked a missing pallet out on a handscanner?"]]
+  "A.5.17":
+    s: minor
+    acc: [minor, conform]
+    ev: [L5, L8]
+    q: [[L5, "Nieuwe wachtwoorden worden persoonlijk of via sms aan de medewerker gegeven en moeten bij de eerste aanmelding worden gewijzigd; de servicedesk reset een wachtwoord pas na controle van de identiteit."], [L8, "Gedeeld wachtwoord van de handscanners op een briefje bij de laadkade"]]
+    r: "Handing out and resetting passwords is controlled, but shared passwords are in use and one was found on a note at the loading dock."
+    a: "End the shared passwords and repeat the rule on keeping passwords secret."
+    qs: [[operations, "How do warehouse staff get the handscanner password today?"]]
+  "A.5.18":
+    s: minor
+    acc: [minor, conform]
+    ev: [L5]
+    q: [[L5, "De eigenaren van de systemen controleren elk half jaar alle toegangsrechten; de laatste controles waren in juni en december 2026 en zijn vastgelegd."], [L5, "De beheerders van Kaderveld ICT gebruiken samen één gedeeld domeinbeheerdersaccount, en de beheerrechten zijn nooit gecontroleerd."]]
+    r: "Access is approved, reviewed every six months and blocked on leaving, but the administrator rights have never been reviewed."
+    a: "Include the administrator rights in the six-monthly review."
+    qs: [[it, "Why were the administrator rights left out of the June and December reviews?"]]
+  "A.5.19":
+    s: minor
+    acc: [minor, major]
+    ev: [L10]
+    q: [[L10, "Voordat Brinkvaart een leverancier inschakelt die toegang krijgt tot systemen of klantgegevens, beoordeelt de IT-manager de beveiligingsrisico's van die leverancier en legt de uitkomst vast in het leveranciersregister."], [L10, "| Kaderveld ICT B.V. | Beheer van netwerk, servers en werkplekken | Nee (contract uit 2019) |"]]
+    r: "Supplier risks are assessed before contracting, but the most critical IT supplier was never assessed."
+    a: "Assess the security risks of Kaderveld ICT."
+    qs: [[it, "What would happen if Kaderveld ICT's own systems were breached?"]]
+  "A.5.20":
+    s: minor
+    acc: [minor, major]
+    ev: [L10]
+    q: [[L10, "Nieuwe contracten bevatten sinds 2025 een bijlage met beveiligingseisen."], [L10, "Het contract met Kaderveld ICT stamt uit 2019 en bevat geen beveiligingseisen."]]
+    r: "New contracts contain security requirements, but the contract with the most important IT supplier does not."
+    a: "Add security requirements to the contract with Kaderveld ICT."
+    qs: [[it, "What has Kaderveld ICT committed to on security, if not in the contract?"]]
+  "A.5.21":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses the sub-suppliers of ICT suppliers."
+    a: "Ask whether the sub-suppliers of the TMS and the IT provider are known."
+    qs: [[it, "Which parties does RouteWolk use to host the TMS, and does Kaderveld ICT use subcontractors?"]]
+  "A.5.22":
+    s: major
+    acc: [major, minor]
+    ev: [L10]
+    q: [[L10, "Na het afsluiten van een contract worden leveranciers niet meer op hun beveiliging beoordeeld, en wijzigingen in hun dienstverlening worden niet beoordeeld."]]
+    r: "The supplier policy states that suppliers and their service changes are not reviewed after contracting."
+    a: "Review critical suppliers at set times and assess service changes."
+    qs: [[it, "When did you last look at how Kaderveld ICT or RouteWolk handle security?"]]
+  "A.5.23":
+    s: minor
+    acc: [minor, major]
+    ev: [L13]
+    q: [[L13, "Het TMS RouteWolk is een clouddienst; bij de keuze zijn eisen gesteld aan beschikbaarheid en aan de opslag van gegevens in de EU."], [L13, "Er is geen exitplan: niet vastgelegd is hoe Brinkvaart zijn gegevens terugkrijgt als het contract stopt."]]
+    r: "Some requirements were set for the cloud TMS, but there is no exit plan."
+    a: "Agree an exit plan for the TMS."
+    qs: [[it, "In which format would you get the planning data back if RouteWolk stopped?"]]
+  "A.5.24":
+    s: minor
+    acc: [minor, conform]
+    ev: [L8, L11]
+    q: [[L8, "Bij een beveiligingsincident is de IT-manager incidentcoördinator; hij stelt een incidentteam samen, informeert de directie binnen vier uur bij een ernstig incident en betrekt de privacycoördinator als persoonsgegevens zijn geraakt."], [L11, "Een vermoedelijk beveiligingsincident meld je binnen 72 uur bij je leidinggevende."]]
+    r: "Roles and steps are defined, but the procedure (service desk) and the handbook (line manager) name different people to tell."
+    a: "Name one reporting line in both documents."
+    qs: [[operations, "Whom does a warehouse employee tell first about a suspected incident?"]]
+  "A.5.25":
+    s: minor
+    acc: [minor, major]
+    ev: [L8]
+    q: [[L8, "De servicedesk beslist per melding of het om een beveiligingsincident gaat; vaste criteria daarvoor zijn er niet."]]
+    r: "Events are assessed, but without criteria for what counts as an incident."
+    a: "Set criteria for classifying events as incidents."
+    qs: [[it, "How does the service desk decide whether a call about a strange e-mail or a lost pass is a security incident?"]]
+  "A.5.26":
+    s: conform
+    acc: [conform, minor]
+    ev: [L8]
+    q: [[L8, "Alle acht incidenten van 2026 zijn met alle stappen vastgelegd in het register."]]
+    r: "Incidents are handled by the written steps and the register shows this for all eight."
+  "A.5.27":
+    s: major
+    acc: [major, minor]
+    ev: [L8]
+    q: [[L8, "Na incidenten wordt geen evaluatie gehouden en worden geen lessen vastgelegd."]]
+    r: "The procedure states that no evaluation is held and no lessons are recorded."
+    a: "Evaluate incidents and record the lessons and the control changes."
+    qs: [[it, "What changed after the ransomware on a pc in September?"]]
+  "A.5.28":
+    s: conform
+    acc: [conform, minor]
+    ev: [L8]
+    q: [[L8, "Bij diefstal, inbraak of een vermoeden van fraude stelt de IT-manager camerabeelden en logbestanden veilig op een aparte schijf, legt vast wie ze wanneer heeft verzameld, en draagt ze alleen over aan de politie of een advocaat."]]
+    r: "Evidence is secured with a record of who collected it and handed over only to police or a lawyer."
+  "A.5.29":
+    s: minor
+    acc: [minor, major]
+    ev: [L9]
+    q: [[L9, "Hoe die papieren documenten met klantgegevens tijdens een storing worden beveiligd, is niet beschreven."]]
+    r: "The continuity plan has a paper fallback, but does not say how security is kept during the disruption."
+    a: "Describe how information is protected while the paper fallback is in use."
+    qs: [[operations, "Where do the paper packing lists go during an outage, and who collects them afterwards?"]]
+  "A.5.30":
+    s: minor
+    acc: [minor, major]
+    ev: [L9]
+    q: [[L9, "Voor het WMS geldt een hersteltijd van 8 uur; bij uitval van de serverruimte in Tilburg start Kaderveld ICT het WMS op de uitwijkserver in Venlo."], [L9, "De uitwijk naar Venlo is nog nooit getest."]]
+    r: "ICT continuity is planned with a recovery time, but the fallback has never been tested."
+    a: "Test the fallback of the WMS to Venlo."
+    qs: [[it, "How sure are you that the WMS runs in Venlo within 8 hours?"]]
+  "A.5.31":
+    s: minor
+    acc: [minor, major]
+    ev: [L12]
+    q: [[L12, "Het overzicht van wettelijke en contractuele eisen noemt de AVG, de fiscale bewaarplicht, de regels voor het bewaren van tachograafgegevens en de beveiligingseisen uit de contracten met de vijf grootste verladers."], [L12, "Of de Cyberbeveiligingswet op Brinkvaart van toepassing is, is nog niet beoordeeld."]]
+    r: "Laws and contract terms are listed with owners, but whether the Dutch cybersecurity act applies has not been assessed."
+    a: "Assess whether the Cyberbeveiligingswet applies and add it if so."
+    qs: [[management, "Has anyone checked whether Brinkvaart falls under the Cyberbeveiligingswet as a transport company?"]]
+  "A.5.32":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses software licences or intellectual property."
+    a: "Ask how software licences are managed."
+    qs: [[it, "Who keeps track of the licences for the office software and the WMS?"]]
+  "A.5.33":
+    s: conform
+    acc: [conform, minor]
+    ev: [L12]
+    q: [[L12, "De financiële administratie en de vrachtdocumenten worden zeven jaar bewaard in het ERP-systeem en het documentarchief, met toegang alleen voor de administratie en een dagelijkse back-up."]]
+    r: "Important records are kept for the legal period with restricted access and backups."
+  "A.5.34":
+    s: minor
+    acc: [minor, major]
+    ev: [L12]
+    q: [[L12, "Het verwerkingsregister beschrijft de verwerkingen van persoonsgegevens van medewerkers, chauffeurs en contactpersonen bij klanten, met doel, grondslag en maatregelen."], [L12, "Voor de GPS-volging van de vrachtwagens, waarmee ook de locatie van de chauffeurs wordt vastgelegd, is geen DPIA uitgevoerd."]]
+    r: "A processing register exists, but no DPIA was done for the GPS tracking of drivers."
+    a: "Carry out a DPIA for the GPS tracking."
+    qs: [[management, "Do the drivers know that their location is recorded, and who may see it?"]]
+  "A.5.35":
+    s: minor
+    acc: [minor, conform]
+    ev: [L14]
+    q: [[L14, "In mei 2026 voerde een extern bureau in opdracht van een grote verlader een onafhankelijke audit uit op de informatiebeveiliging van Brinkvaart; het rapport is besproken in deze vergadering."]]
+    r: "An independent audit took place in 2026, but at a customer's request; no independent review is planned by Brinkvaart itself or after major changes such as the TMS."
+    a: "Plan independent reviews at set times and after major changes."
+    qs: [[management, "Will there be an independent review after the Security Officer is appointed or the network is split?"]]
+  "A.5.36":
+    s: unclear_interview
+    acc: [unclear_interview, minor]
+    ev: []
+    q: []
+    r: "No document describes regular checks that the rules are followed; the cleaning service's report on unattended documents is a neighbouring subject."
+    a: "Ask whether compliance with the security rules is checked."
+    qs: [[management, "Who checks whether the rules are followed in the warehouse and in planning, and how often?"]]
+  "A.5.37":
+    s: conform
+    acc: [conform, minor]
+    ev: [L7]
+    q: [[L7, "De werkinstructies voor het beheer van servers, netwerk, back-ups en werkplekken staan in dit handboek en in de kennisbank van Kaderveld ICT, waar de IT-medewerkers van Brinkvaart ook toegang toe hebben."]]
+    r: "Operating procedures are written down and available to the IT staff."
+  "A.6.1":
+    s: minor
+    acc: [minor, major]
+    ev: [L11]
+    q: [[L11, "Van chauffeurs en kantoormedewerkers vraagt Brinkvaart vóór indiensttreding een Verklaring Omtrent het Gedrag (VOG)."], [L11, "Uitzendkrachten in het magazijn worden niet gescreend, ook niet als zij met waardevolle zendingen werken."]]
+    r: "Drivers and office staff are screened, but warehouse temps are not, even with valuable shipments."
+    a: "Screen temps in proportion to their work, for example through the agency."
+    qs: [[hr, "What does the temp agency check before sending people to the warehouse?"]]
+  "A.6.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [L11]
+    q: [[L11, "De arbeidsovereenkomst verwijst naar de gedragsregels en het informatiebeveiligingsbeleid, en beschrijft de plichten van de medewerker en wat Brinkvaart daar tegenover stelt."]]
+    r: "Contracts set out the security duties of both sides."
+  "A.6.3":
+    s: minor
+    acc: [minor, major]
+    ev: [L11]
+    q: [[L11, "Kantoormedewerkers volgen elk jaar een e-learning over informatiebeveiliging."], [L11, "Chauffeurs en magazijnmedewerkers hebben in 2026 geen training over informatiebeveiliging gehad."]]
+    r: "Office staff are trained yearly, but drivers and warehouse staff had no training in 2026."
+    a: "Give drivers and warehouse staff a short recurring security training."
+    qs: [[hr, "How do drivers learn to spot a fake transport order or a phishing message on their tablet?"]]
+  "A.6.4":
+    s: conform
+    acc: [conform, minor]
+    ev: [L11]
+    q: [[L11, "Wie de beveiligingsregels overtreedt, krijgt te maken met de disciplinaire procedure: een gesprek, een schriftelijke waarschuwing en bij ernstige overtredingen ontslag."]]
+    r: "A known disciplinary procedure applies to security breaches."
+  "A.6.5":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "Leaving is covered only for returning property and blocking accounts; no document says which duties continue afterwards."
+    a: "Ask which security duties continue after someone leaves and how they are told."
+    qs: [[hr, "Is a leaving planner told that the confidentiality on customer data continues?"]]
+  "A.6.6":
+    s: conform
+    acc: [conform, minor]
+    ev: [L11]
+    q: [[L11, "Alle medewerkers, uitzendkrachten en externe monteurs tekenen een geheimhoudingsverklaring; de HR-manager beoordeelt de tekst elk jaar en deed dat voor het laatst in januari 2026."]]
+    r: "Everyone signs a confidentiality agreement and its text is reviewed yearly."
+  "A.6.7":
+    s: conform
+    acc: [conform, minor]
+    ev: [L11]
+    q: [[L11, "Planners en kantoormedewerkers mogen thuiswerken op een laptop van de zaak, via de VPN-verbinding, en zorgen dat huisgenoten geen klantgegevens kunnen zien."]]
+    r: "Rules for home working exist; the missing MFA on the VPN is under A.8.5."
+  "A.6.8":
+    s: minor
+    acc: [minor, conform]
+    ev: [L8, L11]
+    q: [[L8, "Medewerkers melden een mogelijk beveiligingsincident direct, en uiterlijk binnen 24 uur, bij de servicedesk via telefoon of e-mail."], [L11, "Een vermoedelijk beveiligingsincident meld je binnen 72 uur bij je leidinggevende."]]
+    r: "There is a reporting channel, but the procedure (24 hours, service desk) and the handbook (72 hours, line manager) disagree."
+    a: "Align the reporting time and channel in both documents."
+    qs: [[operations, "What does a driver actually do when he suspects something, and whom does he call?"]]
+  "A.7.1":
+    s: conform
+    acc: [conform, minor]
+    ev: [L6]
+    q: [[L6, "Het terrein in Tilburg is omheind en heeft één toegangspoort; het magazijn, het kantoor en de serverruimte zijn aparte zones met elk een eigen afgesloten toegang."]]
+    r: "Sites are fenced and zones are defined with their own closed access."
+  "A.7.2":
+    s: conform
+    acc: [conform, minor]
+    ev: [L6]
+    q: [[L6, "Medewerkers komen de zones binnen met een persoonlijke toegangspas die alleen toegang geeft tot de zones die ze voor hun werk nodig hebben; bezoekers melden zich bij de receptie, krijgen een bezoekerspas en worden begeleid."]]
+    r: "Entry to zones is controlled with personal passes and visitors are accompanied."
+  "A.7.3":
+    s: conform
+    acc: [conform, minor]
+    ev: [L6]
+    q: [[L6, "De serverruimte in Tilburg ligt binnen het kantoorgebouw, heeft geen ramen en staat niet op de plattegrond bij de receptie; de planningsafdeling is niet vanaf de straat in te zien."]]
+    r: "The server room and planning office were set up to protect what is in them."
+  "A.7.4":
+    s: conform
+    acc: [conform, minor]
+    ev: [L6]
+    q: [[L6, "Beide terreinen worden 24 uur per dag bewaakt met camera's en een inbraakalarm dat doorgeschakeld is naar een beveiligingsbedrijf, dat bij een melding binnen 15 minuten ter plaatse is."]]
+    r: "Cameras and an alarm with a response service watch both sites."
+  "A.7.5":
+    s: minor
+    acc: [minor, major]
+    ev: [L6]
+    q: [[L6, "De serverruimte heeft rookmelders en een handblusser, maar geen automatische blusinstallatie; tegen waterschade zijn geen maatregelen genomen."]]
+    r: "There is some fire protection, but no suppression system and nothing against water damage."
+    a: "Decide on fire suppression and water protection for the server room."
+    qs: [[it, "What would happen to the WMS server if a pipe burst above the server room?"]]
+  "A.7.6":
+    s: conform
+    acc: [conform, minor]
+    ev: [L6]
+    q: [[L6, "In de serverruimte werkt niemand alleen, bezoekers en monteurs komen er alleen onder begeleiding van een IT-medewerker, en elk bezoek wordt in het logboek bij de deur geschreven."]]
+    r: "Rules for working in the server room exist."
+  "A.7.7":
+    s: minor
+    acc: [minor, major]
+    ev: [L11, L6]
+    q: [[L11, "Wie zijn werkplek verlaat, vergrendelt de computer en laat geen documenten met klant- of personeelsgegevens op het bureau liggen."], [L6, "In oktober 2026 meldde de schoonmaakdienst dat op de planningsafdeling vrachtdocumenten met klantgegevens onbeheerd op bureaus lagen en dat vier pc's niet waren vergrendeld."]]
+    r: "A clear desk rule exists, but documents were left out and pcs were unlocked in planning."
+    a: "Remind planning of the clear desk rule and check it."
+    qs: [[operations, "Has anything changed in planning since the cleaning service's report in October?"]]
+  "A.7.8":
+    s: conform
+    acc: [conform, minor]
+    ev: [L6]
+    q: [[L6, "De servers en netwerkapparatuur staan in afgesloten rekken in de serverruimte; de netwerkkast in Venlo hangt afgesloten in het kantoor, buiten het bereik van heftrucks."]]
+    r: "Equipment is placed in locked racks and out of harm's way."
+  "A.7.9":
+    s: conform
+    acc: [conform, minor]
+    ev: [L11]
+    q: [[L11, "De tablets in de cabines zijn versleuteld, vergrendelen na twee minuten en worden bij het parkeren buiten het terrein uit het zicht opgeborgen; laptops van de zaak worden nooit onbeheerd in een auto achtergelaten."]]
+    r: "Tablets and laptops used off site are encrypted, locked and kept out of sight."
+  "A.7.10":
+    s: unclear_interview
+    acc: [unclear_interview, minor]
+    ev: []
+    q: []
+    r: "No document addresses storage media such as USB sticks; disposal of pcs is under A.7.14."
+    a: "Ask how USB sticks and other media are handled."
+    qs: [[it, "Can staff use USB sticks on their pc, and what happens to old backup media?"]]
+  "A.7.11":
+    s: minor
+    acc: [minor, conform]
+    ev: [L6, L9]
+    q: [[L6, "De serverruimte heeft een UPS die de servers 30 minuten van stroom voorziet en een noodstroomaggregaat dat na 1 minuut overneemt; de koeling is dubbel uitgevoerd."], [L9, "Voor de internetverbinding in Tilburg is er een tweede lijn van een andere provider; Venlo heeft één internetlijn, zodat het magazijn daar stilvalt als die lijn uitvalt."]]
+    r: "Power and cooling in Tilburg are protected, but Venlo depends on a single internet line."
+    a: "Protect Venlo against the loss of its internet line."
+    qs: [[it, "Is there a UPS for the network cabinet in Venlo?"]]
+  "A.7.12":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses the protection of cables."
+    a: "Ask how power and network cables are protected."
+    qs: [[it, "Where do the network cables run in the warehouse, and can they be damaged by forklifts?"]]
+  "A.7.13":
+    s: conform
+    acc: [conform, minor]
+    ev: [L6]
+    q: [[L6, "De UPS, het aggregaat en de koeling worden twee keer per jaar onderhouden door de leverancier onder een onderhoudscontract; monteurs werken alleen onder begeleiding."]]
+    r: "Supporting equipment is maintained on schedule by the supplier, under supervision."
+  "A.7.14":
+    s: major
+    acc: [major, minor]
+    ev: [L7]
+    q: [[L7, "Afgeschreven pc's en handscanners worden zonder de gegevens te wissen meegegeven aan een opkoper."]]
+    r: "The handbook states that equipment goes to a buyer without its data being wiped."
+    a: "Wipe or destroy storage before equipment leaves the company."
+    qs: [[it, "How many pcs and handscanners went to the buyer in 2026, and what was on them?"]]
+  "A.8.1":
+    s: minor
+    acc: [minor, major]
+    ev: [L7, L11]
+    q: [[L7, "Laptops en telefoons zijn niet opgenomen in een beheersysteem, zodat een verloren apparaat niet op afstand kan worden gewist."]]
+    r: "Devices are encrypted and lock, but they cannot be wiped remotely because they are not managed."
+    a: "Enrol laptops and phones in device management with remote wipe."
+    qs: [[it, "What did you do when the tablet was stolen in March?"]]
+  "A.8.2":
+    s: minor
+    acc: [minor, major]
+    ev: [L5]
+    q: [[L5, "De beheerders van Kaderveld ICT gebruiken samen één gedeeld domeinbeheerdersaccount, en de beheerrechten zijn nooit gecontroleerd."]]
+    r: "Admin rights are limited to a few people, but the provider shares one domain admin account and the rights were never reviewed."
+    a: "Give each administrator a personal admin account and review admin rights regularly."
+    qs: [[it, "How many people at Kaderveld ICT know the domain admin password?"]]
+  "A.8.3":
+    s: conform
+    acc: [conform, minor]
+    ev: [L5]
+    q: [[L5, "In het WMS en het TMS bepaalt de rol van de gebruiker welke klanten, orders en functies hij ziet; een planner van de ene klantgroep ziet de orders van een andere klantgroep niet."]]
+    r: "The applications restrict what each user sees by role."
+  "A.8.4":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses access to source code; Brinkvaart does not appear to develop software itself."
+    a: "Ask whether Brinkvaart holds source code, for example of the EDI connections."
+    qs: [[it, "Who holds the source code of the EDI connections, and who can change it?"]]
+  "A.8.5":
+    s: major
+    acc: [major, minor]
+    ev: [L5]
+    q: [[L5, "Voor de VPN-verbinding, de webmail en de beheeraccounts is nog geen meerfactorauthenticatie ingevoerd; dit staat gepland voor 2027."]]
+    r: "The procedure states that there is no multi-factor authentication for VPN, webmail or admin accounts."
+    a: "Introduce multi-factor authentication for VPN, webmail and admin accounts (decision B4)."
+    qs: [[it, "What protects the VPN today if a planner's password is phished?"]]
+  "A.8.6":
+    s: conform
+    acc: [conform, minor]
+    ev: [L7]
+    q: [[L7, "Kaderveld ICT bewaakt de schijfruimte, het geheugen en de belasting van de servers en het netwerk, rapporteert daarover maandelijks, en breidt uit zodra een grens van 80 procent wordt bereikt of de groei dat voorspelt."]]
+    r: "Capacity is monitored, reported and extended in time."
+  "A.8.7":
+    s: minor
+    acc: [minor, conform]
+    ev: [L7, L11]
+    q: [[L7, "Op alle servers en werkplekken draait een centraal beheerde virusscanner, en e-mail wordt gefilterd op schadelijke bijlagen en links."], [L11, "Chauffeurs en magazijnmedewerkers hebben in 2026 geen training over informatiebeveiliging gehad."]]
+    r: "Technical malware protection is in place, but drivers and warehouse staff were not taught how to avoid malware."
+    a: "Include malware awareness in a short training for drivers and warehouse staff."
+    qs: [[operations, "What would a driver do with an unexpected attachment on the tablet?"]]
+  "A.8.8":
+    s: conform
+    acc: [conform, minor]
+    ev: [L7]
+    q: [[L7, "Kaderveld ICT installeert elke maand de beveiligingsupdates op servers en werkplekken, kritieke updates binnen 72 uur, en laat elk kwartaal een kwetsbaarheidsscan uitvoeren waarvan het rapport naar de IT-manager gaat."]]
+    r: "Patching with a fix time for critical updates and quarterly vulnerability scans."
+  "A.8.9":
+    s: major
+    acc: [major, minor]
+    ev: [L7]
+    q: [[L7, "Er zijn geen vastgelegde standaardconfiguraties voor servers, werkplekken en netwerkapparatuur; elke beheerder richt systemen in op zijn eigen manier."]]
+    r: "The handbook states that no configurations are recorded."
+    a: "Record and apply baseline configurations and check them."
+    qs: [[it, "How would you know that a server was set up differently from the others?"]]
+  "A.8.10":
+    s: major
+    acc: [major, minor]
+    ev: [L12]
+    q: [[L12, "Gegevens van vertrokken chauffeurs en oud-klanten worden niet verwijderd uit het TMS en het ERP-systeem; een bewaartermijn is daarvoor niet vastgesteld."]]
+    r: "The document states that data is not deleted and no retention period is set."
+    a: "Set retention periods and delete data that is no longer needed."
+    qs: [[hr, "How long after a driver leaves is his data still in the TMS?"]]
+  "A.8.11":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses masking or pseudonymising data."
+    a: "Ask whether sensitive data is masked anywhere."
+    qs: [[it, "Do reports for shippers or the TMS show driver names or locations that could be masked?"]]
+  "A.8.12":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses measures against data leaking out."
+    a: "Ask whether anything stops customer data from leaving the company."
+    qs: [[it, "Would you notice if someone mailed the whole customer list to a private address?"]]
+  "A.8.13":
+    s: minor
+    acc: [minor, conform]
+    ev: [L7, L9]
+    q: [[L7, "Kaderveld ICT maakt elke nacht een back-up van de servers en bewaart die 30 dagen op een aparte locatie."], [L9, "De back-ups van het WMS worden 14 dagen bewaard."]]
+    r: "Backups are made and restore-tested each quarter, but the handbook (30 days) and the continuity plan (14 days) disagree on the retention."
+    a: "Align the backup retention in both documents."
+    qs: [[it, "How long are the WMS backups actually kept?"]]
+  "A.8.14":
+    s: minor
+    acc: [minor, major]
+    ev: [L9]
+    q: [[L9, "Voor de internetverbinding in Tilburg is er een tweede lijn van een andere provider; Venlo heeft één internetlijn, zodat het magazijn daar stilvalt als die lijn uitvalt."]]
+    r: "Tilburg has a second line and a fallback server exists, but Venlo depends on a single internet line."
+    a: "Add a second internet connection in Venlo or accept the risk explicitly."
+    qs: [[operations, "What happens in Venlo when the internet line is down for a day?"]]
+  "A.8.15":
+    s: minor
+    acc: [minor, major]
+    ev: [L7]
+    q: [[L7, "Aanmeldingen, beheerhandelingen en firewallmeldingen worden centraal verzameld en 6 maanden bewaard."], [L7, "Niemand bekijkt deze logbestanden regelmatig; ze worden alleen gebruikt als er al een incident is."]]
+    r: "Events are logged and kept, but nobody looks at the logs."
+    a: "Have someone review the logs regularly."
+    qs: [[it, "Who would notice many failed log-ins on the VPN at night?"]]
+  "A.8.16":
+    s: major
+    acc: [major, minor]
+    ev: [L7]
+    q: [[L7, "Er is geen bewaking op afwijkend gedrag van netwerk, systemen of gebruikers."]]
+    r: "The handbook states that there is no monitoring for unusual behaviour."
+    a: "Set up monitoring for unusual behaviour with follow-up."
+    qs: [[it, "How was the ransomware on the pc in September noticed?"]]
+  "A.8.17":
+    s: conform
+    acc: [conform, minor]
+    ev: [L7]
+    q: [[L7, "Alle servers en netwerkapparatuur halen hun tijd van de domeincontroller, die zijn tijd krijgt van een externe tijdbron."]]
+    r: "Systems take their time from one reliable source."
+  "A.8.18":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses tools that can bypass system controls."
+    a: "Ask how powerful system tools are controlled."
+    qs: [[it, "Which tools can Kaderveld ICT use on the WMS database directly, and is that logged?"]]
+  "A.8.19":
+    s: minor
+    acc: [minor, conform]
+    ev: [L7]
+    q: [[L7, "Software op servers wordt alleen door Kaderveld ICT geïnstalleerd na een goedgekeurde wijziging."], [L7, "Medewerkers van de planning hebben lokale beheerrechten op hun pc en kunnen zelf software installeren."]]
+    r: "Installation on servers is controlled, but planners can install software on their own pcs."
+    a: "Remove local admin rights from planning pcs."
+    qs: [[it, "Why do the planners need local admin rights?"]]
+  "A.8.20":
+    s: conform
+    acc: [conform, minor]
+    ev: [L7]
+    q: [[L7, "Het netwerk is afgeschermd met een firewall die Kaderveld ICT beheert; alleen de verbindingen die nodig zijn staan open, en de instellingen worden elk half jaar doorgelopen."]]
+    r: "The network is protected by a managed firewall that is reviewed; the missing segmentation is under A.8.22."
+  "A.8.21":
+    s: conform
+    acc: [conform, minor]
+    ev: [L7]
+    q: [[L7, "Met de internetproviders is een servicecontract met een hersteltijd van 4 uur en bescherming tegen DDoS-aanvallen afgesproken; Kaderveld ICT controleert maandelijks of de afspraken worden gehaald."]]
+    r: "Security features and service levels of the network services are agreed and monitored."
+  "A.8.22":
+    s: major
+    acc: [major, minor]
+    ev: [L7]
+    q: [[L7, "Het kantoornetwerk, het magazijnnetwerk met de handscanners en het gastennetwerk vormen samen één netwerk, zonder scheiding."]]
+    r: "The handbook states that office, warehouse and guest networks are one network without separation."
+    a: "Separate the office, warehouse and guest networks (decision B5)."
+    qs: [[it, "Can a visitor on the guest Wi-Fi reach the WMS server today?"]]
+  "A.8.23":
+    s: conform
+    acc: [conform, minor]
+    ev: [L7]
+    q: [[L7, "Internetverkeer van werkplekken loopt via een filter van Kaderveld ICT dat bekende schadelijke en ongewenste websites blokkeert."]]
+    r: "A web filter blocks known malicious websites."
+  "A.8.24":
+    s: minor
+    acc: [minor, major]
+    ev: [L7]
+    q: [[L7, "Verbindingen met het TMS en de SFTP-server zijn versleuteld, en de schijven van laptops zijn versleuteld met BitLocker."], [L7, "Er zijn geen regels voor wanneer versleuteling nodig is of voor het beheer van sleutels; de herstelsleutels van BitLocker staan in een spreadsheet op de schijf van de IT-afdeling."]]
+    r: "Encryption is used, but there are no rules for when to use it or for key management."
+    a: "Write rules for encryption and key management, and move the recovery keys to a protected store."
+    qs: [[it, "Who can open the spreadsheet with the BitLocker recovery keys?"]]
+  "A.8.25":
+    s: unclear_interview
+    acc: [unclear_interview, minor]
+    ev: []
+    q: []
+    r: "No document sets rules for secure development; the EDI connections are built by a supplier (A.8.30)."
+    a: "Ask whether any development is done and under which rules."
+    qs: [[it, "Does Brinkvaart build or change any software itself, such as reports or scripts?"]]
+  "A.8.26":
+    s: major
+    acc: [major, minor]
+    ev: [L13]
+    q: [[L13, "Bij de aanschaf van het TMS zijn geen beveiligingseisen opgesteld of goedgekeurd; de keuze is gemaakt op functionaliteit en prijs."]]
+    r: "The project evaluation states that no security requirements were set for the TMS."
+    a: "Set and approve security requirements before buying or building an application."
+    qs: [[management, "Which security requirements will you set for the next application you buy?"]]
+  "A.8.27":
+    s: unclear_interview
+    acc: [unclear_interview, minor]
+    ev: []
+    q: []
+    r: "No document sets principles for designing secure systems."
+    a: "Ask whether design principles exist for systems and connections."
+    qs: [[it, "What security principles did Datavlecht follow in designing the EDI connections?"]]
+  "A.8.28":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses secure coding; Brinkvaart does not appear to write code itself."
+    a: "Ask whether Brinkvaart writes code itself."
+    qs: [[it, "Is there any code written by Brinkvaart staff, for example scripts on the servers?"]]
+  "A.8.29":
+    s: major
+    acc: [major, minor]
+    ev: [L10]
+    q: [[L10, "Brinkvaart test de opgeleverde koppelingen alleen op hun werking; een beveiligingstest vóór ingebruikname vindt niet plaats."]]
+    r: "The supplier policy states that delivered connections are not security tested before use."
+    a: "Security test the EDI connections before they go live."
+    qs: [[it, "How do you know an EDI connection cannot be used to read another shipper's orders?"]]
+  "A.8.30":
+    s: minor
+    acc: [minor, major]
+    ev: [L10]
+    q: [[L10, "De EDI-koppelingen met klanten worden gebouwd door Datavlecht B.V.; in de opdracht staan de functionele eisen en een geheimhoudingsplicht."], [L10, "Brinkvaart test de opgeleverde koppelingen alleen op hun werking; een beveiligingstest vóór ingebruikname vindt niet plaats."]]
+    r: "Outsourced development has functional requirements and confidentiality, but no security requirements and no security check of the result."
+    a: "Add security requirements to the assignment and check the delivered work on security."
+    qs: [[it, "What security requirements are in the assignment to Datavlecht?"]]
+  "A.8.31":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses separating development, test and production."
+    a: "Ask where changes and connections are tested before production."
+    qs: [[it, "Is there a test environment for the WMS and the EDI connections, separate from production?"]]
+  "A.8.32":
+    s: conform
+    acc: [conform, minor]
+    ev: [L7]
+    q: [[L7, "Wijzigingen aan servers, netwerk en applicaties worden aangevraagd bij de servicedesk, beoordeeld en goedgekeurd door het wijzigingsoverleg van Brinkvaart en Kaderveld ICT, getest waar dat kan, en vastgelegd in het wijzigingslog."]]
+    r: "Changes are requested, assessed, approved, tested where possible and recorded."
+  "A.8.33":
+    s: unclear_interview
+    acc: [unclear_interview]
+    ev: []
+    q: []
+    r: "No document addresses test data."
+    a: "Ask which data is used to test connections and updates."
+    qs: [[it, "Are new EDI connections tested with real orders and addresses?"]]
+  "A.8.34":
+    s: conform
+    acc: [conform, minor]
+    ev: [L7]
+    q: [[L7, "De penetratietest van december 2026 is vooraf afgestemd met de directie en Kaderveld ICT, uitgevoerd buiten de piekuren van het magazijn en beperkt tot de afgesproken systemen."]]
+    r: "The penetration test on live systems was agreed with management and planned to avoid disruption."

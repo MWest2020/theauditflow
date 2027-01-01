@@ -1,0 +1,127 @@
+findings:
+  - set: saas
+    clause: "7.5.1"
+    kind: conform_undermined
+    current: "conform [conform, minor]"
+    suggestion: "minor [minor, conform]"
+    evidence: "Management Review Minutes 2026-11-24.md: 'No competence requirements have been defined yet for the security roles, and no records are kept of the training or experience of the Security and Privacy Officer and the on-call engineers.' (also Security Objectives and Metrics 2026.md: 'The monthly figures are shown in the engineering meeting but are not kept; only the quarterly report of the third quarter of 2026 is on file.')"
+    reason: "The question asks whether the system holds the documents the standard asks for, not merely lists them. Required documented information for competence (7.2) and measurement results (9.1) is explicitly stated not to be kept."
+  - set: saas
+    clause: "A.5.15"
+    kind: conform_undermined
+    current: "conform [conform, minor]"
+    suggestion: "minor [minor, conform]"
+    evidence: "Secure Development Standard v2.0.md: 'Development, test and production run in the same cloud account and the same network, so the test environment can reach the production database.' and 'To reproduce customer problems, engineers sometimes load a copy of a customer administration into the test environment without masking; a rule to stop this is being written.'"
+    reason: "Access Control Procedure v2.1.md states that customer data in production is accessible only to on-call engineers and support staff through the support console. The test environment reaching the production database and engineers loading unmasked customer administrations into test directly undermine whether the access rules are followed."
+  - set: saas
+    clause: "A.5.21"
+    kind: state
+    current: "minor [minor, major]"
+    suggestion: "major [major, minor]"
+    evidence: "Supplier Security Procedure v1.0.md: 'The assessment covers our direct suppliers only; the sub-suppliers of Nimbara Cloud and of our payment service provider have not been looked at.'"
+    reason: "The subject of A.5.21 is specifically sub-suppliers in the ICT supply chain (direct suppliers are covered by A.5.19). The procedure states that sub-suppliers have not been looked at at all, which fits major rather than minor."
+  - set: saas
+    clause: "A.7.1"
+    kind: accepted
+    current: "unclear_interview [unclear_interview, conform]"
+    suggestion: "[unclear_interview, minor]"
+    evidence: "People and Workplace Handbook - Security chapter.md: 'The Utrecht office on the third floor of a shared building is reached with a personal badge' and 'The office network equipment is in a locked cabinet in the storage room, to which only the office manager and the CTO have a key.'"
+    reason: "Accepting conform while omitting minor is inconsistent with the rationale that no document marks out secure areas or how their edges are protected. If the badge-controlled floor and locked cabinet are treated as addressing A.7.1, a fair reader would pick minor rather than conform."
+  - set: saas
+    clause: "A.8.11"
+    kind: conform_undermined
+    current: "conform [conform, minor]"
+    suggestion: "minor [minor, conform]"
+    evidence: "Secure Development Standard v2.0.md: 'To reproduce customer problems, engineers sometimes load a copy of a customer administration into the test environment without masking; a rule to stop this is being written.'"
+    reason: "Although bank account and citizen service numbers are masked in the support console, confidential customer administrations are still loaded into the test environment without masking (also tracked as high risk R7 in Risk Assessment 2026.md). That directly undermines conform on data masking."
+  - set: saas
+    clause: "A.5.30"
+    kind: unplanned_contradiction
+    current: "not in contradictions"
+    suggestion: "Add contradiction between Business Continuity and Disaster Recovery Plan v1.1.md (and ISMS Manual v1.2.md) and Risk Assessment 2026.md on when the production platform moved to two availability zones"
+    evidence: "Business Continuity and Disaster Recovery Plan v1.1.md: 'When an availability zone fails, the platform continues in the second zone.' and 'The recovery of the platform into the second availability zone was tested on 17 March 2026; the test met both objectives and is recorded in the test report.' vs Risk Assessment 2026.md: 'After the move of the production platform to two availability zones in May 2026 the affected risks were assessed again; that update is included here.'"
+    reason: "The continuity plan (approved 25 February 2026, citing a 17 March 2026 failover test) and ISMS Manual v1.2.md (approved 3 March 2026) describe the platform as already using two availability zones in February-March 2026, whereas Risk Assessment 2026.md states the production platform moved to two availability zones in May 2026."
+  - set: logistics
+    clause: "4.4"
+    kind: conform_undermined
+    current: "conform [conform, minor]"
+    suggestion: "minor [minor, major]"
+    evidence: "Verslag directiebeoordeling 2026.md: 'In 2026 is geen interne audit van het ISMS uitgevoerd. Een auditprogramma is nog niet opgesteld.' and 'Van de 9 verbeteracties uit de directiebeoordeling van 2025 zijn er 3 afgerond; de andere 6 zijn zonder nieuwe datum doorgeschoven.'"
+    reason: "The question asks whether the management system is run, maintained and improved, not only whether processes are listed. Core processes named in Context en scope van het ISMS.md (internal audit and risk management) are not running, the Security Officer role is vacant with reporting stopped, and two-thirds of 2025 improvement actions were postponed without a date."
+  - set: logistics
+    clause: "5.1"
+    kind: conform_undermined
+    current: "conform [conform, minor]"
+    suggestion: "minor [minor, conform]"
+    evidence: "Verslag directiebeoordeling 2026.md: 'Voor de certificering in 2027 is volgens de IT-manager minimaal een halve fte extra nodig; de directie heeft daarover nog geen besluit genomen.' and 'Het informatiebeveiligingsbeleid is sinds de vaststelling in maart 2023 niet herzien, terwijl het beleid een jaarlijkse herziening voorschrijft.'"
+    reason: "The same management review cited for 5.1 shows that top management has not decided on the extra 0.5 FTE needed (which gold itself flags as minor under 7.1), has left the Security Officer role vacant with reporting stalled, and has not reviewed the security policy since March 2023."
+  - set: logistics
+    clause: "7.5.1"
+    kind: conform_undermined
+    current: "conform [conform, minor]"
+    suggestion: "minor [minor, major]"
+    evidence: "Risicoanalyse 2024 en behandelplan.md: 'De Verklaring van Toepasselijkheid is nog niet opgesteld, en de restrisico's zijn niet door de risico-eigenaren geaccepteerd.' (also Verslag directiebeoordeling 2026.md: 'Een auditprogramma is nog niet opgesteld.' and 'Er is geen register van afwijkingen en corrigerende maatregelen; afwijkingen worden niet apart vastgelegd.')"
+    reason: "Listing required documented information in Context en scope van het ISMS.md does not mean the system holds the documents the standard requires. Core standard-required documents (Statement of Applicability, audit programme and results, nonconformity records, and 2026 measurement results) explicitly do not exist."
+  - set: logistics
+    clause: "8.1"
+    kind: accepted
+    current: "minor [minor, conform]"
+    suggestion: "[minor, major]"
+    evidence: "Leveranciersbeleid en leveranciersregister.md: 'Het contract met Kaderveld ICT stamt uit 2019 en bevat geen beveiligingseisen.' and Context en scope van het ISMS.md: 'De raakvlakken met Kaderveld ICT, dat het netwerk en de werkplekken beheert, zijn nog niet beschreven.'"
+    reason: "Outsourced work is an explicit element of the question, yet the primary outsourced IT operator has no security requirements in its contract, no described boundary, and no post-contract monitoring. Accepting conform is clearly wrong, whereas major is a plausible alternative."
+  - set: logistics
+    clause: "A.5.17"
+    kind: conform_undermined
+    current: "conform [conform, minor]"
+    suggestion: "minor [minor, conform]"
+    evidence: "Incidentprocedure en incidentregister 2026.md: 'Gedeeld wachtwoord van de handscanners op een briefje bij de laadkade' (also Procedure toegangsbeheer.md: 'De beheerders van Kaderveld ICT gebruiken samen één gedeeld domeinbeheerdersaccount')"
+    reason: "Procedure toegangsbeheer.md states that staff keep passwords secret and share them with no one, yet shared accounts/passwords are routinely used for handscanners and domain administration and the incident register records a shared handscanner password written on a note at the loading dock."
+  - set: logistics
+    clause: "A.5.18"
+    kind: conform_undermined
+    current: "conform [conform, minor]"
+    suggestion: "minor [minor, conform]"
+    evidence: "Procedure toegangsbeheer.md: 'De beheerders van Kaderveld ICT gebruiken samen één gedeeld domeinbeheerdersaccount, en de beheerrechten zijn nooit gecontroleerd.'"
+    reason: "Although section 6 claims all access rights are reviewed every six months, section 7 of the same procedure explicitly states that administrator rights have never been reviewed. That directly undermines conform on periodic access reviews."
+  - set: logistics
+    clause: "A.5.19"
+    kind: conform_undermined
+    current: "conform [conform, minor]"
+    suggestion: "minor [minor, major]"
+    evidence: "Leveranciersbeleid en leveranciersregister.md: 'Kaderveld ICT B.V. | Beheer van netwerk, servers en werkplekken | Nee (contract uit 2019)' and 'Na het afsluiten van een contract worden leveranciers niet meer op hun beveiliging beoordeeld, en wijzigingen in hun dienstverlening worden niet beoordeeld.'"
+    reason: "The supplier register explicitly shows that Brinkvaart's most critical IT supplier (Kaderveld ICT) was never assessed for security risks before contracting and is not assessed after contracting either. That directly undermines conform on managing the security risks of each supplier the organisation relies on."
+  - set: logistics
+    clause: "A.5.24"
+    kind: conform_undermined
+    current: "conform [conform, minor]"
+    suggestion: "minor [minor, conform]"
+    evidence: "Incidentprocedure en incidentregister 2026.md: 'Medewerkers melden een mogelijk beveiligingsincident direct, en uiterlijk binnen 24 uur, bij de servicedesk via telefoon of e-mail.' vs Personeelshandboek - hoofdstuk 6 Informatiebeveiliging.md: 'Een vermoedelijk beveiligingsincident meld je binnen 72 uur bij je leidinggevende.'"
+    reason: "The two documents contradict each other not only on reporting time (A.6.8) but also on the reporting line—whom to tell (service desk vs line manager), which A.5.24 explicitly asks about. Contradictory documents on a main element asked about is minor under the definitions."
+  - set: logistics
+    clause: "A.5.29"
+    kind: accepted
+    current: "minor [minor, unclear_interview]"
+    suggestion: "[minor, major]"
+    evidence: "Bedrijfscontinuiteitsplan.md: 'Hoe die papieren documenten met klantgegevens tijdens een storing worden beveiligd, is niet beschreven.'"
+    reason: "The continuity plan directly addresses the subject and explicitly states that securing customer data during a disruption is not described, with no other security-during-disruption measures mentioned. A fair reader would clearly also pick major, while unclear_interview does not fit because a passage explicitly addresses the subject."
+  - set: logistics
+    clause: "A.5.35"
+    kind: state
+    current: "conform [conform, minor]"
+    suggestion: "minor [minor, conform]"
+    evidence: "Verslag directiebeoordeling 2026.md: 'In mei 2026 voerde een extern bureau in opdracht van een grote verlader een onafhankelijke audit uit op de informatiebeveiliging van Brinkvaart; het rapport is besproken in deze vergadering.' and 'Een auditprogramma is nog niet opgesteld.'"
+    reason: "A single customer-commissioned audit does not show that the organisation reviews its security approach at planned intervals and after major changes (and no review followed the 2026 TMS rollout; section 2 of the same minutes also states audit results were absent or not discussed). Covering only part of the question is minor, not conform."
+  - set: logistics
+    clause: "A.7.11"
+    kind: conform_undermined
+    current: "conform [conform, minor]"
+    suggestion: "minor [minor, conform]"
+    evidence: "Bedrijfscontinuiteitsplan.md: 'Voor de internetverbinding in Tilburg is er een tweede lijn van een andere provider; Venlo heeft één internetlijn, zodat het magazijn daar stilvalt als die lijn uitvalt.'"
+    reason: "The question explicitly asks whether systems are protected against outages of power, cooling, network or other supplies they depend on. While Tilburg has UPS, generator, double cooling and two internet lines, Venlo depends on a single internet line whose outage halts the warehouse."
+  - set: logistics
+    clause: "A.8.7"
+    kind: conform_undermined
+    current: "conform [conform, minor]"
+    suggestion: "minor [minor, conform]"
+    evidence: "Personeelshandboek - hoofdstuk 6 Informatiebeveiliging.md: 'Chauffeurs en magazijnmedewerkers hebben in 2026 geen training over informatiebeveiliging gehad.'"
+    reason: "The question has two main elements: technical protection against malicious software and users knowing how to avoid it. No document shows malware-avoidance awareness training, and drivers and warehouse staff received no security training at all in 2026."
