@@ -43,6 +43,7 @@ xlsx export read from it.
 - [Coverage](reference/coverage.md): where each requirement lands, and what was changed.
 - [Architecture](explanation/architecture.md)
 - [Threat model](explanation/threat-model.md)
+- [Shared masking base with Wordsworth](explanation/shared-anonymisation.md): pointer to the design note for one shared recognition base (`nl-pii-core`), draft, nothing changed yet
 - [Hosting](reference/hosting.md)
 - Decisions: `explanation/adr/`
 - `reference/roadmap.yml`: the phases and what "done" means.
