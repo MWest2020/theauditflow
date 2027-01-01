@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-25
+last_reviewed: 2027-01-01
 ---
 
 # Norm packs
@@ -207,23 +207,68 @@ scope is in `eval/demo/sample.yaml`: 15 clauses of ISO/IEC 27001:2022 and 12 of 
 ## Why there is no standard text: a design constraint
 
 - ISO and its national members (NEN in the Netherlands) hold the copyright in their standards and
-  do not allow copying without written permission. ISO's licence terms also exclude using its
-  content for training or evaluating AI systems and for text and data mining, and ISO opts out of the
-  text-and-data-mining exception of Article 4 of Directive (EU) 2019/790. A customer's purchased copy
-  does not change that: the customer may not feed it to an AI model either.
+  do not allow copying without written permission. Their licence terms also rule out AI use of a
+  licensed copy, and that covers prompting, not only training (sources below). A customer's purchased
+  copy does not change that: without a separate AI licence from ISO or NEN, the customer may not
+  feed it to an AI model either, in this tool or any other.
 - So: **no text of a standard in this repository, in a prompt, in stored data, on screen or in the
   export.** Only clause numbers, our own labels and our own questions. A paraphrase that follows the
   standard sentence by sentence can still be a derived work, so the questions say what an auditor
   checks, not what the clause says.
+- Packs are written from our own knowledge and public sources. No licensed text of a standard is
+  given to an AI model while a pack is written or reviewed. A person may read a licensed copy next
+  to a pack to check it.
 - The model sees only what `PackRequirement.for_model()` returns: clause number, our label, our
   question, the documented-information flag. A test holds that to exactly those four fields.
 - The tool is a **finding aid**. The evidence is always the organisation's own source document: each
   finding shows a literal quote, the document, the anchor in it, and the hash of the extracted text,
   so anyone can open the source and check. The auditor decides; the tool proposes.
 
-Whether a licensed copy may be used privately to check the packs' wording (for example a reviewer
-reading both side by side) is the owner's question to settle with the licence terms; nothing in the
-repository depends on it.
+### What the licence terms say (read 2027-01-01)
+
+| Use | ISO | NEN | In this tool |
+|---|---|---|---|
+| Training a model on the text | not allowed | not allowed | never done |
+| Giving a licensed copy to an AI service to analyse or compare with documents | not allowed without a separate AI licence | not allowed without NEN's prior written permission | the own-standard upload is for frameworks whose licence allows it ([own standards](own-standards.md)) |
+| Our own questions per clause number | no text of the standard, so allowed, if they do not follow the clause sentence by sentence and no licensed text went to an AI model in writing them | idem | the starter packs |
+
+Sources:
+
+- **ISO**, the *Licensing and use terms* printed in current ISO publications. We read them in the
+  public preview of ISO 37003:2025 at
+  [standards.iteh.ai](https://standards.iteh.ai/catalog/standards/iso/b9e6a781-88ca-4f06-b719-94dd1458fa8d/iso-37003-2025).
+  Users may not use ISO documents "for any machine learning and/or artificial intelligence and/or
+  similar purposes, including but not limited to accessing or using them a) as training data for
+  large language or similar models, or b) for prompting or otherwise enabling artificial intelligence
+  or similar tools to generate responses". That holds "Regardless of the Licence Type or Purpose".
+  Such use needs "a specific licence agreement" by ISO or a member body, considered "on a
+  case-by-case basis". ISO also "opts out" of the exception of Article 4 of Directive (EU) 2019/790.
+  ISO's own licence pages say the same
+  ([terms and licence agreement](https://www.iso.org/terms-conditions-licence-agreement.html),
+  [OBP terms](https://www.iso.org/home/store/iso-obp-terms.html)), but iso.org does not serve them to
+  automated readers, so the quotes here come from the notice.
+- **NEN**,
+  [Algemene verkoopvoorwaarden, versie 7, oktober 2026](https://www.nen.nl/media/PDF/Algemene_Verkoopvoorwaarden_voor_onze_Diensten_en_Producten.pdf).
+  Article 6a: AI use "op of met betrekking tot (de inhoud van) Normproducten" is "niet toegestaan anders
+  dan na voorafgaande specifieke schriftelijke toestemming van NEN". Article 6b counts "het
+  verstrekken aan aanbieders van AI-systemen" as AI use. Article 28d(ii) bars using standards "in ...
+  AI-systemen of andere geautomatiseerde toepassingen". Article 28b limits use to "eigen interne
+  bedrijfsdoeleinden".
+- **CEN and CENELEC**: their national members hold "the full right to sell, reproduce, translate, and
+  otherwise exploit" European standards in their territory
+  ([copyright](https://www.cencenelec.eu/european-standardization/ipr-and-patents/copyright/)), so
+  for an EN standard bought in the Netherlands NEN's terms apply.
+- **The text-and-data-mining exception** (Auteurswet article 15o, from Article 4 of
+  [Directive (EU) 2019/790](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0790))
+  does not help, whether or not prompting counts as mining:
+  - it does not apply where the rightholder has reserved the use "in an appropriate manner", and ISO
+    and NEN have;
+  - Article 7(1) makes a contract unenforceable only where it goes against Articles 3, 5 and 6.
+    Article 4 is not among them, so the licence terms still bind the buyer;
+  - the research exception (article 15n) covers research organisations and heritage institutions
+    only.
+
+This is our reading of the terms, not legal advice.
 
 ## ISO 9001:2026
 
