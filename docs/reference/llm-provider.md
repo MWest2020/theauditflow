@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-30
+last_reviewed: 2027-01-01
 ---
 
 # Model provider port
@@ -24,6 +24,8 @@ object, token counts, stop reason and model id. Failures are typed: `truncated`,
 
 Another vendor is one more implementation of the same protocol and must pass the same evaluation
 thresholds before it is offered.
+The design for more providers (Bedrock EU, an OpenAI-compatible endpoint) and a setup flow per workspace is in
+[model providers](../explanation/model-providers.md); nothing of it is built.
 
 ## Which model does what
 

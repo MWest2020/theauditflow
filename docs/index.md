@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-30
+last_reviewed: 2027-01-01
 ---
 
 # theauditflow
@@ -22,6 +22,7 @@ xlsx export read from it.
 - [One demo scan with the prompt cache, 30 December](reference/eval-2026-12-30-prompt-cache.md): 73 % of the input read from the cache, USD 0.22 against 0.32, same quality; one preparation call failed
 - [Which model for which role](reference/model-choice.md): the model mixes tried against the evaluation thresholds, and why Haiku reads and selects while Sonnet judges
 - [Model provider port](reference/llm-provider.md) and the `claude -p` worker; the cost ledger and the monthly cap
+- [Model providers: design for a configurable provider](explanation/model-providers.md): the port today, Bedrock EU, an OpenAI-compatible endpoint, evaluations per provider and the owner's setup flow; draft, nothing built
 - [Ingest without a model](reference/ingest-without-model.md): what ingestion does without a model, what a model would add there, and the model step with its masking choice
 - [Source connectors](reference/connectors.md): read-only Drive, Nextcloud and folder, allow-list, preflight
 - [API](reference/api.md): endpoints, scans, append-only decisions, writes from a browser
