@@ -67,7 +67,7 @@ build; run them first).
    `FOLDER_SOURCE_ENABLED=1 FOLDER_SOURCE_PATH=<that folder>`, then `uv run theauditflow api` and
    `uv run theauditflow worker` (with `LLM_PROVIDER=claude_cli LLM_MODEL_PROFILE=economy` for a real
    model; on the cluster the provider is the fake one, which only replays the demo's gold answers).
-3. Sign in, profile menu, **Standards**, **Load a standard**: choose
+3. Sign in, profile menu, **Standards**, **Load your own criteria**: choose
    `eval/own-standard/nordkade-baseline-2.1.md`.
 4. Check the list: 24 requirements on, 1, 2 and 3 (scope, references, terms) off. Tick the licence box,
    **Activate**.

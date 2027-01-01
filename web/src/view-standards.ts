@@ -198,7 +198,7 @@ export function standardsView(ctx: Ctx, hooks: StandardsHooks): HTMLElement {
     uploadCard,
     h("section", { class: "card" }, h("h2", {}, t.std.own), ownBox),
     h("section", { class: "card" }, h("h2", {}, t.std.textAccess), accessBox),
-    h("section", { class: "card" }, h("h2", {}, t.std.starter), h("p", { class: "muted" }, t.std.starterLead), starterBox),
+    h("section", { class: "card" }, h("h2", {}, t.std.starter), h("p", { class: "muted" }, t.std.starterLead), h("p", { class: "hint" }, t.std.ownQuestionsPlanned), starterBox),
     can ? h("div", { class: "form-actions" }, saveScope) : null,
   );
 }

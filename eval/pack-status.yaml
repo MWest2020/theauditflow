@@ -1,0 +1,158 @@
+# Status per norm pack, as shown on the site (page Normen / Standards) and in docs/reference/norm-packs.md.
+# Only what no file can tell is written here: the name to show, which evaluation report is the current one
+# for the pack, and the known gaps. The counts and the result are read by src/theauditflow/pack_status.py:
+# requirements in the pack from normpacks/<id>/pack.yaml, requirements measured and the result from the
+# report (checked against the set's expected.yaml when the set still names the pack), and the licensed-copy
+# review from the pack's reviewer block. Every pack on disk needs an entry; `show: false` leaves it out.
+#
+# report: the evaluation report in docs/reference/ that is current for this pack.
+# row:    only for the demo report, which has no summary table per pack: the start of the threshold row
+#         that holds "<n> of <m>" proposals within the accepted states.
+# set:    the evaluation set; its expected.yaml must list exactly the measured number for the pack.
+# previous: an earlier edition, kept for workspaces still certified against it.
+# gaps:   known gaps, in both languages, in plain words. Never text of the standard.
+packs:
+  iso27001-2022:
+    name: "ISO/IEC 27001:2022"
+    set: eval/demo
+    report: eval-2026-12-25.md
+    row: "At least 12 of 15 proposals within the accepted states"
+    gaps:
+      en:
+        - "Amendment 1:2024 (climate change in clauses 4.1 and 4.2) is not in the pack yet."
+        - "Clauses 9.2 and 9.3 are one question each, not split into their sub-clauses."
+      nl:
+        - "Wijziging 1:2024 (klimaatverandering in 4.1 en 4.2) zit nog niet in het pakket."
+        - "9.2 en 9.3 zijn elk één vraag, nog niet gesplitst in hun subclausules."
+  iso9001-2015:
+    name: "ISO 9001:2015"
+    set: eval/demo
+    report: eval-2026-12-25.md
+    row: "ISO 9001: proposals within the accepted states"
+    gaps:
+      en:
+        - "Below the 80 % threshold the other packs must meet."
+        - "Amendment 1:2024 (climate change) is not in the pack yet."
+        - "The 2026 edition has no pack yet."
+      nl:
+        - "Haalt de drempel van 80 % niet die voor de andere pakketten geldt."
+        - "Wijziging 1:2024 (klimaatverandering) zit nog niet in het pakket."
+        - "Voor de editie van 2026 is er nog geen pakket."
+  nen7510-2024:
+    name: "NEN 7510-1:2024"
+    set: eval/frameworks/nen7510
+    report: eval-2026-12-25-nen7510.md
+    gaps:
+      en:
+        - "A selection: 8 management clauses and 28 Annex A controls, all eight healthcare-specific ones included."
+      nl:
+        - "Een selectie: 8 managementclausules en 28 beheersmaatregelen uit bijlage A, waaronder alle acht zorgspecifieke."
+  soc2-tsc-2017:
+    name: "SOC 2 (Trust Services Criteria 2017)"
+    set: eval/frameworks/soc2
+    report: eval-2026-12-25-soc2.md
+    gaps:
+      en:
+        - "The AICPA terms on AI use and derivative works are not verified yet; until they are, the pack is not offered."
+        - "Documents show how a control is designed; whether it operated over the period is for the interview."
+      nl:
+        - "De voorwaarden van AICPA over AI-gebruik en afgeleide werken zijn nog niet nagegaan; tot dan bieden we het pakket niet aan."
+        - "Documenten laten zien hoe een beheersmaatregel is ingericht; of hij over de periode werkte, blijkt pas in het gesprek."
+  bio-1-04:
+    name: "BIO 1.04"
+    set: eval/frameworks/bio104
+    report: eval-2026-12-25-bio104.md
+    gaps:
+      en:
+        - "A selection: 30 of the 138 government measures."
+      nl:
+        - "Een selectie: 30 van de 138 overheidsmaatregelen."
+  ensia-bio2:
+    name: "ENSIA: BIO2 1.3"
+    set: eval/frameworks/ensia
+    report: eval-2026-12-25-ensia.md
+    gaps:
+      en:
+        - "A selection: 35 of the 117 measures."
+      nl:
+        - "Een selectie: 35 van de 117 maatregelen."
+  ensia-digid:
+    name: "ENSIA: DigiD norm 3.0"
+    set: eval/frameworks/ensia
+    report: eval-2026-12-25-ensia.md
+    gaps:
+      en:
+        - "A selection: 15 of the 21 norms; a small sample."
+      nl:
+        - "Een selectie: 15 van de 21 normen; een kleine steekproef."
+  ensia-suwinet:
+    name: "ENSIA: Suwinet (GeVS 2025)"
+    set: eval/frameworks/ensia
+    report: eval-2026-12-25-ensia.md
+    gaps:
+      en:
+        - "A selection: 14 of the 26 measures; a small sample."
+      nl:
+        - "Een selectie: 14 van de 26 maatregelen; een kleine steekproef."
+  iso27017-2026:
+    name: "ISO/IEC 27017:2026"
+    set: eval/frameworks/iso-cloud-privacy
+    report: eval-2026-12-25-iso-cloud-privacy.md
+    gaps:
+      en:
+        - "Which controls carry cloud guidance is our selection; the numbering is partly confirmed from public sources."
+        - "Passed after the expected answers were graded again by another AI model; not yet confirmed by a person."
+      nl:
+        - "Welke beheersmaatregelen cloudrichtlijnen hebben, is onze selectie; de nummering is deels bevestigd uit openbare bronnen."
+        - "Geslaagd nadat een ander AI-model de verwachte antwoorden opnieuw beoordeelde; nog niet door een mens bevestigd."
+  iso27018-2025:
+    name: "ISO/IEC 27018:2025"
+    set: eval/frameworks/iso-cloud-privacy
+    report: eval-2026-12-25-iso-cloud-privacy.md
+    gaps:
+      en:
+        - "Only Annex A; 20 of its 25 numbers are not confirmed for this edition."
+        - "Passed after the expected answers were graded again by another AI model; not yet confirmed by a person."
+      nl:
+        - "Alleen bijlage A; 20 van de 25 nummers zijn voor deze editie niet bevestigd."
+        - "Geslaagd nadat een ander AI-model de verwachte antwoorden opnieuw beoordeelde; nog niet door een mens bevestigd."
+  iso27701-2025:
+    name: "ISO/IEC 27701:2025"
+    set: eval/frameworks/iso-cloud-privacy
+    report: eval-2026-12-25-iso-cloud-privacy.md
+    gaps:
+      en:
+        - "Only Annex A tables A.1 and A.2; clauses 4 to 10 and table A.3 are not in the pack."
+        - "Passed after the expected answers were graded again by another AI model; not yet confirmed by a person."
+      nl:
+        - "Alleen bijlage A, tabellen A.1 en A.2; clausules 4 tot en met 10 en tabel A.3 zitten niet in het pakket."
+        - "Geslaagd nadat een ander AI-model de verwachte antwoorden opnieuw beoordeelde; nog niet door een mens bevestigd."
+  iso27017-2015:
+    name: "ISO/IEC 27017:2015"
+    previous: true
+    report: eval-2026-12-24-iso-cloud-privacy.md
+    gaps:
+      en:
+        - "Not evaluated again since the packs moved to the newest editions."
+      nl:
+        - "Niet opnieuw geëvalueerd sinds de pakketten naar de nieuwste edities gingen."
+  iso27018-2019:
+    name: "ISO/IEC 27018:2019"
+    previous: true
+    report: eval-2026-12-24-iso-cloud-privacy.md
+    gaps:
+      en:
+        - "Not evaluated again since the packs moved to the newest editions."
+      nl:
+        - "Niet opnieuw geëvalueerd sinds de pakketten naar de nieuwste edities gingen."
+  iso27701-2019:
+    name: "ISO/IEC 27701:2019"
+    previous: true
+    report: eval-2026-12-24-iso-cloud-privacy.md
+    gaps:
+      en:
+        - "Not evaluated again since the packs moved to the newest editions."
+      nl:
+        - "Niet opnieuw geëvalueerd sinds de pakketten naar de nieuwste edities gingen."
+  demo-baseline-1:
+    show: false

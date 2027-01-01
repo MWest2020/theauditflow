@@ -37,9 +37,11 @@ C03:
 - Both quotes compared word for word with the source
 - Checked word for word
 - Code checks every quote word for word.
+- Code checks every quote word for word; people decide.
 - Code checks every quote.
 - Code compares every quote word for word with the source text.
 - Code controleert elk citaat woord voor woord.
+- Code controleert elk citaat woord voor woord; mensen beslissen.
 - Code controleert elk citaat.
 - Code then compares every quote word for word with the source text.
 - Code vergelijkt elk citaat woord voor woord met de brontekst.
@@ -58,6 +60,10 @@ C03:
 - Met de letterlijke zin uit je eigen document erbij, of de melding dat er niets over te vinden is.
 - Per eis het letterlijke citaat met vindplaats.
 - Per eis zie je wat is vastgelegd en wat ontbreekt, met het letterlijke citaat en de vindplaats.
+- Per question, the model looks for evidence in your documents and proposes a state, with the exact quote and where it was found.
+- Per question, the model looks for evidence in your documents.
+- Per vraag zoekt het model bewijs in je documenten en stelt een uitkomst voor, met het letterlijke citaat en de vindplaats.
+- Per vraag zoekt het model bewijs in je documenten.
 - Staat het er niet letterlijk, dan telt het niet.
 - The exact quote and its location for each requirement.
 - 'The scan is software: {{DISPLAY_NAME}} reads your documents automatically and proposes a status per requirement with the exact quote.'
@@ -174,44 +180,34 @@ C19:
 - Your documents, the text and the EU.
 C20:
 - Auditvoorbereiding · Elke norm of elk kader
-- Daarmee toetst {{DISPLAY_NAME}} je documenten tegen ISO-normen, een sectornorm, een klanteis of je eigen kader.
-- 'Een norm komt binnen als normpakket: per eis een nummer, een korte naam en de vraag die een auditor stelt, in eigen woorden.'
-- 'Elke norm komt binnen als normpakket: per eis een nummer, een korte naam en de vraag die een auditor stelt, in eigen woorden.'
-- 'Every standard comes in as a standard pack: per requirement a number, a short name and the question an auditor asks, in our own words.'
-- With it, {{DISPLAY_NAME}} checks your documents against ISO standards, a sector standard, a customer requirement or your own framework.
 - '{{DISPLAY_NAME}}: weet vóór de audit waar je staat, voor elke norm'
 C21:
 - De auditor beslist Geen certificaat, geen normtekst.
+- Er staat geen tekst van de norm in.
 - Geen tekst van de normen.
+- In het pakket staat geen tekst van de norm.
+- 'In het pakket staat nooit de tekst van de norm: je houdt je eigen licentie-exemplaar ernaast, en de auditor toetst aan de echte norm.'
 - 'In onze eigen normpakketten staat geen tekst van een norm: we verwijzen naar clausulenummers en gebruiken eigen vragen.'
-- 'In onze eigen pakketten staat nooit tekst van een norm: het zijn startpakketten, onze eigen vragenlijsten, waarmee je {{DISPLAY_NAME}} kunt proberen voordat je je eigen gelicentieerde norm laadt.'
+- It holds no text of the standard.
+- Je eigen licentie-exemplaar houd je ernaast.
+- Je houdt je eigen licentie-exemplaar ernaast, en de auditor toetst aan de echte norm.
+- Jij legt de echte norm ernaast en oordeelt; je licentie-exemplaar blijft bij jou.
+- Never the text of the standard
 - No text of the standards
 - No text of the standards.
-- 'Our own packs never hold text of a standard: they are starter packs, our own question lists that let you try {{DISPLAY_NAME}} before loading your own licensed standard.'
+- Nooit de tekst van de norm
+- One question per clause in our own words, never the text of the standard.
 - 'Our own standard packs hold no text of a standard: we refer to clause numbers and use our own questions.'
-- Starter packs are our own question lists (not the standard’s text) that let you try {{DISPLAY_NAME}} before loading your own licensed standard.
-- Startpakketten zijn onze eigen vragenlijsten (niet de tekst van de norm), waarmee je {{DISPLAY_NAME}} kunt proberen voordat je je eigen gelicentieerde norm laadt.
+- Per clausule één vraag in eigen woorden, nooit de tekst van de norm.
 - The auditor decides No certificate, no text of the standards.
-C22:
-- De formulering is nog niet naast een licentie-exemplaar gelegd.
-- The wording has not yet been checked against a licensed copy.
+- The pack holds no text of the standard.
+- 'The pack never holds the text of the standard: you keep your licensed copy next to it, and the auditor judges against the real standard.'
+- You keep your licensed copy next to it, and the auditor judges against the real standard.
+- You keep your licensed copy next to it.
+- You read the real standard next to it and judge; your licensed copy stays with you.
 C23:
-- A selection in our own words, not official; {{DISPLAY_NAME}} is independent of VNG and the ENSIA programme.
-- 'Any standard or framework as a standard pack; tested: ISO 9001, ISO/IEC 27001 and NEN 7510; also ENSIA (BIO2 selection, DigiD, Suwinet), BIO 1.04 and SOC 2'
-- 'Any standard or framework; tested: ISO 9001, ISO/IEC 27001 and NEN 7510; also ENSIA (BIO2 selection, DigiD, Suwinet), BIO 1.04 and SOC 2'
-- ENSIA met een selectie van BIO2, DigiD en Suwinet, BIO 1.04 met 30 van de 138 maatregelen, SOC 2 met alle 61 criteria.
-- ENSIA with a selection of BIO2, DigiD and Suwinet, BIO 1.04 with 30 of its 138 measures, SOC 2 with all 61 criteria.
-- ENSIA, BIO 1.04 and SOC 2 Also tested.
-- ENSIA, BIO 1.04 en SOC 2 Ook getest.
-- Een selectie in eigen woorden, niet officieel; {{DISPLAY_NAME}} is onafhankelijk van VNG en het ENSIA-programma.
-- 'Elke norm of elk kader als normpakket; getest: ISO 9001, ISO/IEC 27001 en NEN 7510; ook ENSIA (BIO2-selectie, DigiD, Suwinet), BIO 1.04 en SOC 2'
-- 'Elke norm of elk kader; getest: ISO 9001, ISO/IEC 27001 en NEN 7510; ook ENSIA (BIO2-selectie, DigiD, Suwinet), BIO 1.04 en SOC 2'
-- 'Getest op voorbeelddocumenten: ISO 9001, ISO/IEC 27001 en NEN 7510; ook ENSIA (BIO2-selectie, DigiD, Suwinet), BIO 1.04 en SOC 2.'
-- 'Tested on sample documents: ISO 9001, ISO/IEC 27001 and NEN 7510; also ENSIA (BIO2 selection, DigiD, Suwinet), BIO 1.04 and SOC 2.'
-C24:
-- De pakketten volgen de nieuwste edities; de nummering is deels bevestigd uit openbare bronnen.
-- ISO/IEC 27017:2026, 27018:2025 and 27701:2025 Also tested.
-- ISO/IEC 27017:2026, 27018:2025 en 27701:2025 Ook getest.
+- '{{DISPLAY_NAME}} is independent of VNG and the ENSIA programme.'
+- '{{DISPLAY_NAME}} is onafhankelijk van VNG en het ENSIA-programma.'
 C25:
 - A finding aid, not certification
 - Alleen een geaccrediteerde certificerende instelling certificeert.
@@ -492,16 +488,111 @@ C41:
 - Not built yet Deletion from backups and an export first; these will be built before the first client with real documents.
 - Verwijderen uit back-ups regelen we vóór de eerste klant met echte documenten.
 C42:
-- 'A standard you load yourself stays in your own workspace: no other organisation can see it, and it is deleted with the workspace.'
-- De eisen worden uit hun nummers gelezen; jij controleert de lijst.
-- 'Een norm die je zelf inlaadt, blijft in je eigen werkruimte: geen andere organisatie ziet hem, en hij wordt met de werkruimte verwijderd.'
-- Geen andere organisatie ziet de tekst; binnen je werkruimte kies jij of lezers en auditors hem ook zien.
-- Je eigen norm Laad de norm waarvoor je een licentie hebt zelf in, in je eigen werkruimte.
-- 'Je eigen norm, een sectornorm, de eisen van een klant of je eigen beleidskader laad je zelf in je werkruimte, als PDF, Word, Excel of tekst: de eisen worden uit hun nummers gelezen en jij controleert de lijst voordat hij gebruikt wordt.'
-- No other organisation sees the text; within your workspace you choose whether viewers and auditors see it too.
-- The requirements are read from their numbers; you check the list.
-- Your own standard Load the standard you hold a licence for yourself, into your own workspace.
-- 'Your own standard, a sector standard, a customer’s requirements or your own policy framework you load yourself into your workspace, as PDF, Word, Excel or text: the requirements are read from their numbers and you check the list before it is used.'
+- 'Criteria die je zelf inlaadt, blijven in je eigen werkruimte: geen andere organisatie ziet ze, en ze worden met de werkruimte verwijderd.'
+- 'Criteria you load yourself stay in your own workspace: no other organisation can see them, and they are deleted with the workspace.'
+- 'Je eigen criteria (beleid, procedures, interne beheersmaatregelen), de eisen van een klant of een kader waarvan de licentie verwerking door een AI-model toestaat, laad je zelf in je werkruimte, als PDF, Word, Excel of tekst: de eisen worden uit hun nummers gelezen en jij controleert de lijst voordat hij gebruikt wordt.'
+- Je eigen criteria Je beleid, procedures en interne beheersmaatregelen, de eisen van een klant, of een kader waarvan de licentie verwerking door een AI-model toestaat.
+- Je eigen criteria Je beleid, procedures en interne beheersmaatregelen, of de eisen van een klant, laad je in je eigen werkruimte.
+- Je laadt ze in je eigen werkruimte; de eisen worden uit hun nummers gelezen, en jij controleert de lijst voordat hij gebruikt wordt.
+- You load them into your own workspace; the requirements are read from their numbers, and you check the list before it is used.
+- 'Your own criteria (policies, procedures, internal controls), a customer’s requirements or a framework whose licence allows processing by an AI model you load yourself into your workspace, as PDF, Word, Excel or text: the requirements are read from their numbers and you check the list before it is used.'
+- Your own criteria Your policies, procedures and internal controls, a customer’s requirements, or a framework whose licence allows processing by an AI model.
+- Your own criteria Your policies, procedures and internal controls, or a customer’s requirements, you load into your own workspace.
+C44:
+- 10 of 12; another threshold missed
+- 10 van 12; andere drempel gemist
+- 11 of 12; another threshold missed
+- 11 van 12; andere drempel gemist
+- 9 of 12, need 10
+- 9 van 12, nodig 10
+- 9.2 en 9.3 zijn elk één vraag, nog niet gesplitst in hun subclausules.
+- A pack passes when at least 80 % of the measured requirements land within the expected answers and every other threshold is met.
+- 'A selection: 14 of the 26 measures; a small sample.'
+- 'A selection: 15 of the 21 norms; a small sample.'
+- 'A selection: 30 of the 138 government measures.'
+- 'A selection: 35 of the 117 measures.'
+- 'A selection: 8 management clauses and 28 Annex A controls, all eight healthcare-specific ones included.'
+- Alleen bijlage A, tabellen A.1 en A.2; clausules 4 tot en met 10 en tabel A.3 zitten niet in het pakket.
+- Alleen bijlage A; 20 van de 25 nummers zijn voor deze editie niet bevestigd.
+- Amendment 1:2024 (climate change in clauses 4.1 and 4.2) is not in the pack yet.
+- Amendment 1:2024 (climate change) is not in the pack yet.
+- Any standard or framework as a standard pack; starter packs for ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04 and ENSIA, each measured on part of its requirements (status per pack)
+- Any standard or framework; starter packs for ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04 and ENSIA, each measured on part of its requirements (status per pack)
+- Below the 80 % threshold the other packs must meet.
+- 'Below: how {{DISPLAY_NAME}} uses it, what is measured per pack, and what you can load yourself.'
+- Checked against a licensed copy
+- Checked against a licensed copy means a person has read our questions next to the licensed text.
+- Clauses 9.2 and 9.3 are one question each, not split into their sub-clauses.
+- De tabel wordt gemaakt uit de pakketten en de evaluatierapporten in de broncode; klik op een uitkomst voor het rapport.
+- 'ENSIA and BIO: a selection in our own words, not official.'
+- 'ENSIA en BIO: een selectie in eigen woorden, niet officieel.'
+- 'ENSIA: DigiD norm 3.0'
+- 'ENSIA: Suwinet (GeVS 2025)'
+- Each is measured on part of its requirements, on synthetic documents we wrote ourselves.
+- 'Een norm komt binnen als normpakket: per clausule of beheersmaatregel één vraag die een auditor zou stellen, in eigen woorden, gegroepeerd per hoofdstuk of thema.'
+- Een pakket slaagt als minstens 80 % van de gemeten eisen binnen de verwachte antwoorden valt en elke andere drempel gehaald is.
+- 'Een selectie: 14 van de 26 maatregelen; een kleine steekproef.'
+- 'Een selectie: 15 van de 21 normen; een kleine steekproef.'
+- 'Een selectie: 30 van de 138 overheidsmaatregelen.'
+- 'Een selectie: 35 van de 117 maatregelen.'
+- 'Een selectie: 8 managementclausules en 28 beheersmaatregelen uit bijlage A, waaronder alle acht zorgspecifieke.'
+- 'Elke norm komt binnen als normpakket: per clausule of beheersmaatregel één vraag die een auditor zou stellen, in eigen woorden.'
+- Elke norm of elk kader als normpakket; startpakketten voor ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04 en ENSIA, elk gemeten op een deel van de eisen (stand per pakket)
+- Elke norm of elk kader; startpakketten voor ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04 en ENSIA, elk gemeten op een deel van de eisen (stand per pakket)
+- 'Every standard comes in as a standard pack: per clause or control one question an auditor would ask, in our own words.'
+- 'Gemeten op voorbeelddocumenten die we zelf schreven: per set een verzonnen organisatie, met de verwachte antwoorden vooraf met de hand geschreven.'
+- 'Geslaagd betekent: op deze voorbeelddocumenten, voor de gemeten eisen.'
+- Geslaagd nadat een ander AI-model de verwachte antwoorden opnieuw beoordeelde; nog niet door een mens bevestigd.
+- Haalt de drempel van 80 % niet die voor de andere pakketten geldt.
+- 'Hieronder: hoe {{DISPLAY_NAME}} het gebruikt, wat er per pakket gemeten is, en wat je zelf kunt inladen.'
+- Hoe ver elk pakket getest is.
+- How far each pack is tested.
+- How the standard packs work, and how far they are tested.
+- In onze startpakketten staat nooit tekst van een norm; van elk pakket is een deel van de eisen gemeten, op voorbeelddocumenten die we zelf schreven.
+- Is de licentie nog niet nagegaan, dan bieden we het pakket niet aan en noemen we het niet getest.
+- 'Licence is what the framework’s own licence allows: A the full text may be used, B our own words only, C permission first.'
+- 'Licentie is wat de licentie van het kader zelf toestaat: A de volledige tekst mag, B alleen eigen woorden, C eerst toestemming.'
+- 'Measured on synthetic documents we wrote ourselves: per set a fictional organisation, with the expected answers written by hand before the run.'
+- Naast een licentie-exemplaar gelegd
+- Naast een licentie-exemplaar gelegd betekent dat een mens onze vragen naast de gelicentieerde tekst heeft gelezen.
+- Niet dat elke eis van het pakket getest is, en niet dat het op jouw documenten net zo gaat.
+- 'Normpakketten: zo werken ze en hoe ver ze getest zijn · {{DISPLAY_NAME}}'
+- Not that every requirement of the pack is tested, and not that it works the same on your documents.
+- Only Annex A tables A.1 and A.2; clauses 4 to 10 and table A.3 are not in the pack.
+- Only Annex A; 20 of its 25 numbers are not confirmed for this edition.
+- Only part of each pack is measured.
+- Our starter packs never hold text of a standard; each is measured on part of its requirements, on synthetic documents we wrote ourselves.
+- Passed after the expected answers were graded again by another AI model; not yet confirmed by a person.
+- 'Passed means: on these sample documents, for the requirements measured.'
+- Per pack how many requirements it holds, how many were measured and with what result.
+- Per pakket hoeveel eisen erin zitten, hoeveel er gemeten zijn en met welke uitkomst.
+- SOC 2 (Trust Services Criteria 2017)
+- 'Standard packs: how they work and how far they are tested · {{DISPLAY_NAME}}'
+- Starter packs ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04, ENSIA and ISO/IEC 27017, 27018 and 27701.
+- Startpakketten ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04, ENSIA en ISO/IEC 27017, 27018 en 27701.
+- The 2026 edition has no pack yet.
+- The table is generated from the packs and the evaluation reports in the source code; click a result for its report.
+- Van elk pakket is een deel van de eisen gemeten, op voorbeelddocumenten die we zelf schreven.
+- Van elk pakket is maar een deel gemeten.
+- Voor de editie van 2026 is er nog geen pakket.
+- Welke beheersmaatregelen cloudrichtlijnen hebben, is onze selectie; de nummering is deels bevestigd uit openbare bronnen.
+- Where the licence is not yet checked, the pack is not offered and not called tested.
+- Wijziging 1:2024 (klimaatverandering in 4.1 en 4.2) zit nog niet in het pakket.
+- Wijziging 1:2024 (klimaatverandering) zit nog niet in het pakket.
+- Zo werken de normpakketten, en zo ver zijn ze getest.
+C45:
+- 'De tekst van een ISO- of NEN-norm hoort er niet in: hun licenties staan niet toe dat je die zonder aparte licentie aan een AI-dienst geeft.'
+- Niet de tekst van een ISO- of NEN-norm De licentievoorwaarden van ISO en de verkoopvoorwaarden van NEN staan niet toe dat je de tekst van een norm aan een AI-dienst geeft zonder aparte licentie.
+- 'Niet de tekst van een ISO- of NEN-norm: hun licenties staan niet toe dat je die aan een AI-dienst geeft.'
+- 'Niet de tekst van een ISO- of NEN-norm: hun licenties staan niet toe dat je die zonder aparte licentie aan een AI-dienst geeft.'
+- Not the text of an ISO or NEN standard ISO’s licence terms and NEN’s terms of sale do not allow giving the text of a standard to an AI service without a separate licence.
+- 'Not the text of an ISO or NEN standard: their licences do not allow giving it to an AI service without a separate licence.'
+- 'Not the text of an ISO or NEN standard: their licences do not allow giving it to an AI service.'
+- The text of a standard, no.
+- 'The text of an ISO or NEN standard does not go in: their licences do not allow giving it to an AI service without a separate licence.'
+C46:
+- Eigen vragen per clausule Gepland Vragen die je zelf schrijft, in je eigen woorden, naast de vragen van een startpakket.
+- Your own questions per clause Planned Questions you write yourself, in your own words, next to the questions of a starter pack.
 N01:
 - A product that reads your documents should be one you can check.
 - Appendix B-02 is now under What you get
@@ -673,8 +764,3 @@ S01:
 - '“Resultaten van audits: geen dit jaar.”'
 - “Toegangsrechten worden elk jaar beoordeeld door de eigenaar van het systeem.”
 - “Vastgesteld door de directie op 14 maart 2025.”
-C43:
-- ISO 9001 and ISO/IEC 27001 with every requirement; NEN 7510, the Dutch standard for information security in healthcare, with 36 requirements, including all 8 healthcare-specific ones.
-- ISO 9001 en ISO/IEC 27001 met elke eis; NEN 7510, voor informatiebeveiliging in de zorg, met 36 eisen, waaronder alle 8 zorgspecifieke.
-- ISO 9001, ISO/IEC 27001 and NEN 7510 Tested on sample documents.
-- ISO 9001, ISO/IEC 27001 en NEN 7510 Getest op voorbeelddocumenten.

@@ -1,17 +1,18 @@
 ---
 status: current
-last_reviewed: 2026-12-25
+last_reviewed: 2027-01-02
 ---
 
 # Product site
 
-A static product site in `site/`: six pages in Dutch and the same six in English, one stylesheet, a
+A static product site in `site/`: seven pages in Dutch and the same seven in English, one stylesheet, a
 favicon, three self-hosted font families in `site/fonts/` and app screenshots in `site/img/`.
 
 | Dutch | English | Content |
 |---|---|---|
 | `/site/` | `/site/en/` | The promise, one real contradiction from the sample as proof, the three steps in one line, the demo button, the dashboard of the app, any standard as a pack (`#normen`, `#standards`: what starter packs are, then ISO 9001, ISO/IEC 27001 and NEN 7510 first, the other tested packs and the planned ones below), who it is for, links to the other pages |
 | `bewijs/` | `en/proof/` | Where it starts (the file pile), three findings to switch between, an app screenshot of the list and of a contradiction, how it works (the three steps as one flow) with the decision demo (`#zelf-beslissen`, `#decide`) |
+| `normen/` | `en/standards/` | How the standard packs work (one question per clause in our own words, grouped per chapter or theme; the model looks for evidence per question; never the text of the standard: the licensed copy stays next to it and the auditor judges against the real standard, `#werking`, `#how`), the status table per pack generated in the build from the packs and the evaluation reports (`{{PACK_STATUS}}`, `theauditflow.pack_status`; `#stand`, `#status`), what a customer may load (own criteria; not the text of an ISO or NEN standard; own questions per clause planned; `#eigen`, `#own`) and the internal auditor (`#intern`, `#internal`) |
 | `wat-je-krijgt/` | `en/what-you-get/` | What exists today (the printable report in the app and the xlsx workbook), then the planned four-page summary as a design: page 1 with arrows into appendices B and C, the list of appendices, how it differs from typical tools |
 | `prijs/` | `en/pricing/` | One price per offer (decided by the owner on 25 December), the launch offer once under the head, two cards on the difference between the scan (software) and the advice day (eight hours with a person, `#scan-of-adviesdag`, `#scan-or-advice-day`), every offer capped on tokens, not scans: three cards with the same anatomy (the audit-prep scan `#scan`, the subscriptions Audit-klaar `#maand` / `#monthly` and Plus `#plus`) and one line with what no offer includes, a table of what an allowance buys, two compact do-it-yourself options (open source, subscription with an own key, not available yet) and five smaller items (top-up, scan with an advice day, consultants, large, advice day); per offer what you get, what is not included and how long it takes; what the price depends on; fifteen buyer questions (the second: is the scan an advice day?) (`#vragen`, `#questions`); contact is the closing band (`#contact`). No price ranges anywhere on the site |
 | `vertrouwen/` | `en/trust/` | The four pledges, privacy now and plan (`#privacy`), the language model and where the text goes (`#model`), what we keep and deletion (`#bewaren`, `#kept`), what it is not |

@@ -10,6 +10,11 @@ reviewer:
   name: "pending"
   checked_against_licensed_copy: false
   note: "Edition and structure from public sources only, not a licensed copy (read 25 December 2026): the 2025 edition is a management system standard of its own; Annex A has three tables, A.1 for PII controllers (31 controls, A.1.2.2 to A.1.5.5), A.2 for PII processors (18, A.2.2.2 to A.2.5.9) and A.3 for shared security controls (29). The full list of numbers comes from one overview (docs.modulos.ai); the counts and seven numbers (A.1.2.9, A.1.3.11, A.1.4.6, A.2.2.7, A.3.3, A.3.27 and the A.1.2.2 start) are confirmed by a second (isms.online), including four 2019-to-2025 examples (A.7.3.10 to A.1.3.11, A.7.4.5 to A.1.4.6, A.7.2.8 to A.1.2.9, B.8.2.6 to A.2.2.7). This pack carries the 2019 subjects over one number up within each group, as those examples show. Clauses 4 to 10 and table A.3 are left out. Every label and question is the pack author's reading of the subject, not the clause text."
+licence_check:
+  group: "B"
+  verified: true
+  source: "https://standards.iteh.ai/catalog/standards/iso/b9e6a781-88ca-4f06-b719-94dd1458fa8d/iso-37003-2025"
+  note: "ISO's licensing and use terms: no AI use of the text without a specific licence; our own words only."
 requirements:
   - clause: "A.1.2.2"
     theme: "Controller: grounds for collecting and processing"

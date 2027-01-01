@@ -1,14 +1,39 @@
 ---
 status: current
-last_reviewed: 2026-12-25
+last_reviewed: 2027-01-02
 ---
 
-# Own standards: bring your own standard
+# Own standards: the organisation's own criteria
 
-A customer loads the standard they hold a licence for into their own workspace, checks the list of
-requirements read from it, confirms the licence and activates it. From then on it is in that workspace's
-scope next to the [starter packs](norm-packs.md); no other workspace can see it. Decision:
-[ADR 0012](../explanation/adr/0012-customer-loaded-standards.md).
+A customer loads **their own criteria** into their own workspace: their policies, procedures and internal
+controls, a customer's requirements, previous audit findings, or a framework whose licence allows
+processing by an AI model. They check the list of requirements read from it, confirm that the text is
+theirs or that its licence allows this use, and activate it. From then on it is in that workspace's scope
+next to the [starter packs](norm-packs.md); no other workspace can see it. Decisions:
+[ADR 0012](../explanation/adr/0012-customer-loaded-standards.md), and for what may be loaded
+[ADR 0015](../explanation/adr/0015-no-customer-loaded-standard-text-without-an-ai-licence.md).
+
+## What may be loaded, and what not
+
+| Text | Allowed | Why |
+|---|---|---|
+| The organisation's own policies, procedures, internal controls, previous audit findings | yes | the organisation's own texts; internal audits often test against exactly these |
+| A customer's requirements, a sector framework | yes, if its licence allows processing by an AI model | the licence of that framework decides |
+| The text of an ISO or NEN standard, also a purchased copy | **no**, unless the customer holds a separate AI licence from ISO or NEN | ISO's licensing and use terms and NEN's terms of sale (version 7, article 6) forbid giving the text to an AI service; sources and quotes in [norm packs](norm-packs.md#what-the-licence-terms-say-read-2027-01-01) |
+| Our own questions per clause (the starter packs) | yes | no text of the standard |
+
+For ISO and NEN standards the starter packs are the way: one question per clause in our own words, the
+licensed copy next to the tool, and the auditor judging against the real standard. This also goes for an
+internal auditor: the organisation owns a licensed copy, but its licence still forbids passing the text to
+an AI service. Lantri does the preparation; the auditor reads the real standard and judges.
+
+## Planned: own questions per clause
+
+Planned, not built ([#54](https://github.com/MWest2020/theauditflow/issues/54)): per clause of a starter
+pack, the organisation adds or refines questions **in its own words**; the model uses them next to the
+pack's questions, marked as the organisation's own. A notice says that standard text may not be pasted,
+with a simple check that warns when an entered question looks like copied text (without storing any
+standard text).
 
 ## How it works
 
@@ -27,9 +52,10 @@ scope next to the [starter packs](norm-packs.md); no other workspace can see it.
 3. **Check and edit**: number, section, title, text, the documented-information flag, and on or off per
    requirement. Each save is a new revision; a save on top of someone else's newer save is refused
    (`stale_revision`).
-4. **Activate** (owner only): only with the confirmation that the licence allows this use, including processing by
-   the model provider during a scan. Who confirmed it and when is recorded. For ISO and NEN standards that
-   is usually not allowed: replace the text with your own wording first.
+4. **Activate** (owner only): only with the confirmation that the text is the organisation's own, or that
+   its licence allows this use, including processing by the model provider during a scan. Who confirmed it
+   and when is recorded. For the text of an ISO or NEN standard the answer is no, without a separate AI
+   licence from ISO or NEN; use a starter pack for those.
 5. **Scope**: tick the standard on the Standards page, or `PUT /v1/workspaces/{id}/scope`
    (`{"items": [{"pack": "<id>"}]}`; `clauses` for a subset). Requirements switched off cannot be in scope.
 6. **Scan** as usual. The model gets the clause number, title, the requirement text (introduced as the
@@ -49,8 +75,8 @@ requirements that still exist and are switched on.
 
 ## Who reads the full text: the owner's choice
 
-Whether the read-only roles may read a licensed standard's text depends on the customer's licence, so
-the owner decides (owner's decision of 25 December 2026, issue #16). One setting per workspace,
+Whether the read-only roles may read the text of the organisation's own criteria is the owner's choice
+(for a framework with its own licence, that licence may limit it), so the owner decides (owner's decision of 25 December 2026, issue #16). One setting per workspace,
 `workspace.norm_text_readers` (migration `0009_norm_text_access.sql`):
 
 | Setting | Full text for | Everyone else |

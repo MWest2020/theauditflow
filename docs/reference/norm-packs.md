@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 # Norm packs
@@ -10,11 +10,24 @@ number, a theme, a short label, the question an auditor checks, and whether the 
 documented information there. It holds no text of the standard. Use the tool next to your own
 licensed copy.
 
-**Starter packs.** Since 24 December 2026 the main path is that a customer loads their own licensed
-standard into their own workspace ([own standards](own-standards.md),
-[ADR 0012](../explanation/adr/0012-customer-loaded-standards.md)). The packs below are starters:
-examples in our own words for a first look, for frameworks without a licence question, and for the
-evaluations. They stay without any text of a standard.
+**How a pack is used.** Per clause or control one question in our own words, grouped per chapter or
+theme. During a scan the model looks for evidence in the organisation's documents, per question, and
+proposes a state with a verified quote. The text of the standard is never used: the organisation keeps
+its licensed copy next to the tool, and the auditor judges against the real standard.
+
+**The packs are the way to work with ISO and NEN standards.** A customer may not load the text of an
+ISO or NEN standard instead: their licence terms forbid giving it to an AI service without a separate AI
+licence, also for a purchased copy (below, and
+[ADR 0015](../explanation/adr/0015-no-customer-loaded-standard-text-without-an-ai-licence.md), which
+supersedes that part of [ADR 0012](../explanation/adr/0012-customer-loaded-standards.md)). What a
+customer may load is their own criteria: policies, procedures, internal controls, a customer's
+requirements, or a framework whose licence allows AI processing ([own standards](own-standards.md)).
+Own questions per clause, in the organisation's own words, are planned
+([#54](https://github.com/MWest2020/theauditflow/issues/54)).
+
+**Internal audit.** The same holds for an internal auditor: the organisation owns a licensed copy, but
+may not pass its text to an AI service either. Lantri does the preparation (per question the evidence
+and the gaps in the documents); the internal auditor reads the real standard and judges.
 
 **Any standard can be a pack.** Every directory under `normpacks/` (`NORMPACK_DIR`) with a
 `pack.yaml` is loaded and linted at start; nothing in the code names a standard. ISO/IEC 27001 and
@@ -39,27 +52,41 @@ organisation's own framework is one more directory in the same format.
 | `normpacks/iso27701-2019/` | previous edition: ISO/IEC 27701:2019, Annex A (controllers, 31) and Annex B (processors, 18) | 49 | see the pack |
 | `normpacks/soc2-tsc-2017/` | AICPA Trust Services Criteria 2017 (revised points of focus 2022), all five categories | 61 | 25 |
 
-## Tested on sample documents
+## Status per pack: how far each is tested
 
-A pack may be named on the site as tested only after it passed a
-[framework evaluation](framework-evals.md) (the demo packs: the [demo evaluation](eval-2026-12-25.md)).
-Economy profile, 24 and 25 December 2026; two independent runs each, five for the packs evaluated on
-the final prompts of 25 December (claims-2, compare-3, triage-4; [variance report](eval-2026-12-25-variance.md)):
+Measured on synthetic documents we wrote ourselves: per set a fictional organisation, with gold answers
+written by hand before the run ([framework evaluations](framework-evals.md); ISO/IEC 27001 and ISO 9001:
+the [demo evaluation](eval-2026-12-25.md)). Only part of each pack is measured. A pack passes when at
+least 80 % of its measured requirements are within the accepted states and every other threshold of the
+pack and its set is met; the demo spec sets no threshold for ISO 9001, so the same 80 % is applied to it.
 
-| Pack | Set | In scope | Within accepted (run 1) | Runs agree | Result |
-|---|---|---|---|---|---|
-| `ensia-bio2` | [ensia](eval-2026-12-25-ensia.md) | 13 | 13 | 13 | **passed** (5 of 5 runs on their own) |
-| `ensia-digid` | [ensia](eval-2026-12-25-ensia.md) | 6 | 6 | 6 | **passed** (5 of 5 runs on their own) |
-| `ensia-suwinet` | [ensia](eval-2026-12-25-ensia.md) | 6 | 6 | 6 | **passed** (5 of 5 runs on their own) |
-| `soc2-tsc-2017` | [soc2](eval-2026-12-25-soc2.md) | 18 | 16 | 16 | **passed** (5 of 5 runs on their own) |
-| `bio-1-04` | [bio104](eval-2026-12-25-bio104.md) | 16 | 16 | 16 | **passed** (5 of 5 runs on their own) |
-| `nen7510-2024` | [nen7510](eval-2026-12-25-nen7510.md) | 17 | 17 | 17 | **passed** (5 of 5 runs on their own) |
-| `iso27017-2026` | [iso-cloud-privacy](eval-2026-12-25-iso-cloud-privacy.md) | 12 | 11 | 12 | **passed** (5 of 5 runs on their own) |
-| `iso27018-2025` | [iso-cloud-privacy](eval-2026-12-25-iso-cloud-privacy.md) | 12 | 11 | 12 | **passed** (5 of 5 runs on their own) |
-| `iso27701-2025` | [iso-cloud-privacy](eval-2026-12-25-iso-cloud-privacy.md) | 12 | 12 | 10 | **passed** (5 of 5 runs on their own) |
-| `iso27017-2015` | [iso-cloud-privacy, 24 Dec](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 10 | 12 | not passed (previous edition and gold) |
-| `iso27018-2019` | [iso-cloud-privacy, 24 Dec](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 9 (need 10) | 12 | not passed (previous edition and gold) |
-| `iso27701-2019` | [iso-cloud-privacy, 24 Dec](eval-2026-12-24-iso-cloud-privacy.md) | 12 | 11 | 12 | not passed (previous edition and gold) |
+The table below is **generated**, the same one the site shows on its page about the standard packs
+(`/site/normen/`, `/site/en/standards/`): `src/theauditflow/pack_status.py` reads the requirements in
+the pack from `pack.yaml`, the measured requirements and the result from the current report (and checks
+the count against the set's `expected.yaml`), the licensed-copy review from the pack's `reviewer` block,
+and only the name, the current report and the known gaps from `eval/pack-status.yaml`. Run
+`uv run python scripts/build_site.py` after a new evaluation; a test fails while the site or this page
+is out of date. "Within accepted" is run 1; the packs evaluated on 25 December had five runs each, every
+run meeting every threshold on its own ([variance report](eval-2026-12-25-variance.md)).
+
+<!-- pack-status:start (generated by scripts/build_site.py from eval/pack-status.yaml; do not edit) -->
+| Pack | Standard | In the pack | Measured | Within accepted | Result | Licence | Licensed copy | Known gaps |
+|---|---|---|---|---|---|---|---|---|
+| `iso27001-2022` | ISO/IEC 27001:2022 | 120 | 15 | 14 | [**passed**](eval-2026-12-25.md) | B, verified | no | Amendment 1:2024 (climate change in clauses 4.1 and 4.2) is not in the pack yet; Clauses 9.2 and 9.3 are one question each, not split into their sub-clauses |
+| `iso9001-2015` | ISO 9001:2015 | 53 | 12 | 9 | [**below threshold**; not met: at least 10 within accepted](eval-2026-12-25.md) | B, verified | no | Below the 80 % threshold the other packs must meet; Amendment 1:2024 (climate change) is not in the pack yet; The 2026 edition has no pack yet |
+| `nen7510-2024` | NEN 7510-1:2024 | 36 | 17 | 17 | [**passed**](eval-2026-12-25-nen7510.md) | B, verified | no | A selection: 8 management clauses and 28 Annex A controls, all eight healthcare-specific ones included |
+| `soc2-tsc-2017` | SOC 2 (Trust Services Criteria 2017) | 61 | 18 | 16 | [**passed**; licence check pending, so the site does not call it tested](eval-2026-12-25-soc2.md) | pending, not verified | no | The AICPA terms on AI use and derivative works are not verified yet; until they are, the pack is not offered; Documents show how a control is designed; whether it operated over the period is for the interview |
+| `bio-1-04` | BIO 1.04 | 30 | 16 | 16 | [**passed**](eval-2026-12-25-bio104.md) | B, not verified | no | A selection: 30 of the 138 government measures |
+| `ensia-bio2` | ENSIA: BIO2 1.3 | 35 | 13 | 13 | [**passed**](eval-2026-12-25-ensia.md) | B, not verified | no | A selection: 35 of the 117 measures |
+| `ensia-digid` | ENSIA: DigiD norm 3.0 | 15 | 6 | 6 | [**passed**](eval-2026-12-25-ensia.md) | B, not verified | no | A selection: 15 of the 21 norms; a small sample |
+| `ensia-suwinet` | ENSIA: Suwinet (GeVS 2025) | 14 | 6 | 6 | [**passed**](eval-2026-12-25-ensia.md) | B, not verified | no | A selection: 14 of the 26 measures; a small sample |
+| `iso27017-2026` | ISO/IEC 27017:2026 | 35 | 12 | 11 | [**passed**](eval-2026-12-25-iso-cloud-privacy.md) | B, verified | no | Which controls carry cloud guidance is our selection; the numbering is partly confirmed from public sources; Passed after the expected answers were graded again by another AI model; not yet confirmed by a person |
+| `iso27018-2025` | ISO/IEC 27018:2025 | 25 | 12 | 11 | [**passed**](eval-2026-12-25-iso-cloud-privacy.md) | B, verified | no | Only Annex A; 20 of its 25 numbers are not confirmed for this edition; Passed after the expected answers were graded again by another AI model; not yet confirmed by a person |
+| `iso27701-2025` | ISO/IEC 27701:2025 | 49 | 12 | 12 | [**passed**](eval-2026-12-25-iso-cloud-privacy.md) | B, verified | no | Only Annex A tables A.1 and A.2; clauses 4 to 10 and table A.3 are not in the pack; Passed after the expected answers were graded again by another AI model; not yet confirmed by a person |
+| `iso27017-2015` | ISO/IEC 27017:2015 (previous edition) | 34 | 12 | 10 | [**below threshold**; not met: zero conform on the 5 must-not-be-conform requirements; the 2 planted contradiction(s) found](eval-2026-12-24-iso-cloud-privacy.md) | B, verified | no | Not evaluated again since the packs moved to the newest editions |
+| `iso27018-2019` | ISO/IEC 27018:2019 (previous edition) | 25 | 12 | 9 | [**below threshold**; not met: at least 10 within accepted; the 2 planted contradiction(s) found](eval-2026-12-24-iso-cloud-privacy.md) | B, verified | no | Not evaluated again since the packs moved to the newest editions |
+| `iso27701-2019` | ISO/IEC 27701:2019 (previous edition) | 49 | 12 | 11 | [**below threshold**; not met: the 1 planted contradiction(s) found](eval-2026-12-24-iso-cloud-privacy.md) | B, verified | no | Not evaluated again since the packs moved to the newest editions |
+<!-- pack-status:end -->
 
 How hard these were: in the ENSIA set most requirements accept two states, and DigiD and Suwinet had
 six requirements each, so their pass is a small sample. In the SOC 2 set both majors came out as minor
@@ -80,8 +107,8 @@ threshold except one, for all three packs: the planted contradiction X2 (deletio
 processing agreement against 90 days in the procedure) was not listed, because the two claims had
 different topic labels and one of them was never compared. With the comparison fixed (claims-2 and
 compare-3, packs and gold unchanged) all three pass, in each of five runs
-([report](eval-2026-12-25-iso-cloud-privacy.md)). The site names the passed packs as tested on sample
-documents ([claims](site-claims.md)).
+([report](eval-2026-12-25-iso-cloud-privacy.md)). The site shows the generated status table above and
+never says "tested" without its scope ([claims](site-claims.md)).
 
 ## Licence and edition notes for the framework packs
 
@@ -153,8 +180,11 @@ documents ([claims](site-claims.md)).
   come from one overview of all 101 controls; four of them are confirmed by a second source (NOREA) and
   two by a published statement of applicability. NEN text is copyrighted and sold by NEN: no text of the
   standard and no control titles, only numbers and our own questions.
-- **SOC 2.** The AICPA text and points of focus are copyrighted; only the 61 criterion ids (checked
-  against a public crosswalk) are used. A SOC 2 type II report is about operation over a period;
+- **SOC 2: licence check pending (#56).** The AICPA terms reportedly object to AI use of their content
+  and forbid derivative works; not yet verified (the terms page returned 404 on 2 January 2027). Until it
+  is, the site does not call the pack tested or offer it (`licence_check.group: pending`). The AICPA text
+  and points of focus are copyrighted; only the 61 criterion ids (checked against a public crosswalk) are
+  used. A SOC 2 type II report is about operation over a period;
   documents show design, so operating evidence is a question for the interview.
 
 `demo-baseline-1` is not a real standard and paraphrases none: twelve questions we wrote ourselves
@@ -192,6 +222,11 @@ standard: "ISO 9001:2015"
 short_name: "ISO 9001"
 licence: "EUPL-1.2 (our wording only; the standard itself is not included)"
 reviewer: {name: "pending", checked_against_licensed_copy: false, note: "..."}
+licence_check:                   # optional (#56): what the framework's own licence allows
+  group: "B"                     # A full text may be used, B own words only, C permission first, pending
+  verified: true                 # only once the licence terms themselves were read
+  source: "https://..."          # where
+  note: "..."
 requirements:
   - clause: "8.4.1"
     theme: "Planning and delivering the work"    # 3-60 characters, our words
@@ -241,7 +276,7 @@ with its own subject, so there only the same number links.
 | Use | ISO | NEN | In this tool |
 |---|---|---|---|
 | Training a model on the text | not allowed | not allowed | never done |
-| Giving a licensed copy to an AI service to analyse or compare with documents | not allowed without a separate AI licence | not allowed without NEN's prior written permission | the own-standard upload is for frameworks whose licence allows it ([own standards](own-standards.md)) |
+| Giving a licensed copy to an AI service to analyse or compare with documents | not allowed without a separate AI licence | not allowed without NEN's prior written permission | not offered: the own-criteria upload is for the organisation's own texts and frameworks whose licence allows AI processing ([own standards](own-standards.md), [ADR 0015](../explanation/adr/0015-no-customer-loaded-standard-text-without-an-ai-licence.md)) |
 | Our own questions per clause number | no text of the standard, so allowed, if they do not follow the clause sentence by sentence and no licensed text went to an AI model in writing them | idem | the starter packs |
 
 Sources:

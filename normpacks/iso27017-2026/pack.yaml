@@ -11,6 +11,11 @@ reviewer:
   name: "pending"
   checked_against_licensed_copy: false
   note: "Edition and structure from public sources only, not a licensed copy (read 25 December 2026): ISO's catalogue (second edition, July 2026, replaces the 2015 edition); iso27001security.com (clauses 5 to 8 follow ISO/IEC 27002:2022, Annex A maps the first edition, four cloud-specific controls numbered 5.38, 5.39, 8.35 and 8.36); Drata's release note (the same four numbers, written CLD.5.38 and so on). Where the seven 2015 CLD controls went (5.38, 5.11, 8.35, 8.9, 5.37 and 8.2, 8.16, 8.20 and 8.22) comes from one consultancy overview (governancedocs.com) and is not confirmed by a second source. Which ISO/IEC 27002:2022 controls carry cloud guidance in this edition could not be verified publicly: the 30 controls in the guidance part are our selection, carried over from the 2015 pack by the public 2013-to-2022 correspondence. Every label and question is the pack author's reading of the subject, not the clause text. To be checked against a licensed copy before use outside evaluations."
+licence_check:
+  group: "B"
+  verified: true
+  source: "https://standards.iteh.ai/catalog/standards/iso/b9e6a781-88ca-4f06-b719-94dd1458fa8d/iso-37003-2025"
+  note: "ISO's licensing and use terms: no AI use of the text without a specific licence; our own words only."
 requirements:
   # --- Cloud-specific controls -----------------------------------------------
   - clause: "CLD.5.38"

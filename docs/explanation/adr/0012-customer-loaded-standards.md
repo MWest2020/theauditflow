@@ -1,11 +1,16 @@
 ---
 status: draft
-last_reviewed: 2026-12-24
+last_reviewed: 2027-01-02
 ---
 
 # 0012: The customer loads their own standard; our packs are starters
 
 Decision status: proposed (owner's mail of 24 December 2026: "een klant moet zijn eigen normen inladen").
+**Partly superseded** on 2 January 2027 by
+[ADR 0015](0015-no-customer-loaded-standard-text-without-an-ai-licence.md): a customer may not load the
+text of an ISO or NEN standard without a separate AI licence, so loading your own criteria, not your
+licensed standard, is what the upload is for, and the starter packs are the way to work with ISO and NEN
+standards. The mechanics below (import without a model, review, activation, isolation, deletion) stand.
 
 ## Context
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
@@ -67,6 +68,18 @@ class Reviewer(BaseModel):
     note: str = ""
 
 
+class LicenceCheck(BaseModel):
+    """What the framework's own licence allows (issue #56): A the full text may be used, B our own words
+    only, C permission first, `pending` not yet known. `verified` is true only once the licence terms
+    themselves were read; `source` is where."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    group: Literal["A", "B", "C", "pending"]
+    verified: bool
+    source: str = ""
+    note: str = ""
+
+
 class Pack(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     id: str
@@ -76,6 +89,7 @@ class Pack(BaseModel):
     short_name: str = Field(min_length=3, max_length=20)
     licence: str
     reviewer: Reviewer
+    licence_check: LicenceCheck | None = None
     requirements: list[PackRequirement] = Field(min_length=1)
 
     def by_clause(self) -> dict[str, PackRequirement]:

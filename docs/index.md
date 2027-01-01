@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 # theauditflow
@@ -14,6 +14,10 @@ xlsx export read from it.
 
 For design partners, consultants and operators. The app's footer links here.
 
+- [How the standard packs work, and how far each is tested](reference/norm-packs.md#status-per-pack-how-far-each-is-tested):
+  one question per clause in our own words, never the standard's text; you keep your licensed copy next to
+  it and the auditor judges against the real standard; what you may load yourself is your own criteria
+  ([own standards](reference/own-standards.md))
 - [How it works, end to end](explanation/how-lantri-works.md): sources, ingest without a model, the model
   step (landscape, triage, preparation), decisions and the audit, what is evaluated and the limits
 - [Your first scan](how-to/first-scan.md): from sign-in to report, with screenshots
@@ -31,7 +35,7 @@ For design partners, consultants and operators. The app's footer links here.
 - [Brief: site in pages, style variants, pricing](how-to/site-and-pricing-brief.md): the owner's request of 2026-12-23, with a first price proposal.
 - [Run it locally](how-to/run-locally.md) and [deploy to dev](how-to/deploy-dev.md)
 - [Configuration](reference/configuration.md), including where the provisional name lives
-- [Product site](reference/site.md): six static pages in Dutch and English under `/site/`, behind the login until the owner says it may be public
+- [Product site](reference/site.md): seven static pages in Dutch and English under `/site/`, behind the login until the owner says it may be public
 - [Cost per scan and the pricing model](reference/pricing-cost-model.md): model cost and duration per scan measured on a real-size synthetic set, per model profile; rescans; the offers capped on tokens with their margin; retention; bring-your-own-key design note
 - [250-document cost run, 31 December](reference/eval-2026-12-31-cost-250.md): not run, estimate USD 12.3 against a limit of 12; demo scan on the current image succeeded at USD 0.23
 - [One demo scan with the prompt cache, 30 December](reference/eval-2026-12-30-prompt-cache.md): 73 % of the input read from the cache, USD 0.22 against 0.32, same quality; one preparation call failed
@@ -48,9 +52,9 @@ For design partners, consultants and operators. The app's footer links here.
 - [Evaluation 2026-12-24](reference/eval-2026-12-24.md): the default model profile (Haiku reads and selects, Sonnet judges) against the gold set, every threshold met
 - [Evaluation 2026-12-22](reference/eval-2026-12-22.md): the pipeline with a real model (Sonnet for every role) against the gold set, every threshold met
 - [Dependencies](reference/dependencies.md): libraries and their licences
-- [Own standards](reference/own-standards.md): the customer loads their own licensed standard into their workspace, checks the list read from it and activates it; where the text lives and when it goes away
+- [Own standards](reference/own-standards.md): the organisation loads its own criteria (policies, procedures, internal controls, a customer's requirements), never the text of an ISO or NEN standard without an AI licence; checks the list, activates it; where the text lives; planned own questions per clause
 - [Run the mock-company lab](how-to/own-standards-lab.md): three fictional companies written by one role and scanned through the API by another, in notebooks; how to upload the documents yourself
-- [Norm packs](reference/norm-packs.md): every standard and framework in our own words, which are tested on sample documents, and why there is no standard text
+- [Norm packs](reference/norm-packs.md): how a pack works (one question per clause in our own words, never the standard's text), the generated status table per pack (in the pack, measured, result, licence, licensed-copy review, known gaps), and the licence terms
 - [Framework evaluations](reference/framework-evals.md): how a new pack is tested end to end on a synthetic set before the site may name it
 - [Claims on the site](reference/site-claims.md): every claim on the product site with its evidence, or marked planned; a test keeps it that way
 - [Dashboard design](explanation/dashboard-design.md): information architecture, roles, visual system

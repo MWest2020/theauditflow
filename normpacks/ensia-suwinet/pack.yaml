@@ -10,6 +10,11 @@ reviewer:
   name: "pending"
   checked_against_licensed_copy: false
   note: "Numbering checked against the table of 26 BIO 1.04 measures for Suwinet in the VNG 'Notitie verantwoordingsstelsel ENSIA 2025' (appendix 2); the full GeVS guideline (BKWI/VNG) was not read. BIO text includes ISO/NEN text used with NEN's permission, which does not extend to us; government text falls under Auteurswet art. 15b; VNG content may be reused with attribution, commercially only with VNG's permission: numbers only, our own words. Suwinet asks basic security level 2 where the BIO distinguishes levels. Not yet checked by a reviewer."
+licence_check:
+  group: "B"
+  verified: false
+  source: "https://www.bio-overheid.nl/copyright/"
+  note: "BIO 1.04 measures; measures built on ISO/IEC 27002 fall under the ISO rule; the guideline's own licence is not yet checked (issue #56)."
 requirements:
   - clause: "5.1.1.1"
     theme: "Policy"
