@@ -1,7 +1,9 @@
 # Norm pack for ISO/IEC 27001:2022 by clause number, in our own words; no text of the standard is included. Use with your own licensed copy.
+# 1.1.0 (2 January 2027): the climate-change consideration of Amendment 1:2024 in 4.1 and 4.2; 9.2 split into
+# 9.2.1 and 9.2.2, and 9.3 into 9.3.1, 9.3.2 and 9.3.3, following the 2022 numbering (123 requirements).
 id: iso27001-2022
-version: "1.0.0"
-standard: "ISO/IEC 27001:2022"
+version: "1.1.0"
+standard: "ISO/IEC 27001:2022 with Amendment 1:2024"
 short_name: "ISO 27001"
 licence: "EUPL-1.2 (our wording only; the standard itself is not included)"
 reviewer:
@@ -13,12 +15,12 @@ requirements:
   - clause: "4.1"
     theme: "Organisation, setting and scope"
     label: "Outside and inside factors that shape security"
-    question: "Has the organisation worked out which internal and external factors matter for what its security system has to achieve?"
+    question: "Has the organisation worked out which internal and external factors matter for what its security system has to achieve, and whether climate change is one of them?"
     documented_information_required: false
   - clause: "4.2"
     theme: "Organisation, setting and scope"
     label: "Stakeholders and what they expect on security"
-    question: "Does the organisation know who has a stake in its security, what they expect, and which of those expectations the system will cover?"
+    question: "Does the organisation know who has a stake in its security, what they expect (climate-related expectations included), and which of those expectations the system will cover?"
     documented_information_required: false
   - clause: "4.3"
     theme: "Organisation, setting and scope"
@@ -128,18 +130,36 @@ requirements:
     label: "Security performance is measured and evaluated"
     question: "Has the organisation decided what to measure, how and when, who looks at the results, and is evidence of the results kept?"
     documented_information_required: true
-  - clause: "9.2"
+  - clause: "9.2.1"
     theme: "Measuring, auditing and reviewing"
-    label: "Planned audits of the system by the organisation itself"
-    question: "Are internal audits planned and carried out, with a programme, criteria, and results reported to management?"
-    documented_information_required: true
-    search_terms: [interne audit, auditprogramma, auditrapport]
-  - clause: "9.3"
+    label: "Internal audits held at planned times"
+    question: "Does the organisation audit its own security system at planned intervals, to find out whether it meets the organisation's own rules and the standard and works in practice?"
+    documented_information_required: false
+    search_terms: [interne audit, internal audit, auditrapport, audit report]
+  - clause: "9.2.2"
     theme: "Measuring, auditing and reviewing"
-    label: "Management looks at the system"
-    question: "Does management review the security system at planned times, with the agreed inputs, and record decisions and actions?"
+    label: "Audit programme, auditors and reporting of results"
+    question: "Is there an audit programme that sets how often, how and by whom audits are done, with criteria and scope per audit, objective auditors, results reported to management, and records kept?"
     documented_information_required: true
-    search_terms: [directiebeoordeling, management review, besluiten, acties]
+    search_terms: [auditprogramma, audit programme, auditplanning, auditor, onafhankelijk]
+  - clause: "9.3.1"
+    theme: "Measuring, auditing and reviewing"
+    label: "Management reviews the system at planned times"
+    question: "Does top management review the security system at planned intervals, to check that it still fits the organisation, is sufficient and works?"
+    documented_information_required: false
+    search_terms: [directiebeoordeling, management review, jaarlijks, annual]
+  - clause: "9.3.2"
+    theme: "Measuring, auditing and reviewing"
+    label: "What the management review looks at"
+    question: "Does the review take in where earlier actions stand, changes around and inside the organisation, security performance (incidents, audits, measurements, objectives), stakeholder feedback, risk results and ideas to improve?"
+    documented_information_required: false
+    search_terms: [directiebeoordeling, management review, inbreng, input, agenda]
+  - clause: "9.3.3"
+    theme: "Measuring, auditing and reviewing"
+    label: "Decisions from the management review are recorded"
+    question: "Does the review end in decisions on improvements and on changes the system needs, and is the outcome kept as evidence?"
+    documented_information_required: true
+    search_terms: [directiebeoordeling, management review, besluiten, acties, decisions, actions]
   - clause: "10.1"
     theme: "Fixing and getting better"
     label: "The system gets better over time"

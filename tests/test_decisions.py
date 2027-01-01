@@ -105,7 +105,7 @@ def test_dashboard_tiles_lead_somewhere(signed_in: TestClient) -> None:
 
 def test_drill_down_links(signed_in: TestClient) -> None:
     o = overview(signed_in)
-    assert req(o, "iso27001-2022:9.2")["related_keys"] == ["iso9001-2015:9.2"]
+    assert req(o, "iso27001-2022:9.2.2")["related_keys"] == ["iso9001-2015:9.2"]  # a sub-clause and its parent
     assert req(o, "iso27001-2022:A.5.18")["related_keys"] == []
     n5 = next(d for d in o["documents"] if d["id"] == "N5")
     uses = {(u["kind"], u["key"]) for q in n5["quotes"] for u in q["used_by"]}

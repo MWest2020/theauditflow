@@ -39,6 +39,18 @@ READY_STATES = frozenset({State.CONFORM, State.NOT_APPLICABLE})
 GAP_STATES = (State.MAJOR, State.MINOR, State.UNCLEAR_INTERVIEW)
 
 
+def same_structure(a: str, b: str) -> bool:
+    """Two main-body clause numbers at the same place in the shared structure of clauses 4 to 10: the same
+    number, or one a sub-clause of the other (ISO/IEC 27001:2022 splits 9.2 into 9.2.1 and 9.2.2 where the
+    ISO 9001 pack keeps 9.2). Annex A controls are not shared; past 8.1 each standard fills clause 8 with
+    its own subject, so there only the same number counts."""
+    if a == b:
+        return not a.startswith("A.")
+    if a.startswith("A.") or b.startswith("A.") or a.split(".")[0] == "8" or b.split(".")[0] == "8":
+        return False
+    return a.startswith(b + ".") or b.startswith(a + ".")
+
+
 class SampleError(Exception):
     pass
 
@@ -297,7 +309,7 @@ def build_overview_from(
         raise SampleError(f"contradictions name requirements outside the scope: {sorted(unknown_links)}")
 
     # Links between requirements: the same clause in another standard (clauses 4 to 10 share their
-    # structure), and requirements whose evidence quotes the same documents.
+    # structure, see same_structure), and requirements whose evidence quotes the same documents.
     docs_of = {r.key: {q.document_id for q in r.quotes} for r in requirements}
     linked_reqs = []
     for r in requirements:
@@ -305,8 +317,7 @@ def build_overview_from(
             o.key
             for o in requirements
             if o.pack_id != r.pack_id
-            and o.clause == r.clause
-            and not r.clause.startswith("A.")
+            and same_structure(r.clause, o.clause)
             # an organisation's own standard numbers its clauses its own way: the same number is no relation
             and not r.pack_id.startswith(OWN_PREFIX)
             and not o.pack_id.startswith(OWN_PREFIX)

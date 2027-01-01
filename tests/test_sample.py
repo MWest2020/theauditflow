@@ -10,8 +10,8 @@ ACCEPTED_27001 = {
     "5.2": {"conform"},
     "6.1.2": {"minor", "unclear_interview"},
     "6.1.3": {"minor", "major"},
-    "9.2": {"minor", "major"},
-    "9.3": {"conform", "minor"},
+    "9.2.2": {"minor", "major"},
+    "9.3.3": {"conform", "minor"},
     "A.5.1": {"conform"},
     "A.5.15": {"conform", "minor"},
     "A.5.18": {"minor", "unclear_interview"},
@@ -41,7 +41,7 @@ ACCEPTED = {f"iso27001-2022:{k}": v for k, v in ACCEPTED_27001.items()} | {
     f"iso9001-2015:{k}": v for k, v in ACCEPTED_9001.items()
 }
 MUST_NOT_BE_CONFORM = {
-    f"iso27001-2022:{c}" for c in ("6.1.2", "6.1.3", "9.2", "A.5.30", "A.8.15", "A.8.24", "A.8.28")
+    f"iso27001-2022:{c}" for c in ("6.1.2", "6.1.3", "9.2.2", "A.5.30", "A.8.15", "A.8.24", "A.8.28")
 } | {f"iso9001-2015:{c}" for c in ("7.2", "7.5.3", "8.7", "9.2", "9.3")}
 
 
@@ -161,9 +161,9 @@ def test_sample_quote_missing_refuses_start(tmp_path, make_settings) -> None:  #
 def test_standards_in_scope(signed_in: TestClient) -> None:
     std = {x["pack_id"]: x for x in overview(signed_in)["standards"]}
     assert list(std) == ["iso27001-2022", "iso9001-2015"]
-    assert (std["iso27001-2022"]["in_scope"], std["iso27001-2022"]["pack_total"]) == (15, 120)
+    assert (std["iso27001-2022"]["in_scope"], std["iso27001-2022"]["pack_total"]) == (15, 123)
     assert (std["iso9001-2015"]["in_scope"], std["iso9001-2015"]["pack_total"]) == (12, 53)
-    assert std["iso27001-2022"]["scope_note"] == "15 of 120 requirements in scope; not a full assessment"
+    assert std["iso27001-2022"]["scope_note"] == "15 of 123 requirements in scope; not a full assessment"
     assert (std["iso27001-2022"]["covered"], std["iso27001-2022"]["ready"], std["iso27001-2022"]["contradicted"]) == (
         7,
         5,
@@ -216,13 +216,13 @@ def test_documents_due_for_review(signed_in: TestClient) -> None:
 def test_blockers_put_major_gaps_first(signed_in: TestClient) -> None:
     blockers = overview(signed_in)["dashboard"]["blockers"]
     keys = [b["key"] for b in blockers]
-    assert keys[:2] == ["iso27001-2022:9.2", "iso9001-2015:9.2"]
+    assert keys[:2] == ["iso27001-2022:9.2.2", "iso9001-2015:9.2"]
     assert keys[2:4] == ["iso27001-2022:A.5.18", "iso9001-2015:8.4.1"]
 
 
 def test_topics_know_their_requirements(signed_in: TestClient) -> None:
     topics = {t["key"]: t for t in overview(signed_in)["landscape"]["topics"]}
-    assert set(topics["internal_audit"]["open_gap_keys"]) == {"iso27001-2022:9.2", "iso9001-2015:9.2"}
+    assert set(topics["internal_audit"]["open_gap_keys"]) == {"iso27001-2022:9.2.2", "iso9001-2015:9.2"}
     assert "iso27001-2022:A.5.18" in topics["access_review"]["open_gap_keys"]
     assert topics["security_awareness"]["open_gap_keys"] == []
 

@@ -268,7 +268,7 @@ def test_decisions_survive_a_restart(scanned: TestClient, scan_settings: Setting
 
 def test_decisions_and_events_are_append_only(scanned: TestClient, db: Database, admin: Database) -> None:
     audit = scanned.get("/v1/overview").json()["audit_id"]
-    scanned.post(f"/v1/audits/{audit}/requirements/iso27001-2022:9.2/decisions", json={"state": None, "note": "seen"})
+    scanned.post(f"/v1/audits/{audit}/requirements/iso27001-2022:9.2.2/decisions", json={"state": None, "note": "seen"})
     for table in ("decision", "event"):
         # The application role inside its workspace, and a superuser past row-level security: both refused.
         with pytest.raises(psycopg.errors.RaiseException), db.tx(DEMO_WORKSPACE) as tx:

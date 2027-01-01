@@ -23,7 +23,7 @@ organisation's own framework is one more directory in the same format.
 
 | Pack | Standard | Requirements | Documented information flagged |
 |---|---|---|---|
-| `normpacks/iso27001-2022/` | ISO/IEC 27001:2022 | 120: clauses 4 to 10 (27) and Annex A (93) | 24 |
+| `normpacks/iso27001-2022/` | ISO/IEC 27001:2022 with Amendment 1:2024 (pack 1.1.0) | 123: clauses 4 to 10 (30, with 9.2 and 9.3 in their sub-clauses) and Annex A (93) | 24 |
 | `normpacks/iso9001-2015/` | ISO 9001:2015 | 53 | 28 |
 | `normpacks/demo-baseline-1/` | Demo baseline framework 1.0, made up for this repository | 12 | 4 |
 | `normpacks/ensia-bio2/` | BIO2 1.3 government measures, a selection for ENSIA | 35 of 117 measure numbers | see the pack |
@@ -135,6 +135,13 @@ documents ([claims](site-claims.md)).
     controls (29). The full list is from one overview (docs.modulos.ai); the counts and seven numbers,
     with four 2019-to-2025 examples, are confirmed by a second (isms.online). The pack covers A.1 and A.2;
     clauses 4 to 10 and table A.3 are left out.
+- **ISO/IEC 27001:2022, pack 1.1.0 (2 January 2027).** Amendment 1:2024 adds a climate-change
+  consideration to 4.1 and 4.2; both questions now ask about it, in our own words. 9.2 and 9.3 follow the
+  2022 numbering: 9.2.1 (audits at planned times) and 9.2.2 (the programme), 9.3.1 (review at planned
+  times), 9.3.2 (what the review looks at) and 9.3.3 (its decisions, kept as evidence); 123 requirements.
+  The demo set's 9.2 and 9.3 became 9.2.2 and 9.3.3, the sub-clauses their questions and gold answers were
+  about; gold states unchanged. The structure is from the public table of contents; the questions are still
+  unchecked against a licensed copy (`checked_against_licensed_copy: false`, #55).
 - **BIO 1.04.** Numbers checked against the public BIO v1.04zv (138 government measures, numbered after
   the ISO/IEC 27002:2017 control plus a sequence number); `bio-1-04` is a selection of 30. ENSIA 2025
   still uses BIO 1.04, so this pack is what municipalities are assessed against today; `ensia-bio2` is
@@ -201,8 +208,13 @@ question or theme, a duplicate clause, or an id that does not match its director
 ## Scope: what an audit looks at
 
 A pack is the whole standard; an audit takes a **scope** per standard, a subset of clauses. The
-screen and the export state it as "15 of 120 requirements in scope; not a full assessment". The demo
+screen and the export state it as "15 of 123 requirements in scope; not a full assessment". The demo
 scope is in `eval/demo/sample.yaml`: 15 clauses of ISO/IEC 27001:2022 and 12 of ISO 9001:2015.
+
+A sub-clause and its parent count as the same place in the shared structure of clauses 4 to 10: ISO/IEC
+27001 9.2.2 links to ISO 9001 9.2 on the requirement screen (`same_structure` in
+`src/theauditflow/sample/overview.py`). Annex A is not shared, and past 8.1 each standard fills clause 8
+with its own subject, so there only the same number links.
 
 ## Why there is no standard text: a design constraint
 

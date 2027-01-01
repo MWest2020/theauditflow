@@ -205,7 +205,7 @@ standards:
       questions:
         - {role: management, text: "Who decided which risks are accepted, and where is that recorded?"}
         - {role: security_officer, text: "Is there an overview of the controls you chose and why? Where is it kept?"}
-    "9.2":
+    "9.2.2":
       state: major
       basis: absence
       rationale: "No audit programme or audit report was found, and the management review states that there were no audit results this year."
@@ -215,7 +215,7 @@ standards:
       questions:
         - {role: management, text: "When was the last internal audit, and who carried it out?"}
         - {role: security_officer, text: "Is there a planning of internal audits for the coming year?"}
-    "9.3":
+    "9.3.3":
       state: conform
       basis: quote
       rationale: "The minutes of the 2025 management review show inputs (audits, incidents, risks), decisions and actions with owners."

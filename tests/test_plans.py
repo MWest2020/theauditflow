@@ -162,7 +162,7 @@ def test_a_real_size_scan_estimate_fits_its_plan(tmp_path: Path) -> None:
     packs = load_packs(REPO_ROOT / "normpacks")
     iso = {pid: p for pid, p in packs.items() if pid in ("iso27001-2022", "iso9001-2015")}
     full = scope_items(iso, {pid: [r.clause for r in p.requirements] for pid, p in iso.items()})
-    assert len(full) == 173
+    assert len(full) == 176  # 123 + 53 since the 27001 pack split 9.2 and 9.3 (pack 1.1.0)
     estimate = estimate_tokens(
         docs,
         full,

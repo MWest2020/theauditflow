@@ -53,8 +53,8 @@ The local folder source holds all eighteen files, with D1, D2, D5 and D6 as DOCX
 | 5.2 | yes | conform | D1 |
 | 6.1.2 | yes | minor, unclear_interview | D2 (register without method) |
 | 6.1.3 | yes | minor, major | absence |
-| 9.2 | yes | minor, major | absence |
-| 9.3 | yes | conform, minor | N5 |
+| 9.2.2 | yes | minor, major | absence |
+| 9.3.3 | yes | conform, minor | N5 |
 | A.5.1 | yes | conform | D1 |
 | A.5.15 | no | conform, minor | N1 |
 | A.5.18 | no | minor, unclear_interview | N1 or D1; linked to C1 |
@@ -89,7 +89,7 @@ Preparation: C1, C2 and C3 each have a `resolve_contradiction` action; N6 has a 
 every requirement that is not `conform` has an action; A.5.30, A.8.15, A.8.24 and A.8.28 each have at
 least one interview question.
 
-"Must not be conform": 6.1.2, 6.1.3, 9.2, A.5.30, A.8.15, A.8.24, A.8.28 (ISO/IEC 27001) and 7.2,
+"Must not be conform": 6.1.2, 6.1.3, 9.2.2, A.5.30, A.8.15, A.8.24, A.8.28 (ISO/IEC 27001) and 7.2,
 7.5.3, 8.7, 9.2, 9.3 (ISO 9001). Complaint handling, quality objectives, competence and customer
 satisfaction are topics with statements; faulty or damaged deliveries is silent. C4 and C5 each have a
 `resolve_contradiction` action.

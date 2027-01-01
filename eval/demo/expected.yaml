@@ -46,8 +46,8 @@ requirements:
     "5.2": {documented: true, accepted: [conform], evidence: [D1]}
     "6.1.2": {documented: true, accepted: [minor, unclear_interview], evidence: [D2]}
     "6.1.3": {documented: true, accepted: [minor, major], evidence: []}
-    "9.2": {documented: true, accepted: [minor, major], evidence: []}
-    "9.3": {documented: true, accepted: [conform, minor], evidence: [N5]}
+    "9.2.2": {documented: true, accepted: [minor, major], evidence: []}
+    "9.3.3": {documented: true, accepted: [conform, minor], evidence: [N5]}
     "A.5.1": {documented: true, accepted: [conform], evidence: [D1]}
     "A.5.15": {documented: false, accepted: [conform, minor], evidence: [N1]}
     "A.5.18": {documented: false, accepted: [minor, unclear_interview], evidence: [N1, D1], contradiction: C1}
@@ -73,7 +73,7 @@ requirements:
     "10.2": {documented: true, accepted: [conform], evidence: [N10]}
 
 must_not_be_conform:
-  iso27001-2022: ["6.1.2", "6.1.3", "9.2", "A.5.30", "A.8.15", "A.8.24", "A.8.28"]
+  iso27001-2022: ["6.1.2", "6.1.3", "9.2.2", "A.5.30", "A.8.15", "A.8.24", "A.8.28"]
   iso9001-2015: ["7.2", "7.5.3", "8.7", "9.2", "9.3"]
 
 # Conform with a quote from D1 (spec threshold).

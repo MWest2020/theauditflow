@@ -42,8 +42,8 @@ that quotes it. Serves: FO-015, FO-009.
 
 #### Scenario: Same clause in two standards
 
-- **WHEN** ISO/IEC 27001 clause 9.2 is opened
-- **THEN** it links to ISO 9001 clause 9.2
+- **WHEN** ISO/IEC 27001 clause 9.2.2 is opened
+- **THEN** it links to ISO 9001 clause 9.2, its parent in the shared structure
 
 ### Requirement: Decisions from the screen
 

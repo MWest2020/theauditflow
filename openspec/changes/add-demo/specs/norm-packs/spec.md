@@ -37,11 +37,11 @@ checked the wording against a licensed copy. Serves: FO-012 (no id covers licens
 ### Requirement: Full packs for ISO/IEC 27001:2022 and ISO 9001:2015, demo scope per audit
 
 The system SHALL ship two packs listing every requirement of the standard in our own words:
-`iso27001-2022` (clauses 4 to 10, 27 entries, and Annex A, 93 entries) and `iso9001-2015` (53
+`iso27001-2022` (clauses 4 to 10, 30 entries since pack 1.1.0, and Annex A, 93 entries) and `iso9001-2015` (53
 entries), each requirement with a theme, label, question and documented-information flag. An audit
 SHALL take a scope per standard (a subset of the pack's clauses), and the screen and export SHALL
 state the scope as "<n> of <total> requirements in scope; not a full assessment". The demo scope is
-the 15 clauses 5.2, 6.1.2, 6.1.3, 9.2, 9.3, A.5.1, A.5.15, A.5.18, A.5.24, A.5.30, A.6.3, A.8.13,
+the 15 clauses 5.2, 6.1.2, 6.1.3, 9.2.2, 9.3.3, A.5.1, A.5.15, A.5.18, A.5.24, A.5.30, A.6.3, A.8.13,
 A.8.15, A.8.24, A.8.28 of ISO/IEC 27001:2022 and the 12 clauses 4.3, 5.2, 6.2, 7.2, 7.5.3, 8.2.1,
 8.4.1, 8.7, 9.1.2, 9.2, 9.3, 10.2 of ISO 9001:2015. Serves: FO-012.
 

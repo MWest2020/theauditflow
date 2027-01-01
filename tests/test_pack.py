@@ -10,8 +10,8 @@ DEMO_SCOPE_27001 = [
     "5.2",
     "6.1.2",
     "6.1.3",
-    "9.2",
-    "9.3",
+    "9.2.2",
+    "9.3.3",
     "A.5.1",
     "A.5.15",
     "A.5.18",
@@ -29,7 +29,9 @@ PACKS = REPO_ROOT / "normpacks"
 
 def test_full_packs_load() -> None:
     packs = load_packs(PACKS)
-    assert len(packs["iso27001-2022"].requirements) == 120  # clauses 4 to 10 (27) and Annex A (93)
+    assert (
+        len(packs["iso27001-2022"].requirements) == 123
+    )  # clauses 4 to 10 (30, with 9.2 and 9.3 split) and Annex A (93)
     assert len(packs["iso9001-2015"].requirements) == 53
     annex = [r.clause for r in packs["iso27001-2022"].requirements if r.clause.startswith("A.")]
     assert len(annex) == 93
@@ -106,3 +108,19 @@ def test_statement_instead_of_question_is_refused(tmp_path: Path) -> None:
 def test_only_our_own_fields_reach_a_model() -> None:
     req = load_packs(PACKS)["iso27001-2022"].by_clause()["A.5.18"]
     assert set(req.for_model()) == {"clause", "label", "question", "documented_information_required"}
+
+
+def test_a_sub_clause_relates_to_its_parent_in_the_shared_structure() -> None:
+    from theauditflow.sample.overview import same_structure
+
+    assert same_structure("9.2.2", "9.2") and same_structure("9.3", "9.3.1") and same_structure("5.2", "5.2")
+    assert not same_structure("9.2.1", "9.2.2")
+    assert not same_structure("A.5.1", "A.5.1")  # Annex A is not shared
+    assert not same_structure("8.2", "8.2.1")  # past 8.1 each standard has its own clause 8
+    assert same_structure("8.1", "8.1")
+
+
+def test_27001_has_the_2022_sub_clauses_of_9_2_and_9_3() -> None:
+    clauses = load_packs(PACKS)["iso27001-2022"].by_clause()
+    assert {"9.2.1", "9.2.2", "9.3.1", "9.3.2", "9.3.3"} <= set(clauses)
+    assert "9.2" not in clauses and "9.3" not in clauses
