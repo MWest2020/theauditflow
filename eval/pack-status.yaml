@@ -19,11 +19,9 @@ packs:
     row: "At least 12 of 15 proposals within the accepted states"
     gaps:
       en:
-        - "Amendment 1:2024 (climate change in clauses 4.1 and 4.2) is not in the pack yet."
-        - "Clauses 9.2 and 9.3 are one question each, not split into their sub-clauses."
+        - "Measured so far on 15 of its 123 requirements (the demo set)."
       nl:
-        - "Wijziging 1:2024 (klimaatverandering in 4.1 en 4.2) zit nog niet in het pakket."
-        - "9.2 en 9.3 zijn elk één vraag, nog niet gesplitst in hun subclausules."
+        - "Tot nu toe gemeten op 15 van de 123 eisen (de demoset)."
   iso9001-2015:
     name: "ISO 9001:2015"
     set: eval/demo
