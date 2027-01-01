@@ -9,6 +9,7 @@ import { href } from "./router";
 import { t } from "./strings";
 
 type S = components["schemas"];
+const MODELS_DOC = "https://github.com/MWest2020/theauditflow/blob/main/docs/reference/models-and-tokens.md";
 export type MaskingHooks = { announce(text: string): void };
 
 const code = (error: unknown): string => String((error as { code?: unknown } | undefined)?.code ?? "");
@@ -53,7 +54,7 @@ export function maskingView(ctx: Ctx, hooks: MaskingHooks): HTMLElement {
       { class: "card" },
       h("h2", {}, t.mask.settingTitle),
       h("label", { class: "check-inline", for: "masking-on" }, box, h("strong", {}, t.mask.setting)),
-      h("p", { class: "muted" }, info.enabled ? t.mask.onLead : t.mask.offLead),
+      h("p", { class: "muted" }, ...(info.enabled ? [t.mask.onLead] : [t.mask.offLead, " ", h("a", { href: MODELS_DOC, target: "_blank", rel: "noopener" }, t.mask.offProviderLink)])),
       info.may_switch ? null : h("p", { class: "sub" }, t.mask.ownerOnly),
       info.available ? null : h("p", { class: "pill pill-warn" }, icon("warn"), t.mask.unavailable),
       h("p", { class: "sub" }, t.mask.layers(info.patterns, info.recogniser || t.mask.noRecogniser, info.version)),

@@ -68,8 +68,7 @@ Then click **Start the model step** (after an ingest) or **Start scan**. The ste
 read and extract, duplicates and versions, mask personal data, what each document says, landscape,
 contradictions, requirements, actions and questions. While the scan runs, **Findings per chapter**
 shows provisional states as soon as a chapter is triaged. On the demo set with a real model a
-whole scan took 192 to 212 seconds in the measured scans of 30 and 31 December; the first-run card still says
-"a minute".
+whole scan took 192 to 212 seconds in the measured scans of 30 and 31 December.
 
 ![The scan panel after the model step, with the document list opened](img/first-scan-3-finished.png)
 

@@ -76,8 +76,7 @@ Open before the site may name masking: the 250-document run and the remaining ta
 - **The rest of the text still goes to the model provider.** Masking removes identifiers, not the
   content. Where the text goes depends on the provider ([models and tokens](models-and-tokens.md)):
   on the dev preview that is the Anthropic API directly, not an EU region. The Masking page's "Off"
-  sentence ("inside the EU, without retention by the provider") describes the planned `bedrock` route,
-  not today's dev preview.
+  sentence says only that the text goes to the configured model provider, and links to that page.
 - **Over-masking can change an answer.** The recogniser also masks role words and some system names.
   In one evaluation it masked a system name as a person and that requirement lost its evidence. Add such
   words to the never-mask list.
