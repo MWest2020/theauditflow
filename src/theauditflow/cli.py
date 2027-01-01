@@ -96,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     st.add_argument(
         "--licence-confirmed",
         action="store_true",
-        help="activate: the organisation confirms its licence allows this use, including the model provider",
+        help="activate: the text is the organisation's own, or its licence allows AI processing (ADR 0015)",
     )
     st.add_argument("--by", default="operator-cli", help="who made the change, for the record")
     dl = sub.add_parser("delete-workspace", help="delete every row of one workspace, on request (operator)")

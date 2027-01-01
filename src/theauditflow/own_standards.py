@@ -1,15 +1,18 @@
-"""A workspace's own standards: bring your own standard (docs/reference/own-standards.md).
+"""A workspace's own standards: the organisation's own criteria (docs/reference/own-standards.md, ADR 0015).
 
-The customer uploads the norm document they hold a licence for. `packs.importer` reads its requirement
+The customer uploads a document with their own criteria (policies, procedures, internal controls, a
+customer's requirements, or a framework whose licence allows AI processing; never the text of an ISO or
+NEN standard without a separate AI licence). `packs.importer` reads its requirement
 structure into a draft; the customer reviews and edits the list (number, theme, title, text, whether
-the standard asks for documented information, whether the requirement is in use), confirms that their
-licence allows this use, and activates it. From then on it is a pack of that workspace only: the scan,
-the scope and the overview of that workspace see it next to the starter packs on disk; no other
-workspace can read it (forced row-level security on both tables), and it is deleted with the workspace.
+the standard asks for documented information, whether the requirement is in use), confirms that the text
+is their own or its licence allows this use, and activates it. From then on it is a pack of that
+workspace only: the scan, the scope and the overview of that workspace see it next to the starter packs
+on disk; no other workspace can read it (forced row-level security on both tables), and it is deleted
+with the workspace.
 
 The uploaded file is not kept (ADR 0004); only the reviewed list and a hash of the upload.
 
-Who reads the text is the customer's choice, because it depends on their licence: by default only the
+Who reads the text is the customer's choice: by default only the
 roles that edit the workspace (owner and consultant) see a requirement's full text; the owner can open it
 to every member (`set_text_readers`). The other roles get number and title, in every answer of the API
 (`sees_text` is checked where the text leaves the server).
@@ -37,7 +40,7 @@ from theauditflow.packs.importer import (
 )
 from theauditflow.packs.loader import OWN_PREFIX, OwnRequirement, Pack, Reviewer
 
-LICENCE = "The organisation's own licensed copy, kept in this workspace only"
+LICENCE = "The organisation's own criteria, kept in this workspace only"
 
 
 # Who may read the full text of the workspace's own standards: the editing roles only (the default), or
@@ -291,8 +294,8 @@ def activate(tx: Tx, sid: str, by: str, licence_confirmed: bool, revision: int) 
     if not licence_confirmed:
         raise OwnStandardError(
             "licence_not_confirmed",
-            "Confirm that your licence for this standard allows you to use its text in this tool, including "
-            "processing by the AI model during a scan.",
+            "Confirm that this text is your organisation's own, or that its licence allows processing by an AI "
+            "model during a scan. The text of an ISO or NEN standard needs a separate AI licence from ISO or NEN.",
         )
     problems = check_requirements(cur.requirements)
     if problems:

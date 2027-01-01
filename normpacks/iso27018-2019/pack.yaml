@@ -12,6 +12,11 @@ reviewer:
   name: "pending"
   checked_against_licensed_copy: false
   note: "Annex A numbering follows the 2019 edition, which is one higher in the first digit than the 2014 edition (A.2.1 in 2019 was A.1.1 in 2014; A.12.x was A.11.x). Checked against one public overview of the 2019 edition (25 controls, A.2.1 to A.12.2), not against a licensed copy. The guidance on ISO/IEC 27002 controls is left out. ISO/IEC 27018:2025 (third edition, aligned with ISO/IEC 27002:2022) has replaced the 2019 edition; this pack is kept as the previous edition; the current one is iso27018-2025. Every label and question is the pack author's reading of the subject, not the clause text."
+licence_check:
+  group: "B"
+  verified: true
+  source: "https://standards.iteh.ai/catalog/standards/iso/b9e6a781-88ca-4f06-b719-94dd1458fa8d/iso-37003-2025"
+  note: "ISO's licensing and use terms: no AI use of the text without a specific licence; our own words only."
 requirements:
   - clause: "A.2.1"
     theme: "Rights of the people in the data"

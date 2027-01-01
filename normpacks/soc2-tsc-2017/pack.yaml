@@ -10,6 +10,10 @@ reviewer:
   name: "pending"
   checked_against_licensed_copy: false
   note: "Our own questions per criterion number; the AICPA text is not included. Criterion numbers and the general subject were checked against public crosswalks; wording and documented-information flags are the pack author's reading, to be checked against the AICPA document before use outside the demo. SOC 2 asks for evidence of operation broadly; the flag marks where a written policy or procedure is the usual evidence."
+licence_check:
+  group: "pending"
+  verified: false
+  note: "The AICPA terms reportedly object to AI use of their content and to derivative works; not yet verified (issue #56). Not advertised until it is."
 requirements:
   # --- Common criteria (security) ------------------------------------------
   - clause: "CC1.1"

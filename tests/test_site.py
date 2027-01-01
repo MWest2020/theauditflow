@@ -22,8 +22,8 @@ ALL_PAGES = ["/site/" + k for k in site_pages(SITE)]
 PAGES = [p for p in ALL_PAGES if not p.startswith("/site/preview/")]  # the live site
 # Style previews: the same pages under /site/preview/<key>/, each with its own stylesheet.
 PREVIEWS = tuple(k for k in ("a", "b", "c") if (SITE / "styles" / f"{k}.css").exists())
-DUTCH = ["", "bewijs/", "wat-je-krijgt/", "prijs/", "vertrouwen/", "open-source/"]
-ENGLISH = ["en/", "en/proof/", "en/what-you-get/", "en/pricing/", "en/trust/", "en/open-source/"]
+DUTCH = ["", "bewijs/", "normen/", "wat-je-krijgt/", "prijs/", "vertrouwen/", "open-source/"]
+ENGLISH = ["en/", "en/proof/", "en/standards/", "en/what-you-get/", "en/pricing/", "en/trust/", "en/open-source/"]
 # Anchors of the single page of 22 December, and where each section lives now.
 MOVED = {
     "/site/": {
@@ -62,7 +62,7 @@ def ids(html: str) -> set[str]:
 DOCS = "https://github.com/MWest2020/theauditflow/blob/main/docs/"
 
 
-def test_the_site_has_six_pages_in_each_language() -> None:
+def test_the_site_has_seven_pages_in_each_language() -> None:
     assert sorted(PAGES) == sorted("/site/" + p for p in DUTCH + ENGLISH)
 
 

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Normpakketten: zo werken ze en hoe ver ze getest zijn · {{DISPLAY_NAME}}</title>
+<meta name="description" content="Per clausule één vraag in eigen woorden, nooit de tekst van de norm. Per pakket hoeveel eisen erin zitten, hoeveel er gemeten zijn en met welke uitkomst.">
+
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles/c.css">
+<link rel="stylesheet" href="../../../styles/preview-bar.css">
+<link rel="alternate" hreflang="en" href="../en/standards/">
+</head>
+<body class="pg-standards">
+<a class="skip" href="#main">Naar de inhoud</a>
+<nav class="pv-bar" aria-label="Stijlvoorbeelden"><span class="pv-label">Stijlvoorbeeld</span><a href="../../../normen/">Huidige stijl</a><a href="../../../preview/a/normen/">A</a><a href="../../../preview/b/normen/">B</a><a href="../../../preview/c/normen/" aria-current="page">C</a></nav>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-neq" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M16 4.5L8 19.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 017 0v3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 8a2 2 0 012-2h4l2 2h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10.4"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 5h14v11h-8l-4 4v-4H5z"/><path d="M9 9.5h6M9 12.5h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9.5" r="2.3"/><path d="M17 14.3c2.3.3 4 2.6 4 5.7"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8.5 16v-4M12.5 16V8M16.5 16v-6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10M4 7l1.2 1.2L7.4 6M4 12l1.2 1.2L7.4 11M4 17l1.2 1.2L7.4 16"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.8" cy="8.8" r="1.3"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M7.5 7.25h.01M7.5 16.75h.01"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.5L20 3.5M16 7.5l3 3"/></symbol>
+  <symbol id="i-model" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.8 5.8l2.7 2.7M15.5 15.5l2.7 2.7M18.2 5.8l-2.7 2.7M8.5 15.5l-2.7 2.7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.6-4.6M8.6 11l1.8 1.8 3-3.2"/></symbol>
+  <symbol id="i-decide" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-3.9 3.1-7 7-7 1 0 2 .2 2.9.6M14.5 17.5l2.2 2.2 4.3-4.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5L12 13l8.5-5.5"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../" aria-label="{{DISPLAY_NAME}}, naar de startpagina">
+      <svg class="mark" aria-hidden="true" viewBox="0 0 28 28"><rect class="mark-bg" width="28" height="28" rx="8"/><path class="mark-fg" d="M8 14.5l4.2 4.2L20.5 10"/></svg><span class="name">{{DISPLAY_NAME}}</span>
+    </a>
+    <nav class="nav" aria-label="Hoofdnavigatie">
+      <a href="../bewijs/">Het bewijs</a>
+      <a href="../normen/" aria-current="page">Normen</a>
+      <a href="../wat-je-krijgt/">Wat je krijgt</a>
+      <a href="../prijs/">Prijs</a>
+      <a href="../vertrouwen/">Vertrouwen</a>
+      <a href="../open-source/">Open source</a>
+      <a href="{{DOCS_URL}}/index.md#using-it">Documentatie</a>
+    </nav>
+    <div class="top-act">
+      <a class="lang" href="../en/standards/" lang="en" hreflang="en" aria-label="EN: English version">EN</a>
+      <a class="btn btn-s" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Plan een demo</a>
+      <details class="menu">
+        <summary aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+        <nav class="menu-panel" aria-label="Menu">
+          <a href="../">Home</a>
+          <a href="../bewijs/">Het bewijs</a>
+          <a href="../normen/" aria-current="page">Normen</a>
+          <a href="../wat-je-krijgt/">Wat je krijgt</a>
+          <a href="../prijs/">Prijs</a>
+          <a href="../vertrouwen/">Vertrouwen</a>
+          <a href="../open-source/">Open source</a>
+          <a href="{{DOCS_URL}}/index.md#using-it">Documentatie</a>
+          <a class="menu-lang" href="../en/standards/" lang="en" hreflang="en">English version</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Normpakketten</p>
+    <h1>Zo werken de normpakketten, <em>en zo ver zijn ze getest.</em></h1>
+    <p class="lede">Een normpakket is een lijst vragen in eigen woorden, één per clausule of beheersmaatregel. Er staat geen tekst van de norm in. Hieronder: hoe {{DISPLAY_NAME}} het gebruikt, wat er per pakket gemeten is, en wat je zelf kunt inladen.</p>
+  </div>
+</section>
+
+<section class="sec" id="werking" aria-labelledby="h-werking">
+  <div class="wrap grid">
+    <p class="kicker">Hoe het werkt</p>
+    <div class="col">
+      <h2 id="h-werking">Per clausule één vraag. <em>Je documenten geven antwoord.</em></h2>
+      <ul class="feat">
+        <li><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><h3>Per clausule één vraag</h3><p>Per clausule of beheersmaatregel de vraag die een auditor zou stellen, in eigen woorden, onder het nummer. Gegroepeerd per hoofdstuk of thema, zoals in de norm.</p></li>
+        <li><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><h3>Bewijs uit je documenten</h3><p>Per vraag zoekt het model bewijs in je documenten en stelt een uitkomst voor, met het letterlijke citaat en de vindplaats. Code controleert elk citaat woord voor woord; mensen beslissen.</p></li>
+        <li><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Nooit de tekst van de norm</h3><p>In het pakket staat geen tekst van de norm. Je houdt je eigen licentie-exemplaar ernaast, en de auditor toetst aan de echte norm.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tint" id="stand" aria-labelledby="h-stand">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Stand per pakket</p>
+      <h2 id="h-stand">Hoe ver elk pakket getest is.</h2>
+      <p class="lede">Gemeten op voorbeelddocumenten die we zelf schreven: per set een verzonnen organisatie, met de verwachte antwoorden vooraf met de hand geschreven. Van elk pakket is maar een deel gemeten. Een pakket slaagt als minstens 80&nbsp;% van de gemeten eisen binnen de verwachte antwoorden valt en elke andere drempel gehaald is.</p>
+    </div>
+    <div class="ps-wrap">
+<table class="cmp ps">
+<caption class="vh">Stand per normpakket</caption>
+<thead><tr><th scope="col">Norm en editie</th><th scope="col">In het pakket</th><th scope="col">Gemeten</th><th scope="col">Uitkomst</th><th scope="col">Licentie</th><th scope="col">Naast een licentie-exemplaar gelegd</th><th scope="col">Bekende gaten</th></tr></thead>
+<tbody>
+<tr class="ps-pass"><th scope="row" data-label="Norm en editie"><b>ISO/IEC 27001:2022</b></th><td class="ps-num" data-label="In het pakket">120</td><td class="ps-num" data-label="Gemeten">15</td><td class="ps-res" data-label="Uitkomst"><a href="{{DOCS_URL}}/reference/eval-2026-12-25.md" title="het evaluatierapport">Geslaagd</a><br><span class="ps-n">14 van 15</span></td><td class="ps-lic" data-label="Licentie">B: alleen eigen woorden<br><span class="ps-n">nagegaan</span></td><td data-label="Naast een licentie-exemplaar gelegd">Nee</td><td data-label="Bekende gaten"><ul class="ps-gaps"><li>Wijziging 1:2024 (klimaatverandering in 4.1 en 4.2) zit nog niet in het pakket.</li><li>9.2 en 9.3 zijn elk één vraag, nog niet gesplitst in hun subclausules.</li></ul></td></tr>
+<tr class="ps-below"><th scope="row" data-label="Norm en editie"><b>ISO 9001:2015</b></th><td class="ps-num" data-label="In het pakket">53</td><td class="ps-num" data-label="Gemeten">12</td><td class="ps-res" data-label="Uitkomst"><a href="{{DOCS_URL}}/reference/eval-2026-12-25.md" title="het evaluatierapport">Onder de drempel</a><br><span class="ps-n">9 van 12, nodig 10</span></td><td class="ps-lic" data-label="Licentie">B: alleen eigen woorden<br><span class="ps-n">nagegaan</span></td><td data-label="Naast een licentie-exemplaar gelegd">Nee</td><td data-label="Bekende gaten"><ul class="ps-gaps"><li>Haalt de drempel van 80 % niet die voor de andere pakketten geldt.</li><li>Wijziging 1:2024 (klimaatverandering) zit nog niet in het pakket.</li><li>Voor de editie van 2026 is er nog geen pakket.</li></ul></td></tr>
+<tr class="ps-pass"><th scope="row" data-label="Norm en editie"><b>NEN 7510-1:2024</b></th><td class="ps-num" data-label="In het pakket">36</td><td class="ps-num" data-label="Gemeten">17</td><td class="ps-res" data-label="Uitkomst"><a href="{{DOCS_URL}}/reference/eval-2026-12-25-nen7510.md" title="het evaluatierapport">Geslaagd</a><br><span class="ps-n">17 van 17</span></td><td class="ps-lic" data-label="Licentie">B: alleen eigen woorden<br><span class="ps-n">nagegaan</span></td><td data-label="Naast een licentie-exemplaar gelegd">Nee</td><td data-label="Bekende gaten"><ul class="ps-gaps"><li>Een selectie: 8 managementclausules en 28 beheersmaatregelen uit bijlage A, waaronder alle acht zorgspecifieke.</li></ul></td></tr>
+<tr class="ps-hold-row"><th scope="row" data-label="Norm en editie"><b>SOC 2 (Trust Services Criteria 2017)</b></th><td class="ps-num" data-label="In het pakket">61</td><td class="ps-num" data-label="Gemeten">–</td><td class="ps-res" data-label="Uitkomst"><span class="ps-hold">Licentiecheck loopt</span></td><td class="ps-lic" data-label="Licentie">nog niet bekend<br><span class="ps-n">nog niet nagegaan</span></td><td data-label="Naast een licentie-exemplaar gelegd">Nee</td><td data-label="Bekende gaten"><ul class="ps-gaps"><li>De voorwaarden van AICPA over AI-gebruik en afgeleide werken zijn nog niet nagegaan; tot dan bieden we het pakket niet aan.</li><li>Documenten laten zien hoe een beheersmaatregel is ingericht; of hij over de periode werkte, blijkt pas in het gesprek.</li></ul></td></tr>
+<tr class="ps-pass"><th scope="row" data-label="Norm en editie"><b>BIO 1.04</b></th><td class="ps-num" data-label="In het pakket">30</td><td class="ps-num" data-label="Gemeten">16</td><td class="ps-res" data-label="Uitkomst"><a href="{{DOCS_URL}}/reference/eval-2026-12-25-bio104.md" title="het evaluatierapport">Geslaagd</a><br><span class="ps-n">16 van 16</span></td><td class="ps-lic" data-label="Licentie">B: alleen eigen woorden<br><span class="ps-n">nog niet nagegaan</span></td><td data-label="Naast een licentie-exemplaar gelegd">Nee</td><td data-label="Bekende gaten"><ul class="ps-gaps"><li>Een selectie: 30 van de 138 overheidsmaatregelen.</li></ul></td></tr>
+<tr class="ps-pass"><th scope="row" data-label="Norm en editie"><b>ENSIA: BIO2 1.3</b></th><td class="ps-num" data-label="In het pakket">35</td><td class="ps-num" data-label="Gemeten">13</td><td class="ps-res" data-label="Uitkomst"><a href="{{DOCS_URL}}/reference/eval-2026-12-25-ensia.md" title="het evaluatierapport">Geslaagd</a><br><span class="ps-n">13 van 13</span></td><td class="ps-lic" data-label="Licentie">B: alleen eigen woorden<br><span class="ps-n">nog niet nagegaan</span></td><td data-label="Naast een licentie-exemplaar gelegd">Nee</td><td data-label="Bekende gaten"><ul class="ps-gaps"><li>Een selectie: 35 van de 117 maatregelen.</li></ul></td></tr>
+<tr class="ps-pass"><th scope="row" data-label="Norm en editie"><b>ENSIA: DigiD norm 3.0</b></th><td class="ps-num" data-label="In het pakket">15</td><td class="ps-num" data-label="Gemeten">6</td><td class="ps-res" data-label="Uitkomst"><a href="{{DOCS_URL}}/reference/eval-2026-12-25-ensia.md" title="het evaluatierapport">Geslaagd</a><br><span class="ps-n">6 van 6</span></td><td class="ps-lic" data-label="Licentie">B: alleen eigen woorden<br><span class="ps-n">nog niet nagegaan</span></td><td data-label="Naast een licentie-exemplaar gelegd">Nee</td><td data-label="Bekende gaten"><ul class="ps-gaps"><li>Een selectie: 15 van de 21 normen; een kleine steekproef.</li></ul></td></tr>
+<tr class="ps-pass"><th scope="row" data-label="Norm en editie"><b>ENSIA: Suwinet (GeVS 2025)</b></th><td class="ps-num" data-label="In het pakket">14</td><td class="ps-num" data-label="Gemeten">6</td><td class="ps-res" data-label="Uitkomst"><a href="{{DOCS_URL}}/reference/eval-2026-12-25-ensia.md" title="het evaluatierapport">Geslaagd</a><br><span class="ps-n">6 van 6</span></td><td class="ps-lic" data-label="Licentie">B: alleen eigen woorden<br><span class="ps-n">nog niet nagegaan</span></td><td data-label="Naast een licentie-exemplaar gelegd">Nee</td><td data-label="Bekende gaten"><ul class="ps-gaps"><li>Een selectie: 14 van de 26 maatregelen; een kleine steekproef.</li></ul></td></tr>
+<tr class="ps-pass"><th scope="row" data-label="Norm en editie"><b>ISO/IEC 27017:2026</b></th><td class="ps-num" data-label="In het pakket">35</td><td class="ps-num" data-label="Gemeten">12</td><td class="ps-res" data-label="Uitkomst"><a href="{{DOCS_URL}}/reference/eval-2026-12-25-iso-cloud-privacy.md" title="het evaluatierapport">Geslaagd</a><br><span class="ps-n">11 van 12</span></td><td class="ps-lic" data-label="Licentie">B: alleen eigen woorden<br><span class="ps-n">nagegaan</span></td><td data-label="Naast een licentie-exemplaar gelegd">Nee</td><td data-label="Bekende gaten"><ul class="ps-gaps"><li>Welke beheersmaatregelen cloudrichtlijnen hebben, is onze selectie; de nummering is deels bevestigd uit openbare bronnen.</li><li>Geslaagd nadat een ander AI-model de verwachte antwoorden opnieuw beoordeelde; nog niet door een mens bevestigd.</li></ul></td></tr>
+<tr class="ps-pass"><th scope="row" data-label="Norm en editie"><b>ISO/IEC 27018:2025</b></th><td class="ps-num" data-label="In het pakket">25</td><td class="ps-num" data-label="Gemeten">12</td><td class="ps-res" data-label="Uitkomst"><a href="{{DOCS_URL}}/reference/eval-2026-12-25-iso-cloud-privacy.md" title="het evaluatierapport">Geslaagd</a><br><span class="ps-n">11 van 12</span></td><td class="ps-lic" data-label="Licentie">B: alleen eigen woorden<br><span class="ps-n">nagegaan</span></td><td data-label="Naast een licentie-exemplaar gelegd">Nee</td><td data-label="Bekende gaten"><ul class="ps-gaps"><li>Alleen bijlage A; 20 van de 25 nummers zijn voor deze editie niet bevestigd.</li><li>Geslaagd nadat een ander AI-model de verwachte antwoorden opnieuw beoordeelde; nog niet door een mens bevestigd.</li></ul></td></tr>
+<tr class="ps-pass"><th scope="row" data-label="Norm en editie"><b>ISO/IEC 27701:2025</b></th><td class="ps-num" data-label="In het pakket">49</td><td class="ps-num" data-label="Gemeten">12</td><td class="ps-res" data-label="Uitkomst"><a href="{{DOCS_URL}}/reference/eval-2026-12-25-iso-cloud-privacy.md" title="het evaluatierapport">Geslaagd</a><br><span class="ps-n">12 van 12</span></td><td class="ps-lic" data-label="Licentie">B: alleen eigen woorden<br><span class="ps-n">nagegaan</span></td><td data-label="Naast een licentie-exemplaar gelegd">Nee</td><td data-label="Bekende gaten"><ul class="ps-gaps"><li>Alleen bijlage A, tabellen A.1 en A.2; clausules 4 tot en met 10 en tabel A.3 zitten niet in het pakket.</li><li>Geslaagd nadat een ander AI-model de verwachte antwoorden opnieuw beoordeelde; nog niet door een mens bevestigd.</li></ul></td></tr>
+<tr class="ps-below"><th scope="row" data-label="Norm en editie"><b>ISO/IEC 27017:2015</b><span class="ps-prev">vorige editie</span></th><td class="ps-num" data-label="In het pakket">34</td><td class="ps-num" data-label="Gemeten">12</td><td class="ps-res" data-label="Uitkomst"><a href="{{DOCS_URL}}/reference/eval-2026-12-24-iso-cloud-privacy.md" title="het evaluatierapport">Onder de drempel</a><br><span class="ps-n">10 van 12; andere drempel gemist</span></td><td class="ps-lic" data-label="Licentie">B: alleen eigen woorden<br><span class="ps-n">nagegaan</span></td><td data-label="Naast een licentie-exemplaar gelegd">Nee</td><td data-label="Bekende gaten"><ul class="ps-gaps"><li>Niet opnieuw geëvalueerd sinds de pakketten naar de nieuwste edities gingen.</li></ul></td></tr>
+<tr class="ps-below"><th scope="row" data-label="Norm en editie"><b>ISO/IEC 27018:2019</b><span class="ps-prev">vorige editie</span></th><td class="ps-num" data-label="In het pakket">25</td><td class="ps-num" data-label="Gemeten">12</td><td class="ps-res" data-label="Uitkomst"><a href="{{DOCS_URL}}/reference/eval-2026-12-24-iso-cloud-privacy.md" title="het evaluatierapport">Onder de drempel</a><br><span class="ps-n">9 van 12, nodig 10</span></td><td class="ps-lic" data-label="Licentie">B: alleen eigen woorden<br><span class="ps-n">nagegaan</span></td><td data-label="Naast een licentie-exemplaar gelegd">Nee</td><td data-label="Bekende gaten"><ul class="ps-gaps"><li>Niet opnieuw geëvalueerd sinds de pakketten naar de nieuwste edities gingen.</li></ul></td></tr>
+<tr class="ps-below"><th scope="row" data-label="Norm en editie"><b>ISO/IEC 27701:2019</b><span class="ps-prev">vorige editie</span></th><td class="ps-num" data-label="In het pakket">49</td><td class="ps-num" data-label="Gemeten">12</td><td class="ps-res" data-label="Uitkomst"><a href="{{DOCS_URL}}/reference/eval-2026-12-24-iso-cloud-privacy.md" title="het evaluatierapport">Onder de drempel</a><br><span class="ps-n">11 van 12; andere drempel gemist</span></td><td class="ps-lic" data-label="Licentie">B: alleen eigen woorden<br><span class="ps-n">nagegaan</span></td><td data-label="Naast een licentie-exemplaar gelegd">Nee</td><td data-label="Bekende gaten"><ul class="ps-gaps"><li>Niet opnieuw geëvalueerd sinds de pakketten naar de nieuwste edities gingen.</li></ul></td></tr>
+</tbody>
+</table>
+</div>
+    <ul class="ps-notes">
+      <li><b>Geslaagd</b> betekent: op deze voorbeelddocumenten, voor de gemeten eisen. Niet dat elke eis van het pakket getest is, en niet dat het op jouw documenten net zo gaat.</li>
+      <li><b>Naast een licentie-exemplaar gelegd</b> betekent dat een mens onze vragen naast de gelicentieerde tekst heeft gelezen. De tabel laat zien voor welke pakketten dat is gebeurd.</li>
+      <li><b>Licentie</b> is wat de licentie van het kader zelf toestaat: A de volledige tekst mag, B alleen eigen woorden, C eerst toestemming. Is de licentie nog niet nagegaan, dan bieden we het pakket niet aan en noemen we het niet getest.</li>
+      <li>De tabel wordt gemaakt uit de pakketten en de evaluatierapporten in de broncode; klik op een uitkomst voor het rapport.</li>
+      <li>ENSIA en BIO: een selectie in eigen woorden, niet officieel. {{DISPLAY_NAME}} is onafhankelijk van VNG en het ENSIA-programma.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="eigen" aria-labelledby="h-eigen">
+  <div class="wrap grid">
+    <p class="kicker">Wat je zelf inlaadt</p>
+    <div class="col">
+      <h2 id="h-eigen">Je eigen criteria wel. <em>De tekst van een norm niet.</em></h2>
+      <ul class="drivers">
+        <li><b>Je eigen criteria</b> Je beleid, procedures en interne beheersmaatregelen, de eisen van een klant, of een kader waarvan de licentie verwerking door een AI-model toestaat. Je laadt ze in je eigen werkruimte; de eisen worden uit hun nummers gelezen, en jij controleert de lijst voordat hij gebruikt wordt.</li>
+        <li><b>Niet de tekst van een ISO- of NEN-norm</b> De licentievoorwaarden van ISO en de verkoopvoorwaarden van NEN staan niet toe dat je de tekst van een norm aan een AI-dienst geeft zonder aparte licentie. Dat geldt ook voor het exemplaar dat je kocht. Gebruik voor die normen de startpakketten.</li>
+        <li><b>Eigen vragen per clausule <span class="plan-pill">Gepland</span></b> Vragen die je zelf schrijft, in je eigen woorden, naast de vragen van een startpakket. <a href="{{DOCS_URL}}/reference/own-standards.md#planned-own-questions-per-clause">Het plan (Engels)</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="intern" aria-labelledby="h-intern">
+  <div class="wrap grid">
+    <p class="kicker">Voor de interne auditor</p>
+    <div class="col">
+      <h2 id="h-intern">{{DISPLAY_NAME}} bereidt voor. <em>Jij oordeelt.</em></h2>
+      <p class="lede">Bij een interne audit doet {{DISPLAY_NAME}} de voorbereiding: per vraag vindt het het bewijs en de gaten in je documenten. Jij legt de echte norm ernaast en oordeelt; je licentie-exemplaar blijft bij jou.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="next wrap" aria-label="Volgende pagina">
+  <a class="next-a" href="../wat-je-krijgt/"><span class="next-k">Volgende</span><span class="next-h">Wat je krijgt <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+</nav>
+
+<section class="close" aria-labelledby="h-close">
+  <div class="wrap">
+    <div class="close-in">
+      <div class="close-main">
+        <h2 id="h-close">Eerst een demo.</h2>
+        <p>Mail je situatie: welke norm, welke audit en wanneer, en ongeveer hoeveel documenten. Dan laten we het voorbeeld zien.</p>
+        <p class="close-small">Eén mail is genoeg. Geen formulier, en je komt niet op een lijst. <a class="mail" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">{{CONTACT_EMAIL}}</a></p>
+      </div>
+      <div class="close-act">
+        <a class="btn btn-l" href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">Plan een demo <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost btn-l" href="../prijs/">Bekijk de prijzen</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 28 28"><rect class="mark-bg" width="28" height="28" rx="8"/><path class="mark-fg" d="M8 14.5l4.2 4.2L20.5 10"/></svg><span class="name">{{DISPLAY_NAME}}</span></span>
+      <p>Klaar voor de audit, geen certificaat.</p>
+      <ul class="foot-facts">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Hulpmiddel, geen certificering</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Geen tracking, geen cookies</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Broncode onder EUPL-1.2</li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <p class="foot-h">Pagina’s</p>
+      <ul class="foot-links">
+        <li><a href="../">Home</a></li>
+        <li><a href="../bewijs/">Het bewijs</a></li>
+        <li><a href="../normen/">Normen</a></li>
+        <li><a href="../wat-je-krijgt/">Wat je krijgt</a></li>
+        <li><a href="../prijs/">Prijs</a></li>
+        <li><a href="../vertrouwen/">Vertrouwen</a></li>
+        <li><a href="../open-source/">Open source</a></li>
+      </ul>
+      <p class="foot-h">Documentatie</p>
+      <ul class="foot-links">
+        <li><a href="{{DOCS_URL}}/index.md#using-it">Overzicht (Engels)</a></li>
+        <li><a href="{{DOCS_URL}}/explanation/how-lantri-works.md">Hoe het werkt (Engels)</a></li>
+        <li><a href="{{DOCS_URL}}/how-to/first-scan.md">Je eerste scan (Engels)</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <p class="foot-h">Contact</p>
+      <ul class="foot-links">
+        <li><a href="mailto:{{CONTACT_EMAIL}}?subject=Demo%20audit-prep%20scan">{{CONTACT_EMAIL}}</a></li>
+        <li><a href="../en/standards/" lang="en" hreflang="en">English version</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

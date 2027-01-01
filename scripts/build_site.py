@@ -6,6 +6,8 @@
 The body of each page is a fragment in `site-src/<lang>/<name>.html`. In a fragment `{{ROOT}}` is the
 relative path to the site root ("", "../" or "../../"), so every link stays relative. The API fills in
 `{{DISPLAY_NAME}}` and `{{CONTACT_EMAIL}}` when it serves a page; they stay as they are here.
+`{{PACK_STATUS}}` becomes the status table per standard pack, generated from the packs and the evaluation
+reports (`theauditflow.pack_status`); the same table is written into docs/reference/norm-packs.md.
 """
 
 from __future__ import annotations
@@ -14,6 +16,8 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+from theauditflow import pack_status
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site-src"
@@ -105,6 +109,15 @@ NL = Lang(
             "en een voorbeeld waarin je zelf besluit.",
         ),
         Page(
+            "standards",
+            "normen/",
+            "standards",
+            "Normen",
+            "Normpakketten: zo werken ze en hoe ver ze getest zijn · {{DISPLAY_NAME}}",
+            "Per clausule één vraag in eigen woorden, nooit de tekst van de norm. Per pakket hoeveel eisen erin "
+            "zitten, hoeveel er gemeten zijn en met welke uitkomst.",
+        ),
+        Page(
             "package",
             "wat-je-krijgt/",
             "package",
@@ -188,6 +201,15 @@ EN = Lang(
             "The proof: three findings and deciding yourself · {{DISPLAY_NAME}}",
             "Three findings from an example, each with the exact quote and where it was found, "
             "and an example in which you decide.",
+        ),
+        Page(
+            "standards",
+            "en/standards/",
+            "standards",
+            "Standards",
+            "Standard packs: how they work and how far they are tested · {{DISPLAY_NAME}}",
+            "One question per clause in our own words, never the text of the standard. Per pack how many "
+            "requirements it holds, how many were measured and with what result.",
         ),
         Page(
             "package",
@@ -495,6 +517,8 @@ def render(lang: Lang, page: Page, style: Style | None = None) -> str:
     body = body.replace("{{ROOT}}", root)
     for name in DIAGRAMS:
         body = body.replace(f"{{{{DIAGRAM:{name}}}}}", diagram(name, lang.code))
+    if "{{PACK_STATUS}}" in body:
+        body = body.replace("{{PACK_STATUS}}", pack_status.html_table(lang.code))
     preload = "\n".join(  # previews load their fonts from their own stylesheet
         f'<link rel="preload" href="{assets}fonts/{f}" as="font" type="font/woff2" crossorigin>'
         for f in (() if style else FONTS)
@@ -629,8 +653,12 @@ def render(lang: Lang, page: Page, style: Style | None = None) -> str:
 """
 
 
+NORM_PACKS = ROOT / "docs" / "reference" / "norm-packs.md"
+
+
 def build() -> dict[Path, str]:
     pages = {OUT / p.path / "index.html": render(lang, p) for lang in LANGS for p in lang.pages}
+    pages[NORM_PACKS] = pack_status.with_table(NORM_PACKS.read_text(encoding="utf-8"))
     for st in styles():
         if (OUT / "styles" / f"{st.key}.css").exists():
             for lang in LANGS:
@@ -646,14 +674,14 @@ def main(argv: list[str]) -> int:
             str(f.relative_to(ROOT)) for f, text in pages.items() if not f.exists() or f.read_text("utf-8") != text
         ]
         if stale:
-            print("site: out of date, run `uv run python scripts/build_site.py`: " + ", ".join(stale))
+            print("site or norm-packs.md out of date, run `uv run python scripts/build_site.py`: " + ", ".join(stale))
             return 1
-        print(f"site: ok ({len(pages)} pages)")
+        print(f"site: ok ({len(pages)} files)")
         return 0
     for f, text in pages.items():
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(text, encoding="utf-8")
-    print(f"site: wrote {len(pages)} pages")
+    print(f"site: wrote {len(pages)} files")
     return 0
 
 

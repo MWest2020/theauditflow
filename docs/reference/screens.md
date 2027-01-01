@@ -184,7 +184,7 @@ The plan, what the auditor has confirmed, and what to hand over.
 | Page | Who | What |
 |---|---|---|
 | **Members** | Owner | Add people by e-mail with a role, change a role, remove; rename the workspace |
-| **Standards** | All read; owner and consultant change | The starter packs and the organisation's own standards: **Load a standard** (no model reads the file), **Check and edit**, **Activate** (owner, with a licence confirmation), scope per standard, **Save the scope**, who may read an own standard's text ([own standards](own-standards.md)) |
+| **Standards** | All read; owner and consultant change | The starter packs (one question per clause in our own words; planned: own questions per clause) and the organisation's own criteria (policies, procedures, internal controls, a customer's requirements; never the text of an ISO or NEN standard): **Load your own criteria** (no model reads the file), **Check and edit**, **Activate** (owner, confirming the text is the organisation's own or its licence allows AI processing), scope per standard, **Save the scope**, who may read an own standard's text ([own standards](own-standards.md)) |
 | **Masking** | All see the setting; the owner switches it; owner and consultant see and edit the lists | The masking setting, the dictionary (always masked), the never-mask list and **Try it** (mask a sample text, nothing stored or sent) ([masking](masking.md)) |
 | **Organisation style** | Owner | Display name, logo, primary colour (refused below WCAG AA contrast) |
 | **Audit log** | Owner, auditor | Who did what, codes and ids only, newest first |

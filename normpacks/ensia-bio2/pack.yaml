@@ -10,6 +10,11 @@ reviewer:
   name: "pending"
   checked_against_licensed_copy: false
   note: "Licence: BIO2 1.3 uses ISO/NEN text with NEN's permission, which does not extend to us; the government's own text falls under Auteurswet art. 15b; so measure numbers only, every label and question paraphrased. 117 = numbered measures in part 2 that carry a measure (not 'no measure', moved, lapsed or a cross-reference). ENSIA 2025 and 2026 still ask about BIO 1.04; this pack anticipates the move to BIO2. Selection and wording are the pack author's reading, not yet checked by a reviewer."
+licence_check:
+  group: "B"
+  verified: false
+  source: "https://zoek.officielebekendmakingen.nl/stcrt-2026-7416.html"
+  note: "The site is CC0 unless stated otherwise, but its footer reserves all rights; the PDF's own licence is not yet checked (issue #56). Measures from ISO/IEC 27002 fall under the ISO rule."
 requirements:
   # --- 5 Organisational measures ----------------------------------------
   - clause: "5.01.01"

@@ -12,6 +12,11 @@ reviewer:
   name: "pending"
   checked_against_licensed_copy: false
   note: "Numbering follows the 2019 edition (A.7.2 to A.7.5, B.8.2 to B.8.5), from public overviews, not a licensed copy. ISO/IEC 27701:2025 (published October 2025) is a standalone management system standard with clauses 4 to 10 and a restructured Annex A aligned with ISO/IEC 27002:2022, plus an annex mapping to the 2019 edition; its control numbers were not verified, so this pack is kept as the previous edition; the current one is iso27701-2025. Clauses 5 to 8 of the 2019 edition are left out. Every label and question is the pack author's reading of the subject, not the clause text."
+licence_check:
+  group: "B"
+  verified: true
+  source: "https://standards.iteh.ai/catalog/standards/iso/b9e6a781-88ca-4f06-b719-94dd1458fa8d/iso-37003-2025"
+  note: "ISO's licensing and use terms: no AI use of the text without a specific licence; our own words only."
 requirements:
   # --- Annex A: organisations that decide on the processing (controllers) ----
   - clause: "A.7.2.1"

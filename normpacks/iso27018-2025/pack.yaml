@@ -11,6 +11,11 @@ reviewer:
   name: "pending"
   checked_against_licensed_copy: false
   note: "Edition and structure from public sources only, not a licensed copy (read 25 December 2026): the publisher's preview of the third edition (August 2025: aligned with ISO/IEC 27002:2022, clauses 5 to 8 carry guidance on the 93 ISO/IEC 27002:2022 controls, Annex A the extended control set organised by the ISO/IEC 29100 privacy principles, a new Annex B maps the 2019 edition). The Annex A control numbers themselves are not in the preview; a consultancy overview (certi360.com) names A.2.1, A.5.1, A.10.1, A.11.8 and A.12.1 for the 2025 edition on the same subjects as in 2019, so this pack keeps the 2019 Annex A numbering (25 controls, A.2.1 to A.12.2) on that basis. The other 20 numbers are not confirmed for 2025. The guidance on ISO/IEC 27002 controls is left out. Every label and question is the pack author's reading of the subject, not the clause text."
+licence_check:
+  group: "B"
+  verified: true
+  source: "https://standards.iteh.ai/catalog/standards/iso/b9e6a781-88ca-4f06-b719-94dd1458fa8d/iso-37003-2025"
+  note: "ISO's licensing and use terms: no AI use of the text without a specific licence; our own words only."
 requirements:
   - clause: "A.2.1"
     theme: "Rights of the people in the data"

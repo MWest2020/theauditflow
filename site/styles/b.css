@@ -144,7 +144,7 @@ h3 { font-weight: 650; font-size: 1.0625rem; line-height: 1.3; letter-spacing: -
 .menu-panel .menu-lang::before { content: "→"; color: var(--ink-3); }
 /* under 480px the language switch lives in the menu, so the row keeps room */
 @media (min-width: 480px) { .lang { display: inline-flex; } .menu-panel .menu-lang { display: none; } }
-@media (min-width: 1180px) { .nav { display: flex; } .menu { display: none; } }
+@media (min-width: 1380px) { .nav { display: flex; } .menu { display: none; } }
 
 /* the header's own button is an outline: cobalt is kept for the action on the page itself */
 .top .btn { background: transparent; border-color: var(--edge); color: var(--ink); }

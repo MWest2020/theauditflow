@@ -148,7 +148,7 @@ h3 { line-height: 1.3; font: 600 1.25rem/1.25 var(--serif); letter-spacing: 0; w
 .menu-panel .menu-lang { margin-top: 6px; border-top: 1px solid var(--line); border-radius: 0 0 14px 14px; color: var(--ink-2); font: 500 0.8125rem/1.2 var(--mono); letter-spacing: 0.06em; }
 /* under 480px the language switch lives in the menu, so the row keeps room */
 @media (min-width: 480px) { .lang { display: inline-flex; } .menu-panel .menu-lang { display: none; } }
-@media (min-width: 1180px) { .nav { display: flex; } .menu { display: none; } }
+@media (min-width: 1380px) { .nav { display: flex; } .menu { display: none; } }
 
 /* ---------- hero and page heads ---------- */
 .hero, .page-head, .sec-first { position: relative; isolation: isolate; }
@@ -892,3 +892,37 @@ a.ref { color: var(--accent-text); padding: 12px 0 12px 8px; margin: -12px 0; te
 @media print { .top, .skip, .next, .close { display: none; } .sec { padding: 24px 0; } }
 .foot-links + .foot-h { margin-top: 24px; }
 .nav a { white-space: nowrap; }
+
+/* ---------- standard packs: the status table, generated from the packs and the evaluation reports ---------- */
+.ps-wrap { margin-top: clamp(24px, 3vw, 36px); max-width: 100%; overflow-x: auto; }
+.ps { table-layout: fixed; width: 100%; }
+.ps thead th { padding-inline: 12px; letter-spacing: 0.04em; }
+.ps tbody th, .ps td { padding-inline: 12px !important; }
+.ps thead th:nth-child(1) { width: 15%; } .ps thead th:nth-child(2), .ps thead th:nth-child(3) { width: 9%; }
+.ps thead th:nth-child(4) { width: 17%; } .ps thead th:nth-child(5) { width: 14%; } .ps thead th:nth-child(6) { width: 10%; }
+.ps thead th { vertical-align: bottom; }
+.ps tbody th { vertical-align: top; padding: 20px clamp(16px, 2.4vw, 28px); border-bottom: 1px solid var(--line); text-align: left; text-transform: none; letter-spacing: 0; font: 400 0.9375rem/1.45 var(--sans); color: var(--ink); }
+.ps tbody th b { font-weight: 600; }
+.ps tbody tr:last-child th { border-bottom: 0; }
+.ps-prev { display: block; margin-top: 4px; color: var(--ink-3); font: 500 0.75rem/1.3 var(--mono); letter-spacing: 0.04em; }
+.ps .ps-num { text-align: right; white-space: nowrap; font-family: var(--mono); color: var(--ink); }
+.ps-res, .ps-lic { overflow-wrap: anywhere; }
+.ps-res a { font-weight: 600; text-underline-offset: 3px; }
+.ps-pass .ps-res a { color: var(--accent-text); }
+.ps-below .ps-res a { color: var(--clay-text); }
+.ps-n { color: var(--ink-3); font: 500 0.8125rem/1.5 var(--mono); }
+.ps-gaps { display: grid; gap: 6px; padding: 0; list-style: none; }
+.ps-notes { display: grid; gap: 10px; margin-top: 24px; max-width: 78ch; padding-left: 1.2em; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.55; }
+.ps-notes b { color: var(--ink); }
+@media (max-width: 1099px) {
+  .ps thead th { width: auto !important; }
+  .ps, .ps tbody, .ps tr, .ps tbody th, .ps td { display: block; }
+  .ps thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ps tbody tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .ps tbody tr:last-child { border-bottom: 0; }
+  .ps tbody th, .ps td { padding: 6px 18px; border-bottom: 0; }
+  .ps tbody th { font-size: 1.0625rem; }
+  .ps td::before { content: attr(data-label); display: block; margin-bottom: 2px; color: var(--ink-3); font: 500 0.6875rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+  .ps .ps-num { text-align: left; }
+}
+.ps-hold { color: var(--ink-3); font-weight: 600; }

@@ -155,7 +155,7 @@ main { counter-reset: sec fig; }
 .menu-panel .menu-lang { color: var(--ink-2); font: 500 0.8125rem/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
 /* under 480px the language switch lives in the menu, so the row keeps room */
 @media (min-width: 480px) { .lang { display: inline-flex; } .menu-panel .menu-lang { display: none; } }
-@media (min-width: 1180px) { .nav { display: flex; } .menu { display: none; } }
+@media (min-width: 1380px) { .nav { display: flex; } .menu { display: none; } }
 
 /* ---------- hero and page heads: headline, then deck and action side by side ---------- */
 .hero { padding: clamp(40px, 6vw, 84px) 0 0; }

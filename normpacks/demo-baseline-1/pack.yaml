@@ -10,6 +10,10 @@ reviewer:
   name: "not applicable"
   checked_against_licensed_copy: false
   note: "A made-up framework for demos and tests. There is no licensed copy to check it against."
+licence_check:
+  group: "A"
+  verified: true
+  note: "Made up for this repository, under the EUPL-1.2."
 requirements:
   - clause: "DB-01"
     theme: "Direction"

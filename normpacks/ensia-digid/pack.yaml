@@ -10,6 +10,11 @@ reviewer:
   name: "pending"
   checked_against_licensed_copy: false
   note: "Numbering checked against the list of 21 DigiD norms in the VNG 'Notitie verantwoordingsstelsel ENSIA 2025' (appendix 2) and the 2026 edition; the norms are a selection from the NCSC web application guidelines (2015). Government text (Auteurswet art. 15b) and VNG content (reuse with attribution, commercial use only with VNG's permission): we cite numbers only and paraphrase every label and question. The norm applies per DigiD connection, partly to the municipality and partly to its supplier. Not yet checked by a reviewer."
+licence_check:
+  group: "B"
+  verified: false
+  source: "https://www.logius.nl/copyright"
+  note: "Logius site CC0 unless a text says otherwise; the norm document's own note could not be fetched (issue #56)."
 requirements:
   - clause: "B.01"
     theme: "Policy"
