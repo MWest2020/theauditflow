@@ -1304,6 +1304,7 @@ def _mount_site(app: FastAPI, settings: Settings) -> None:
         "{{DISPLAY_NAME}}": html.escape(settings.display_name),
         "{{CONTACT_EMAIL}}": html.escape(settings.site_contact_email),
         "{{SOURCE_REPO}}": html.escape(settings.site_source_repo),
+        "{{DOCS_URL}}": html.escape(f"https://{settings.site_source_repo}/blob/main/docs"),
     }
 
     def filled(f: Path) -> str:

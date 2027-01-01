@@ -39,6 +39,7 @@ screens), and writes `site/**/index.html`. Edit the fragment, then run
 | `{{DISPLAY_NAME}}` | `DISPLAY_NAME` | the provisional name |
 | `{{CONTACT_EMAIL}}` | `SITE_CONTACT_EMAIL` | the owner's current address; every mailto link and the visible address use it, so moving to `hallo@` on the product domain is one line |
 | `{{SOURCE_REPO}}` | `SITE_SOURCE_REPO` | the public repository, shown as text on the open-source page |
+| `{{DOCS_URL}}` | `SITE_SOURCE_REPO` | `docs/` in that repository: the Documentation link in the menu and the footer |
 
 ### Anchors on a cold load
 
@@ -98,7 +99,8 @@ the designers checked text contrast numerically (WCAG AA in both themes).
 - **No inline styles.** The API's content security policy (`style-src 'self'`) refuses `style="…"`
   attributes, so every style lives in `site.css` (an inline `flex` once collapsed the hero's bar).
 - **Nothing leaves the page.** No scripts, no forms, no cookies, no analytics, no fonts or images from
-  elsewhere; every link is relative or `mailto:`. Interaction is HTML and CSS only (radio buttons,
+  elsewhere; every link is relative or `mailto:`, except the Documentation links to `docs/` in the public
+  repository (1 January 2027: the documentation is reachable from the app and the site). Interaction is HTML and CSS only (radio buttons,
   `<details>`, `:target`). `tests/test_site.py` checks this, and that every link, anchor (also into
   another page) and font on every page resolves.
 - **Assets.** The API serves only `.css`, `.svg`, `.woff2` and `.webp` under `/site/`. The live fonts are

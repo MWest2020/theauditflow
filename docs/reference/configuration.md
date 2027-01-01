@@ -21,7 +21,7 @@ the web page source; a test fails when the default name shows up anywhere else.
 | `BASE_URL` | `http://localhost:8000` | Public address of this instance |
 | `SITE_DIR` | `site/` in the repository (`/app/site` in the image) | The product site, served at `/site/` with its placeholders filled in; see [product site](site.md) |
 | `SITE_CONTACT_EMAIL` | the owner's current address | The site's contact address: every mailto link and the visible address (`{{CONTACT_EMAIL}}`) |
-| `SITE_SOURCE_REPO` | the public repository | Shown as text on the site's open-source page (`{{SOURCE_REPO}}`) |
+| `SITE_SOURCE_REPO` | the public repository | Shown as text on the site's open-source page (`{{SOURCE_REPO}}`); the site's Documentation links point to `docs/` in it (`{{DOCS_URL}}`) |
 
 ## Sign-in, users and workspaces
 

@@ -192,7 +192,8 @@ function profile(o: Overview | null): HTMLElement | null {
       await api.DELETE("/v1/session");
       location.reload();
     });
-  sections.push(h("div", { class: "pp-menu" }, out));
+  const docs = h("a", { class: "pp-item", href: "https://github.com/MWest2020/theauditflow/blob/main/docs/index.md#using-it", target: "_blank", rel: "noopener" }, icon("document"), h("span", { class: "pp-item-text" }, t.profile.docs));
+  sections.push(h("div", { class: "pp-menu" }, docs, out));
   panel.append(...sections.filter((x): x is HTMLElement => !!x));
   panel.addEventListener("click", (e) => {
     const a = (e.target as Element).closest("a[href^='#/']");

@@ -30,6 +30,7 @@ export const t = {
   profile: {
     button: (name: string) => `Profile and organisation: ${name}`,
     view: "View",
+    docs: "Documentation",
     switchOrg: "Switch organisation",
     current: "current organisation",
     newOrg: "New organisation",

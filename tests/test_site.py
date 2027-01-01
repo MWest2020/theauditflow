@@ -59,6 +59,9 @@ def ids(html: str) -> set[str]:
     return set(re.findall(r'\sid="([^"]+)"', html))
 
 
+DOCS = "https://github.com/MWest2020/theauditflow/blob/main/docs/"
+
+
 def test_the_site_has_six_pages_in_each_language() -> None:
     assert sorted(PAGES) == sorted("/site/" + p for p in DUTCH + ENGLISH)
 
@@ -162,6 +165,13 @@ def test_site_has_no_scripts_forms_or_outside_requests() -> None:
         assert "http://" not in text and "https://" not in text and "@import" not in text, sheet
 
 
+def test_every_page_links_to_the_documentation(client: WsClient) -> None:
+    for path in ALL_PAGES:
+        html = client.get(path).text
+        assert html.count(f'href="{DOCS}index.md#using-it"') == 3, path  # menu bar, small menu, footer
+        assert f'href="{DOCS}how-to/first-scan.md"' in html, path
+
+
 def test_every_link_on_the_site_resolves(client: WsClient) -> None:
     """Every relative href, src and srcset on every page and every url() in the stylesheet is served, and
     every anchor, on the same page or on another, has its target."""
@@ -171,6 +181,11 @@ def test_every_link_on_the_site_resolves(client: WsClient) -> None:
         for attr, value in re.findall(r'\s(href|src|srcset)="([^"]+)"', html):
             for ref in [v.strip().split(" ")[0] for v in value.split(",")] if attr == "srcset" else [value]:
                 if ref.startswith(("mailto:", "data:")):
+                    continue
+                if ref.startswith("http"):  # the only way off the site: the documentation in the repository
+                    assert attr == "href" and ref.startswith(DOCS), f"{page_path}: {ref}"
+                    doc = ref.removeprefix(DOCS).partition("#")[0]
+                    assert (REPO / "docs" / doc).is_file(), f"{page_path}: {ref} is not in docs/"
                     continue
                 url, _, frag = urljoin(page_path, ref).partition("#")
                 if frag:

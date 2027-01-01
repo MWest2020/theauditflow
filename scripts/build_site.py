@@ -51,6 +51,8 @@ class Lang:
     demo: str
     demo_subject: str
     tagline: str
+    docs: str  # the link to the documentation in the repository (English in both languages)
+    docs_links: tuple[tuple[str, str], ...]  # (path under docs/, label) in the footer
     facts: tuple[str, ...]
     pages: tuple[Page, ...]
 
@@ -76,6 +78,12 @@ NL = Lang(
     demo="Plan een demo",
     demo_subject="Demo%20audit-prep%20scan",
     tagline="Klaar voor de audit, geen certificaat.",
+    docs="Documentatie",
+    docs_links=(
+        ("index.md#using-it", "Overzicht (Engels)"),
+        ("explanation/how-lantri-works.md", "Hoe het werkt (Engels)"),
+        ("how-to/first-scan.md", "Je eerste scan (Engels)"),
+    ),
     facts=("Hulpmiddel, geen certificering", "Geen tracking, geen cookies", "Broncode onder EUPL-1.2"),
     pages=(
         Page(
@@ -155,6 +163,12 @@ EN = Lang(
     demo="Book a demo",
     demo_subject="Demo%20audit-prep%20scan",
     tagline="Audit-ready, not a certificate.",
+    docs="Documentation",
+    docs_links=(
+        ("index.md#using-it", "Overview"),
+        ("explanation/how-lantri-works.md", "How it works"),
+        ("how-to/first-scan.md", "Your first scan"),
+    ),
     facts=("A finding aid, not certification", "No tracking, no cookies", "Source code under EUPL-1.2"),
     pages=(
         Page(
@@ -514,6 +528,10 @@ def render(lang: Lang, page: Page, style: Style | None = None) -> str:
         f'        <li><a href="{root + p.path if p.path else root or "./"}">{p.nav}</a></li>' for p in lang.pages
     )
     facts = "\n".join(f"      <li>{icon('check')}{f}</li>" for f in lang.facts)
+    docs_href = "{{DOCS_URL}}/" + lang.docs_links[0][0]
+    docs_links = "\n".join(
+        f'        <li><a href="{{{{DOCS_URL}}}}/{path}">{label}</a></li>' for path, label in lang.docs_links
+    )
     return f"""<!doctype html>
 <html lang="{lang.code}">
 <head>
@@ -541,6 +559,7 @@ def render(lang: Lang, page: Page, style: Style | None = None) -> str:
     </a>
     <nav class="nav" aria-label="{lang.main_nav}">
 {links(lang, page, root, "      ")}
+      <a href="{docs_href}">{lang.docs}</a>
     </nav>
     <div class="top-act">
       <a class="lang" href="{twin_href}" {switch} aria-label="{lang_label}">{lang_code}</a>
@@ -549,6 +568,7 @@ def render(lang: Lang, page: Page, style: Style | None = None) -> str:
         <summary aria-label="{lang.menu}">{icon("menu")}</summary>
         <nav class="menu-panel" aria-label="{lang.menu}">
 {links(lang, page, root, "          ", with_home=True)}
+          <a href="{docs_href}">{lang.docs}</a>
           <a class="menu-lang" href="{twin_href}" {switch}>{lang.other_label}</a>
         </nav>
       </details>
@@ -589,6 +609,10 @@ def render(lang: Lang, page: Page, style: Style | None = None) -> str:
       <p class="foot-h">{lang.foot_pages}</p>
       <ul class="foot-links">
 {page_links}
+      </ul>
+      <p class="foot-h">{lang.docs}</p>
+      <ul class="foot-links">
+{docs_links}
       </ul>
     </div>
     <div class="foot-col">

@@ -148,7 +148,7 @@ h3 { font-weight: 700; font-size: 1.125rem; line-height: 1.3; letter-spacing: -0
 .menu-panel .menu-lang { margin-top: 6px; border-top: 1px solid var(--line); border-radius: 0 0 14px 14px; color: var(--ink-2); font-size: 1rem; }
 /* under 480px the language switch lives in the menu, so the row keeps room */
 @media (min-width: 480px) { .lang { display: inline-flex; } .menu-panel .menu-lang { display: none; } }
-@media (min-width: 1000px) { .nav { display: flex; } .menu { display: none; } }
+@media (min-width: 1180px) { .nav { display: flex; } .menu { display: none; } }
 
 /* ---------- hero and page heads ---------- */
 .hero, .page-head, .sec-first { position: relative; isolation: isolate; }
@@ -856,3 +856,5 @@ a.ref { color: var(--accent-text); padding: 12px 0 12px 8px; margin: -12px 0; te
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
 @media print { .top, .skip, .next, .close { display: none; } .sec { padding: 24px 0; } }
+.foot-links + .foot-h { margin-top: 24px; }
+.nav a { white-space: nowrap; }
