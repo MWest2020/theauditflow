@@ -10,6 +10,21 @@ extraction, duplicates, claims, contradictions, triage, preparation, PostgreSQL,
 ISO/IEC 27001:2022 and ISO 9001:2015, on synthetic documents; dashboard, analysis, drill-down and
 xlsx export read from it.
 
+## Using it
+
+For design partners, consultants and operators. The app's footer links here.
+
+- [How it works, end to end](explanation/how-lantri-works.md): sources, ingest without a model, the model
+  step (landscape, triage, preparation), decisions and the audit, what is evaluated and the limits
+- [Your first scan](how-to/first-scan.md): from sign-in to report, with screenshots
+- [Screens and buttons](reference/screens.md): every screen, what each button does, Detail and Summary, roles
+- [Models and tokens](reference/models-and-tokens.md): the providers that exist, where they are configured,
+  which model does what, what counts as a token, where to see the spend, what a scan costs
+- [Masking before the model](reference/masking.md): what it replaces, optional and off by default, measured
+  results and limits
+
+## For the people who build it
+
 - [Start here](how-to/start-here.md): handover for the agent that builds and runs this.
 - [Brief: the app as a story, a site, previews first](how-to/story-redesign-brief.md): the owner's redesign request of 2026-12-22.
 - [Plan: the app as a story](plans/story-redesign.md): design previews per chapter, effort, open questions with defaults; nothing built before the owner's review.

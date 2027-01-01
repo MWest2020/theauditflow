@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-22
+last_reviewed: 2027-01-01
 ---
 
 # Deploy to dev (the home cluster)
@@ -45,24 +45,26 @@ is neither.
   string comes from a Secret created out of band.
 - Sources: the in-cluster Nextcloud with the synthetic Nextcloud half (read-only share,
   `NEXTCLOUD_ALLOW_CLUSTER_HTTP=true` because it is reached over the pod network), and the Drive
-  half from the image as a folder source until a Google service account exists. On this
+  half from a Google Drive folder shared with a service account as Viewer (homelab #154; before, a
+  folder source from the image). On this
   synthetic-data instance every new workspace gets the same operator sources.
 - The worker also runs the audit-log retention job once an hour.
 
-**No model is called in the cluster.** `LLM_PROVIDER=fake`: the model's part of the pipeline
-replays the hand-written answers of the synthetic set; reading, extraction, quote verification,
-triage rules, priorities and storage run for real. `claude_cli` refuses to start inside the image,
-and the subscription it uses is for the operator's own development only. Model results come from
-the operator's machine: the evaluation report (`docs/reference/eval-*.md`) shows what a real model
-does on the same set. Showing a model's results in the cluster needs an API key or Bedrock
-(add-demo tasks 6.1 and 6.2).
+**Model calls** (since 30 December 2026): `LLM_PROVIDER=anthropic`, profile `economy`, on synthetic data
+only, with the API key as a Kubernetes Secret in the worker and a monthly cap below the API credit
+(`LLM_MONTHLY_BUDGET_USD`). An ingest calls no model. Back to no model is `LLM_PROVIDER=fake`: the
+model's part then replays the hand-written answers of the synthetic set. `claude_cli` refuses to start
+inside the image. See [models and tokens](../reference/models-and-tokens.md).
+
+**Masking**: our own recogniser instance (`lantri-recogniser`) runs next to the worker, so an owner can
+switch masking on ([masking](../reference/masking.md)).
 
 ## Google Drive (task 8.4)
 
-Everything for the Drive source is in place except the service account itself: the manifests mount
-an optional Secret with the key file, and a prepared change flips the source from the bundled folder
-to Drive. The steps, with literal values, are in the homelab runbook (`docusaurus/docs/runbooks/lantri.md`,
-section "Google Drive"). After the flip, `theauditflow preflight --expect` in the worker must report
+The Drive source reads through a service account: the manifests mount an optional Secret with the key
+file (`lantri-drive`), and homelab #154 flipped the source from the bundled folder to Drive. The steps,
+with literal values, are in the homelab runbook (`docusaurus/docs/runbooks/lantri.md`, section
+"Google Drive"). After the flip, `theauditflow preflight --expect` in the worker must report
 every expected file of both halves and nothing else.
 
-Still to do: a provider key for a real model in the cluster (add-demo 6.1, 6.2).
+Still to do: the `bedrock` provider in an EU region, before any customer document (add-demo 6.2).
