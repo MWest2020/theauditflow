@@ -21,6 +21,9 @@ the tables can be recomputed when one changes. Nothing here calls a model or rea
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
+
+from theauditflow.packs.loader import load_pack
 
 # --- Prices (USD per million tokens), Claude API price list, read 2026-12-24 ------------------------
 # https://platform.claude.com/docs/en/about-claude/pricing. Sonnet 5.6: $2 input, $10 output at any
@@ -147,7 +150,11 @@ PREPARE_SHARE = 21 / 27  # requirements not conform, measured on the demo scope
 SECONDS = {"claims": 6.6, "landscape_per_doc": (52 + 168) / MEASURED_DOCS, "triage": 2.3, "prepare": 1.3}
 TRIAGE_MAX_PASSAGES = 200  # src/theauditflow/config.py
 
-STANDARDS = {"ISO/IEC 27001 (full pack)": 123, "ISO 9001 (full pack)": 53}
+_PACKS = Path(__file__).resolve().parents[1] / "normpacks"
+STANDARDS = {  # requirements per full pack, counted from the packs themselves
+    "ISO/IEC 27001 (full pack)": len(load_pack(_PACKS, "iso27001-2022").requirements),
+    "ISO 9001 (full pack)": len(load_pack(_PACKS, "iso9001-2015").requirements),
+}
 DEMO_SCOPE = 27  # 15 + 12 requirements
 
 # --- The offers on the price page (EUR excl. VAT; tokens in millions) --------------------------------

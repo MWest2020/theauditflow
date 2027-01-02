@@ -42,8 +42,8 @@ class PlanInfo:
 
 
 # Budgets: the cost model's tokens for a full scan at the document size the offer is sized for, two
-# full packs (176 requirements; 173 when measured), TRIAGE_MAX_PASSAGES=200, default profile, as the provider counts
-# them (34.6 million at 250 documents, 61.0 million at 1,000; measured 2026-12-24), plus about 25 %.
+# full packs (176 requirements), TRIAGE_MAX_PASSAGES=200, default profile, as the provider counts
+# them (36.4 million at 250 documents, 67.0 million at 1,000; computed 2027-01-02), plus 19 % or more.
 # Own-key plans pay their own model use; their budget only guards against a runaway scan, at the
 # enterprise size.
 PLANS: dict[Plan, PlanInfo] = {

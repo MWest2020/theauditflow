@@ -8,12 +8,16 @@ relative path to the site root ("", "../" or "../../"), so every link stays rela
 `{{DISPLAY_NAME}}` and `{{CONTACT_EMAIL}}` when it serves a page; they stay as they are here.
 `{{PACK_STATUS}}` becomes the status table per standard pack, generated from the packs and the evaluation
 reports (`theauditflow.pack_status`); the same table is written into docs/reference/norm-packs.md.
+`{{REQUIREMENTS_FULL}}` and the `{{TOKENS_...}}` fields on the price page come from `scripts/cost_model.py`
+(millions of tokens, rounded), so the page cannot drift from the model.
 """
 
 from __future__ import annotations
 
+import importlib.util
 import sys
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -505,6 +509,28 @@ def preview_bar(lang: Lang, page: Page, style: Style, root: str) -> str:
     return f'<nav class="pv-bar" aria-label="{group}"><span class="pv-label">{label}</span>' + "".join(items) + "</nav>"
 
 
+@cache
+def cost_fields() -> dict[str, str]:
+    """The price page's numbers, from the cost model: both full packs, default profile."""
+    spec = importlib.util.spec_from_file_location("cost_model", ROOT / "scripts" / "cost_model.py")
+    assert spec and spec.loader
+    cm = importlib.util.module_from_spec(spec)
+    sys.modules["cost_model"] = cm  # dataclasses look their module up
+    spec.loader.exec_module(cm)
+    full = sum(cm.STANDARDS.values())
+
+    def millions(tokens: dict[str, Any]) -> str:
+        t = cm.total(tokens)
+        return str(round((t.tin + t.tout) / 1e6))
+
+    return {
+        "REQUIREMENTS_FULL": str(full),
+        "TOKENS_FULL_250": millions(cm.scan(250, full)),
+        "TOKENS_RESCAN_250": millions(cm.rescan(250, full)),
+        "TOKENS_FULL_1000": millions(cm.scan(1_000, full)),
+    }
+
+
 def render(lang: Lang, page: Page, style: Style | None = None) -> str:
     root = root_of(page.path)  # to the root of the pages: the site, or the preview's own tree
     assets = root + ("../../" if style else "")  # to the site root, where fonts, images and stylesheets live
@@ -517,6 +543,8 @@ def render(lang: Lang, page: Page, style: Style | None = None) -> str:
     body = body.replace("{{ROOT}}", root)
     for name in DIAGRAMS:
         body = body.replace(f"{{{{DIAGRAM:{name}}}}}", diagram(name, lang.code))
+    for name, value in cost_fields().items():
+        body = body.replace(f"{{{{{name}}}}}", value)
     if "{{PACK_STATUS}}" in body:
         body = body.replace("{{PACK_STATUS}}", pack_status.html_table(lang.code))
     preload = "\n".join(  # previews load their fonts from their own stylesheet

@@ -14,7 +14,8 @@ does which role is measured in the [model choice](model-choice.md). Recompute ev
 uv run python scripts/cost_model.py
 ```
 
-Every number is a named constant at the top of that script, marked measured, computed or extrapolated;
+The price page takes its scan and rescan token numbers and the requirement count from the same script when
+the site is built (`scripts/build_site.py`). Every number is a named constant at the top of that script, marked measured, computed or extrapolated;
 a test checks that the script prices the same model per role as `models/profiles.yaml`.
 
 The tables below are direct calls without the [prompt cache](llm-provider.md#prompt-cache), which came later
@@ -132,7 +133,7 @@ operator grants tokens with `theauditflow allowance` (see [configuration](config
 | Offer | Price (excl. VAT) | Tokens | What that is in scans | Model cost if every token is used: full scans / rescans only | Margin on model use |
 |---|---|---|---|---|---|
 | Audit-prep scan | EUR 595 one-off | 75 M, six months | one full scan of 250 documents against two standards (36 M) and about nine rescans | EUR 25 / 47 | 96 % / 92 % |
-| Audit-ready | EUR 69 a month, cancel monthly; or EUR 690 a year (10 × 69, two months free) | 40 M a month, two months roll-over | a full scan of 250 documents every month, plus rescans | EUR 13 / 25 | 81 % / 64 % |
+| Audit-ready | EUR 69 a month, cancel monthly; or EUR 690 a year (10 × 69, two months free) | 40 M a month, two months roll-over | a full scan of 250 documents (36 M) every month, with about one rescan (4 M) left over; more with rolled-over allowance | EUR 13 / 25 | 81 % / 64 % |
 | Audit-ready Plus | EUR 149 a month, cancel monthly; or EUR 1,490 a year (10 × 149, two months free) | 100 M a month, two months roll-over | a full scan of 1,000 documents (67 M) every month, plus rescans; an hour's review each quarter | EUR 33 / 63 | 78 % / 58 % |
 | Top-up | EUR 29 | 20 M, twelve months | about five rescans of 250 documents | EUR 7 / 13 | 77 % / 57 % |
 | Scan with an advice day | EUR 1,745 | as the audit-prep scan | the scan plus EUR 1,150 for the day | as the scan | the day in the lower half of the market's EUR 800 to 1,500 |
@@ -215,7 +216,7 @@ contract, is one operator command for the whole workspace ([data model](data-mod
 Each plan still has a budget per scan, a guard against a runaway scan: 45 million tokens for the audit
 scan and the advice-day scan, 80 million for the subscriptions, 150 million for enterprise and the
 own-key plans ([configuration](configuration.md#token-budget-per-plan)). These are the full scans above
-plus about 25 % (`tests/test_plans.py`). The estimate before any call follows the default profile: 5.42
+plus 19 to 24 % (`tests/test_plans.py` asks at least 10 %). The estimate before any call follows the default profile: 5.42
 million tokens against 5.42 million used on scan `b5e8e55d`.
 
 ## Limits of the measurement

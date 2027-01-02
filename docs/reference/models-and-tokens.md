@@ -147,4 +147,5 @@ The scan of 30 December cost USD 0.22; without the prompt cache the same scan co
 
 **Estimated, not measured**: 250 documents against both full starter packs (176 requirements now; estimated at 173), about
 35 million tokens and USD 12.3 (10.6 to 15.2) ([estimate](eval-2026-12-31-cost-250.md)). At that size
-selection takes most of the tokens and triage most of the cost.
+selection takes most of the tokens and triage most of the cost. The [cost model](pricing-cost-model.md), which the
+price page follows, computes 36.4 million for 176 requirements.
