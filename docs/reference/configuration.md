@@ -97,7 +97,7 @@ built-in budget of the plan, and for `trial` `TOKEN_BUDGET`.
 | `enterprise` | More documents or standards | 150 million |
 
 The budgets with model use included are the [cost model](pricing-cost-model.md)'s full scan with the
-default model profile at the plan's document size against both full packs (173 requirements) at the
+default model profile at the plan's document size against both full packs (176 requirements) at the
 default triage cap, with about 25 % margin; they guard one scan, while the
 [token allowance](#token-allowance) caps what an offer uses across scans; a test fails when the cost model outgrows a budget. Own-key plans pay their own
 model use; their budget only guards against a runaway scan.

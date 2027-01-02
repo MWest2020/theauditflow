@@ -25,7 +25,7 @@ split was:
 | triage (judging each requirement) | 51 % | 32 % |
 | prepare | 2 % | 2 % |
 
-At 250 documents against both full packs (173 requirements) triage grows to 82 % of the tokens: 173
+At 250 documents against both full packs (173 requirements then, 176 since 2 January 2027) triage grows to 82 % of the tokens: 173
 calls of about 134,000 tokens each. That is the EUR 65 per scan of the earlier cost model (EUR 60 to 65
 in the owner's mail). Reading the documents was the smaller part; the expensive part was Sonnet reading
 hundreds of passages for every requirement.

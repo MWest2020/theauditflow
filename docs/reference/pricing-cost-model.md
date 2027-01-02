@@ -1,6 +1,6 @@
 ---
 status: draft
-last_reviewed: 2026-12-25
+last_reviewed: 2027-01-02
 ---
 
 # Cost per scan and the pricing model
@@ -42,7 +42,7 @@ The tables below are direct calls without the [prompt cache](llm-provider.md#pro
 ## Where the EUR 60 to 65 came from, and what it is now
 
 The earlier model ran every role on Sonnet, and triage sent up to 200 candidate passages per
-requirement to Sonnet: 173 calls of about 134,000 tokens each at 250 documents, 82 % of the tokens of
+requirement to Sonnet: 173 calls (the packs then) of about 134,000 tokens each at 250 documents, 82 % of the tokens of
 a scan. Reading the documents was never the expensive part. Now Haiku reads, summarises, compares and
 picks the passages each requirement needs (at most 24, `TRIAGE_SELECT_PASSAGES`); Sonnet judges each
 requirement on those passages only.
@@ -53,14 +53,14 @@ One scan of 250 documents against both full packs, 200 passages, API, EU endpoin
 |---|---|---|---|---|---|
 | claims | Haiku | 250 | 1,808,786 | 2,645,789 | 1.63 |
 | summarize and compare | Haiku | 41 | 2,480,172 | 960,252 | 0.80 |
-| select | Haiku | 519 | 23,630,269 | 928,056 | 3.07 |
-| triage | Sonnet | 173 | 2,992,067 | 136,971 | 7.80 |
-| prepare | Haiku | 135 | 276,781 | 97,129 | 0.07 |
-| **total, default profile** | | 1,118 | 31,188,075 | 4,768,197 | **13.37** |
-| total, Sonnet for every role (before) | | 599 | 27,362,905 | 1,588,922 | 76.67 |
+| select | Haiku | 528 | 24,040,043 | 944,149 | 3.12 |
+| triage | Sonnet | 176 | 3,043,953 | 139,346 | 7.93 |
+| prepare | Haiku | 137 | 281,580 | 98,813 | 0.07 |
+| **total, default profile** | | 1,132 | 31,654,534 | 4,788,350 | **13.56** |
+| total, Sonnet for every role (before) | | 604 | 27,768,307 | 1,592,087 | 77.58 |
 
 Haiku writes about twice as many claims as Sonnet and reads the candidates in parts of at most
-120,000 characters, so the default profile uses more tokens (36.0 million against 29.0) but costs a
+120,000 characters, so the default profile uses more tokens (36.4 million against 29.4) but costs a
 sixth. Selection keeps every Haiku call under its price step at 100,000 tokens.
 
 Since 25 December 2026 the claims prompt gives a claim an optional second topic and the comparison
@@ -68,7 +68,7 @@ covers three more topics and the claims that fit none (so contradictions across 
 [variance report](eval-2026-12-25-variance.md)). Measured on the ISO cloud and privacy set, that adds
 29 % to the claims' output and 24 % / 40 % to the input and output of summarize and compare; the
 tables apply it (`CLAIMS2_OUT`, `LANDSCAPE2_IN`, `LANDSCAPE2_OUT` in the script). At 250 documents a scan
-goes from USD 12.83 to 13.37, still about EUR 12; at 1,000 documents from EUR 26 to 31, because there the
+goes from USD 13.02 to 13.56, still about EUR 12; at 1,000 documents from EUR 26 to 31, because there the
 summary and comparison prompts are above Haiku's price step at 100,000 tokens, so their growth is
 billed at five times the rate.
 
@@ -79,11 +79,11 @@ measured rescan with 5 % of the documents changed (one passage each), scaled per
 
 | Documents | Scope | Profile | Tokens | Standard | Batch API | Rescan, 5 % changed | Duration (3 / 8 calls at once) |
 |---|---|---|---|---|---|---|---|
-| 250 | both full packs (173) | economy (default) | 36.0 M | EUR 12 | EUR 6.01 | 4.1 M, EUR 2.54 | 71 min / 27 min |
-| 250 | both full packs (173) | quality | 29.0 M | EUR 69 | EUR 34 | 8.1 M, EUR 18 | 71 min / 27 min |
+| 250 | both full packs (176) | economy (default) | 36.4 M | EUR 12 | EUR 6.10 | 4.1 M, EUR 2.57 | 72 min / 27 min |
+| 250 | both full packs (176) | quality | 29.4 M | EUR 70 | EUR 35 | 8.2 M, EUR 18 | 72 min / 27 min |
 | 250 | demo scope (27) | economy | 12.8 M | EUR 3.77 | EUR 1.89 | 2.7 M, EUR 0.84 | 48 min / 18 min |
-| 1,000 | both full packs (173) | economy | 66.3 M | EUR 31 | EUR 15 | 11.5 M, EUR 11 | 3.4 h / 78 min |
-| 1,000 | both full packs (173) | quality | 51.3 M | EUR 145 | EUR 73 | 14.8 M, EUR 36 | 3.4 h / 78 min |
+| 1,000 | both full packs (176) | economy | 67.0 M | EUR 31 | EUR 16 | 11.5 M, EUR 12 | 3.5 h / 78 min |
+| 1,000 | both full packs (176) | quality | 51.8 M | EUR 146 | EUR 73 | 15.0 M, EUR 36 | 3.5 h / 78 min |
 
 Durations are the Sonnet timings of scan `9db13d85` scaled, so on the safe side: Haiku is faster per
 token, and the API runs more calls at once than the development route.
@@ -118,7 +118,7 @@ How it works:
 - Keys include the requirement's own wording and the prompt version, so a new pack version or prompt is
   a new request, never a stale answer.
 
-A rescan of 250 documents with 5 % changed: about 4.1 million tokens, EUR 2.54. With no changes: nothing
+A rescan of 250 documents with 5 % changed: about 4.1 million tokens, EUR 2.57. With no changes: nothing
 (`tests/test_rescan_and_scope.py`).
 
 ## Offers: capped on tokens
@@ -133,16 +133,16 @@ operator grants tokens with `theauditflow allowance` (see [configuration](config
 |---|---|---|---|---|---|
 | Audit-prep scan | EUR 595 one-off | 75 M, six months | one full scan of 250 documents against two standards (36 M) and about nine rescans | EUR 25 / 47 | 96 % / 92 % |
 | Audit-ready | EUR 69 a month, cancel monthly; or EUR 690 a year (10 × 69, two months free) | 40 M a month, two months roll-over | a full scan of 250 documents every month, plus rescans | EUR 13 / 25 | 81 % / 64 % |
-| Audit-ready Plus | EUR 149 a month, cancel monthly; or EUR 1,490 a year (10 × 149, two months free) | 100 M a month, two months roll-over | a full scan of 1,000 documents (66 M) every month, plus rescans; an hour's review each quarter | EUR 33 / 62 | 78 % / 58 % |
-| Top-up | EUR 29 | 20 M, twelve months | about five rescans of 250 documents | EUR 7 / 12 | 77 % / 57 % |
+| Audit-ready Plus | EUR 149 a month, cancel monthly; or EUR 1,490 a year (10 × 149, two months free) | 100 M a month, two months roll-over | a full scan of 1,000 documents (67 M) every month, plus rescans; an hour's review each quarter | EUR 33 / 63 | 78 % / 58 % |
+| Top-up | EUR 29 | 20 M, twelve months | about five rescans of 250 documents | EUR 7 / 13 | 77 % / 57 % |
 | Scan with an advice day | EUR 1,745 | as the audit-prep scan | the scan plus EUR 1,150 for the day | as the scan | the day in the lower half of the market's EUR 800 to 1,500 |
-| Allowance for consultants | EUR 2,450 one-off | 750 M, two years | about twenty full scans of 250 documents, spread over clients | EUR 251 / 468 | 90 % / 81 % |
-| Large | EUR 3,450 a year | 1,500 M a year | more standards or more than 3,000 documents, an advice day, own processing agreement | EUR 502 / 936 | 85 % / 73 % |
+| Allowance for consultants | EUR 2,450 one-off | 750 M, two years | about twenty full scans of 250 documents, spread over clients | EUR 251 / 471 | 90 % / 81 % |
+| Large | EUR 3,450 a year | 1,500 M a year | more standards or more than 3,000 documents, an advice day, own processing agreement | EUR 502 / 942 | 85 % / 73 % |
 | Longer backup retention (planned) | EUR 9 a month for 90 days, EUR 19 for a year | none | backups are kept 30 days with every subscription | storage only | above 90 % |
 | Own model key (not built) | EUR 39 a month | none: the customer pays the model | unlimited scans | hosting only | n/a |
 | Open source | EUR 0 | n/a | n/a | n/a | n/a |
 
-EUR 0.33 per million tokens in full scans, EUR 0.62 in rescans (they lean more on Sonnet). Model use only;
+EUR 0.33 per million tokens in full scans, EUR 0.63 in rescans (they lean more on Sonnet). Model use only;
 hosting (assumed EUR 5 per workspace a month in the launch table), support and payment costs are not in the
 margins above.
 
@@ -184,15 +184,15 @@ day four hours). Decided by the owner on 25 December 2026.
 
 | Subscription, one year | Revenue | Model use if every token is used: full scans / rescans only | Hosting | The hours at list price | Left in year one |
 |---|---|---|---|---|---|
-| Audit-ready | EUR 690 | EUR 161 / 299 | EUR 60 | 4 hours, EUR 575 | EUR -244 to -106 |
-| Audit-ready Plus | EUR 1,490 | EUR 401 / 749 | EUR 60 | 8 hours, EUR 1,150 | EUR -469 to -121 |
+| Audit-ready | EUR 690 | EUR 161 / 301 | EUR 60 | 4 hours, EUR 575 | EUR -246 to -106 |
+| Audit-ready Plus | EUR 1,490 | EUR 402 / 754 | EUR 60 | 8 hours, EUR 1,150 | EUR -474 to -122 |
 
 A year costs ten months: two months free (the owner, 25 December 2026, [#17](https://github.com/MWest2020/theauditflow/issues/17):
 "Ja, jaarprijs mag 2 maanden eraf"; before, a year was 12 × the monthly price, EUR 828 and EUR 1,788).
-With the launch offer, a customer who uses every token makes the first year cost EUR 106 to 469 more
+With the launch offer, a customer who uses every token makes the first year cost EUR 106 to 474 more
 than it brings in, with the founder's hours valued at list price. A customer who uses a quarter of the
-allowance leaves EUR -20 to 15 (Audit-ready) and EUR 93 to 180 (Plus). From the second year, without the
-hours, a year leaves EUR 331 to 469 (Audit-ready) and EUR 681 to 1,029 (Plus) even if every token is used. Ten customers is ten days of the founder's time;
+allowance leaves EUR -20 to 15 (Audit-ready) and EUR 91 to 180 (Plus). From the second year, without the
+hours, a year leaves EUR 331 to 469 (Audit-ready) and EUR 676 to 1,028 (Plus) even if every token is used. Ten customers is ten days of the founder's time;
 fifty would be fifty days, about a quarter of a working year, so the offer stops at ten (or turns into
 half days from customer eleven).
 

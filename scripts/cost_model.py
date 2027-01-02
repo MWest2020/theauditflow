@@ -147,7 +147,7 @@ PREPARE_SHARE = 21 / 27  # requirements not conform, measured on the demo scope
 SECONDS = {"claims": 6.6, "landscape_per_doc": (52 + 168) / MEASURED_DOCS, "triage": 2.3, "prepare": 1.3}
 TRIAGE_MAX_PASSAGES = 200  # src/theauditflow/config.py
 
-STANDARDS = {"ISO/IEC 27001 (full pack)": 120, "ISO 9001 (full pack)": 53}
+STANDARDS = {"ISO/IEC 27001 (full pack)": 123, "ISO 9001 (full pack)": 53}
 DEMO_SCOPE = 27  # 15 + 12 requirements
 
 # --- The offers on the price page (EUR excl. VAT; tokens in millions) --------------------------------
@@ -279,7 +279,7 @@ def eur_per_million(docs: int = 250, profile: str = DEFAULT_PROFILE, rescans: bo
 
 def main() -> None:
     full = sum(STANDARDS.values())
-    print("## Per role, 250 documents, both full packs (173 requirements), 200 passages, API, EU endpoint\n")
+    print(f"## Per role, 250 documents, both full packs ({full} requirements), 200 passages, API, EU endpoint\n")
     for profile in ("economy", "quality"):
         print(f"### {profile}\n")
         print("| Role | Model | Calls | Input tokens | Output tokens | USD |")
@@ -298,7 +298,7 @@ def main() -> None:
     )
     print("|---|---|---|---|---|---|---|---|")
     for docs in (250, 1_000):
-        for scope_name, reqs in (("both full packs (173)", full), ("demo scope (27)", DEMO_SCOPE)):
+        for scope_name, reqs in ((f"both full packs ({full})", full), ("demo scope (27)", DEMO_SCOPE)):
             for profile in ("economy", "quality"):
                 t = scan(docs, reqs, profile=profile)
                 s = total(t)

@@ -267,7 +267,7 @@ C30:
 - 'Een volledige scan van je documenten uit Nextcloud of Google Drive, alleen-lezen: zo’n 250 documenten tegen twee normen past naar schatting ruim'
 - Estimated from measured scans.
 - Full scan, 1,000 documents, two standards
-- Full scan, 250 documents, ISO/IEC 27001 and ISO 9001 (173 requirements)
+- Full scan, 250 documents, ISO/IEC 27001 and ISO 9001 (176 requirements)
 - Geschat, op basis van gemeten scans.
 - Herscan na een reparatie, 5 van de 100 documenten gewijzigd
 - Lanceeraanbod bij een jaar een gratis adviesdag
@@ -280,7 +280,7 @@ C30:
 - Rescan after a fix, 5 of every 100 documents changed
 - The scan itself takes about an hour at 250 documents by our estimate.
 - Volledige scan, 1.000 documenten, twee normen
-- Volledige scan, 250 documenten, ISO/IEC 27001 en ISO 9001 (173 eisen)
+- Volledige scan, 250 documenten, ISO/IEC 27001 en ISO 9001 (176 eisen)
 - What a scan uses depends on how many documents are read, how many requirements you check and what has changed since the last scan.
 C31:
 - 1,5 miljard tokens per jaar, voor meer normen of meer dan 3.000 documenten, een adviesdag per jaar en een verwerkersovereenkomst op maat.
@@ -520,8 +520,8 @@ C44:
 - Alleen bijlage A, tabellen A.1 en A.2; clausules 4 tot en met 10 en tabel A.3 zitten niet in het pakket.
 - Alleen bijlage A; 20 van de 25 nummers zijn voor deze editie niet bevestigd.
 - Amendment 1:2024 (climate change) is not in the pack yet.
-- Any standard or framework as a standard pack; starter packs for ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04 and ENSIA, each measured on part of its requirements (status per pack)
-- Any standard or framework; starter packs for ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04 and ENSIA, each measured on part of its requirements (status per pack)
+- Any standard or framework as a standard pack; starter packs for ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04 and ENSIA, ISO/IEC 27001 measured on all 123 requirements on two synthetic organisations and below the threshold on one, the other packs on part of their requirements (status per pack)
+- Any standard or framework; starter packs for ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04 and ENSIA, ISO/IEC 27001 measured on all 123 requirements on two synthetic organisations and below the threshold on one, the other packs on part of their requirements (status per pack)
 - Below the 80 % threshold the other packs must meet.
 - 'Below: how {{DISPLAY_NAME}} uses it, what is measured per pack, and what you can load yourself.'
 - Checked against a licensed copy
@@ -531,7 +531,7 @@ C44:
 - 'ENSIA en BIO: een selectie in eigen woorden, niet officieel.'
 - 'ENSIA: DigiD norm 3.0'
 - 'ENSIA: Suwinet (GeVS 2025)'
-- Each is measured on part of its requirements, on synthetic documents we wrote ourselves.
+- 'ISO/IEC 27001 is measured on all 123 requirements on two synthetic organisations and is below the threshold on one of them; the other packs are measured on part of their requirements.'
 - 'Een norm komt binnen als normpakket: per clausule of beheersmaatregel één vraag die een auditor zou stellen, in eigen woorden, gegroepeerd per hoofdstuk of thema.'
 - Een pakket slaagt als minstens 80 % van de gemeten eisen binnen de verwachte antwoorden valt en elke andere drempel gehaald is.
 - 'Een selectie: 14 van de 26 maatregelen; een kleine steekproef.'
@@ -540,8 +540,8 @@ C44:
 - 'Een selectie: 35 van de 117 maatregelen.'
 - 'Een selectie: 8 managementclausules en 28 beheersmaatregelen uit bijlage A, waaronder alle acht zorgspecifieke.'
 - 'Elke norm komt binnen als normpakket: per clausule of beheersmaatregel één vraag die een auditor zou stellen, in eigen woorden.'
-- Elke norm of elk kader als normpakket; startpakketten voor ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04 en ENSIA, elk gemeten op een deel van de eisen (stand per pakket)
-- Elke norm of elk kader; startpakketten voor ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04 en ENSIA, elk gemeten op een deel van de eisen (stand per pakket)
+- Elke norm of elk kader als normpakket; startpakketten voor ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04 en ENSIA, ISO/IEC 27001 gemeten op alle 123 eisen bij twee verzonnen organisaties en bij een daarvan onder de drempel, de andere pakketten op een deel van de eisen (stand per pakket)
+- Elke norm of elk kader; startpakketten voor ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04 en ENSIA, ISO/IEC 27001 gemeten op alle 123 eisen bij twee verzonnen organisaties en bij een daarvan onder de drempel, de andere pakketten op een deel van de eisen (stand per pakket)
 - 'Every standard comes in as a standard pack: per clause or control one question an auditor would ask, in our own words.'
 - 'Gemeten op voorbeelddocumenten die we zelf schreven: per set een verzonnen organisatie, met de verwachte antwoorden vooraf met de hand geschreven.'
 - 'Geslaagd betekent: op deze voorbeelddocumenten, voor de gemeten eisen.'
@@ -551,7 +551,7 @@ C44:
 - Hoe ver elk pakket getest is.
 - How far each pack is tested.
 - How the standard packs work, and how far they are tested.
-- In onze startpakketten staat nooit tekst van een norm; van elk pakket is een deel van de eisen gemeten, op voorbeelddocumenten die we zelf schreven.
+- 'In onze startpakketten staat nooit tekst van een norm; ISO/IEC 27001 is op alle 123 eisen gemeten bij twee verzonnen organisaties en bleef bij een daarvan onder de drempel, van de andere pakketten is een deel van de eisen gemeten, alles op voorbeelddocumenten die we zelf schreven.'
 - Is de licentie nog niet nagegaan, dan bieden we het pakket niet aan en noemen we het niet getest.
 - 'Licence is what the framework’s own licence allows: A the full text may be used, B our own words only, C permission first.'
 - 'Licentie is wat de licentie van het kader zelf toestaat: A de volledige tekst mag, B alleen eigen woorden, C eerst toestemming.'
@@ -563,8 +563,8 @@ C44:
 - Not that every requirement of the pack is tested, and not that it works the same on your documents.
 - Only Annex A tables A.1 and A.2; clauses 4 to 10 and table A.3 are not in the pack.
 - Only Annex A; 20 of its 25 numbers are not confirmed for this edition.
-- Only part of each pack is measured.
-- Our starter packs never hold text of a standard; each is measured on part of its requirements, on synthetic documents we wrote ourselves.
+- 'For ISO/IEC 27001 all 123 requirements are measured, for the other packs only part.'
+- 'Our starter packs never hold text of a standard; ISO/IEC 27001 is measured on all 123 requirements on two synthetic organisations and is below the threshold on one of them, the other packs on part of their requirements, all on synthetic documents we wrote ourselves.'
 - Passed after the expected answers were graded again by another AI model; not yet confirmed by a person.
 - 'Passed means: on these sample documents, for the requirements measured.'
 - Per pack how many requirements it holds, how many were measured and with what result.
@@ -575,8 +575,8 @@ C44:
 - Startpakketten ISO 9001, ISO/IEC 27001, NEN 7510, BIO 1.04, ENSIA en ISO/IEC 27017, 27018 en 27701.
 - The 2026 edition has no pack yet.
 - The table is generated from the packs and the evaluation reports in the source code; click a result for its report.
-- Van elk pakket is een deel van de eisen gemeten, op voorbeelddocumenten die we zelf schreven.
-- Van elk pakket is maar een deel gemeten.
+- 'ISO/IEC 27001 is op alle 123 eisen gemeten bij twee verzonnen organisaties en bleef bij een daarvan onder de drempel; van de andere pakketten is een deel van de eisen gemeten.'
+- 'Van ISO/IEC 27001 zijn alle 123 eisen gemeten, van de andere pakketten maar een deel.'
 - Voor de editie van 2026 is er nog geen pakket.
 - Welke beheersmaatregelen cloudrichtlijnen hebben, is onze selectie; de nummering is deels bevestigd uit openbare bronnen.
 - Where the licence is not yet checked, the pack is not offered and not called tested.

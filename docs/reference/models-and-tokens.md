@@ -145,6 +145,6 @@ The scan of 30 December cost USD 0.22; without the prompt cache the same scan co
 ([prompt cache](eval-2026-12-30-prompt-cache.md)). Masking adds about 4 % tokens and 5 % cost
 ([five runs each](eval-2026-12-30-masking-5plus5.md)).
 
-**Estimated, not measured**: 250 documents against both full starter packs (173 requirements), about
+**Estimated, not measured**: 250 documents against both full starter packs (176 requirements now; estimated at 173), about
 35 million tokens and USD 12.3 (10.6 to 15.2) ([estimate](eval-2026-12-31-cost-250.md)). At that size
 selection takes most of the tokens and triage most of the cost.
