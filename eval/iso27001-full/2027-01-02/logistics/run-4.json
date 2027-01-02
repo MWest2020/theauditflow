@@ -1,0 +1,2783 @@
+{
+ "asked": [
+  "iso27001-2022:10.1",
+  "iso27001-2022:10.2",
+  "iso27001-2022:4.1",
+  "iso27001-2022:4.3",
+  "iso27001-2022:4.4",
+  "iso27001-2022:5.1",
+  "iso27001-2022:5.3",
+  "iso27001-2022:6.1.3",
+  "iso27001-2022:6.2",
+  "iso27001-2022:6.3",
+  "iso27001-2022:7.1",
+  "iso27001-2022:7.2",
+  "iso27001-2022:7.3",
+  "iso27001-2022:7.4",
+  "iso27001-2022:7.5.1",
+  "iso27001-2022:7.5.2",
+  "iso27001-2022:8.1",
+  "iso27001-2022:8.2",
+  "iso27001-2022:8.3",
+  "iso27001-2022:9.1",
+  "iso27001-2022:9.2.1",
+  "iso27001-2022:9.2.2",
+  "iso27001-2022:9.3.2",
+  "iso27001-2022:A.5.1",
+  "iso27001-2022:A.5.11",
+  "iso27001-2022:A.5.12",
+  "iso27001-2022:A.5.13",
+  "iso27001-2022:A.5.14",
+  "iso27001-2022:A.5.15",
+  "iso27001-2022:A.5.16",
+  "iso27001-2022:A.5.18",
+  "iso27001-2022:A.5.19",
+  "iso27001-2022:A.5.2",
+  "iso27001-2022:A.5.20",
+  "iso27001-2022:A.5.21",
+  "iso27001-2022:A.5.22",
+  "iso27001-2022:A.5.23",
+  "iso27001-2022:A.5.24",
+  "iso27001-2022:A.5.25",
+  "iso27001-2022:A.5.27",
+  "iso27001-2022:A.5.29",
+  "iso27001-2022:A.5.3",
+  "iso27001-2022:A.5.30",
+  "iso27001-2022:A.5.31",
+  "iso27001-2022:A.5.32",
+  "iso27001-2022:A.5.33",
+  "iso27001-2022:A.5.34",
+  "iso27001-2022:A.5.35",
+  "iso27001-2022:A.5.36",
+  "iso27001-2022:A.5.5",
+  "iso27001-2022:A.5.6",
+  "iso27001-2022:A.5.7",
+  "iso27001-2022:A.5.8",
+  "iso27001-2022:A.5.9",
+  "iso27001-2022:A.6.1",
+  "iso27001-2022:A.6.3",
+  "iso27001-2022:A.6.5",
+  "iso27001-2022:A.6.8",
+  "iso27001-2022:A.7.10",
+  "iso27001-2022:A.7.11",
+  "iso27001-2022:A.7.12",
+  "iso27001-2022:A.7.13",
+  "iso27001-2022:A.7.14",
+  "iso27001-2022:A.7.5",
+  "iso27001-2022:A.7.7",
+  "iso27001-2022:A.7.8",
+  "iso27001-2022:A.7.9",
+  "iso27001-2022:A.8.1",
+  "iso27001-2022:A.8.10",
+  "iso27001-2022:A.8.11",
+  "iso27001-2022:A.8.12",
+  "iso27001-2022:A.8.13",
+  "iso27001-2022:A.8.14",
+  "iso27001-2022:A.8.15",
+  "iso27001-2022:A.8.16",
+  "iso27001-2022:A.8.18",
+  "iso27001-2022:A.8.2",
+  "iso27001-2022:A.8.20",
+  "iso27001-2022:A.8.21",
+  "iso27001-2022:A.8.22",
+  "iso27001-2022:A.8.24",
+  "iso27001-2022:A.8.25",
+  "iso27001-2022:A.8.26",
+  "iso27001-2022:A.8.27",
+  "iso27001-2022:A.8.28",
+  "iso27001-2022:A.8.29",
+  "iso27001-2022:A.8.30",
+  "iso27001-2022:A.8.31",
+  "iso27001-2022:A.8.33",
+  "iso27001-2022:A.8.4",
+  "iso27001-2022:A.8.5",
+  "iso27001-2022:A.8.7",
+  "iso27001-2022:A.8.8",
+  "iso27001-2022:A.8.9"
+ ],
+ "cached_calls": 0,
+ "calls": 411,
+ "claims": [
+  {
+   "document": "L1",
+   "quote": "IT-manager | Beheer van systemen samen met Kaderveld ICT, toegangsbeheer, back-ups",
+   "topic": "access_review"
+  },
+  {
+   "document": "L1",
+   "quote": "elke medewerker met een rol heeft die taak schriftelijk bevestigd.",
+   "topic": "competence"
+  },
+  {
+   "document": "L1",
+   "quote": "Privacycoördinator | Verwerkingsregister en privacyvragen",
+   "topic": "personal_data"
+  },
+  {
+   "document": "L1",
+   "quote": "Dit beleid is op 14 maart 2023 vastgesteld door de directie.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L1",
+   "quote": "Het beleid wordt elk jaar door de directie herzien.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L1",
+   "quote": "Coördineert het ISMS, houdt de risicoanalyse bij en rapporteert elk kwartaal aan de directie",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "L1",
+   "quote": "We nemen maatregelen op basis van een risicoanalyse.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "L1",
+   "quote": "HR-manager | Screening, introductie, geheimhouding en vertrek van medewerkers",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "L1",
+   "quote": "Iedere medewerker is verantwoordelijk voor zorgvuldig omgaan met informatie en meldt wat niet klopt.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "L1",
+   "quote": "nieuwe medewerkers tekenen bij indiensttreding voor ontvangst.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "L10",
+   "quote": "Goedgekeurd door de directie. Eigenaar: IT-manager.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L10",
+   "quote": "een beveiligingstest vóór ingebruikname vindt niet plaats.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "L10",
+   "quote": "in de opdracht staan de functionele eisen en een geheimhoudingsplicht",
+   "topic": "secure_development"
+  },
+  {
+   "document": "L10",
+   "quote": "Beveiligingsbedrijf | Alarmopvolging en surveillance | Ja, 2025",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L10",
+   "quote": "Datavlecht B.V. | Bouw van EDI-koppelingen | Ja, maart 2025",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L10",
+   "quote": "Het contract met Kaderveld ICT stamt uit 2019 en bevat geen beveiligingseisen.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L10",
+   "quote": "Kaderveld ICT B.V. | Beheer van netwerk, servers en werkplekken | Nee (contract uit 2019)",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L10",
+   "quote": "Leverancier ERP-systeem | ERP als clouddienst | Ja, 2024",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L10",
+   "quote": "Na het afsluiten van een contract worden leveranciers niet meer op hun beveiliging beoordeeld, en wijzigingen in hun dienstverlening worden niet beoordeeld.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L10",
+   "quote": "Nieuwe contracten bevatten sinds 2025 een bijlage met beveiligingseisen.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L10",
+   "quote": "RouteWolk | TMS als clouddienst | Ja, januari 2026",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L10",
+   "quote": "beoordeelt de IT-manager de beveiligingsrisico's van die leverancier en legt de uitkomst vast in het leveranciersregister",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L11",
+   "quote": "Bij vertrek levert de medewerker laptop, telefoon, tankpas, sleutels en toegangspas in bij de leidinggevende.",
+   "topic": "access_review"
+  },
+  {
+   "document": "L11",
+   "quote": "In 2026 leverden zeven vertrokken chauffeurs hun tablet niet in.",
+   "topic": "access_review"
+  },
+  {
+   "document": "L11",
+   "quote": "gevolgde opleidingen en certificaten worden bijgehouden in het HR-systeem.",
+   "topic": "competence"
+  },
+  {
+   "document": "L11",
+   "quote": "De tablets in de cabines zijn versleuteld",
+   "topic": "cryptography"
+  },
+  {
+   "document": "L11",
+   "quote": "Een vermoedelijk beveiligingsincident meld je binnen 72 uur bij je leidinggevende.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "L11",
+   "quote": "Alle medewerkers, uitzendkrachten en externe monteurs tekenen een geheimhoudingsverklaring",
+   "topic": "other"
+  },
+  {
+   "document": "L11",
+   "quote": "Leidinggevenden bespreken in het jaargesprek of hun medewerkers de beveiligingsregels naleven",
+   "topic": "other"
+  },
+  {
+   "document": "L11",
+   "quote": "Uitzendkrachten in het magazijn worden niet gescreend, ook niet als zij met waardevolle zendingen werken.",
+   "topic": "other"
+  },
+  {
+   "document": "L11",
+   "quote": "Van chauffeurs en kantoormedewerkers vraagt Brinkvaart vóór indiensttreding een Verklaring Omtrent het Gedrag (VOG).",
+   "topic": "other"
+  },
+  {
+   "document": "L11",
+   "quote": "krijgt te maken met de disciplinaire procedure: een gesprek, een schriftelijke waarschuwing en bij ernstige overtredingen ontslag.",
+   "topic": "other"
+  },
+  {
+   "document": "L11",
+   "quote": "laptops van de zaak worden nooit onbeheerd in een auto achtergelaten.",
+   "topic": "other"
+  },
+  {
+   "document": "L11",
+   "quote": "mogen thuiswerken op een laptop van de zaak, via de VPN-verbinding",
+   "topic": "other"
+  },
+  {
+   "document": "L11",
+   "quote": "vergrendelen na twee minuten",
+   "topic": "other"
+  },
+  {
+   "document": "L11",
+   "quote": "je neemt ze niet mee naar huis op papier of op een eigen apparaat.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "L11",
+   "quote": "Versie 2026.2, 7 september 2026. Goedgekeurd door de directie. Eigenaar: HR-manager.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L11",
+   "quote": "de HR-manager beoordeelt de tekst elk jaar en deed dat voor het laatst in januari 2026.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L11",
+   "quote": "Chauffeurs en magazijnmedewerkers hebben in 2026 geen training over informatiebeveiliging gehad.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "L11",
+   "quote": "In de introductie voor nieuwe medewerkers wordt het informatiebeveiligingsbeleid uitgelegd",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "L11",
+   "quote": "Kantoormedewerkers volgen elk jaar een e-learning over informatiebeveiliging.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "L11",
+   "quote": "Wie zijn werkplek verlaat, vergrendelt de computer en laat geen documenten met klant- of personeelsgegevens op het bureau liggen.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "L11",
+   "quote": "elke medewerker tekent ze bij indiensttreding.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "L12",
+   "quote": "De financiële administratie en de vrachtdocumenten worden zeven jaar bewaard in het ERP-systeem en het documentarchief",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "L12",
+   "quote": "Gegevens van vertrokken chauffeurs en oud-klanten worden niet verwijderd uit het TMS en het ERP-systeem; een bewaartermijn is daarvoor niet vastgesteld.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "L12",
+   "quote": "met toegang alleen voor de administratie en een dagelijkse back-up.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "L12",
+   "quote": "Voor e-mail geldt dat vertrouwelijke bijlagen versleuteld worden verzonden.",
+   "topic": "cryptography"
+  },
+  {
+   "document": "L12",
+   "quote": "Het overzicht van wettelijke en contractuele eisen noemt de AVG, de fiscale bewaarplicht, de regels voor het bewaren van tachograafgegevens en de beveiligingseisen uit de contracten met de vijf grootste verladers.",
+   "topic": "other"
+  },
+  {
+   "document": "L12",
+   "quote": "Of de Cyberbeveiligingswet op Brinkvaart van toepassing is, is nog niet beoordeeld.",
+   "topic": "other"
+  },
+  {
+   "document": "L12",
+   "quote": "Het verwerkingsregister beschrijft de verwerkingen van persoonsgegevens van medewerkers, chauffeurs en contactpersonen bij klanten, met doel, grondslag en maatregelen.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "L12",
+   "quote": "Voor de GPS-volging van de vrachtwagens, waarmee ook de locatie van de chauffeurs wordt vastgelegd, is geen DPIA uitgevoerd.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "L12",
+   "quote": "Versie 1.4, 16 juni 2026. Goedgekeurd door de directie. Eigenaar: privacycoördinator.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L12",
+   "quote": "Voor de uitwisseling van orders en statusberichten met verladers via EDI zijn geen afspraken over beveiliging vastgelegd.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L13",
+   "quote": "bij de keuze zijn eisen gesteld aan beschikbaarheid en aan de opslag van gegevens in de EU.",
+   "topic": "data_location"
+  },
+  {
+   "document": "L13",
+   "quote": "Versie 1.0, 30 juni 2026. Besproken in het managementoverleg van 7 juli 2026. Eigenaar: Operationeel manager.",
+   "topic": "document_control"
+  },
+  {
+   "document": "L13",
+   "quote": "Besproken in het managementoverleg van 7 juli 2026.",
+   "topic": "management_review"
+  },
+  {
+   "document": "L13",
+   "quote": "De koppelingen eerder testen.",
+   "topic": "other"
+  },
+  {
+   "document": "L13",
+   "quote": "Het project liep vier weken uit door problemen met de koppeling naar het WMS.",
+   "topic": "other"
+  },
+  {
+   "document": "L13",
+   "quote": "Bij de invoering van het TMS is die paragraaf niet ingevuld en zijn de beveiligingsrisico's van het project niet bekeken.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "L13",
+   "quote": "Bij de aanschaf van het TMS zijn geen beveiligingseisen opgesteld of goedgekeurd; de keuze is gemaakt op functionaliteit en prijs.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L13",
+   "quote": "Er is geen exitplan: niet vastgelegd is hoe Brinkvaart zijn gegevens terugkrijgt als het contract stopt.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L14",
+   "quote": "| B4 | Meerfactorauthenticatie invoeren voor VPN en webmail | IT-manager | juni 2027 |",
+   "topic": "access_review"
+  },
+  {
+   "document": "L14",
+   "quote": "De functie van Security Officer is sinds 1 september 2026 vacant; de IT-manager neemt de taken waar naast zijn eigen werk",
+   "topic": "competence"
+  },
+  {
+   "document": "L14",
+   "quote": "| B1 | Vacature Security Officer opnieuw uitzetten | HR-manager | januari 2027 |",
+   "topic": "competence"
+  },
+  {
+   "document": "L14",
+   "quote": "Een auditprogramma is nog niet opgesteld.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "L14",
+   "quote": "In 2026 is geen interne audit van het ISMS uitgevoerd.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "L14",
+   "quote": "| B2 | Intern auditprogramma opstellen en eerste interne audit uitvoeren | IT-manager | april 2027 |",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "L14",
+   "quote": "Resultaten van audits en terugkoppeling van klanten en andere belanghebbenden waren er niet of zijn niet besproken.",
+   "topic": "management_review"
+  },
+  {
+   "document": "L14",
+   "quote": "Van de 9 verbeteracties uit de directiebeoordeling van 2025 zijn er 3 afgerond; de andere 6 zijn zonder nieuwe datum doorgeschoven.",
+   "topic": "management_review"
+  },
+  {
+   "document": "L14",
+   "quote": "de rapportage aan de directie over het ISMS ligt sindsdien stil",
+   "topic": "management_review"
+  },
+  {
+   "document": "L14",
+   "quote": "een budget van EUR 240.000 beschikbaar voor informatiebeveiliging",
+   "topic": "management_review"
+  },
+  {
+   "document": "L14",
+   "quote": "maakt informatiebeveiliging een vast agendapunt van het maandelijkse managementoverleg",
+   "topic": "management_review"
+  },
+  {
+   "document": "L14",
+   "quote": "wordt elk jaar in december gehouden",
+   "topic": "management_review"
+  },
+  {
+   "document": "L14",
+   "quote": "Er is geen register van afwijkingen en corrigerende maatregelen; afwijkingen worden niet apart vastgelegd.",
+   "topic": "other"
+  },
+  {
+   "document": "L14",
+   "quote": "In mei 2026 voerde een extern bureau in opdracht van een grote verlader een onafhankelijke audit uit op de informatiebeveiliging van Brinkvaart",
+   "topic": "other"
+  },
+  {
+   "document": "L14",
+   "quote": "minimaal een halve fte extra nodig; de directie heeft daarover nog geen besluit genomen",
+   "topic": "other"
+  },
+  {
+   "document": "L14",
+   "quote": "| B5 | Netwerk scheiden in kantoor, magazijn en gasten | IT-manager | september 2027 |",
+   "topic": "other"
+  },
+  {
+   "document": "L14",
+   "quote": "Het informatiebeveiligingsbeleid is sinds de vaststelling in maart 2023 niet herzien, terwijl het beleid een jaarlijkse herziening voorschrijft.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L14",
+   "quote": "| B3 | Informatiebeveiligingsbeleid herzien | Algemeen directeur | maart 2027 |",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L2",
+   "quote": "een magazijnsysteem (WMS) dat in de eigen serverruimte in Tilburg draait",
+   "topic": "data_location"
+  },
+  {
+   "document": "L2",
+   "quote": "Documenten van buiten, zoals klantcontracten en certificaten van leveranciers, worden in dezelfde map bewaard met bron en datum.",
+   "topic": "document_control"
+  },
+  {
+   "document": "L2",
+   "quote": "Elk ISMS-document heeft een titel, versie, datum en eigenaar en wordt vóór gebruik goedgekeurd door de directie.",
+   "topic": "document_control"
+  },
+  {
+   "document": "L2",
+   "quote": "In bijlage 2 staat welke gedocumenteerde informatie het ISMS nodig heeft",
+   "topic": "document_control"
+  },
+  {
+   "document": "L2",
+   "quote": "Versie 1.1, 9 februari 2026. Goedgekeurd door de directie. Eigenaar: IT-manager.",
+   "topic": "document_control"
+  },
+  {
+   "document": "L2",
+   "quote": "eerdere versies bewaard blijven en alleen de IT-manager en de directie mogen wijzigen",
+   "topic": "document_control"
+  },
+  {
+   "document": "L2",
+   "quote": "per proces zijn eigenaar, werkwijze en samenhang met de andere processen beschreven in bijlage 1",
+   "topic": "document_control"
+  },
+  {
+   "document": "L2",
+   "quote": "Het ISMS bestaat uit de processen risicomanagement, incidentbeheer, wijzigingsbeheer, leveranciersbeheer, interne audit en directiebeoordeling",
+   "topic": "other"
+  },
+  {
+   "document": "L2",
+   "quote": "Het ISMS omvat de opslag, de orderverwerking en het transport vanuit de locaties Tilburg en Venlo",
+   "topic": "other"
+  },
+  {
+   "document": "L2",
+   "quote": "Maatregelen tegen diefstal en cyberaanvallen",
+   "topic": "other"
+  },
+  {
+   "document": "L2",
+   "quote": "Rapportage over de CO2-uitstoot van ritten | Nee",
+   "topic": "other"
+  },
+  {
+   "document": "L2",
+   "quote": "een klein IT-team van drie mensen",
+   "topic": "other"
+  },
+  {
+   "document": "L2",
+   "quote": "of zij een relevant onderwerp is, is nog niet beoordeeld",
+   "topic": "other"
+  },
+  {
+   "document": "L2",
+   "quote": "verladers die steeds vaker een ISO/IEC 27001-certificaat vragen",
+   "topic": "other"
+  },
+  {
+   "document": "L2",
+   "quote": "wisselende uitzendkrachten in de piekmaanden",
+   "topic": "other"
+  },
+  {
+   "document": "L2",
+   "quote": "Zorgvuldig omgaan met personeelsgegevens en locatiegegevens",
+   "topic": "personal_data"
+  },
+  {
+   "document": "L2",
+   "quote": "ransomware-aanvallen op logistieke bedrijven, de AVG",
+   "topic": "personal_data"
+  },
+  {
+   "document": "L2",
+   "quote": "De raakvlakken met Kaderveld ICT, dat het netwerk en de werkplekken beheert, zijn nog niet beschreven.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L2",
+   "quote": "onze afhankelijkheid van Kaderveld ICT en van de leverancier van het transportplanningssysteem (TMS)",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L3",
+   "quote": "| R4 | Uitval van de serverruimte in Tilburg | 12 | Uitwijk naar Venlo | IT-manager |",
+   "topic": "continuity"
+  },
+  {
+   "document": "L3",
+   "quote": "Als kans pakken we de certificering op, omdat verladers daar steeds vaker om vragen.",
+   "topic": "other"
+  },
+  {
+   "document": "L3",
+   "quote": "Goedgekeurd door de directie. Eigenaar: Security Officer.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L3",
+   "quote": "De Verklaring van Toepasselijkheid is nog niet opgesteld",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "L3",
+   "quote": "De voor 2025 geplande herhaling van de risicoanalyse is niet uitgevoerd",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "L3",
+   "quote": "Elk risico heeft een eigenaar uit de directie of het management.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "L3",
+   "quote": "Elk risico krijgt een score voor kans en gevolg van 1 tot 4; de risicoscore is kans maal gevolg.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "L3",
+   "quote": "Risico's met een score van 9 of hoger moeten worden behandeld; lagere risico's mag de risico-eigenaar accepteren.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "L3",
+   "quote": "Van de 12 maatregelen uit het behandelplan zijn er 5 uitgevoerd; de andere 7 zijn over hun datum heen.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "L3",
+   "quote": "de restrisico's zijn niet door de risico-eigenaren geaccepteerd.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "L3",
+   "quote": "ook na de invoering van het nieuwe TMS in 2026 is geen nieuwe risicoanalyse gedaan.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "L3",
+   "quote": "| R1 | Ransomware legt WMS en planning stil | 12 | Back-ups buiten het netwerk, updates, MFA | IT-manager |",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "L3",
+   "quote": "| R6 | Verlies van een tablet met vrachtgegevens | 6 | Geaccepteerd | Operationeel manager |",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "L3",
+   "quote": "| R5 | Kaderveld ICT maakt een fout of lekt gegevens | 9 | Afspraken in het contract | IT-manager |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L4",
+   "quote": "Over 2026 zijn deze cijfers niet verzameld en niet gerapporteerd aan de directie.",
+   "topic": "management_review"
+  },
+  {
+   "document": "L4",
+   "quote": "Brinkvaart heeft nog geen schema om informatie naar gevoeligheid in te delen, en informatie wordt niet gelabeld",
+   "topic": "other"
+  },
+  {
+   "document": "L4",
+   "quote": "Invoering van het nieuwe TMS (RouteWolk), gereed in april.",
+   "topic": "other"
+  },
+  {
+   "document": "L4",
+   "quote": "Voorbereiding op de certificering in 2027.",
+   "topic": "other"
+  },
+  {
+   "document": "L4",
+   "quote": "een schema staat voor 2027 op de planning",
+   "topic": "other"
+  },
+  {
+   "document": "L4",
+   "quote": "Goedgekeurd door de directie. Eigenaar: IT-manager.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L4",
+   "quote": "Voor deze doelstellingen zijn geen meetbare streefwaarden, eigenaren of termijnen vastgelegd.",
+   "topic": "quality_objectives"
+  },
+  {
+   "document": "L4",
+   "quote": "de resultaten van de kwetsbaarheidsscans en de beschikbaarheid van het WMS",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "L5",
+   "quote": "Beheerrechten op de servers zijn alleen voor de drie IT-medewerkers en de beheerders van Kaderveld ICT.",
+   "topic": "access_review"
+  },
+  {
+   "document": "L5",
+   "quote": "Bij een functiewijziging past de servicedesk de rechten binnen een week aan.",
+   "topic": "access_review"
+  },
+  {
+   "document": "L5",
+   "quote": "Bij vertrek worden de accounts op de laatste werkdag geblokkeerd.",
+   "topic": "access_review"
+  },
+  {
+   "document": "L5",
+   "quote": "De beheerders van Kaderveld ICT gebruiken samen één gedeeld domeinbeheerdersaccount",
+   "topic": "access_review"
+  },
+  {
+   "document": "L5",
+   "quote": "De eigenaren van de systemen controleren elk half jaar alle toegangsrechten",
+   "topic": "access_review"
+  },
+  {
+   "document": "L5",
+   "quote": "De handscanners in het magazijn gebruiken één gedeeld account per ploeg, zodat niet te zien is welke medewerker een handeling heeft gedaan.",
+   "topic": "access_review"
+  },
+  {
+   "document": "L5",
+   "quote": "Een aanvraag voor toegang wordt goedgekeurd door de leidinggevende en de eigenaar van het systeem.",
+   "topic": "access_review"
+  },
+  {
+   "document": "L5",
+   "quote": "In het WMS en het TMS bepaalt de rol van de gebruiker welke klanten, orders en functies hij ziet",
+   "topic": "access_review"
+  },
+  {
+   "document": "L5",
+   "quote": "Toegang tot systemen wordt per functie toegekend volgens de autorisatiematrix, op basis van wat iemand voor zijn werk nodig heeft.",
+   "topic": "access_review"
+  },
+  {
+   "document": "L5",
+   "quote": "Voor de VPN-verbinding, de webmail en de beheeraccounts is nog geen meerfactorauthenticatie ingevoerd; dit staat gepland voor 2027.",
+   "topic": "access_review"
+  },
+  {
+   "document": "L5",
+   "quote": "de laatste controles waren in juni en december 2026 en zijn vastgelegd.",
+   "topic": "access_review"
+  },
+  {
+   "document": "L5",
+   "quote": "dit is als risico geaccepteerd zonder aanvullende controle.",
+   "topic": "access_review"
+  },
+  {
+   "document": "L5",
+   "quote": "en de beheerrechten zijn nooit gecontroleerd.",
+   "topic": "access_review"
+  },
+  {
+   "document": "L5",
+   "quote": "Nieuwe wachtwoorden worden persoonlijk of via sms aan de medewerker gegeven en moeten bij de eerste aanmelding worden gewijzigd",
+   "topic": "password_rules"
+  },
+  {
+   "document": "L5",
+   "quote": "de servicedesk reset een wachtwoord pas na controle van de identiteit",
+   "topic": "password_rules"
+  },
+  {
+   "document": "L5",
+   "quote": "Goedgekeurd door de directie. Eigenaar: IT-manager.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L6",
+   "quote": "Medewerkers komen de zones binnen met een persoonlijke toegangspas die alleen toegang geeft tot de zones die ze voor hun werk nodig hebben",
+   "topic": "access_review"
+  },
+  {
+   "document": "L6",
+   "quote": "bezoekers melden zich bij de receptie, krijgen een bezoekerspas en worden begeleid.",
+   "topic": "access_review"
+  },
+  {
+   "document": "L6",
+   "quote": "De serverruimte heeft rookmelders en een handblusser, maar geen automatische blusinstallatie",
+   "topic": "continuity"
+  },
+  {
+   "document": "L6",
+   "quote": "een UPS die de servers 30 minuten van stroom voorziet",
+   "topic": "continuity"
+  },
+  {
+   "document": "L6",
+   "quote": "een noodstroomaggregaat dat na 1 minuut overneemt",
+   "topic": "continuity"
+  },
+  {
+   "document": "L6",
+   "quote": "tegen waterschade zijn geen maatregelen genomen.",
+   "topic": "continuity"
+  },
+  {
+   "document": "L6",
+   "quote": "worden twee keer per jaar onderhouden door de leverancier onder een onderhoudscontract",
+   "topic": "continuity"
+  },
+  {
+   "document": "L6",
+   "quote": "Eigenaar: Operationeel manager.",
+   "topic": "document_control"
+  },
+  {
+   "document": "L6",
+   "quote": "elk bezoek wordt in het logboek bij de deur geschreven.",
+   "topic": "logging"
+  },
+  {
+   "document": "L6",
+   "quote": "Beide terreinen worden 24 uur per dag bewaakt met camera's en een inbraakalarm",
+   "topic": "other"
+  },
+  {
+   "document": "L6",
+   "quote": "De serverruimte in Tilburg ligt binnen het kantoorgebouw, heeft geen ramen en staat niet op de plattegrond bij de receptie",
+   "topic": "other"
+  },
+  {
+   "document": "L6",
+   "quote": "In de serverruimte werkt niemand alleen",
+   "topic": "other"
+  },
+  {
+   "document": "L6",
+   "quote": "dat bij een melding binnen 15 minuten ter plaatse is.",
+   "topic": "other"
+  },
+  {
+   "document": "L6",
+   "quote": "de netwerkkast in Venlo hangt afgesloten in het kantoor, buiten het bereik van heftrucks.",
+   "topic": "other"
+  },
+  {
+   "document": "L6",
+   "quote": "vier pc's niet waren vergrendeld.",
+   "topic": "other"
+  },
+  {
+   "document": "L6",
+   "quote": "Dit document wordt sinds juni 2026 al gebruikt door de receptie en de bewaking.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L6",
+   "quote": "Versie 0.9. Status: concept, nog niet goedgekeurd.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L7",
+   "quote": "Medewerkers van de planning hebben lokale beheerrechten op hun pc en kunnen zelf software installeren.",
+   "topic": "access_review"
+  },
+  {
+   "document": "L7",
+   "quote": "Afgeschreven pc's en handscanners worden zonder de gegevens te wissen meegegeven aan een opkoper.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "L7",
+   "quote": "Elk kwartaal wordt een hersteltest gedaan en het resultaat vastgelegd.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "L7",
+   "quote": "maakt elke nacht een back-up van de servers en bewaart die 30 dagen op een aparte locatie.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "L7",
+   "quote": "Er zijn geen regels voor wanneer versleuteling nodig is of voor het beheer van sleutels",
+   "topic": "cryptography"
+  },
+  {
+   "document": "L7",
+   "quote": "de herstelsleutels van BitLocker staan in een spreadsheet op de schijf van de IT-afdeling.",
+   "topic": "cryptography"
+  },
+  {
+   "document": "L7",
+   "quote": "Alle servers en netwerkapparatuur halen hun tijd van de domeincontroller, die zijn tijd krijgt van een externe tijdbron.",
+   "topic": "logging"
+  },
+  {
+   "document": "L7",
+   "quote": "Er is geen bewaking op afwijkend gedrag van netwerk, systemen of gebruikers.",
+   "topic": "logging"
+  },
+  {
+   "document": "L7",
+   "quote": "Niemand bekijkt deze logbestanden regelmatig; ze worden alleen gebruikt als er al een incident is.",
+   "topic": "logging"
+  },
+  {
+   "document": "L7",
+   "quote": "worden centraal verzameld en 6 maanden bewaard.",
+   "topic": "logging"
+  },
+  {
+   "document": "L7",
+   "quote": "Er zijn geen vastgelegde standaardconfiguraties voor servers, werkplekken en netwerkapparatuur",
+   "topic": "other"
+  },
+  {
+   "document": "L7",
+   "quote": "Laptops en telefoons zijn niet opgenomen in een beheersysteem, zodat een verloren apparaat niet op afstand kan worden gewist.",
+   "topic": "other"
+  },
+  {
+   "document": "L7",
+   "quote": "Software op servers wordt alleen door Kaderveld ICT geïnstalleerd na een goedgekeurde wijziging.",
+   "topic": "other"
+  },
+  {
+   "document": "L7",
+   "quote": "Voor ongeveer 40 procent van de bedrijfsmiddelen is geen eigenaar bij Brinkvaart ingevuld",
+   "topic": "other"
+  },
+  {
+   "document": "L7",
+   "quote": "Werkplekken en laptops krijgen hun updates via Kaderveld ICT en vergrendelen na 10 minuten.",
+   "topic": "other"
+  },
+  {
+   "document": "L7",
+   "quote": "de instellingen worden elk half jaar doorgelopen.",
+   "topic": "other"
+  },
+  {
+   "document": "L7",
+   "quote": "goedgekeurd door het wijzigingsoverleg van Brinkvaart en Kaderveld ICT, getest waar dat kan, en vastgelegd in het wijzigingslog.",
+   "topic": "other"
+  },
+  {
+   "document": "L7",
+   "quote": "informatie (zoals klantgegevens en vrachtdocumenten) staat niet op de lijst.",
+   "topic": "other"
+  },
+  {
+   "document": "L7",
+   "quote": "rapporteert daarover maandelijks, en breidt uit zodra een grens van 80 procent wordt bereikt of de groei dat voorspelt.",
+   "topic": "other"
+  },
+  {
+   "document": "L7",
+   "quote": "vormen samen één netwerk, zonder scheiding.",
+   "topic": "other"
+  },
+  {
+   "document": "L7",
+   "quote": "Goedgekeurd door de IT-manager. Eigenaar: IT-manager.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L7",
+   "quote": "Kaderveld ICT controleert maandelijks of de afspraken worden gehaald.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L7",
+   "quote": "een servicecontract met een hersteltijd van 4 uur en bescherming tegen DDoS-aanvallen afgesproken",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "L7",
+   "quote": "De penetratietest van december 2026 is vooraf afgestemd met de directie en Kaderveld ICT",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "L7",
+   "quote": "Kaderveld ICT installeert elke maand de beveiligingsupdates op servers en werkplekken, kritieke updates binnen 72 uur",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "L7",
+   "quote": "laat elk kwartaal een kwetsbaarheidsscan uitvoeren waarvan het rapport naar de IT-manager gaat.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "L8",
+   "quote": "Alle acht incidenten van 2026 zijn met alle stappen vastgelegd in het register.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "L8",
+   "quote": "De servicedesk beslist per melding of het om een beveiligingsincident gaat; vaste criteria daarvoor zijn er niet.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "L8",
+   "quote": "Incidenten worden afgehandeld volgens de stappen van deze paragraaf (indammen, onderzoeken, herstellen, afsluiten) en vastgelegd in het incidentregister.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "L8",
+   "quote": "Medewerkers melden een mogelijk beveiligingsincident direct, en uiterlijk binnen 24 uur, bij de servicedesk via telefoon of e-mail.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "L8",
+   "quote": "Na incidenten wordt geen evaluatie gehouden en worden geen lessen vastgelegd.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "L8",
+   "quote": "informeert de directie binnen vier uur bij een ernstig incident",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "L8",
+   "quote": "| 2026-01 | 8 januari | Phishingmail leidde tot overgenomen mailbox van een planner | 9 januari |",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "L8",
+   "quote": "| 2026-06 | 19 augustus | Verkeerde paklijst met adressen naar een andere verlader gemaild | 20 augustus |",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "L8",
+   "quote": "| 2026-07 | 30 september | Ransomware op één pc, op tijd geïsoleerd | 1 oktober |",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "L8",
+   "quote": "stelt de IT-manager camerabeelden en logbestanden veilig op een aparte schijf, legt vast wie ze wanneer heeft verzameld",
+   "topic": "logging"
+  },
+  {
+   "document": "L8",
+   "quote": "| 2026-08 | 11 november | Gedeeld wachtwoord van de handscanners op een briefje bij de laadkade | 12 november |",
+   "topic": "password_rules"
+  },
+  {
+   "document": "L8",
+   "quote": "betrekt de privacycoördinator als persoonsgegevens zijn geraakt",
+   "topic": "personal_data"
+  },
+  {
+   "document": "L8",
+   "quote": "Versie 2.1, 1 december 2026. Goedgekeurd door de directie. Eigenaar: IT-manager.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "L9",
+   "quote": "De back-ups van het WMS worden 14 dagen bewaard.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "L9",
+   "quote": "Als het WMS uitvalt, werkt het magazijn met papieren paklijsten en vrachtbrieven.",
+   "topic": "continuity"
+  },
+  {
+   "document": "L9",
+   "quote": "De algemeen directeur besluit dat dit plan in werking treedt",
+   "topic": "continuity"
+  },
+  {
+   "document": "L9",
+   "quote": "De kritieke processen zijn het ontvangen en uitleveren van goederen in het magazijn en de ritplanning.",
+   "topic": "continuity"
+  },
+  {
+   "document": "L9",
+   "quote": "De uitwijk naar Venlo is nog nooit getest.",
+   "topic": "continuity"
+  },
+  {
+   "document": "L9",
+   "quote": "Venlo heeft één internetlijn, zodat het magazijn daar stilvalt als die lijn uitvalt.",
+   "topic": "continuity"
+  },
+  {
+   "document": "L9",
+   "quote": "Voor het WMS geldt een hersteltijd van 8 uur",
+   "topic": "continuity"
+  },
+  {
+   "document": "L9",
+   "quote": "Hoe die papieren documenten met klantgegevens tijdens een storing worden beveiligd, is niet beschreven.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "L9",
+   "quote": "Versie 1.3, 12 mei 2025. Goedgekeurd door de directie. Eigenaar: IT-manager.",
+   "topic": "policy_approval"
+  }
+ ],
+ "contradictions": [
+  {
+   "documents": [
+    "L7",
+    "L9"
+   ],
+   "explanation": "The continuity plan keeps WMS backups for 14 days, while the ICT handbook keeps server backups for 30 days at a separate location, so the retention period for the same backups conflicts.",
+   "id": "C-0e2fd0",
+   "requirement_keys": [
+    "iso27001-2022:A.8.13"
+   ],
+   "topic": "backup_retention"
+  },
+  {
+   "documents": [
+    "L11",
+    "L8"
+   ],
+   "explanation": "The incident procedure requires employees to report a suspected security incident within 24 hours to the service desk, while the staff handbook allows 72 hours to report it to the line manager.",
+   "id": "C-587651",
+   "requirement_keys": [
+    "iso27001-2022:A.6.8"
+   ],
+   "topic": "incident_reporting"
+  },
+  {
+   "documents": [
+    "L1",
+    "L14"
+   ],
+   "explanation": "The policy requires yearly review by the management board, but the management review action sets the policy revision deadline at March 2027, a different interval for the same review.",
+   "id": "C-c7976d",
+   "requirement_keys": [
+    "iso27001-2022:A.5.1"
+   ],
+   "topic": "policy_approval"
+  }
+ ],
+ "failed": 18,
+ "models": {
+  "claims": "claude-haiku-5-5",
+  "compare": "claude-haiku-5-5",
+  "prepare": "claude-haiku-5-5",
+  "select": "claude-haiku-5-5",
+  "summarize": "claude-haiku-5-5",
+  "triage": "claude-sonnet-5-6"
+ },
+ "prompts": {
+  "claims": "claims-2",
+  "compare": "compare-4",
+  "prepare": "prepare-1",
+  "select": "select-1",
+  "summarize": "summarize-1",
+  "triage": "triage-4"
+ },
+ "requirements": {
+  "iso27001-2022:10.1": {
+   "basis": "quote",
+   "documents": [
+    "L14",
+    "L4"
+   ],
+   "quotes": [
+    "Van de 9 verbeteracties uit de directiebeoordeling van 2025 zijn er 3 afgerond; de andere 6 zijn zonder nieuwe datum doorgeschoven.",
+    "Over 2026 zijn deze cijfers niet verzameld en niet gerapporteerd aan de directie.",
+    "De directie stelt voor 2027 een budget van EUR 240.000 beschikbaar voor informatiebeveiliging en maakt informatiebeveiliging een vast agendapunt van het maandelijkse managementoverleg."
+   ],
+   "rationale": "There is some improvement activity (some earlier actions and risk measures completed, new management decisions with owners and dates), but no demonstrated gain in suitability or effectiveness over time. Most earlier review actions were carried over without new dates, the 2026 performance figures were not collected, and incidents are not evaluated for lessons.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:10.2": {
+   "basis": "quote",
+   "documents": [
+    "L14",
+    "L8"
+   ],
+   "quotes": [
+    "Er is geen register van afwijkingen en corrigerende maatregelen; afwijkingen worden niet apart vastgelegd.",
+    "Na incidenten wordt geen evaluatie gehouden en worden geen lessen vastgelegd.",
+    "Incidenten worden afgehandeld volgens de stappen van deze paragraaf (indammen, onderzoeken, herstellen, afsluiten) en vastgelegd in het incidentregister."
+   ],
+   "rationale": "The management review states there is no register of nonconformities and corrective actions and that nonconformities are not recorded separately, and the incident procedure states that no post-incident evaluation or lessons are recorded. Incidents are contained, investigated, restored and logged, but no documents show a process or record for finding causes and preventing recurrence of shortcomings.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:4.1": {
+   "basis": "quote",
+   "documents": [
+    "L2",
+    "L3"
+   ],
+   "quotes": [
+    "De klimaatwijziging is bij deze analyse niet meegenomen; of zij een relevant onderwerp is, is nog niet beoordeeld.",
+    "Interne onderwerpen: een klein IT-team van drie mensen, veel medewerkers zonder eigen werkplek (chauffeurs en magazijn), wisselende uitzendkrachten in de piekmaanden",
+    "De risico's en kansen zijn afgeleid van de onderwerpen en belanghebbenden in het document Context en scope; per risico staat waar het vandaan komt."
+   ],
+   "rationale": "The context document lists external and internal issues relevant to the ISMS, and the risk analysis derives risks from them. It states, however, that climate change was left out and has not yet been assessed as a relevant issue; the CO2 reporting request noted under interested parties does not settle that.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:4.2": {
+   "basis": "quote",
+   "documents": [
+    "L2"
+   ],
+   "quotes": [
+    "| Verladers | Zendingen en ordergegevens vertrouwelijk, planning beschikbaar | Ja |",
+    "Per belanghebbende staat in de tabel welke verwachtingen het ISMS afdekt. Twee grote verladers vragen om rapportage over de CO2-uitstoot van de ritten; dat valt buiten het ISMS, maar is als klimaatgerelateerde verwachting genoteerd."
+   ],
+   "rationale": "The context document lists interested parties with their expectations and marks for each whether the ISMS covers it. A climate-related expectation (CO2 reporting by two large shippers) is recorded and explicitly placed outside the ISMS.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:4.3": {
+   "basis": "quote",
+   "documents": [
+    "L2"
+   ],
+   "quotes": [
+    "De raakvlakken met Kaderveld ICT, dat het netwerk en de werkplekken beheert, zijn nog niet beschreven.",
+    "Het ISMS omvat de opslag, de orderverwerking en het transport vanuit de locaties Tilburg en Venlo, met de systemen WMS, TMS en het ERP-systeem",
+    "onze afhankelijkheid van Kaderveld ICT en van de leverancier van het transportplanningssysteem (TMS)."
+   ],
+   "rationale": "The scope is written down with its activities, the Tilburg and Venlo sites, the WMS, TMS and ERP systems and the people covered. The links with Kaderveld ICT, which manages the network and workstations, are stated as not yet described, and p1 names dependencies on Kaderveld ICT and the TMS supplier without the scope setting out these interfaces.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:4.4": {
+   "basis": "quote",
+   "documents": [
+    "L14",
+    "L2"
+   ],
+   "quotes": [
+    "Het ISMS bestaat uit de processen risicomanagement, incidentbeheer, wijzigingsbeheer, leveranciersbeheer, interne audit en directiebeoordeling; per proces zijn eigenaar, werkwijze en samenhang met de andere processen beschreven in bijlage 1.",
+    "De functie van Security Officer is sinds 1 september 2026 vacant; de IT-manager neemt de taken waar naast zijn eigen werk, en de rapportage aan de directie over het ISMS ligt sindsdien stil.",
+    "Van de 9 verbeteracties uit de directiebeoordeling van 2025 zijn er 3 afgerond; de andere 6 zijn zonder nieuwe datum doorgeschoven."
+   ],
+   "rationale": "The ISMS processes, their owners and interactions are described as defined (p1), and a 2026 management review took decisions, but operation, maintenance and improvement show clear lapses. Reporting to management has stalled with the Security Officer post vacant, no internal audit or new risk assessment was done, measurements were not collected, and incident lessons and nonconformities are not recorded (p2, p6, p7, p10).",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:5.1": {
+   "basis": "quote",
+   "documents": [
+    "L14"
+   ],
+   "quotes": [
+    "De functie van Security Officer is sinds 1 september 2026 vacant; de IT-manager neemt de taken waar naast zijn eigen werk, en de rapportage aan de directie over het ISMS ligt sindsdien stil.",
+    "Voor de certificering in 2027 is volgens de IT-manager minimaal een halve fte extra nodig; de directie heeft daarover nog geen besluit genomen.",
+    "De directie stelt voor 2027 een budget van EUR 240.000 beschikbaar voor informatiebeveiliging en maakt informatiebeveiliging een vast agendapunt van het maandelijkse managementoverleg."
+   ],
+   "rationale": "Management adopted the policy, made a 2027 security budget of EUR 240,000 available, put security on the monthly management meeting agenda and assigned actions with owners. Resources and support for those running security remain unsettled: the Security Officer post is vacant, the IT manager covers it alongside other work, reporting to management has stopped and no decision has been taken on the extra capacity said to be needed. The policy's required annual review has also lapsed since March 2023.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:5.2": {
+   "basis": "quote",
+   "documents": [
+    "L1",
+    "L11"
+   ],
+   "quotes": [
+    "Dit beleid is op 14 maart 2023 vastgesteld door de directie. Het beleid wordt elk jaar door de directie herzien. Het beleid staat op het intranet; nieuwe medewerkers tekenen bij indiensttreding voor ontvangst.",
+    "Als het magazijnsysteem of de planning stilvalt, staan de vrachtwagens stil. Daarom beschermen we de beschikbaarheid, de juistheid en de vertrouwelijkheid van onze informatie.",
+    "In de introductie voor nieuwe medewerkers wordt het informatiebeveiligingsbeleid uitgelegd, wat ieders bijdrage is en wat de gevolgen zijn van het overtreden van de regels."
+   ],
+   "rationale": "The policy was adopted by the directie on 14 March 2023, is tailored to Brinkvaart's logistics business and risks, is on the intranet, is signed for by new staff and is explained at induction. The missed annual review (p9) and the lack of 2026 training for drivers and warehouse staff (p7) are noted, but they do not show that the policy lacks approval, fit or communication.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:5.3": {
+   "basis": "quote",
+   "documents": [
+    "L1",
+    "L14"
+   ],
+   "quotes": [
+    "De taken op het gebied van informatiebeveiliging zijn per rol vastgelegd in de tabel hieronder; elke medewerker met een rol heeft die taak schriftelijk bevestigd.",
+    "| Security Officer | Coördineert het ISMS, houdt de risicoanalyse bij en rapporteert elk kwartaal aan de directie |",
+    "De functie van Security Officer is sinds 1 september 2026 vacant; de IT-manager neemt de taken waar naast zijn eigen werk, en de rapportage aan de directie over het ISMS ligt sindsdien stil."
+   ],
+   "rationale": "The security policy assigns tasks to roles, states that role holders confirmed them in writing, and gives the Security Officer coordination of the ISMS and quarterly reporting to management. The management review shows that this role has been vacant since 1 September 2026, with the IT manager standing in, and that ISMS reporting to management has stopped since then.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:6.1.1": {
+   "basis": "quote",
+   "documents": [
+    "L3"
+   ],
+   "quotes": [
+    "De risico's en kansen zijn afgeleid van de onderwerpen en belanghebbenden in het document Context en scope; per risico staat waar het vandaan komt. Als kans pakken we de certificering op, omdat verladers daar steeds vaker om vragen.",
+    "Risico's met een score van 9 of hoger moeten worden behandeld; lagere risico's mag de risico-eigenaar accepteren.",
+    "Per risico boven de grens staat in het register de gekozen maatregel en de eigenaar."
+   ],
+   "rationale": "The risk analysis states that risks and opportunities were derived from the context and stakeholder topics, names certification as the opportunity to pursue, and sets a scoring threshold with measures and owners for the risks to be treated. The unassessed climate topic, overdue actions and missing repeat analysis do not remove this planning basis and concern other points than the question asked here.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:6.1.2": {
+   "basis": "quote",
+   "documents": [
+    "L3"
+   ],
+   "quotes": [
+    "Elk risico krijgt een score voor kans en gevolg van 1 tot 4; de risicoscore is kans maal gevolg. Risico's met een score van 9 of hoger moeten worden behandeld; lagere risico's mag de risico-eigenaar accepteren.",
+    "De risico's en kansen zijn afgeleid van de onderwerpen en belanghebbenden in het document Context en scope; per risico staat waar het vandaan komt."
+   ],
+   "rationale": "The documents set out a written method: risks are derived from the context and stakeholder topics, scored as likelihood times impact on 1–4 scales, assigned an owner, and must be treated from a score of 9, while lower ones may be accepted by the owner. The missed 2025 reassessment, the lack of a new assessment after the new TMS and the unaccepted residual risks (p4, p5) concern carrying out assessment and treatment rather than whether the method and acceptance criteria are defined.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:6.1.3": {
+   "basis": "quote",
+   "documents": [
+    "L3"
+   ],
+   "quotes": [
+    "De Verklaring van Toepasselijkheid is nog niet opgesteld, en de restrisico's zijn niet door de risico-eigenaren geaccepteerd.",
+    "Per risico boven de grens staat in het register de gekozen maatregel en de eigenaar.",
+    "Van de 12 maatregelen uit het behandelplan zijn er 5 uitgevoerd; de andere 7 zijn over hun datum heen."
+   ],
+   "rationale": "The risk register shows a chosen measure and owner for the risks above the threshold, so a treatment plan exists. However, the Statement of Applicability (the list of chosen controls with reasons) has not been drawn up and the risk owners have not accepted the residual risks, so two of the three elements are missing. A progress note also says 7 of the 12 measures are past their date.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:6.2": {
+   "basis": "quote",
+   "documents": [
+    "L4"
+   ],
+   "quotes": [
+    "Voor deze doelstellingen zijn geen meetbare streefwaarden, eigenaren of termijnen vastgelegd.",
+    "Over 2026 zijn deze cijfers niet verzameld en niet gerapporteerd aan de directie."
+   ],
+   "rationale": "Security goals for 2026 are stated (fewer incidents, more awareness, a safer network), but they have no measurable targets, owners or deadlines. Measures are named, yet the 2026 figures were not collected or reported; the dated, owned decisions in the management review (p6) are actions not linked to these goals.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:6.3": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses how changes to the management system itself are planned and carried out. The nearest are neighbouring subjects: IT change control for servers, network and applications (p2), the TMS project (p1), and the Security Officer vacancy and management decisions with owners and dates (p5, p6), so the auditor should ask about this in the interview.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:7.1": {
+   "basis": "quote",
+   "documents": [
+    "L14"
+   ],
+   "quotes": [
+    "De functie van Security Officer is sinds 1 september 2026 vacant; de IT-manager neemt de taken waar naast zijn eigen werk, en de rapportage aan de directie over het ISMS ligt sindsdien stil.",
+    "Voor de certificering in 2027 is volgens de IT-manager minimaal een halve fte extra nodig; de directie heeft daarover nog geen besluit genomen.",
+    "De directie stelt voor 2027 een budget van EUR 240.000 beschikbaar voor informatiebeveiliging en maakt informatiebeveiliging een vast agendapunt van het maandelijkse managementoverleg."
+   ],
+   "rationale": "Management has set a 2027 information security budget of EUR 240,000, assigned roles and decided to re-advertise the Security Officer vacancy. However, people are currently insufficient: the role has been vacant since 1 September 2026, ISMS reporting to management has stopped, and the extra half FTE the IT manager says is needed has not been decided.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:7.2": {
+   "basis": "quote",
+   "documents": [
+    "L1",
+    "L11",
+    "L14"
+   ],
+   "quotes": [
+    "Voor de IT-medewerkers en de privacycoördinator staat in de functieprofielen welke kennis van informatiebeveiliging nodig is; gevolgde opleidingen en certificaten worden bijgehouden in het HR-systeem.",
+    "| Security Officer | Coördineert het ISMS, houdt de risicoanalyse bij en rapporteert elk kwartaal aan de directie |",
+    "De functie van Security Officer is sinds 1 september 2026 vacant; de IT-manager neemt de taken waar naast zijn eigen werk"
+   ],
+   "rationale": "Job profiles set out the required security knowledge for IT staff and the privacy coordinator, and completed training and certificates are kept in the HR system. The documents do not set competence requirements for other assigned security roles, notably the Security Officer, whose tasks the IT manager has taken over since that post became vacant.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:7.3": {
+   "basis": "quote",
+   "documents": [
+    "L11"
+   ],
+   "quotes": [
+    "In de introductie voor nieuwe medewerkers wordt het informatiebeveiligingsbeleid uitgelegd, wat ieders bijdrage is en wat de gevolgen zijn van het overtreden van de regels.",
+    "Chauffeurs en magazijnmedewerkers hebben in 2026 geen training over informatiebeveiliging gehad.",
+    "Wie de beveiligingsregels overtreedt, krijgt te maken met de disciplinaire procedure: een gesprek, een schriftelijke waarschuwing en bij ernstige overtredingen ontslag."
+   ],
+   "rationale": "New staff are told in the introduction about the policy, their contribution and the consequences of breaking the rules, and a disciplinary procedure is set out. However, drivers and warehouse staff had no information security training in 2026, while only office staff are described as having a yearly e-learning, so ongoing awareness is not shown for all staff.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:7.4": {
+   "basis": "quote",
+   "documents": [
+    "L1",
+    "L8",
+    "L9"
+   ],
+   "quotes": [
+    "Bij een beveiligingsincident is de IT-manager incidentcoördinator; hij stelt een incidentteam samen, informeert de directie binnen vier uur bij een ernstig incident",
+    "De algemeen directeur besluit dat dit plan in werking treedt; de operationeel manager informeert de verladers.",
+    "Het beleid staat op het intranet; nieuwe medewerkers tekenen bij indiensttreding voor ontvangst."
+   ],
+   "rationale": "The documents settle some separate points: incident escalation to management within four hours, informing shippers when the continuity plan is activated, and making the security policy available on the intranet and in onboarding. No overall arrangement sets out what is communicated about security, when, to whom and through which channel, particularly towards external parties such as customers, suppliers or authorities.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:7.5.1": {
+   "basis": "quote",
+   "documents": [
+    "L14",
+    "L2",
+    "L3"
+   ],
+   "quotes": [
+    "De Verklaring van Toepasselijkheid is nog niet opgesteld, en de restrisico's zijn niet door de risico-eigenaren geaccepteerd.",
+    "Er is geen register van afwijkingen en corrigerende maatregelen; afwijkingen worden niet apart vastgelegd.",
+    "In bijlage 2 staat welke gedocumenteerde informatie het ISMS nodig heeft, zowel wat de norm vraagt als wat Brinkvaart zelf nodig vindt, met de plaats waar het wordt bewaard."
+   ],
+   "rationale": "The documents describe where ISMS documents are kept and refer to an annex 2 listing the required and self-chosen documented information (p3), so the approach exists. However, they state that some documented information the ISMS needs is not there: the Statement of Applicability, an audit programme and a register of nonconformities and corrective actions.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:7.5.2": {
+   "basis": "quote",
+   "documents": [
+    "L2",
+    "L6",
+    "L7"
+   ],
+   "quotes": [
+    "Elk ISMS-document heeft een titel, versie, datum en eigenaar en wordt vóór gebruik goedgekeurd door de directie.",
+    "Versie 0.9. Status: concept, nog niet goedgekeurd. Dit document wordt sinds juni 2026 al gebruikt door de receptie en de bewaking.",
+    "Versie 4.0, 20 december 2026. Goedgekeurd door de IT-manager. Eigenaar: IT-manager."
+   ],
+   "rationale": "The documents set a rule that ISMS documents carry title, version, date and owner and are approved by management before use, and several show this. The physical security document for Tilburg and Venlo has been used since June 2026 although it is still an unapproved draft, and the ICT handbook shows approval by the IT manager only, not by management as the rule states.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:7.5.3": {
+   "basis": "quote",
+   "documents": [
+    "L2"
+   ],
+   "quotes": [
+    "De documenten van het ISMS staan in de map ISMS op SharePoint, waar eerdere versies bewaard blijven en alleen de IT-manager en de directie mogen wijzigen.",
+    "Documenten van buiten, zoals klantcontracten en certificaten van leveranciers, worden in dezelfde map bewaard met bron en datum."
+   ],
+   "rationale": "ISMS documents carry version and date and are kept in a SharePoint ISMS folder that retains earlier versions and limits changes to the IT manager and management, and external documents are kept in the same folder with source and date. The use of an unapproved draft on physical security (p2) is an approval matter and does not change how documents are stored, versioned or protected.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:8.1": {
+   "basis": "quote",
+   "documents": [
+    "L10",
+    "L2",
+    "L8"
+   ],
+   "quotes": [
+    "Na het afsluiten van een contract worden leveranciers niet meer op hun beveiliging beoordeeld, en wijzigingen in hun dienstverlening worden niet beoordeeld.",
+    "De servicedesk beslist per melding of het om een beveiligingsincident gaat; vaste criteria daarvoor zijn er niet.",
+    "per proces zijn eigenaar, werkwijze en samenhang met de andere processen beschreven in bijlage 1."
+   ],
+   "rationale": "The ISMS processes are identified with owners and working methods said to be in an annex, and p4 sets out controlled change management. Control is incomplete: outsourced services are not assessed after contracting and supplier changes are not reviewed (p9; also p8, p10), and criteria are lacking in places, such as for deciding what is a security incident (p5).",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:8.2": {
+   "basis": "quote",
+   "documents": [
+    "L13",
+    "L3"
+   ],
+   "quotes": [
+    "De voor 2025 geplande herhaling van de risicoanalyse is niet uitgevoerd, en ook na de invoering van het nieuwe TMS in 2026 is geen nieuwe risicoanalyse gedaan.",
+    "Bij de invoering van het TMS is die paragraaf niet ingevuld en zijn de beveiligingsrisico's van het project niet bekeken."
+   ],
+   "rationale": "A risk assessment dated September 2024 exists, but the documents state that the repeat planned for 2025 was not carried out and that no new assessment followed the introduction of the new TMS in 2026. The project evaluation also says the security risks of that TMS project were not examined, and the management review's mention of the risk analysis does not show that a new one was done.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:8.3": {
+   "basis": "quote",
+   "documents": [
+    "L3"
+   ],
+   "quotes": [
+    "Van de 12 maatregelen uit het behandelplan zijn er 5 uitgevoerd; de andere 7 zijn over hun datum heen."
+   ],
+   "rationale": "The treatment plan is only partly carried out: the IT manager's November 2026 progress note records that 5 of 12 measures are done and the other 7 are past their date. The note keeps an overall status, but this lapse in implementation leaves the requirement only partly covered.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:9.1": {
+   "basis": "quote",
+   "documents": [
+    "L14",
+    "L4"
+   ],
+   "quotes": [
+    "We meten het aantal incidenten, de deelname aan de training, de resultaten van de kwetsbaarheidsscans en de beschikbaarheid van het WMS. Over 2026 zijn deze cijfers niet verzameld en niet gerapporteerd aan de directie.",
+    "De functie van Security Officer is sinds 1 september 2026 vacant; de IT-manager neemt de taken waar naast zijn eigen werk, en de rapportage aan de directie over het ISMS ligt sindsdien stil.",
+    "Voor deze doelstellingen zijn geen meetbare streefwaarden, eigenaren of termijnen vastgelegd."
+   ],
+   "rationale": "The 2026 annual plan names what is to be measured, but states that these figures were not collected or reported to management in 2026, so there is no evidence of evaluated results. It sets no measurement method or frequency; the quarterly vulnerability scan report to the IT manager (p1) and the quarterly Security Officer reporting role (p4) cover only fragments, and p9 says ISMS reporting has stopped since 1 September 2026.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:9.2.1": {
+   "basis": "quote",
+   "documents": [
+    "L14"
+   ],
+   "quotes": [
+    "In 2026 is geen interne audit van het ISMS uitgevoerd. Een auditprogramma is nog niet opgesteld.",
+    "| B2 | Intern auditprogramma opstellen en eerste interne audit uitvoeren | IT-manager | april 2027 |"
+   ],
+   "rationale": "The management review states that no internal ISMS audit was carried out in 2026 and that no audit programme exists yet; a programme and first audit are only planned for April 2027. The scope document names internal audit as an ISMS process, but nothing shows it operating, and the May 2026 external audit commissioned by a customer is not the organisation's own internal audit.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:9.2.2": {
+   "basis": "quote",
+   "documents": [
+    "L14"
+   ],
+   "quotes": [
+    "In 2026 is geen interne audit van het ISMS uitgevoerd. Een auditprogramma is nog niet opgesteld.",
+    "| B2 | Intern auditprogramma opstellen en eerste interne audit uitvoeren | IT-manager | april 2027 |"
+   ],
+   "rationale": "The 2026 management review states that no internal ISMS audit was carried out and that no audit programme has been drawn up; it only plans both by April 2027 (decision B2). The context document (p1) names an internal audit process described in an appendix that is not among the passages, and the external audit commissioned by a customer (p5) is not an internal audit programme.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:9.3.1": {
+   "basis": "quote",
+   "documents": [
+    "L14"
+   ],
+   "quotes": [
+    "De directiebeoordeling van het ISMS wordt elk jaar in december gehouden; dit is die van 2026. De directie bekijkt of het ISMS nog past bij Brinkvaart, voldoende is en werkt.",
+    "Aanwezig: algemeen directeur Marloes van Brink (voorzitter), financieel directeur Erik Hazebroek, IT-manager Ruud Verhagen",
+    "Van de 9 verbeteracties uit de directiebeoordeling van 2025 zijn er 3 afgerond; de andere 6 zijn zonder nieuwe datum doorgeschoven."
+   ],
+   "rationale": "The documents set an annual management review of the ISMS each December, in which management considers whether it still fits the organisation, is sufficient and works. Minutes of 15 December 2026 show top management held it with findings and decisions, and refer to a 2025 review. Gaps in the review's inputs and the overdue policy revision do not change that the review takes place at planned intervals.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:9.3.2": {
+   "basis": "quote",
+   "documents": [
+    "L14",
+    "L4"
+   ],
+   "quotes": [
+    "Resultaten van audits en terugkoppeling van klanten en andere belanghebbenden waren er niet of zijn niet besproken.",
+    "Over 2026 zijn deze cijfers niet verzameld en niet gerapporteerd aan de directie.",
+    "Besproken: de acties uit de vorige beoordeling, veranderingen in de omgeving, de incidenten van 2026, de risicoanalyse en voorstellen voor verbetering."
+   ],
+   "rationale": "The 2026 review covers earlier actions, changes, incidents, the risk analysis and improvement proposals. Stakeholder feedback is stated as absent or not discussed, and measurement results and progress on objectives are not among the topics, with the 2026 figures not collected or reported to management. Audit input is inconsistent: one passage says there were no audit results or they were not discussed, while another says an external audit report was discussed.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:9.3.3": {
+   "basis": "quote",
+   "documents": [
+    "L14"
+   ],
+   "quotes": [
+    "De directie stelt voor 2027 een budget van EUR 240.000 beschikbaar voor informatiebeveiliging en maakt informatiebeveiliging een vast agendapunt van het maandelijkse managementoverleg.",
+    "| B2 | Intern auditprogramma opstellen en eerste interne audit uitvoeren | IT-manager | april 2027 |",
+    "De besluiten staan hierboven met eigenaar en datum; dit verslag wordt bewaard in de map ISMS."
+   ],
+   "rationale": "The 2026 management review report records decisions on budget, a standing agenda item and improvement actions and ISMS changes with owners and dates, and states that the report is kept in the ISMS folder. Findings note that no decision has yet been taken on extra Security Officer capacity, but this does not remove the recorded outcome of the review.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.1": {
+   "basis": "quote",
+   "documents": [
+    "L1",
+    "L14"
+   ],
+   "quotes": [
+    "Dit beleid is op 14 maart 2023 vastgesteld door de directie. Het beleid wordt elk jaar door de directie herzien. Het beleid staat op het intranet; nieuwe medewerkers tekenen bij indiensttreding voor ontvangst.",
+    "Het informatiebeveiligingsbeleid is sinds de vaststelling in maart 2023 niet herzien, terwijl het beleid een jaarlijkse herziening voorschrijft.",
+    "| B3 | Informatiebeveiligingsbeleid herzien | Algemeen directeur | maart 2027 |"
+   ],
+   "rationale": "The information security policy is written, was approved by management on 14 March 2023, is on the intranet with new staff signing for receipt, and prescribes annual review. The 2026 management review states it has not been reviewed since March 2023, a lapse in the set review; revision is only planned for March 2027.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.10": {
+   "basis": "quote",
+   "documents": [
+    "L11"
+   ],
+   "quotes": [
+    "De gedragsregels in deze paragraaf zeggen waarvoor bedrijfsmiddelen en informatie gebruikt mogen worden; elke medewerker tekent ze bij indiensttreding.",
+    "Klant- en ordergegevens gebruik je alleen voor je eigen taak en je neemt ze niet mee naar huis op papier of op een eigen apparaat.",
+    "In de introductie voor nieuwe medewerkers wordt het informatiebeveiligingsbeleid uitgelegd, wat ieders bijdrage is en wat de gevolgen zijn van het overtreden van de regels."
+   ],
+   "rationale": "The staff handbook sets written rules for the use of company assets and information, including customer data, clear desk and screen, and home and mobile working. Every employee signs the rules on joining, and the induction explains the policy and the consequences of breaking the rules.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.11": {
+   "basis": "quote",
+   "documents": [
+    "L11"
+   ],
+   "quotes": [
+    "Bij vertrek levert de medewerker laptop, telefoon, tankpas, sleutels en toegangspas in bij de leidinggevende.",
+    "In 2026 leverden zeven vertrokken chauffeurs hun tablet niet in."
+   ],
+   "rationale": "The handbook requires departing employees to hand in laptop, phone, fuel card, keys and access pass to their manager, but records that seven departed drivers did not return their tablets in 2026. The return rule also does not address agency workers or external contractors, or property to be returned on a change of role.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.12": {
+   "basis": "quote",
+   "documents": [
+    "L4"
+   ],
+   "quotes": [
+    "Brinkvaart heeft nog geen schema om informatie naar gevoeligheid in te delen, en informatie wordt niet gelabeld; een schema staat voor 2027 op de planning."
+   ],
+   "rationale": "The annual plan states that there is no scheme yet for classifying information by sensitivity and that information is not labelled; a scheme is only planned for 2027. The mention of encrypting confidential e-mail attachments (p3) does not amount to an agreed rating scheme, and information is not on the asset list (p1).",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.5.13": {
+   "basis": "quote",
+   "documents": [
+    "L4"
+   ],
+   "quotes": [
+    "Brinkvaart heeft nog geen schema om informatie naar gevoeligheid in te delen, en informatie wordt niet gelabeld; een schema staat voor 2027 op de planning."
+   ],
+   "rationale": "The annual plan states that Brinkvaart has no scheme for classifying information by sensitivity and that information is not labelled, with a scheme only planned for 2027. No marking or marking procedure is in place; the mention of encrypting confidential e-mail attachments (p3) does not provide either.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.5.14": {
+   "basis": "quote",
+   "documents": [
+    "L11",
+    "L12",
+    "L9"
+   ],
+   "quotes": [
+    "Voor e-mail geldt dat vertrouwelijke bijlagen versleuteld worden verzonden. Voor de uitwisseling van orders en statusberichten met verladers via EDI zijn geen afspraken over beveiliging vastgelegd.",
+    "Klant- en ordergegevens gebruik je alleen voor je eigen taak en je neemt ze niet mee naar huis op papier of op een eigen apparaat.",
+    "Hoe die papieren documenten met klantgegevens tijdens een storing worden beveiligd, is niet beschreven."
+   ],
+   "rationale": "There is a rule to encrypt confidential email attachments and some handling rules for paper, but it is stated that no security agreements exist for EDI exchange of orders and status messages with shippers. No passage gives rules for file transfer (p3 only says the SFTP connection is encrypted) or for other channels, so coverage is partial.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.15": {
+   "basis": "quote",
+   "documents": [
+    "L5"
+   ],
+   "quotes": [
+    "Toegang tot systemen wordt per functie toegekend volgens de autorisatiematrix, op basis van wat iemand voor zijn werk nodig heeft.",
+    "De beheerders van Kaderveld ICT gebruiken samen één gedeeld domeinbeheerdersaccount, en de beheerrechten zijn nooit gecontroleerd.",
+    "De eigenaren van de systemen controleren elk half jaar alle toegangsrechten; de laatste controles waren in juni en december 2026 en zijn vastgelegd."
+   ],
+   "rationale": "Access rules based on job need exist, with an authorisation matrix, approval by manager and system owner, adjustment and revocation, and recorded half-yearly reviews. They are not fully applied to privileged access: Kaderveld ICT administrators share one domain administrator account and admin rights have never been checked, although p4 states that all access rights are reviewed.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.16": {
+   "basis": "quote",
+   "documents": [
+    "L5"
+   ],
+   "quotes": [
+    "De handscanners in het magazijn gebruiken één gedeeld account per ploeg, zodat niet te zien is welke medewerker een handeling heeft gedaan.",
+    "De beheerders van Kaderveld ICT gebruiken samen één gedeeld domeinbeheerdersaccount, en de beheerrechten zijn nooit gecontroleerd.",
+    "Een aanvraag voor toegang wordt goedgekeurd door de leidinggevende en de eigenaar van het systeem. Bij een functiewijziging past de servicedesk de rechten binnen een week aan. Bij vertrek worden de accounts op de laatste werkdag geblokkeerd."
+   ],
+   "rationale": "The access procedure sets out personal accounts for office systems, WMS and TMS, with approval of access requests, adjustment on role change and blocking on departure. Traceability is not met everywhere: warehouse hand scanners use one shared account per shift, and the Kaderveld ICT administrators share one domain administrator account.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.17": {
+   "basis": "quote",
+   "documents": [
+    "L5"
+   ],
+   "quotes": [
+    "Nieuwe wachtwoorden worden persoonlijk of via sms aan de medewerker gegeven en moeten bij de eerste aanmelding worden gewijzigd; de servicedesk reset een wachtwoord pas na controle van de identiteit.",
+    "Medewerkers houden hun wachtwoord geheim en delen het met niemand."
+   ],
+   "rationale": "The access procedure sets out how new passwords are issued (in person or by SMS, changed at first login), requires an identity check before a reset, and tells staff to keep passwords secret and not share them. Both elements of the question are covered; the shared scanner and domain admin accounts mentioned in p3 and p8 do not remove that coverage.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.18": {
+   "basis": "quote",
+   "documents": [
+    "L5"
+   ],
+   "quotes": [
+    "De beheerders van Kaderveld ICT gebruiken samen één gedeeld domeinbeheerdersaccount, en de beheerrechten zijn nooit gecontroleerd.",
+    "De eigenaren van de systemen controleren elk half jaar alle toegangsrechten; de laatste controles waren in juni en december 2026 en zijn vastgelegd.",
+    "Een aanvraag voor toegang wordt goedgekeurd door de leidinggevende en de eigenaar van het systeem. Bij een functiewijziging past de servicedesk de rechten binnen een week aan. Bij vertrek worden de accounts op de laatste werkdag geblokkeerd."
+   ],
+   "rationale": "Access is approved by the manager and system owner, adjusted within a week on a role change, blocked on the last working day, and system owners review all access rights every six months. However, the same procedure states that administrator rights have never been checked, so the periodic review has a lapse for privileged access and conflicts with the claim that all rights are reviewed.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.19": {
+   "basis": "quote",
+   "documents": [
+    "L10"
+   ],
+   "quotes": [
+    "beoordeelt de IT-manager de beveiligingsrisico's van die leverancier en legt de uitkomst vast in het leveranciersregister.",
+    "| Kaderveld ICT B.V. | Beheer van netwerk, servers en werkplekken | Nee (contract uit 2019) |",
+    "Het contract met Kaderveld ICT stamt uit 2019 en bevat geen beveiligingseisen."
+   ],
+   "rationale": "Supplier risks are assessed before contracting and recorded in a register, but Kaderveld ICT, which manages network, servers and workplaces, was not assessed. Its risk R5 is treated by contract agreements (p7), yet the 2019 contract has no security requirements. Suppliers are also not reassessed after contracting (p4).",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.2": {
+   "basis": "quote",
+   "documents": [
+    "L1",
+    "L14"
+   ],
+   "quotes": [
+    "De taken op het gebied van informatiebeveiliging zijn per rol vastgelegd in de tabel hieronder; elke medewerker met een rol heeft die taak schriftelijk bevestigd.",
+    "De functie van Security Officer is sinds 1 september 2026 vacant; de IT-manager neemt de taken waar naast zijn eigen werk, en de rapportage aan de directie over het ISMS ligt sindsdien stil."
+   ],
+   "rationale": "The policy assigns security tasks per role and states that role holders confirmed them in writing. However, the Security Officer post has been vacant since 1 September 2026, and although the IT manager is covering the tasks, the ISMS reporting to management has stopped, so that assigned task is currently not being carried out.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.20": {
+   "basis": "quote",
+   "documents": [
+    "L10",
+    "L3"
+   ],
+   "quotes": [
+    "Nieuwe contracten bevatten sinds 2025 een bijlage met beveiligingseisen. Het contract met Kaderveld ICT stamt uit 2019 en bevat geen beveiligingseisen.",
+    "De EDI-koppelingen met klanten worden gebouwd door Datavlecht B.V.; in de opdracht staan de functionele eisen en een geheimhoudingsplicht.",
+    "| R5 | Kaderveld ICT maakt een fout of lekt gegevens | 9 | Afspraken in het contract | IT-manager |"
+   ],
+   "rationale": "New contracts have carried a security annex since 2025, but the 2019 contract with Kaderveld ICT, which manages the network, servers and workplaces, contains no security requirements, although the risk register (p8) relies on contractual agreements for that supplier's risk. The Datavlecht assignment for EDI links is described as holding functional requirements and a confidentiality duty, with no other security requirements mentioned.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.21": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses sub-suppliers of ICT products or services, such as subcontractors or hosting parties used by RouteWolk, the ERP supplier, Datavlecht or Kaderveld ICT, or how their risks are identified and handled. The neighbouring passages p5–p9 and p10 cover only direct suppliers (assessment, contract requirements, follow-up, development and a risk on Kaderveld ICT), so the auditor should ask about this in the interview.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.5.22": {
+   "basis": "quote",
+   "documents": [
+    "L10"
+   ],
+   "quotes": [
+    "Na het afsluiten van een contract worden leveranciers niet meer op hun beveiliging beoordeeld, en wijzigingen in hun dienstverlening worden niet beoordeeld."
+   ],
+   "rationale": "The supplier policy states that suppliers are not assessed on security after contract signature and that changes to their services are not assessed, so both elements of the question are explicitly not done. The only follow-up shown is a monthly check by Kaderveld ICT on the internet providers' service agreements (p1), a narrow service-level check that does not amount to reviewing suppliers' security practices or controlling service changes.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.5.23": {
+   "basis": "quote",
+   "documents": [
+    "L10",
+    "L13"
+   ],
+   "quotes": [
+    "Er is geen exitplan: niet vastgelegd is hoe Brinkvaart zijn gegevens terugkrijgt als het contract stopt.",
+    "Na het afsluiten van een contract worden leveranciers niet meer op hun beveiliging beoordeeld, en wijzigingen in hun dienstverlening worden niet beoordeeld.",
+    "Bij de aanschaf van het TMS zijn geen beveiligingseisen opgesteld of goedgekeurd; de keuze is gemaakt op functionaliteit en prijs."
+   ],
+   "rationale": "Cloud suppliers were assessed before contract (p3, p6) and availability and EU storage requirements were set for the TMS, although p1 says no security requirements were drawn up or approved for that purchase. There is no exit plan for the TMS, and suppliers and changes in their services are not reviewed after contracting, so the running and exit stages are not covered.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.24": {
+   "basis": "quote",
+   "documents": [
+    "L11",
+    "L8"
+   ],
+   "quotes": [
+    "Medewerkers melden een mogelijk beveiligingsincident direct, en uiterlijk binnen 24 uur, bij de servicedesk via telefoon of e-mail.",
+    "Een vermoedelijk beveiligingsincident meld je binnen 72 uur bij je leidinggevende.",
+    "Bij een beveiligingsincident is de IT-manager incidentcoördinator; hij stelt een incidentteam samen, informeert de directie binnen vier uur bij een ernstig incident"
+   ],
+   "rationale": "The incident procedure defines the coordinator role, escalation to management and the privacy coordinator, and handling steps. However, the documents contradict each other on how staff report: the procedure says to the service desk within 24 hours, while the staff handbook says to the line manager within 72 hours, so people may not know whom to tell or by when.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.25": {
+   "basis": "quote",
+   "documents": [
+    "L8"
+   ],
+   "quotes": [
+    "De servicedesk beslist per melding of het om een beveiligingsincident gaat; vaste criteria daarvoor zijn er niet."
+   ],
+   "rationale": "The procedure makes the service desk decide for each report whether it is a security incident, and incidents are recorded in a register. It states that there are no fixed criteria for that decision, so the basis for treating an event as an incident is unsettled.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.26": {
+   "basis": "quote",
+   "documents": [
+    "L8"
+   ],
+   "quotes": [
+    "Incidenten worden afgehandeld volgens de stappen van deze paragraaf (indammen, onderzoeken, herstellen, afsluiten) en vastgelegd in het incidentregister.",
+    "Alle acht incidenten van 2026 zijn met alle stappen vastgelegd in het register."
+   ],
+   "rationale": "The procedure sets out handling steps (contain, investigate, recover, close) and a register, and states that all eight incidents of 2026 were recorded there with all steps; the appended register summary lists them with closure dates. The summary does not itself show each step, so the auditor may sample the full register entries.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.27": {
+   "basis": "quote",
+   "documents": [
+    "L8"
+   ],
+   "quotes": [
+    "Na incidenten wordt geen evaluatie gehouden en worden geen lessen vastgelegd."
+   ],
+   "rationale": "The incident procedure states that no evaluation is held after incidents and no lessons are recorded, although eight incidents were registered in 2026. The management review lists the 2026 incidents as discussed (p7), but no passage shows lessons drawn from them or controls strengthened as a result.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.5.28": {
+   "basis": "quote",
+   "documents": [
+    "L8"
+   ],
+   "quotes": [
+    "Bij diefstal, inbraak of een vermoeden van fraude stelt de IT-manager camerabeelden en logbestanden veilig op een aparte schijf, legt vast wie ze wanneer heeft verzameld, en draagt ze alleen over aan de politie of een advocaat."
+   ],
+   "rationale": "The incident procedure has the IT manager secure camera images and log files on a separate disk, record who collected them and when, and hand them only to the police or a lawyer. This covers collecting evidence, keeping it intact and preserving it for later legal use, with the stated triggers being theft, burglary or suspected fraud.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.29": {
+   "basis": "quote",
+   "documents": [
+    "L9"
+   ],
+   "quotes": [
+    "Als het WMS uitvalt, werkt het magazijn met papieren paklijsten en vrachtbrieven. Hoe die papieren documenten met klantgegevens tijdens een storing worden beveiligd, is niet beschreven."
+   ],
+   "rationale": "A continuity plan covers fallback and manual working during a WMS outage, but states that securing the paper packing lists and consignment notes with customer data during a disruption is not described. The passages show no other arrangement for keeping information security at an acceptable level during a disruption, for example when running on the fallback server in Venlo.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.3": {
+   "basis": "quote",
+   "documents": [
+    "L5",
+    "L7"
+   ],
+   "quotes": [
+    "In de afdeling Planning kan dezelfde medewerker een nieuwe klant aanmaken en de facturen aan die klant goedkeuren; dit is als risico geaccepteerd zonder aanvullende controle.",
+    "Een aanvraag voor toegang wordt goedgekeurd door de leidinggevende en de eigenaar van het systeem.",
+    "Wijzigingen aan servers, netwerk en applicaties worden aangevraagd bij de servicedesk, beoordeeld en goedgekeurd door het wijzigingsoverleg van Brinkvaart en Kaderveld ICT"
+   ],
+   "rationale": "Some separation is shown: access requests need approval from the manager and the system owner, and changes are approved by a change board. In Planning, however, one employee can both create a customer and approve that customer's invoices, which is accepted as a risk with no additional control.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.30": {
+   "basis": "quote",
+   "documents": [
+    "L7",
+    "L9"
+   ],
+   "quotes": [
+    "Voor het WMS geldt een hersteltijd van 8 uur; bij uitval van de serverruimte in Tilburg start Kaderveld ICT het WMS op de uitwijkserver in Venlo. De uitwijk naar Venlo is nog nooit getest.",
+    "Ze hangen af van het WMS, het TMS en de internetverbinding.",
+    "Elk kwartaal wordt een hersteltest gedaan en het resultaat vastgelegd."
+   ],
+   "rationale": "The continuity plan sets an 8-hour recovery time for the WMS, failover to Venlo and a manual fallback, and the IT handbook records quarterly restore tests of server backups. The failover to Venlo has never been tested, and no passage describes how the TMS, also named as a critical dependency, keeps running or is recovered after a disruption.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.31": {
+   "basis": "quote",
+   "documents": [
+    "L12"
+   ],
+   "quotes": [
+    "Het overzicht van wettelijke en contractuele eisen noemt de AVG, de fiscale bewaarplicht, de regels voor het bewaren van tachograafgegevens en de beveiligingseisen uit de contracten met de vijf grootste verladers.",
+    "Of de Cyberbeveiligingswet op Brinkvaart van toepassing is, is nog niet beoordeeld.",
+    "Per eis staat wie eigenaar is en hoe Brinkvaart eraan voldoet."
+   ],
+   "rationale": "A written overview lists legal and contractual security-related requirements, with an owner per requirement and how Brinkvaart meets it (p2). It is not settled whether the Cyberbeveiligingswet applies (p2), so the overview of applicable laws is incomplete; p3 also shows that no retention period or deletion exists for data of former drivers and customers.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.32": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses software licences, copyright or other intellectual property rights. The neighbouring passage p2 covers only software installation (servers after an approved change; planning staff can install software themselves through local admin rights), and p1 covers management of ISMS documents, so the auditor should ask how licences and third-party rights are controlled.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.5.33": {
+   "basis": "quote",
+   "documents": [
+    "L12",
+    "L6"
+   ],
+   "quotes": [
+    "De financiële administratie en de vrachtdocumenten worden zeven jaar bewaard in het ERP-systeem en het documentarchief, met toegang alleen voor de administratie en een dagelijkse back-up.",
+    "In oktober 2026 meldde de schoonmaakdienst dat op de planningsafdeling vrachtdocumenten met klantgegevens onbeheerd op bureaus lagen en dat vier pc's niet waren vergrendeld.",
+    "Gegevens van vertrokken chauffeurs en oud-klanten worden niet verwijderd uit het TMS en het ERP-systeem; een bewaartermijn is daarvoor niet vastgesteld."
+   ],
+   "rationale": "Financial records and freight documents have a seven-year retention period, restricted access and daily backup, and ISMS documents are version-kept with limited change rights. However, freight documents with customer data were reported lying unattended on desks (p4), and no retention period is set for data on former drivers and customers (p12), so protection and retention are only partly covered.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.34": {
+   "basis": "quote",
+   "documents": [
+    "L12"
+   ],
+   "quotes": [
+    "Gegevens van vertrokken chauffeurs en oud-klanten worden niet verwijderd uit het TMS en het ERP-systeem; een bewaartermijn is daarvoor niet vastgesteld.",
+    "Voor de GPS-volging van de vrachtwagens, waarmee ook de locatie van de chauffeurs wordt vastgelegd, is geen DPIA uitgevoerd.",
+    "Het verwerkingsregister beschrijft de verwerkingen van persoonsgegevens van medewerkers, chauffeurs en contactpersonen bij klanten, met doel, grondslag en maatregelen."
+   ],
+   "rationale": "The legal overview names the AVG with an owner and way of compliance per requirement, and a processing register records purpose, legal basis and measures. Showing that the obligations are met is only partly covered: no retention period is set and data of former drivers and customers is not deleted, and no DPIA was done for GPS tracking that records drivers' location.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.35": {
+   "basis": "quote",
+   "documents": [
+    "L14"
+   ],
+   "quotes": [
+    "In mei 2026 voerde een extern bureau in opdracht van een grote verlader een onafhankelijke audit uit op de informatiebeveiliging van Brinkvaart; het rapport is besproken in deze vergadering.",
+    "In 2026 is geen interne audit van het ISMS uitgevoerd. Een auditprogramma is nog niet opgesteld."
+   ],
+   "rationale": "An external firm carried out an independent information security audit in May 2026 on behalf of a major shipper, and management discussed the report. No document shows that the organisation itself plans independent reviews at set intervals or after major changes such as the new TMS, and the minutes state that no internal audit was done in 2026 and no audit programme exists yet.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.36": {
+   "basis": "quote",
+   "documents": [
+    "L11",
+    "L14"
+   ],
+   "quotes": [
+    "Leidinggevenden bespreken in het jaargesprek of hun medewerkers de beveiligingsregels naleven en spreken medewerkers direct aan als dat niet gebeurt.",
+    "In 2026 is geen interne audit van het ISMS uitgevoerd. Een auditprogramma is nog niet opgesteld.",
+    "Er is geen register van afwijkingen en corrigerende maatregelen; afwijkingen worden niet apart vastgelegd."
+   ],
+   "rationale": "Some checks exist: supervisors discuss rule compliance in annual appraisals and address breaches (p6), access rights are reviewed half-yearly (p8) and vulnerability scans run quarterly (p2). Broader, systematic follow-up is incomplete: no internal ISMS audit was done in 2026, deviations and corrective actions are not recorded (p11), logs are not regularly reviewed (p3), and lapses in desk and screen-lock rules were reported (p1).",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.37": {
+   "basis": "quote",
+   "documents": [
+    "L7"
+   ],
+   "quotes": [
+    "De werkinstructies voor het beheer van servers, netwerk, back-ups en werkplekken staan in dit handboek en in de kennisbank van Kaderveld ICT, waar de IT-medewerkers van Brinkvaart ook toegang toe hebben."
+   ],
+   "rationale": "The IT management handbook states that work instructions for managing servers, network, back-ups and workstations are recorded in the handbook and in Kaderveld ICT's knowledge base, which Brinkvaart's IT staff can also access. The missing standard configurations (p6) concern how systems are set up rather than whether operating instructions are written down and available.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.4": {
+   "basis": "quote",
+   "documents": [
+    "L1",
+    "L11"
+   ],
+   "quotes": [
+    "Leidinggevenden bespreken in het jaargesprek of hun medewerkers de beveiligingsregels naleven en spreken medewerkers direct aan als dat niet gebeurt.",
+    "| Leidinggevenden | Naleving van de regels in hun team |",
+    "Wie de beveiligingsregels overtreedt, krijgt te maken met de disciplinaire procedure: een gesprek, een schriftelijke waarschuwing en bij ernstige overtredingen ontslag."
+   ],
+   "rationale": "The documents assign managers responsibility for compliance with the rules in their team, require them to discuss it in the annual review and to address staff directly when rules are not followed, and set out a disciplinary procedure. The unreturned tablets noted in p5 concern return of assets and do not by themselves show that managers failed to follow up.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.5": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage names contacts at the police, regulators or the data protection authority, says who contacts them, or shows that such a list is kept current. The neighbouring passages cover only handing secured evidence to the police or a lawyer (p3) and involving the privacy coordinator when personal data is affected (p2), so the auditor should ask about this in interview.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.5.6": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses contact with security forums, sector groups, peers or experts to keep knowledge current. The nearest neighbouring passage (p1) mentions an independent audit by an external firm commissioned by a shipper, which is not such ongoing contact, so the auditor should ask about this in interview.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.5.7": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage describes gathering or analysing information about current threats, or using it to adjust protection. The neighbouring passages cover threats named in the context analysis (p1) and risk register (p4), patching and vulnerability scans (p2), log handling and monitoring (p3) and the risk analysis not being repeated (p5), so the auditor should ask whether and how threat information is followed.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.5.8": {
+   "basis": "quote",
+   "documents": [
+    "L10",
+    "L13"
+   ],
+   "quotes": [
+    "Het projectplan van Brinkvaart heeft een paragraaf over informatiebeveiliging die bij de start moet worden ingevuld. Bij de invoering van het TMS is die paragraaf niet ingevuld en zijn de beveiligingsrisico's van het project niet bekeken.",
+    "Bij de aanschaf van het TMS zijn geen beveiligingseisen opgesteld of goedgekeurd; de keuze is gemaakt op functionaliteit en prijs.",
+    "Brinkvaart test de opgeleverde koppelingen alleen op hun werking; een beveiligingstest vóór ingebruikname vindt niet plaats."
+   ],
+   "rationale": "The project plan has a security section to be completed at the start, but for the TMS implementation it was not filled in, project risks were not examined and no security requirements were set or approved. No passage shows that security is followed through to delivery, and externally built EDI links (p5) are not security-tested before use.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.9": {
+   "basis": "quote",
+   "documents": [
+    "L7"
+   ],
+   "quotes": [
+    "De lijst van bedrijfsmiddelen (servers, netwerkapparatuur, werkplekken, handscanners en tablets) wordt door Kaderveld ICT bijgehouden.",
+    "Voor ongeveer 40 procent van de bedrijfsmiddelen is geen eigenaar bij Brinkvaart ingevuld, en informatie (zoals klantgegevens en vrachtdocumenten) staat niet op de lijst."
+   ],
+   "rationale": "Kaderveld ICT keeps an asset list covering servers, network equipment, workplaces, handscanners and tablets. About 40 percent of the assets have no owner at Brinkvaart, and information such as customer data and freight documents is not on the list.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.6.1": {
+   "basis": "quote",
+   "documents": [
+    "L11"
+   ],
+   "quotes": [
+    "Van chauffeurs en kantoormedewerkers vraagt Brinkvaart vóór indiensttreding een Verklaring Omtrent het Gedrag (VOG).",
+    "Uitzendkrachten in het magazijn worden niet gescreend, ook niet als zij met waardevolle zendingen werken."
+   ],
+   "rationale": "Drivers and office staff must provide a certificate of conduct (VOG) before starting, but temporary warehouse workers are not screened, even when handling valuable shipments, so screening is not proportionate to risk across all staff. No passage addresses whether or when checks are repeated; legal limits are not discussed beyond the use of the VOG.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.6.2": {
+   "basis": "quote",
+   "documents": [
+    "L11"
+   ],
+   "quotes": [
+    "De arbeidsovereenkomst verwijst naar de gedragsregels en het informatiebeveiligingsbeleid, en beschrijft de plichten van de medewerker en wat Brinkvaart daar tegenover stelt."
+   ],
+   "rationale": "The staff handbook states that the employment contract refers to the code of conduct and the information security policy, and describes both the employee's duties and what Brinkvaart provides in return. This covers both sides of the question; the contracts themselves are not among the quoted passages.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.6.3": {
+   "basis": "quote",
+   "documents": [
+    "L11"
+   ],
+   "quotes": [
+    "In de introductie voor nieuwe medewerkers wordt het informatiebeveiligingsbeleid uitgelegd, wat ieders bijdrage is en wat de gevolgen zijn van het overtreden van de regels.",
+    "Kantoormedewerkers volgen elk jaar een e-learning over informatiebeveiliging. Chauffeurs en magazijnmedewerkers hebben in 2026 geen training over informatiebeveiliging gehad."
+   ],
+   "rationale": "The handbook shows that new employees get an introduction covering the information security policy, and that office staff follow a yearly e-learning. It also states that drivers and warehouse staff have had no information security training in 2026, so regular training does not reach all staff.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.6.4": {
+   "basis": "quote",
+   "documents": [
+    "L11"
+   ],
+   "quotes": [
+    "Wie de beveiligingsregels overtreedt, krijgt te maken met de disciplinaire procedure: een gesprek, een schriftelijke waarschuwing en bij ernstige overtredingen ontslag.",
+    "De arbeidsovereenkomst verwijst naar de gedragsregels en het informatiebeveiligingsbeleid, en beschrijft de plichten van de medewerker en wat Brinkvaart daar tegenover stelt."
+   ],
+   "rationale": "The staff handbook sets out a disciplinary procedure for anyone who breaks the security rules: a conversation, a written warning and dismissal for serious breaches. The employment contract refers to the code of conduct and the information security policy, and managers address non-compliance directly, which covers a known and formal way of dealing with breaches.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.6.5": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage says which security duties continue after someone leaves or changes job, or that people are told so. Neighbouring passages cover a signed confidentiality statement with no stated duration (p2), return of equipment at departure (p3), changing and blocking access (p5) and HR responsibility for confidentiality and departure (p1), so the auditor should check the statement's wording and what is said to leavers and movers.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.6.6": {
+   "basis": "quote",
+   "documents": [
+    "L10",
+    "L11"
+   ],
+   "quotes": [
+    "Alle medewerkers, uitzendkrachten en externe monteurs tekenen een geheimhoudingsverklaring; de HR-manager beoordeelt de tekst elk jaar en deed dat voor het laatst in januari 2026.",
+    "De EDI-koppelingen met klanten worden gebouwd door Datavlecht B.V.; in de opdracht staan de functionele eisen en een geheimhoudingsplicht."
+   ],
+   "rationale": "The staff handbook states that all employees, temporary workers and external mechanics sign a confidentiality declaration, and that the HR manager reviews its text yearly, most recently in January 2026. The supplier policy also shows a confidentiality duty in the assignment for the external developer of the EDI links.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.6.7": {
+   "basis": "quote",
+   "documents": [
+    "L11"
+   ],
+   "quotes": [
+    "Planners en kantoormedewerkers mogen thuiswerken op een laptop van de zaak, via de VPN-verbinding, en zorgen dat huisgenoten geen klantgegevens kunnen zien.",
+    "De tablets in de cabines zijn versleuteld, vergrendelen na twee minuten en worden bij het parkeren buiten het terrein uit het zicht opgeborgen; laptops van de zaak worden nooit onbeheerd in een auto achtergelaten.",
+    "Klant- en ordergegevens gebruik je alleen voor je eigen taak en je neemt ze niet mee naar huis op papier of op een eigen apparaat."
+   ],
+   "rationale": "The staff handbook sets rules for home and mobile working (company laptop over VPN, screening from housemates, tablet encryption, auto-lock and safe storage, no customer data taken home on paper or own devices), and the IT manual confirms laptop disks are encrypted with BitLocker. Missing remote wipe (p2) and MFA on VPN (p7) are weaknesses in related controls but do not leave remote working without protective measures.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.6.8": {
+   "basis": "quote",
+   "documents": [
+    "L11",
+    "L8"
+   ],
+   "quotes": [
+    "Medewerkers melden een mogelijk beveiligingsincident direct, en uiterlijk binnen 24 uur, bij de servicedesk via telefoon of e-mail.",
+    "Een vermoedelijk beveiligingsincident meld je binnen 72 uur bij je leidinggevende.",
+    "Alle acht incidenten van 2026 zijn met alle stappen vastgelegd in het register."
+   ],
+   "rationale": "A phone and e-mail channel to the service desk exists, and the 2026 incident register indicates that incidents are being captured, although it does not show who reported them. However, the staff handbook contradicts the incident procedure on exactly this point: it tells staff to report to their manager within 72 hours, not to the service desk within 24 hours, so the channel and deadline for staff are unsettled.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.7.1": {
+   "basis": "quote",
+   "documents": [
+    "L6"
+   ],
+   "quotes": [
+    "Het terrein in Tilburg is omheind en heeft één toegangspoort; het magazijn, het kantoor en de serverruimte zijn aparte zones met elk een eigen afgesloten toegang. In Venlo zijn het magazijn en het kantoor aparte zones achter een hek.",
+    "Medewerkers komen de zones binnen met een persoonlijke toegangspas die alleen toegang geeft tot de zones die ze voor hun werk nodig hebben",
+    "Beide terreinen worden 24 uur per dag bewaakt met camera's en een inbraakalarm dat doorgeschakeld is naar een beveiligingsbedrijf"
+   ],
+   "rationale": "The documents define zones at both sites (fenced grounds, separate warehouse, office and server room zones) and show edge protection through a gate, locked and pass-controlled access, cameras and an intrusion alarm. The document is an unapproved draft, but it states it is already in use and this requirement needs no documented information; the unattended desks and unlocked PCs in p6 concern workplace discipline, not zone boundaries.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.7.10": {
+   "basis": "quote",
+   "documents": [
+    "L4",
+    "L7"
+   ],
+   "quotes": [
+    "Afgeschreven pc's en handscanners worden zonder de gegevens te wissen meegegeven aan een opkoper.",
+    "Brinkvaart heeft nog geen schema om informatie naar gevoeligheid in te delen, en informatie wordt niet gelabeld; een schema staat voor 2027 op de planning."
+   ],
+   "rationale": "Disposed PCs and handscanners go to a buyer without data being wiped, and there is no classification scheme to set handling by sensitivity. No passage gives rules for USB sticks or other removable media from purchase through use and transport; laptop disk encryption (p3) covers only a small part of the subject.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.7.11": {
+   "basis": "quote",
+   "documents": [
+    "L6",
+    "L9"
+   ],
+   "quotes": [
+    "Venlo heeft één internetlijn, zodat het magazijn daar stilvalt als die lijn uitvalt.",
+    "De serverruimte heeft een UPS die de servers 30 minuten van stroom voorziet en een noodstroomaggregaat dat na 1 minuut overneemt; de koeling is dubbel uitgevoerd.",
+    "Voor de internetverbinding in Tilburg is er een tweede lijn van een andere provider"
+   ],
+   "rationale": "Tilburg is covered with a UPS, emergency generator, duplicated cooling, twice-yearly maintenance and a second internet line from another provider. Venlo has only one internet line and the documents state that the warehouse there stops if it fails, so protection against network outages is only partial.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.7.12": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses how power or network cables are protected against tapping, interference or damage. Neighbouring passages cover only locked racks and cabinets, UPS, generator and cooling maintenance (p1) and logical network protection and provider contracts (p2), so the auditor needs to check cabling in interviews and on site.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.7.13": {
+   "basis": "quote",
+   "documents": [
+    "L6"
+   ],
+   "quotes": [
+    "De UPS, het aggregaat en de koeling worden twee keer per jaar onderhouden door de leverancier onder een onderhoudscontract; monteurs werken alleen onder begeleiding.",
+    "In de serverruimte werkt niemand alleen, bezoekers en monteurs komen er alleen onder begeleiding van een IT-medewerker, en elk bezoek wordt in het logboek bij de deur geschreven."
+   ],
+   "rationale": "A document marked as a draft (p4, with supervision of technicians also in p3) shows twice-yearly contracted supplier maintenance for the UPS, generator and cooling. No passage sets out maintenance or repair for the other equipment, such as servers, network equipment, workstations, handscanners and tablets, including how data on it is protected during servicing; the updates and capacity monitoring in p6 and p8 do not cover this.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.7.14": {
+   "basis": "quote",
+   "documents": [
+    "L7"
+   ],
+   "quotes": [
+    "Afgeschreven pc's en handscanners worden zonder de gegevens te wissen meegegeven aan een opkoper."
+   ],
+   "rationale": "The ICT handbook states that written-off PCs and handheld scanners are handed to a buyer without their data being wiped, so secure removal before disposal is not done. No passage describes removing data or licensed software before reuse; laptop disk encryption (p3) does not cover this.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.7.2": {
+   "basis": "quote",
+   "documents": [
+    "L6"
+   ],
+   "quotes": [
+    "Medewerkers komen de zones binnen met een persoonlijke toegangspas die alleen toegang geeft tot de zones die ze voor hun werk nodig hebben; bezoekers melden zich bij de receptie, krijgen een bezoekerspas en worden begeleid.",
+    "het magazijn, het kantoor en de serverruimte zijn aparte zones met elk een eigen afgesloten toegang. In Venlo zijn het magazijn en het kantoor aparte zones achter een hek.",
+    "In de serverruimte werkt niemand alleen, bezoekers en monteurs komen er alleen onder begeleiding van een IT-medewerker, en elk bezoek wordt in het logboek bij de deur geschreven."
+   ],
+   "rationale": "The documents describe separate locked zones, personal access passes limited to work needs, reception with visitor passes and escort, and extra control and logging for the server room. The physical security document is marked as a draft (concept), which the auditor may wish to confirm reflects current practice.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.7.3": {
+   "basis": "quote",
+   "documents": [
+    "L6"
+   ],
+   "quotes": [
+    "De serverruimte in Tilburg ligt binnen het kantoorgebouw, heeft geen ramen en staat niet op de plattegrond bij de receptie; de planningsafdeling is niet vanaf de straat in te zien.",
+    "het magazijn, het kantoor en de serverruimte zijn aparte zones met elk een eigen afgesloten toegang. In Venlo zijn het magazijn en het kantoor aparte zones achter een hek.",
+    "De servers en netwerkapparatuur staan in afgesloten rekken in de serverruimte; de netwerkkast in Venlo hangt afgesloten in het kantoor, buiten het bereik van heftrucks."
+   ],
+   "rationale": "The documents show separate locked zones in Tilburg, separate zones in Venlo, a windowless server room left off the reception floor plan, a planning department not visible from the street, and locked racks and network cabinet. The site document is an unapproved draft but is stated to be in use since June 2026, and no documented information is required here.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.7.4": {
+   "basis": "quote",
+   "documents": [
+    "L6"
+   ],
+   "quotes": [
+    "Beide terreinen worden 24 uur per dag bewaakt met camera's en een inbraakalarm dat doorgeschakeld is naar een beveiligingsbedrijf, dat bij een melding binnen 15 minuten ter plaatse is."
+   ],
+   "rationale": "The physical security document states that both sites are watched around the clock by cameras and an intruder alarm linked to a security company that responds to alerts. The document is marked as a draft (\"concept\") in its file name, so the auditor may want to confirm on site that these measures are in operation.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.7.5": {
+   "basis": "quote",
+   "documents": [
+    "L6"
+   ],
+   "quotes": [
+    "De serverruimte heeft rookmelders en een handblusser, maar geen automatische blusinstallatie; tegen waterschade zijn geen maatregelen genomen.",
+    "De serverruimte heeft een UPS die de servers 30 minuten van stroom voorziet en een noodstroomaggregaat dat na 1 minuut overneemt; de koeling is dubbel uitgevoerd.",
+    "Beide terreinen worden 24 uur per dag bewaakt met camera's en een inbraakalarm dat doorgeschakeld is naar een beveiligingsbedrijf"
+   ],
+   "rationale": "The draft physical security document shows protection against fire (smoke detectors, hand extinguisher), power failure (UPS, generator) and intrusion (cameras, alarm, locked racks). It states that no measures have been taken against water damage, so one of the main threats is not covered; the document is also marked as a concept.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.7.6": {
+   "basis": "quote",
+   "documents": [
+    "L6"
+   ],
+   "quotes": [
+    "In de serverruimte werkt niemand alleen, bezoekers en monteurs komen er alleen onder begeleiding van een IT-medewerker, en elk bezoek wordt in het logboek bij de deur geschreven.",
+    "Status: concept, nog niet goedgekeurd. Dit document wordt sinds juni 2026 al gebruikt door de receptie en de bewaking."
+   ],
+   "rationale": "The documents set rules for working in the server room (no lone working, escort for visitors and engineers, visits logged), and no lapse in a secure area is reported; the clean desk finding in p5 concerns the planning department, which is not identified as a secure area. The document holding the rules is still an unapproved draft, although reception and security already use it, and the auditor should verify on site that the rules are followed.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.7.7": {
+   "basis": "quote",
+   "documents": [
+    "L11",
+    "L6",
+    "L7"
+   ],
+   "quotes": [
+    "In oktober 2026 meldde de schoonmaakdienst dat op de planningsafdeling vrachtdocumenten met klantgegevens onbeheerd op bureaus lagen en dat vier pc's niet waren vergrendeld.",
+    "Wie zijn werkplek verlaat, vergrendelt de computer en laat geen documenten met klant- of personeelsgegevens op het bureau liggen.",
+    "Werkplekken en laptops krijgen hun updates via Kaderveld ICT en vergrendelen na 10 minuten."
+   ],
+   "rationale": "The staff handbook requires employees to lock their computer and leave no documents with customer or personnel data on the desk, and workstations lock after 10 minutes. However, a concept document records a lapse in October 2026: freight documents with customer data were left unattended on desks in the planning department and four PCs were not locked.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.7.8": {
+   "basis": "quote",
+   "documents": [
+    "L6"
+   ],
+   "quotes": [
+    "De serverruimte heeft rookmelders en een handblusser, maar geen automatische blusinstallatie; tegen waterschade zijn geen maatregelen genomen.",
+    "De servers en netwerkapparatuur staan in afgesloten rekken in de serverruimte; de netwerkkast in Venlo hangt afgesloten in het kantoor, buiten het bereik van heftrucks."
+   ],
+   "rationale": "The draft document shows that equipment is protected against unauthorised access (separate locked zones, locked racks and network cabinet, escorted visitors) and partly against environmental risks (smoke detectors, hand extinguisher, cooling). It states that no measures have been taken against water damage, so protection from environmental damage is only partly covered.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.7.9": {
+   "basis": "quote",
+   "documents": [
+    "L11",
+    "L7"
+   ],
+   "quotes": [
+    "Laptops en telefoons zijn niet opgenomen in een beheersysteem, zodat een verloren apparaat niet op afstand kan worden gewist.",
+    "De tablets in de cabines zijn versleuteld, vergrendelen na twee minuten en worden bij het parkeren buiten het terrein uit het zicht opgeborgen; laptops van de zaak worden nooit onbeheerd in een auto achtergelaten."
+   ],
+   "rationale": "There are off-site rules for home working, screen privacy, cab tablets and laptops in cars, and tablets and laptop disks are encrypted. Protection against loss is incomplete: laptops and phones are not in a management system, so a lost device cannot be wiped remotely, and no passage describes how phones are secured off site against theft, loss or viewing.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.1": {
+   "basis": "quote",
+   "documents": [
+    "L11",
+    "L7"
+   ],
+   "quotes": [
+    "Laptops en telefoons zijn niet opgenomen in een beheersysteem, zodat een verloren apparaat niet op afstand kan worden gewist.",
+    "Verbindingen met het TMS en de SFTP-server zijn versleuteld, en de schijven van laptops zijn versleuteld met BitLocker.",
+    "De tablets in de cabines zijn versleuteld, vergrendelen na twee minuten en worden bij het parkeren buiten het terrein uit het zicht opgeborgen"
+   ],
+   "rationale": "Laptop disks are encrypted, workstations and laptops lock, and cab tablets are encrypted and auto-lock. Laptops and phones are not in a management system, so a lost device cannot be remotely wiped, and no passage shows encryption or locking for phones; p8 also reports that seven departed drivers did not return their tablets in 2026.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.10": {
+   "basis": "quote",
+   "documents": [
+    "L12",
+    "L7"
+   ],
+   "quotes": [
+    "Gegevens van vertrokken chauffeurs en oud-klanten worden niet verwijderd uit het TMS en het ERP-systeem; een bewaartermijn is daarvoor niet vastgesteld.",
+    "Afgeschreven pc's en handscanners worden zonder de gegevens te wissen meegegeven aan een opkoper."
+   ],
+   "rationale": "The documents state that data of departed drivers and former customers is not deleted from the TMS and ERP and that no retention period is set for it. Written-off PCs and handheld scanners are also handed to a buyer without wiping, and the seven-year retention of financial and freight documents does not say that they are removed afterwards.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.8.11": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses masking or pseudonymisation of sensitive data, or says whether policy, business or law calls for it. Neighbouring passages cover only paper documents with customer data during outages (p1) and left unattended (p2), and encryption of confidential e-mail attachments and the lack of EDI security arrangements (p4); the auditor should establish whether masking applies.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.8.12": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses technical measures to detect or stop unauthorised leaking of sensitive information, so the auditor should ask about this. Neighbouring passages cover log review and anomaly monitoring, which are stated to be absent (p4), a web filter against harmful and unwanted sites (p5), encryption (p6, p10), conduct rules on handling customer data (p8, p9), and device management and disposal weaknesses (p3).",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.8.13": {
+   "basis": "quote",
+   "documents": [
+    "L7",
+    "L9"
+   ],
+   "quotes": [
+    "Kaderveld ICT maakt elke nacht een back-up van de servers en bewaart die 30 dagen op een aparte locatie. Elk kwartaal wordt een hersteltest gedaan en het resultaat vastgelegd.",
+    "De back-ups van het WMS worden 14 dagen bewaard."
+   ],
+   "rationale": "The IT handbook sets nightly server backups, 30-day retention at a separate location, and a quarterly restore test with the result recorded. The continuity plan says WMS backups are kept 14 days, so the documents conflict on the retention period unless the WMS is meant to have its own period, which neither passage explains.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.14": {
+   "basis": "quote",
+   "documents": [
+    "L9"
+   ],
+   "quotes": [
+    "De uitwijk naar Venlo is nog nooit getest.",
+    "Venlo heeft één internetlijn, zodat het magazijn daar stilvalt als die lijn uitvalt.",
+    "bij uitval van de serverruimte in Tilburg start Kaderveld ICT het WMS op de uitwijkserver in Venlo."
+   ],
+   "rationale": "Redundancy is documented: a fallback server in Venlo for the WMS, a second internet line in Tilburg, and UPS, generator and duplicate cooling in the server room. However, the failover to Venlo has never been tested, Venlo has a single internet line whose failure stops the warehouse, and no passage describes duplication for the TMS, which is named as needed for a critical process.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.15": {
+   "basis": "quote",
+   "documents": [
+    "L5",
+    "L7"
+   ],
+   "quotes": [
+    "Aanmeldingen, beheerhandelingen en firewallmeldingen worden centraal verzameld en 6 maanden bewaard.",
+    "Niemand bekijkt deze logbestanden regelmatig; ze worden alleen gebruikt als er al een incident is.",
+    "De handscanners in het magazijn gebruiken één gedeeld account per ploeg, zodat niet te zien is welke medewerker een handeling heeft gedaan."
+   ],
+   "rationale": "Logins, administrative actions and firewall alerts are collected centrally and kept for 6 months (p1), but nobody reviews the logs regularly and they are only used once there is an incident. No passage describes how the logs are protected in normal operation (p4 only covers securing copies after theft, break-in or suspected fraud), and shared scanner accounts mean actions there cannot be traced to a person (p6).",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.16": {
+   "basis": "quote",
+   "documents": [
+    "L7",
+    "L8"
+   ],
+   "quotes": [
+    "Niemand bekijkt deze logbestanden regelmatig; ze worden alleen gebruikt als er al een incident is. Er is geen bewaking op afwijkend gedrag van netwerk, systemen of gebruikers.",
+    "Incidenten worden afgehandeld volgens de stappen van deze paragraaf (indammen, onderzoeken, herstellen, afsluiten) en vastgelegd in het incidentregister."
+   ],
+   "rationale": "The ICT handbook states that logs are not reviewed regularly and that there is no monitoring for anomalous behaviour of the network, systems or users, so the core activity is not done. Reported incidents are handled and registered, and a central virus scanner and mail filtering exist, but these do not amount to watching networks, systems and applications for unusual behaviour.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.8.17": {
+   "basis": "quote",
+   "documents": [
+    "L7"
+   ],
+   "quotes": [
+    "Alle servers en netwerkapparatuur halen hun tijd van de domeincontroller, die zijn tijd krijgt van een externe tijdbron."
+   ],
+   "rationale": "The IT management handbook states that all servers and network equipment take their time from the domain controller, which in turn synchronises with an external time source. This gives a single common source so that logs can be compared.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.18": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses utility tools that can override system or application controls, either their restriction or the monitoring of their use. Neighbouring passages cover local admin rights and software installation (p1), server admin rights with a shared, never-reviewed account (p4) and logs that are not regularly reviewed (p2), so the auditor should ask how such tools are controlled.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.8.19": {
+   "basis": "quote",
+   "documents": [
+    "L7"
+   ],
+   "quotes": [
+    "Software op servers wordt alleen door Kaderveld ICT geïnstalleerd na een goedgekeurde wijziging.",
+    "Wijzigingen aan servers, netwerk en applicaties worden aangevraagd bij de servicedesk, beoordeeld en goedgekeurd door het wijzigingsoverleg van Brinkvaart en Kaderveld ICT, getest waar dat kan, en vastgelegd in het wijzigingslog.",
+    "Medewerkers van de planning hebben lokale beheerrechten op hun pc en kunnen zelf software installeren."
+   ],
+   "rationale": "For servers, software is installed only by Kaderveld ICT after an approved change, and changes follow a set route of request, assessment, approval, testing where possible and logging. Planning staff can install software on their own PCs (p2) and admin rights use a shared account and are unreviewed (p4); the auditor may check these, but the documents do not show planning PCs to be production systems.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.2": {
+   "basis": "quote",
+   "documents": [
+    "L5",
+    "L7"
+   ],
+   "quotes": [
+    "De beheerders van Kaderveld ICT gebruiken samen één gedeeld domeinbeheerdersaccount, en de beheerrechten zijn nooit gecontroleerd.",
+    "Medewerkers van de planning hebben lokale beheerrechten op hun pc en kunnen zelf software installeren.",
+    "Beheerrechten op de servers zijn alleen voor de drie IT-medewerkers en de beheerders van Kaderveld ICT."
+   ],
+   "rationale": "Server admin rights are limited to three IT staff and the Kaderveld ICT administrators, but the latter share one domain admin account and the admin rights have never been reviewed, despite p5 saying all access rights are checked half-yearly. Planning staff also have local admin rights on their PCs, with no justification documented.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.20": {
+   "basis": "quote",
+   "documents": [
+    "L14",
+    "L7"
+   ],
+   "quotes": [
+    "Het netwerk is afgeschermd met een firewall die Kaderveld ICT beheert; alleen de verbindingen die nodig zijn staan open, en de instellingen worden elk half jaar doorgelopen.",
+    "Het kantoornetwerk, het magazijnnetwerk met de handscanners en het gastennetwerk vormen samen één netwerk, zonder scheiding.",
+    "| B5 | Netwerk scheiden in kantoor, magazijn en gasten | IT-manager | september 2027 |"
+   ],
+   "rationale": "A managed firewall with only necessary connections open, half-yearly review of settings, web filtering and locked network equipment are documented. However, the office, warehouse scanner and guest networks form one unseparated network, so guests share the network carrying business information; separation is only planned (p7, B5, September 2027).",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.21": {
+   "basis": "quote",
+   "documents": [
+    "L10",
+    "L7"
+   ],
+   "quotes": [
+    "Met de internetproviders is een servicecontract met een hersteltijd van 4 uur en bescherming tegen DDoS-aanvallen afgesproken; Kaderveld ICT controleert maandelijks of de afspraken worden gehaald.",
+    "Het contract met Kaderveld ICT stamt uit 2019 en bevat geen beveiligingseisen.",
+    "Na het afsluiten van een contract worden leveranciers niet meer op hun beveiliging beoordeeld, en wijzigingen in hun dienstverlening worden niet beoordeeld."
+   ],
+   "rationale": "For the internet providers, a 4-hour repair time and DDoS protection are agreed and checked monthly, and the firewall settings are reviewed half-yearly. For the network management bought from Kaderveld ICT, the 2019 contract contains no security requirements and suppliers are not assessed on security after contracting, and the documents set no service levels for that network service.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.22": {
+   "basis": "quote",
+   "documents": [
+    "L14",
+    "L7"
+   ],
+   "quotes": [
+    "Het kantoornetwerk, het magazijnnetwerk met de handscanners en het gastennetwerk vormen samen één netwerk, zonder scheiding.",
+    "| B5 | Netwerk scheiden in kantoor, magazijn en gasten | IT-manager | september 2027 |"
+   ],
+   "rationale": "The ICT handbook states that the office network, the warehouse network with hand scanners and the guest network form one network without separation, so no segmentation by need or risk is in place. The management review only plans this separation (decision B5, September 2027); the perimeter firewall in p2 and the physical zones in p1 do not segment the network.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.8.23": {
+   "basis": "quote",
+   "documents": [
+    "L7"
+   ],
+   "quotes": [
+    "Internetverkeer van werkplekken loopt via een filter van Kaderveld ICT dat bekende schadelijke en ongewenste websites blokkeert."
+   ],
+   "rationale": "The ICT management handbook states that internet traffic from workstations passes through a filter run by Kaderveld ICT that blocks known malicious and unwanted websites. This covers the managing of access to outside websites that the question asks about.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.24": {
+   "basis": "quote",
+   "documents": [
+    "L12",
+    "L7"
+   ],
+   "quotes": [
+    "Er zijn geen regels voor wanneer versleuteling nodig is of voor het beheer van sleutels; de herstelsleutels van BitLocker staan in een spreadsheet op de schijf van de IT-afdeling.",
+    "Voor e-mail geldt dat vertrouwelijke bijlagen versleuteld worden verzonden."
+   ],
+   "rationale": "The IT handbook states there are no rules for when encryption is required or for key management, and only records where BitLocker recovery keys are kept. Encryption is applied to connections, laptops and cab tablets, and one rule requires confidential e-mail attachments to be sent encrypted, but this isolated rule does not amount to rules on encryption use and key handling.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.8.25": {
+   "basis": "quote",
+   "documents": [
+    "L10",
+    "L13"
+   ],
+   "quotes": [
+    "Brinkvaart test de opgeleverde koppelingen alleen op hun werking; een beveiligingstest vóór ingebruikname vindt niet plaats.",
+    "De EDI-koppelingen met klanten worden gebouwd door Datavlecht B.V.; in de opdracht staan de functionele eisen en een geheimhoudingsplicht.",
+    "Bij de invoering van het TMS is die paragraaf niet ingevuld en zijn de beveiligingsrisico's van het project niet bekeken."
+   ],
+   "rationale": "No document sets rules for secure development, although EDI links are custom-built by a supplier whose assignment is described as containing functional requirements and confidentiality, with no security test before go-live. The TMS project also skipped its security section and risk review, and the general change procedure (p2) does not set secure development rules.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.8.26": {
+   "basis": "quote",
+   "documents": [
+    "L10",
+    "L13"
+   ],
+   "quotes": [
+    "Bij de aanschaf van het TMS zijn geen beveiligingseisen opgesteld of goedgekeurd; de keuze is gemaakt op functionaliteit en prijs.",
+    "De EDI-koppelingen met klanten worden gebouwd door Datavlecht B.V.; in de opdracht staan de functionele eisen en een geheimhoudingsplicht."
+   ],
+   "rationale": "The documents state that no security requirements were drawn up or approved when the TMS was bought, and the assignment for the externally built EDI links is described as holding functional requirements and a confidentiality duty. The availability and EU-storage demands for the TMS cloud service (p2) and the security annex in new supplier contracts (p4) do not show that application security requirements are identified and approved before building or buying.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.8.27": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses principles for designing secure systems, whether they are written down, kept current or applied. Neighbouring passages cover missing security requirements and project risk review for the TMS (p1), no standard configurations (p2), and EDI links built by a third party with functional requirements and confidentiality but no security test (p4); the auditor should establish what development falls in scope and which design principles apply to it.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.8.28": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses secure coding practices, and it is not shown that the organisation writes software itself. The neighbouring passage p3 says EDI links are built by Datavlecht B.V. with only functional requirements and confidentiality in the assignment and no security test before use, while p1 and p2 concern security requirements for the TMS purchase and supplier contracts; the auditor should establish whether any in-house coding takes place and whether this control applies.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.8.29": {
+   "basis": "quote",
+   "documents": [
+    "L10",
+    "L13"
+   ],
+   "quotes": [
+    "Brinkvaart test de opgeleverde koppelingen alleen op hun werking; een beveiligingstest vóór ingebruikname vindt niet plaats.",
+    "Bij de aanschaf van het TMS zijn geen beveiligingseisen opgesteld of goedgekeurd; de keuze is gemaakt op functionaliteit en prijs."
+   ],
+   "rationale": "The supplier policy states that the EDI links built by a third party are only tested for functionality and get no security test before go-live, and the TMS evaluation shows no security requirements were set and project security risks were not reviewed. Quarterly vulnerability scans (p2), change testing where possible (p3) and a penetration test (p4) do not show security testing during development or as a condition for accepting a system.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.8.3": {
+   "basis": "quote",
+   "documents": [
+    "L5"
+   ],
+   "quotes": [
+    "In het WMS en het TMS bepaalt de rol van de gebruiker welke klanten, orders en functies hij ziet; een planner van de ene klantgroep ziet de orders van een andere klantgroep niet.",
+    "Toegang tot systemen wordt per functie toegekend volgens de autorisatiematrix, op basis van wat iemand voor zijn werk nodig heeft."
+   ],
+   "rationale": "The procedure states that in the WMS and TMS the user's role determines which customers, orders and functions are visible, and access is assigned by function according to the authorisation matrix. The shared scanner and administrator accounts, missing MFA and accepted segregation conflict concern neighbouring subjects rather than whether applications restrict access by role.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.30": {
+   "basis": "quote",
+   "documents": [
+    "L10"
+   ],
+   "quotes": [
+    "De EDI-koppelingen met klanten worden gebouwd door Datavlecht B.V.; in de opdracht staan de functionele eisen en een geheimhoudingsplicht.",
+    "Brinkvaart test de opgeleverde koppelingen alleen op hun werking; een beveiligingstest vóór ingebruikname vindt niet plaats.",
+    "Na het afsluiten van een contract worden leveranciers niet meer op hun beveiliging beoordeeld, en wijzigingen in hun dienstverlening worden niet beoordeeld."
+   ],
+   "rationale": "For the EDI links built by Datavlecht, the assignment sets functional requirements and confidentiality, and delivered links are tested for functioning only, with no security test before use. The documents do not show how the development work is followed while it is in progress, and p3 states that suppliers are not assessed on security after contracting.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.31": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage says whether separate development, test and production environments exist or how they are protected. Neighbouring passages cover testing of changes (p6), third-party development and testing of EDI links (p8) and lack of network segmentation between office, warehouse and guest networks (p4). The auditor should establish which environments exist at Brinkvaart and its suppliers.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.8.32": {
+   "basis": "quote",
+   "documents": [
+    "L7"
+   ],
+   "quotes": [
+    "Wijzigingen aan servers, netwerk en applicaties worden aangevraagd bij de servicedesk, beoordeeld en goedgekeurd door het wijzigingsoverleg van Brinkvaart en Kaderveld ICT, getest waar dat kan, en vastgelegd in het wijzigingslog."
+   ],
+   "rationale": "The IT management handbook requires changes to servers, network and applications to be requested, assessed, approved by a joint change meeting, tested where possible and recorded in a change log. Gaps elsewhere on project security (p2), supplier service changes (p6) and security testing of EDI links (p7) concern neighbouring subjects and do not show that this change procedure is bypassed.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.33": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage says what data is used for testing, how it is selected or how it is protected. The neighbouring passages only mention testing of changes where possible (p1) and functional testing of EDI links delivered by a supplier, without a security test (p2), so the interview should establish whether test data, including live personal data, is used.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.8.34": {
+   "basis": "quote",
+   "documents": [
+    "L7"
+   ],
+   "quotes": [
+    "De penetratietest van december 2026 is vooraf afgestemd met de directie en Kaderveld ICT, uitgevoerd buiten de piekuren van het magazijn en beperkt tot de afgesproken systemen."
+   ],
+   "rationale": "The handbook shows that the December 2026 penetration test was agreed in advance with management and Kaderveld ICT, run outside warehouse peak hours and limited to agreed systems. The quarterly vulnerability scan (p1) is mentioned without timing or agreement details, which the auditor may wish to check.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.4": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses access to source code, development tools or libraries. Neighbouring passages cover only outsourced development of EDI links by Datavlecht B.V. (p1) and general role-based system access (p2), so the auditor should establish whether the organisation holds or manages any source code or development tools.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.8.5": {
+   "basis": "quote",
+   "documents": [
+    "L3",
+    "L5"
+   ],
+   "quotes": [
+    "Voor de VPN-verbinding, de webmail en de beheeraccounts is nog geen meerfactorauthenticatie ingevoerd; dit staat gepland voor 2027.",
+    "| R1 | Ransomware legt WMS en planning stil | 12 | Back-ups buiten het netwerk, updates, MFA | IT-manager |",
+    "De beheerders van Kaderveld ICT gebruiken samen één gedeeld domeinbeheerdersaccount, en de beheerrechten zijn nooit gecontroleerd."
+   ],
+   "rationale": "MFA has not been introduced for VPN, webmail or administrator accounts and is only planned for 2027, although the risk register lists MFA as a measure against ransomware. Basic password handling is described, but Kaderveld ICT administrators also share one domain admin account, which weakens log-in security where the risk is high.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.8.6": {
+   "basis": "quote",
+   "documents": [
+    "L7"
+   ],
+   "quotes": [
+    "Kaderveld ICT bewaakt de schijfruimte, het geheugen en de belasting van de servers en het netwerk, rapporteert daarover maandelijks, en breidt uit zodra een grens van 80 procent wordt bereikt of de groei dat voorspelt."
+   ],
+   "rationale": "The IT management handbook shows that Kaderveld ICT monitors disk space, memory and load of servers and network, reports monthly, and expands when an 80 percent threshold is reached or growth forecasts it. This covers monitoring and adjustment for both current and expected demand.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.7": {
+   "basis": "quote",
+   "documents": [
+    "L11",
+    "L7"
+   ],
+   "quotes": [
+    "Op alle servers en werkplekken draait een centraal beheerde virusscanner, en e-mail wordt gefilterd op schadelijke bijlagen en links.",
+    "Kantoormedewerkers volgen elk jaar een e-learning over informatiebeveiliging. Chauffeurs en magazijnmedewerkers hebben in 2026 geen training over informatiebeveiliging gehad.",
+    "Internetverkeer van werkplekken loopt via een filter van Kaderveld ICT dat bekende schadelijke en ongewenste websites blokkeert."
+   ],
+   "rationale": "Technical protection is shown: centrally managed antivirus on servers and workstations, e-mail filtering and web filtering. User awareness is only partly covered: office staff take a yearly information security e-learning, but drivers and warehouse staff had no information security training in 2026, and no passage states that users are instructed on how to avoid malware.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.8": {
+   "basis": "quote",
+   "documents": [
+    "L4",
+    "L7"
+   ],
+   "quotes": [
+    "Kaderveld ICT installeert elke maand de beveiligingsupdates op servers en werkplekken, kritieke updates binnen 72 uur, en laat elk kwartaal een kwetsbaarheidsscan uitvoeren waarvan het rapport naar de IT-manager gaat.",
+    "We meten het aantal incidenten, de deelname aan de training, de resultaten van de kwetsbaarheidsscans en de beschikbaarheid van het WMS. Over 2026 zijn deze cijfers niet verzameld en niet gerapporteerd aan de directie."
+   ],
+   "rationale": "The IT handbook sets out monthly security updates, critical updates within 72 hours and a quarterly vulnerability scan reported to the IT manager. The 2026 annual plan states that the figures it meant to track, including scan results, were not collected or reported to management, and no passage shows how findings are assessed for exposure or followed up.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.9": {
+   "basis": "quote",
+   "documents": [
+    "L7"
+   ],
+   "quotes": [
+    "Er zijn geen vastgelegde standaardconfiguraties voor servers, werkplekken en netwerkapparatuur; elke beheerder richt systemen in op zijn eigen manier.",
+    "Het netwerk is afgeschermd met een firewall die Kaderveld ICT beheert; alleen de verbindingen die nodig zijn staan open, en de instellingen worden elk half jaar doorgelopen."
+   ],
+   "rationale": "The handbook states that there are no recorded standard configurations for servers, workstations or network equipment and that each administrator sets up systems in their own way, so documented settings, their consistent application and their monitoring against a baseline are missing. Isolated measures, such as a half-yearly review of firewall settings and a 10-minute screen lock, do not amount to configuration management.",
+   "reason_code": null,
+   "state": "major"
+  }
+ },
+ "scan_id": "db8c651e-cf68-43e7-a6f5-78482716ec21",
+ "state": "succeeded",
+ "tokens_in": 2678811,
+ "tokens_out": 197187
+}

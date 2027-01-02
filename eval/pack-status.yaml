@@ -14,14 +14,16 @@
 packs:
   iso27001-2022:
     name: "ISO/IEC 27001:2022"
-    set: eval/demo
-    report: eval-2026-12-25.md
-    row: "At least 12 of 15 proposals within the accepted states"
+    # Two sets, eval/frameworks/iso27001-saas and iso27001-logistics, 123 requirements each; the report's
+    # summary rows give the worse of the two organisations, so no single set is named here.
+    report: eval-2027-01-02-iso27001-full.md
     gaps:
       en:
-        - "Measured so far on 15 of its 123 requirements (the demo set)."
+        - "All 123 requirements measured on two fictional organisations: passed at the logistics company, not at the cloud company, where two physical controls (A.7.3 and A.7.11) were proposed covered on the strength of neighbouring measures."
+        - "The expected answers are ours, reviewed once by a second AI model; no auditor has checked them."
       nl:
-        - "Tot nu toe gemeten op 15 van de 123 eisen (de demoset)."
+        - "Alle 123 eisen gemeten bij twee fictieve organisaties: geslaagd bij het logistieke bedrijf, niet bij het cloudbedrijf, waar twee fysieke maatregelen (A.7.3 en A.7.11) als gedekt werden voorgesteld op grond van aangrenzende maatregelen."
+        - "De verwachte antwoorden zijn van ons, één keer nagekeken door een tweede AI-model; nog geen auditor heeft ze gecontroleerd."
   iso9001-2015:
     name: "ISO 9001:2015"
     set: eval/demo

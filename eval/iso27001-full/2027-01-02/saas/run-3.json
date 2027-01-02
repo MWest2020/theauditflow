@@ -1,0 +1,2982 @@
+{
+ "asked": [
+  "iso27001-2022:10.2",
+  "iso27001-2022:4.2",
+  "iso27001-2022:6.1.1",
+  "iso27001-2022:6.1.3",
+  "iso27001-2022:6.2",
+  "iso27001-2022:7.2",
+  "iso27001-2022:7.4",
+  "iso27001-2022:7.5.1",
+  "iso27001-2022:7.5.2",
+  "iso27001-2022:8.1",
+  "iso27001-2022:8.3",
+  "iso27001-2022:9.1",
+  "iso27001-2022:9.2.2",
+  "iso27001-2022:9.3.2",
+  "iso27001-2022:A.5.11",
+  "iso27001-2022:A.5.13",
+  "iso27001-2022:A.5.15",
+  "iso27001-2022:A.5.18",
+  "iso27001-2022:A.5.21",
+  "iso27001-2022:A.5.26",
+  "iso27001-2022:A.5.27",
+  "iso27001-2022:A.5.28",
+  "iso27001-2022:A.5.29",
+  "iso27001-2022:A.5.31",
+  "iso27001-2022:A.5.32",
+  "iso27001-2022:A.5.33",
+  "iso27001-2022:A.5.34",
+  "iso27001-2022:A.5.35",
+  "iso27001-2022:A.5.36",
+  "iso27001-2022:A.5.4",
+  "iso27001-2022:A.5.7",
+  "iso27001-2022:A.5.9",
+  "iso27001-2022:A.6.1",
+  "iso27001-2022:A.6.5",
+  "iso27001-2022:A.6.6",
+  "iso27001-2022:A.7.10",
+  "iso27001-2022:A.7.12",
+  "iso27001-2022:A.7.13",
+  "iso27001-2022:A.7.14",
+  "iso27001-2022:A.7.5",
+  "iso27001-2022:A.7.6",
+  "iso27001-2022:A.7.8",
+  "iso27001-2022:A.8.10",
+  "iso27001-2022:A.8.11",
+  "iso27001-2022:A.8.12",
+  "iso27001-2022:A.8.13",
+  "iso27001-2022:A.8.17",
+  "iso27001-2022:A.8.21",
+  "iso27001-2022:A.8.22",
+  "iso27001-2022:A.8.23",
+  "iso27001-2022:A.8.25",
+  "iso27001-2022:A.8.26",
+  "iso27001-2022:A.8.27",
+  "iso27001-2022:A.8.30",
+  "iso27001-2022:A.8.31",
+  "iso27001-2022:A.8.33",
+  "iso27001-2022:A.8.34",
+  "iso27001-2022:A.8.8"
+ ],
+ "cached_calls": 0,
+ "calls": 366,
+ "claims": [
+  {
+   "document": "S1",
+   "quote": "Access is given per role and only as far as the work requires.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S1",
+   "quote": "Access rights are reviewed every quarter by the system owner.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S1",
+   "quote": "Every system has a named owner in the asset register who decides who may use it.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S1",
+   "quote": "In the finance team the same employee can currently create a new supplier and approve its payment",
+   "topic": "access_review"
+  },
+  {
+   "document": "S1",
+   "quote": "the CEO checks every payment above EUR 5,000 each month.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S1",
+   "quote": "each role holder confirmed the table in March 2026.",
+   "topic": "competence"
+  },
+  {
+   "document": "S1",
+   "quote": "every employee and contractor confirms in the HR system that they have read it, when they join and after each new version.",
+   "topic": "competence"
+  },
+  {
+   "document": "S1",
+   "quote": "Every approved version is published on the company wiki",
+   "topic": "document_control"
+  },
+  {
+   "document": "S1",
+   "quote": "checks every quarter, by spot checks, whether the rules of this policy and the topic-specific policies are followed",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "S1",
+   "quote": "reports on the performance of the ISMS to the CEO every quarter.",
+   "topic": "logging"
+  },
+  {
+   "document": "S1",
+   "quote": "The CEO is accountable for information security and chairs the yearly management review.",
+   "topic": "management_review"
+  },
+  {
+   "document": "S1",
+   "quote": "A breach of this policy or of a topic-specific policy is handled through the disciplinary procedure",
+   "topic": "other"
+  },
+  {
+   "document": "S1",
+   "quote": "We meet the legal and contractual requirements that apply to us, including the GDPR",
+   "topic": "personal_data"
+  },
+  {
+   "document": "S1",
+   "quote": "Each topic-specific policy has an owner, is approved by the CEO and is reviewed every year.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "S1",
+   "quote": "The Security and Privacy Officer reviews it every year in January, and earlier after a serious incident or a major change",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "S1",
+   "quote": "Version 3.0. Approved by the CEO, Femke Aldering, on 12 February 2026.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "S1",
+   "quote": "We set security objectives every year and report on them to the CEO.",
+   "topic": "quality_objectives"
+  },
+  {
+   "document": "S1",
+   "quote": "keeps the risk assessment current",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S1",
+   "quote": "The CTO, Bas Rietveld, is responsible for the security of the platform and of the development process.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "S10",
+   "quote": "The exit plan for Nimbara Cloud was last reviewed in April 2026.",
+   "topic": "continuity"
+  },
+  {
+   "document": "S10",
+   "quote": "how we get our data out if we stop using the service.",
+   "topic": "continuity"
+  },
+  {
+   "document": "S10",
+   "quote": "Version 1.0. Approved by the CEO on 9 January 2026.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "S10",
+   "quote": "Every year in the first quarter the Security and Privacy Officer reviews the certificates and audit reports of the critical suppliers",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S10",
+   "quote": "The assessment covers our direct suppliers only; the sub-suppliers of Nimbara Cloud and of our payment service provider have not been looked at.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S10",
+   "quote": "The review of the first quarter of 2026 covered all five critical suppliers.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S10",
+   "quote": "and a data processing agreement where personal data is processed.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S10",
+   "quote": "changes that a supplier announces to its service are assessed before we accept them.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S10",
+   "quote": "notification of incidents within 24 hours, the right to audit or to receive audit reports",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S10",
+   "quote": "the Security and Privacy Officer assesses its security risks, using its ISO/IEC 27001 certificate or SOC 2 report where available, and records the outcome in the supplier register.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S10",
+   "quote": "| E-mail and office suite | E-mail, documents | March 2026 |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S10",
+   "quote": "| Nimbara Cloud | Hosting of the platform | February 2026 |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S10",
+   "quote": "| Payment service provider | Direct debits of subscriptions | February 2026 |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S10",
+   "quote": "| Payroll partner | Payroll module (outside the ISMS scope) | March 2026 |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S10",
+   "quote": "| Support desk software | Customer tickets | March 2026 |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S11",
+   "quote": "HR records the return in the offboarding ticket.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S11",
+   "quote": "On the last working day the manager collects the laptop, the security key and the office badge",
+   "topic": "access_review"
+  },
+  {
+   "document": "S11",
+   "quote": "connect through the company VPN for management tasks",
+   "topic": "access_review"
+  },
+  {
+   "document": "S11",
+   "quote": "to which only the office manager and the CTO have a key.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S11",
+   "quote": "New employees give two references, which HR checks before the contract is signed. Kestrel does not ask for a certificate of conduct (VOG) or other background checks, also not for engineers with access to production.",
+   "topic": "competence"
+  },
+  {
+   "document": "S11",
+   "quote": "which enforces disk encryption, a screen lock and the latest updates",
+   "topic": "cryptography"
+  },
+  {
+   "document": "S11",
+   "quote": "the text of the agreement has not been reviewed since 2021.",
+   "topic": "document_control"
+  },
+  {
+   "document": "S11",
+   "quote": "wiping them before they are sold or recycled has not yet been arranged, and 11 old laptops are waiting.",
+   "topic": "nonconforming_output"
+  },
+  {
+   "document": "S11",
+   "quote": "Breaches of the security rules are handled by the Finance and HR lead through the disciplinary procedure: a talk, a written warning, and in serious cases dismissal.",
+   "topic": "other"
+  },
+  {
+   "document": "S11",
+   "quote": "Contractors and interns do not always sign one; in 2026 two of five contractors had not signed, and the text of the agreement has not been reviewed since 2021.",
+   "topic": "other"
+  },
+  {
+   "document": "S11",
+   "quote": "Only software from the company software catalogue is installed.",
+   "topic": "other"
+  },
+  {
+   "document": "S11",
+   "quote": "Outside office hours the floor is protected by the landlord's alarm system, and the entrances are watched by cameras.",
+   "topic": "other"
+  },
+  {
+   "document": "S11",
+   "quote": "The Utrecht office on the third floor of a shared building is reached with a personal badge; visitors are met at the building reception and accompanied by an employee.",
+   "topic": "other"
+  },
+  {
+   "document": "S11",
+   "quote": "USB storage is blocked on all company laptops; customer data may not be stored on removable media.",
+   "topic": "other"
+  },
+  {
+   "document": "S11",
+   "quote": "laptops lock automatically after five minutes.",
+   "topic": "other"
+  },
+  {
+   "document": "S11",
+   "quote": "may not be left in a car.",
+   "topic": "other"
+  },
+  {
+   "document": "S11",
+   "quote": "Customer data is used only for the task at hand and never copied to private devices or private cloud storage.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "S11",
+   "quote": "do not work on customer data in public places where others can see the screen, and never print customer data.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "S11",
+   "quote": "Every new employee completes the security awareness training in the first week, and all staff repeat the online training every October",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "S11",
+   "quote": "all staff repeat the online training every October; in 2026, 39 of 40 employees completed it.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "S11",
+   "quote": "All laptops and phones are enrolled in device management, which enforces disk encryption, a screen lock and the latest updates, and can wipe a lost device remotely.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "S12",
+   "quote": "with access limited to the finance staff",
+   "topic": "access_review"
+  },
+  {
+   "document": "S12",
+   "quote": "The accounting records of Kestrel itself are kept for seven years in the finance system",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "S12",
+   "quote": "backups in the second availability zone.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "S12",
+   "quote": "customer data is always Confidential.",
+   "topic": "data_location"
+  },
+  {
+   "document": "S12",
+   "quote": "Owner: Security and Privacy Officer.",
+   "topic": "document_control"
+  },
+  {
+   "document": "S12",
+   "quote": "The class is set by the owner of the information and determines the handling rules in section 3, and the class of each item is recorded in the asset register.",
+   "topic": "document_control"
+  },
+  {
+   "document": "S12",
+   "quote": "exports, spreadsheets and e-mails are not yet labelled.",
+   "topic": "document_control"
+  },
+  {
+   "document": "S12",
+   "quote": "The laptops and phones were last added to the register in January 2025",
+   "topic": "other"
+  },
+  {
+   "document": "S12",
+   "quote": "the 12 devices bought since then are not yet in it.",
+   "topic": "other"
+  },
+  {
+   "document": "S12",
+   "quote": "Customer data is exchanged only through the Kestrel Books portal or by encrypted file transfer; it is never sent as an e-mail attachment.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "S12",
+   "quote": "Version 1.1. Approved by the CEO on 18 January 2026.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "S12",
+   "quote": "Agreements with accountancy partners on exchanging data are part of the partner contract.",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S13",
+   "quote": "Kestrel keeps no inventory of software licences, and the licences of the open-source libraries in Kestrel Books have not been checked.",
+   "topic": "other"
+  },
+  {
+   "document": "S13",
+   "quote": "The security clauses of customer and partner contracts are not yet included in the register.",
+   "topic": "other"
+  },
+  {
+   "document": "S13",
+   "quote": "the licences of the open-source libraries in Kestrel Books have not been checked.",
+   "topic": "other"
+  },
+  {
+   "document": "S13",
+   "quote": "The record of processing activities lists every processing of personal data, with its purpose, legal basis, retention period and the measures taken",
+   "topic": "personal_data"
+  },
+  {
+   "document": "S13",
+   "quote": "the privacy notice for customers was updated in May 2026.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "S13",
+   "quote": "Version 2026.1, 4 May 2026.\nOwner: Security and Privacy Officer.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "S13",
+   "quote": "the data protection impact assessment has not been carried out yet, although the Security and Privacy Officer judged that one is needed.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S14",
+   "quote": "Review planned for December 2026",
+   "topic": "access_review"
+  },
+  {
+   "document": "S14",
+   "quote": "The access review of the first half of 2026 was not carried out",
+   "topic": "access_review"
+  },
+  {
+   "document": "S14",
+   "quote": "Three procedures in the wiki have no owner and no approval date",
+   "topic": "document_control"
+  },
+  {
+   "document": "S14",
+   "quote": "A cause analysis and a corrective action to prevent recurrence have been recorded for NC-1 only.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "S14",
+   "quote": "The audit found four nonconformities; each is in the nonconformity register with a correction.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "S14",
+   "quote": "The audit programme 2026-2028 sets one full internal audit per year",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "S14",
+   "quote": "The auditors recommend closing the four nonconformities before the external pre-audit.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "S14",
+   "quote": "The internal audit of 2026 took place from 7 to 18 September and covered all clauses of the ISMS and the Annex A controls",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "S14",
+   "quote": "the CTO audited the change management process, which he owns himself",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "S14",
+   "quote": "the results are reported to the CEO, and the reports are kept in the ISMS space",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "S14",
+   "quote": "The monthly security metrics are not kept",
+   "topic": "logging"
+  },
+  {
+   "document": "S14",
+   "quote": "Two contractors work without a signed confidentiality agreement",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S15",
+   "quote": "multi-factor authentication now covers all accounts",
+   "topic": "access_review"
+  },
+  {
+   "document": "S15",
+   "quote": "Arrange wiping of old laptops by a certified company | Finance and HR lead | January 2027",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "S15",
+   "quote": "Define competence requirements for the security roles and keep training records | Finance and HR lead | Q1 2027",
+   "topic": "competence"
+  },
+  {
+   "document": "S15",
+   "quote": "No competence requirements have been defined yet for the security roles",
+   "topic": "competence"
+  },
+  {
+   "document": "S15",
+   "quote": "no records are kept of the training or experience of the Security and Privacy Officer and the on-call engineers.",
+   "topic": "competence"
+  },
+  {
+   "document": "S15",
+   "quote": "Extend the ISMS scope to the payroll module, following the change plan of section 6 of the ISMS Manual | Security and Privacy Officer | February 2027",
+   "topic": "document_control"
+  },
+  {
+   "document": "S15",
+   "quote": "the number of high incidents fell from four to two",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "S15",
+   "quote": "Close the four nonconformities of the internal audit",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "S15",
+   "quote": "No independent review of our information security has taken place so far",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "S15",
+   "quote": "the ISMS had its first full internal audit",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "S15",
+   "quote": "the first will be the external pre-audit planned for March 2027",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "S15",
+   "quote": "the quarterly spot checks did not take place.",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "S15",
+   "quote": "Feedback from customers and other interested parties was not discussed.",
+   "topic": "management_review"
+  },
+  {
+   "document": "S15",
+   "quote": "The decisions and actions are recorded in these minutes and in the action list in the ISMS space.",
+   "topic": "management_review"
+  },
+  {
+   "document": "S15",
+   "quote": "The management review of the ISMS is held once a year in November",
+   "topic": "management_review"
+  },
+  {
+   "document": "S15",
+   "quote": "Separate development and test from production into their own cloud accounts | CTO | Q2 2027",
+   "topic": "other"
+  },
+  {
+   "document": "S15",
+   "quote": "the security budget for 2027 of EUR 160,000, including the certification audit",
+   "topic": "other"
+  },
+  {
+   "document": "S15",
+   "quote": "the risk assessment 2026 and the proposals for improvement",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S2",
+   "quote": "Access requests and reviews | System owners",
+   "topic": "access_review"
+  },
+  {
+   "document": "S2",
+   "quote": "Platform security, change management, backups | CTO",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "S2",
+   "quote": "Training and onboarding | Finance and HR lead",
+   "topic": "competence"
+  },
+  {
+   "document": "S2",
+   "quote": "attends two security conferences a year",
+   "topic": "competence"
+  },
+  {
+   "document": "S2",
+   "quote": "is a member of a peer group of Dutch SaaS security officers that meets every quarter",
+   "topic": "competence"
+  },
+  {
+   "document": "S2",
+   "quote": "A new version is reviewed by its owner and approved by the CEO before it is published.",
+   "topic": "document_control"
+  },
+  {
+   "document": "S2",
+   "quote": "Annex B lists the documented information the ISMS needs",
+   "topic": "document_control"
+  },
+  {
+   "document": "S2",
+   "quote": "only the Security and Privacy Officer and the CEO can publish there",
+   "topic": "document_control"
+  },
+  {
+   "document": "S2",
+   "quote": "which keeps every earlier version",
+   "topic": "document_control"
+  },
+  {
+   "document": "S2",
+   "quote": "Internal audit programme | Security and Privacy Officer",
+   "topic": "internal_audit"
+  },
+  {
+   "document": "S2",
+   "quote": "the CEO looks at how well they work at the management review",
+   "topic": "management_review"
+  },
+  {
+   "document": "S2",
+   "quote": "the Security and Privacy Officer will make a proposal for the management review of 2027",
+   "topic": "management_review"
+  },
+  {
+   "document": "S2",
+   "quote": "the list is reviewed at every management review.",
+   "topic": "management_review"
+  },
+  {
+   "document": "S2",
+   "quote": "The ISMS consists of these processes: risk management, document control, incident management",
+   "topic": "other"
+  },
+  {
+   "document": "S2",
+   "quote": "The payroll module, which a partner runs under its own certification, is outside the scope.",
+   "topic": "other"
+  },
+  {
+   "document": "S2",
+   "quote": "everything Kestrel configures in its cloud accounts is within the scope",
+   "topic": "other"
+  },
+  {
+   "document": "S2",
+   "quote": "Approved by the CEO on 3 March 2026.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "S2",
+   "quote": "are approved by the CEO before they are carried out",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "S2",
+   "quote": "Risk assessment and Statement of Applicability | Security and Privacy Officer",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S2",
+   "quote": "we rated it as relevant but low",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S2",
+   "quote": "Supplier assessments | Security and Privacy Officer",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S3",
+   "quote": "the hardware security keys for administrators and the yearly restore exercise with the customer success team.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S3",
+   "quote": "| R9 | Old laptops with data are lost | 12 | Wiping procedure still to be arranged | Finance and HR lead |",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "S3",
+   "quote": "the yearly restore exercise with the customer success team",
+   "topic": "continuity"
+  },
+  {
+   "document": "S3",
+   "quote": "The Statement of Applicability v1.1 lists all 93 Annex A controls with, for each, whether it applies, the reason, and whether it is implemented.",
+   "topic": "document_control"
+  },
+  {
+   "document": "S3",
+   "quote": "Of the 14 treatment actions agreed in 2025, 9 are completed, 3 are in progress with a new date, and 2 are overdue without a new date",
+   "topic": "management_review"
+  },
+  {
+   "document": "S3",
+   "quote": "The opportunities we chose to act on are certification as a sales argument towards accountancy firms, and single sign-on for customers.",
+   "topic": "other"
+  },
+  {
+   "document": "S3",
+   "quote": "| R7 | Test environments hold real customer data | 12 | Rule on test data being written | CTO |",
+   "topic": "personal_data"
+  },
+  {
+   "document": "S3",
+   "quote": "Approved by the CEO on 21 September 2026.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "S3",
+   "quote": "After the move of the production platform to two availability zones in February 2026 the affected risks were assessed again",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S3",
+   "quote": "Each risk is scored for likelihood and impact on a scale of 1 to 5; the risk score is likelihood times impact.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S3",
+   "quote": "Every risk has an owner, who decides on its treatment together with the Security and Privacy Officer.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S3",
+   "quote": "Risks with a score of 12 or higher are above our acceptance level and need a treatment plan",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S3",
+   "quote": "The assessment is repeated every year in September and after a major change to the platform or the organisation",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S3",
+   "quote": "for R4, R7 and R9 the approval is still open.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S3",
+   "quote": "risks below 12 may be accepted by the risk owner.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S3",
+   "quote": "the CEO decided on 21 September 2026 not to take such measures before 2027.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S3",
+   "quote": "the results are kept in this document and in the risk register on the wiki.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S3",
+   "quote": "| R4 | An employee copies customer data out of the company | 15 | See below | CEO |",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S3",
+   "quote": "| R8 | A supplier leaks customer data | 12 | Supplier assessments and contracts | Security and Privacy Officer |",
+   "topic": "supplier_management"
+  },
+  {
+   "document": "S3",
+   "quote": "| R2 | A vulnerable library reaches production | 12 | Dependency scanning on every build | CTO |",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "S4",
+   "quote": "Multi-factor authentication on every staff and administrator account | Share of accounts with MFA, 100 % | CTO | 1 April 2026",
+   "topic": "access_review"
+  },
+  {
+   "document": "S4",
+   "quote": "Restores work | One successful restore test per quarter | CTO | every quarter",
+   "topic": "continuity"
+  },
+  {
+   "document": "S4",
+   "quote": "The monthly figures are shown in the engineering meeting but are not kept",
+   "topic": "document_control"
+  },
+  {
+   "document": "S4",
+   "quote": "The Security and Privacy Officer collects these metrics every month",
+   "topic": "logging"
+  },
+  {
+   "document": "S4",
+   "quote": "The CTO and the Security and Privacy Officer evaluate the figures every quarter and report the result to the CEO.",
+   "topic": "management_review"
+  },
+  {
+   "document": "S4",
+   "quote": "only the quarterly report of the third quarter of 2026 is on file.",
+   "topic": "management_review"
+  },
+  {
+   "document": "S4",
+   "quote": "progress is reported in the quarterly security report to the CEO.",
+   "topic": "management_review"
+  },
+  {
+   "document": "S4",
+   "quote": "Version 1.0. Approved by the CEO on 2 February 2026.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "S4",
+   "quote": "Click rate in the phishing exercise below 5 % | Security and Privacy Officer | 31 December 2026",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "S4",
+   "quote": "Critical vulnerabilities fixed in time | 95 % fixed within 14 days | CTO | every quarter",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "S5",
+   "quote": "Access rights are reviewed by the system owners every six months; the review is recorded in the access review log.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S5",
+   "quote": "Administrator rights on the production platform are held by four named engineers, each with a separate administrator account",
+   "topic": "access_review"
+  },
+  {
+   "document": "S5",
+   "quote": "Customer data in production is accessible only to the on-call engineers and, through the support console, to the support staff.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S5",
+   "quote": "Every access request needs the approval of the employee's manager and of the system owner, recorded in the ticket.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S5",
+   "quote": "Every account belongs to one named person or one named system; shared accounts are not allowed.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S5",
+   "quote": "Kestrel Books separates customer administrations at database level; a user sees only the administrations they have been invited to",
+   "topic": "access_review"
+  },
+  {
+   "document": "S5",
+   "quote": "Multi-factor authentication is required for every staff account, the cloud console, the code repositories and the VPN to the management network.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S5",
+   "quote": "Write access to the source code repositories is limited to the engineering team; the main branch is protected",
+   "topic": "access_review"
+  },
+  {
+   "document": "S5",
+   "quote": "disabled on the last working day from the offboarding ticket.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S5",
+   "quote": "on a change of role the rights of the old role are removed within five working days.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S5",
+   "quote": "the CTO reviews the list every quarter.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S5",
+   "quote": "Direct database consoles on production can only be opened through the break-glass procedure, which alerts the Security and Privacy Officer",
+   "topic": "logging"
+  },
+  {
+   "document": "S5",
+   "quote": "and is reviewed within one business day.",
+   "topic": "logging"
+  },
+  {
+   "document": "S5",
+   "quote": "API keys and other secrets of the platform are kept in the secrets vault.",
+   "topic": "password_rules"
+  },
+  {
+   "document": "S5",
+   "quote": "Initial passwords are sent through the company password manager and must be changed at the first sign-in",
+   "topic": "password_rules"
+  },
+  {
+   "document": "S5",
+   "quote": "resets are done by IT only after the user has been verified by video call.",
+   "topic": "password_rules"
+  },
+  {
+   "document": "S5",
+   "quote": "Version 2.1. Approved by the CEO on 10 January 2026.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "S5",
+   "quote": "third-party libraries come only from the approved package registry.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "S6",
+   "quote": "Development, test and production run in the same cloud account and the same network, so the test environment can reach the production database.",
+   "topic": "other"
+  },
+  {
+   "document": "S6",
+   "quote": "engineers sometimes load a copy of a customer administration into the test environment without masking; a rule to stop this is being written.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "S6",
+   "quote": "Emergency changes may be deployed with the approval of the CTO alone and are reviewed by a second engineer within two business days.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "S6",
+   "quote": "Every change to code or infrastructure goes through a pull request with a description, is approved by a second engineer, passes the automated tests and is deployed by the pipeline, which records who deployed what and when.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "S6",
+   "quote": "Every product or internal project starts with a short security and privacy assessment in the project template, which the Security and Privacy Officer reviews before work starts and checks again at delivery.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "S6",
+   "quote": "Software reaches production only through the deployment pipeline; no one installs software on production servers by hand, and the server images are rebuilt from code.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "S6",
+   "quote": "The rules are checked in every code review and by static analysis in the pipeline.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "S6",
+   "quote": "Version 2.0. Approved by the CEO on 1 July 2026.\nOwner: CTO.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "S6",
+   "quote": "are a draft from April 2026 and have not been approved yet; engineers are asked to follow them.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "S6",
+   "quote": "the engineer writes the security requirements in the ticket when they think it is relevant; there is no review or approval of those requirements.",
+   "topic": "secure_development"
+  },
+  {
+   "document": "S6",
+   "quote": "An external penetration test of Kestrel Books is carried out every year; the last one was in June 2026.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "S6",
+   "quote": "Every change passes automated security tests in the pipeline (static analysis and dependency scanning), and every release goes through a dynamic scan of the acceptance environment before it is accepted.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "S7",
+   "quote": "management access goes through the VPN with multi-factor authentication.",
+   "topic": "access_review"
+  },
+  {
+   "document": "S7",
+   "quote": "Backups of the production database are made every hour and kept for 35 days in a second availability zone.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "S7",
+   "quote": "Customer data is deleted from the production database 90 days after the end of the contract.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "S7",
+   "quote": "The data of customers who left before 2024 has not yet been deleted; the clean-up is planned.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "S7",
+   "quote": "A restore test is done every quarter and recorded in the restore log; the last one, on 8 October 2026, succeeded.",
+   "topic": "continuity"
+  },
+  {
+   "document": "S7",
+   "quote": "The platform runs in two availability zones; the database has a standby copy in the second zone that takes over automatically.",
+   "topic": "continuity"
+  },
+  {
+   "document": "S7",
+   "quote": "The runbooks for operating the platform (deployment, scaling, restore, certificate renewal and on-call) are kept in the operations space of the wiki",
+   "topic": "continuity"
+  },
+  {
+   "document": "S7",
+   "quote": "Data is encrypted in transit with TLS 1.2 or higher and at rest with the cloud provider's key management service.",
+   "topic": "cryptography"
+  },
+  {
+   "document": "S7",
+   "quote": "The keys are rotated every year, and only the CTO and one platform engineer can manage them.",
+   "topic": "cryptography"
+  },
+  {
+   "document": "S7",
+   "quote": "the baselines are reviewed every year.",
+   "topic": "document_control"
+  },
+  {
+   "document": "S7",
+   "quote": "A configuration check runs every night and reports any difference from the code to the on-call engineer",
+   "topic": "logging"
+  },
+  {
+   "document": "S7",
+   "quote": "Alerts from the logs are reviewed by the on-call engineer every day.",
+   "topic": "logging"
+  },
+  {
+   "document": "S7",
+   "quote": "Application, access and administrator events are sent to the central log service, protected against change, and kept for 12 months.",
+   "topic": "logging"
+  },
+  {
+   "document": "S7",
+   "quote": "alerts the on-call engineer, who opens an incident where needed.",
+   "topic": "logging"
+  },
+  {
+   "document": "S7",
+   "quote": "bank account numbers and citizen service numbers are masked except for the last four digits.",
+   "topic": "personal_data"
+  },
+  {
+   "document": "S7",
+   "quote": "Version 1.5. Approved by the CEO on 26 October 2026.\nOwner: CTO.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "S7",
+   "quote": "the CTO reviews the capacity forecast every quarter against the expected customer growth.",
+   "topic": "risk_assessment"
+  },
+  {
+   "document": "S7",
+   "quote": "The security awareness training covers how to recognise malicious attachments and links.",
+   "topic": "security_awareness"
+  },
+  {
+   "document": "S7",
+   "quote": "Critical vulnerabilities are fixed within 14 days.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "S7",
+   "quote": "The scan report of October 2026 shows three critical vulnerabilities that were open for more than 14 days.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "S7",
+   "quote": "Vulnerability scans of the platform run every week, and dependencies are scanned on every build.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "S7",
+   "quote": "they are read when time allows, but there is no analysis of what they mean for Kestrel and no record of the actions taken.",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "S8",
+   "quote": "A personal data breach is reported to the Dutch Data Protection Authority within 72 hours where the law requires it.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "S8",
+   "quote": "Anyone who notices something that may be a security event reports it at once in the #security channel or to the Security and Privacy Officer by phone",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "S8",
+   "quote": "Each incident is handled in the steps of this section (contain, investigate, fix, recover, close) and recorded in the incident register.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "S8",
+   "quote": "In 2026 staff reported 23 events through the #security channel; six of them were treated as incidents.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "S8",
+   "quote": "Invoice of one customer visible to another customer for ten minutes",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "S8",
+   "quote": "Of the six incidents in 2026, four are recorded with all steps; for INC-2026-03 and INC-2026-05 only the report and the closing date are recorded.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "S8",
+   "quote": "The incident lead assesses every reported event within four hours against the criteria below",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "S8",
+   "quote": "informs customers when their data is affected",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "S8",
+   "quote": "informs the CEO of every high or critical incident within two hours",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "S8",
+   "quote": "the list was last checked on 5 November 2026.",
+   "topic": "incident_reporting"
+  },
+  {
+   "document": "S8",
+   "quote": "the lessons are not recorded.",
+   "topic": "logging"
+  },
+  {
+   "document": "S8",
+   "quote": "Version 1.3. Approved by the CEO on 6 March 2026.",
+   "topic": "policy_approval"
+  },
+  {
+   "document": "S8",
+   "quote": "Library with a known weakness in production",
+   "topic": "vulnerability_management"
+  },
+  {
+   "document": "S9",
+   "quote": "Backups are kept for 30 days.",
+   "topic": "backup_retention"
+  },
+  {
+   "document": "S9",
+   "quote": "The CEO decides when this plan is started and informs customers through the status page.",
+   "topic": "continuity"
+  },
+  {
+   "document": "S9",
+   "quote": "The critical services are the Kestrel Books application, the customer database and the login service",
+   "topic": "continuity"
+  },
+  {
+   "document": "S9",
+   "quote": "The recovery of the platform into the second availability zone was tested on 17 March 2026; the test met both objectives and is recorded in the test report.",
+   "topic": "continuity"
+  },
+  {
+   "document": "S9",
+   "quote": "When both zones fail, the platform is rebuilt from code in another region of the cloud provider and the database is restored from the latest backup.",
+   "topic": "continuity"
+  },
+  {
+   "document": "S9",
+   "quote": "their recovery point objective is 1 hour.",
+   "topic": "continuity"
+  },
+  {
+   "document": "S9",
+   "quote": "their recovery time objective is 4 hours and their recovery point objective is 1 hour.",
+   "topic": "continuity"
+  },
+  {
+   "document": "S9",
+   "quote": "Version 1.1. Approved by the CEO on 25 February 2026.\nOwner: CTO.",
+   "topic": "policy_approval"
+  }
+ ],
+ "contradictions": [
+  {
+   "documents": [
+    "S1",
+    "S5"
+   ],
+   "explanation": "The Information Security Policy requires access rights to be reviewed every quarter by the system owner, while the Access Control Procedure requires the same review every six months, so the two review intervals conflict.",
+   "id": "C-e95128",
+   "requirement_keys": [
+    "iso27001-2022:A.5.18"
+   ],
+   "topic": "access_review"
+  },
+  {
+   "documents": [
+    "S7",
+    "S9"
+   ],
+   "explanation": "The Platform Operations Standard keeps production database backups for 35 days, while the Business Continuity and Disaster Recovery Plan says backups are kept for 30 days.",
+   "id": "C-25f0b9",
+   "requirement_keys": [
+    "iso27001-2022:A.8.13"
+   ],
+   "topic": "backup_retention"
+  },
+  {
+   "documents": [
+    "S3",
+    "S4"
+   ],
+   "explanation": "The Security Objectives set one successful restore test per quarter, while the Risk Assessment describes a yearly restore exercise, so the two documents give different restore-test intervals.",
+   "id": "C-7d967f",
+   "requirement_keys": [
+    "iso27001-2022:A.8.13"
+   ],
+   "topic": "continuity"
+  },
+  {
+   "documents": [
+    "S4",
+    "S7"
+   ],
+   "explanation": "Not a contradiction",
+   "id": "C-f12c2f",
+   "requirement_keys": [],
+   "topic": "continuity"
+  },
+  {
+   "documents": [
+    "S14",
+    "S15"
+   ],
+   "explanation": "The management review minutes state that no independent review of information security has taken place, while the internal audit report states that a full internal audit covering all ISMS clauses and Annex A controls ran from 7 to 18 September 2026.",
+   "id": "C-b48a09",
+   "requirement_keys": [
+    "iso27001-2022:A.5.35"
+   ],
+   "topic": "internal_audit"
+  },
+  {
+   "documents": [
+    "S1",
+    "S4"
+   ],
+   "explanation": "The policy sets security objectives to be reported to the CEO yearly, while the objectives document says objective progress is reported to the CEO quarterly.",
+   "id": "C-dd867c",
+   "requirement_keys": [
+    "iso27001-2022:6.2"
+   ],
+   "topic": "management_review"
+  }
+ ],
+ "failed": 9,
+ "models": {
+  "claims": "claude-haiku-5-5",
+  "compare": "claude-haiku-5-5",
+  "prepare": "claude-haiku-5-5",
+  "select": "claude-haiku-5-5",
+  "summarize": "claude-haiku-5-5",
+  "triage": "claude-sonnet-5-6"
+ },
+ "prompts": {
+  "claims": "claims-2",
+  "compare": "compare-4",
+  "prepare": "prepare-1",
+  "select": "select-1",
+  "summarize": "summarize-1",
+  "triage": "triage-4"
+ },
+ "requirements": {
+  "iso27001-2022:10.1": {
+   "basis": "quote",
+   "documents": [
+    "S15",
+    "S3"
+   ],
+   "quotes": [
+    "Compared with 2025, the number of high incidents fell from four to two, multi-factor authentication now covers all accounts, and the ISMS had its first full internal audit",
+    "Of the 14 treatment actions agreed in 2025, 9 are completed, 3 are in progress with a new date, and 2 are overdue without a new date",
+    "Extend the ISMS scope to the payroll module, following the change plan of section 6 of the ISMS Manual"
+   ],
+   "rationale": "The management review compares 2026 with 2025 (fewer high incidents, multi-factor authentication on all accounts, first full internal audit), concludes the ISMS became more effective, and decides further improvements, and the risk assessment shows progress on the 2025 treatment actions. Weaknesses such as unrecorded incident lessons and two overdue actions do not remove this evidence of improvement.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:10.2": {
+   "basis": "quote",
+   "documents": [
+    "S14",
+    "S8"
+   ],
+   "quotes": [
+    "A cause analysis and a corrective action to prevent recurrence have been recorded for NC-1 only.",
+    "The audit found four nonconformities; each is in the nonconformity register with a correction.",
+    "After every high or critical incident the team discusses what can be learned in the weekly engineering meeting; the lessons are not recorded."
+   ],
+   "rationale": "The four internal audit nonconformities are registered with corrections, but cause analysis and corrective action to prevent recurrence are recorded for NC-1 only. Incident handling shows related weaknesses: lessons from high or critical incidents are not recorded, and two 2026 incidents have only the report and closing date recorded.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:4.1": {
+   "basis": "quote",
+   "documents": [
+    "S2"
+   ],
+   "quotes": [
+    "In the context analysis of February 2026 we listed the internal and external issues that affect what the ISMS has to achieve; the list is reviewed at every management review.",
+    "Internal issues: a team of 40 people in which some knowledge sits with one person, fast product development with a release every week, and a remote-first way of working.",
+    "We also assessed whether climate change is a relevant issue: its main effect for us would be extreme heat or flooding at the cloud provider's data centres"
+   ],
+   "rationale": "The ISMS Manual records a February 2026 context analysis listing external and internal issues that affect what the ISMS has to achieve. It also assesses climate change, rating it relevant but low because of heat or flood risk at the cloud provider's data centres.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:4.2": {
+   "basis": "quote",
+   "documents": [
+    "S2"
+   ],
+   "quotes": [
+    "None of the interested parties has stated requirements related to climate change. Which of these expectations the ISMS will address has not been decided yet;",
+    "| Customers (small businesses) | Their financial data stays confidential and the service is available, above all in the weeks before a VAT return is due |"
+   ],
+   "rationale": "The ISMS Manual lists the interested parties and their security expectations and states that none has climate-related requirements. It also states that which of these expectations the ISMS will address has not yet been decided, so that main element is unsettled.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:4.3": {
+   "basis": "quote",
+   "documents": [
+    "S2"
+   ],
+   "quotes": [
+    "The ISMS covers the development, operation and support of Kestrel Books, including the production platform at Nimbara Cloud, the office in Utrecht and all employees and contractors.",
+    "The payroll module, which a partner runs under its own certification, is outside the scope.",
+    "The boundary with Nimbara Cloud follows its shared responsibility model: everything Kestrel configures in its cloud accounts is within the scope."
+   ],
+   "rationale": "The ISMS Manual writes down the scope (product, platform, office, staff and contractors), states the payroll exclusion run by a partner, and sets the boundary with Nimbara Cloud by its shared responsibility model; the supplier annex (p5) also lists other critical suppliers. The planned extension to the payroll module (p4, due February 2027) is a future change, and the auditor may ask how interfaces with the payroll partner and other suppliers are handled.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:4.4": {
+   "basis": "quote",
+   "documents": [
+    "S14",
+    "S15",
+    "S2"
+   ],
+   "quotes": [
+    "The ISMS consists of these processes: risk management, document control, incident management, change management, supplier management, internal audit and management review. The table in annex C shows for each process its owner, its inputs and outputs and the other processes it feeds.",
+    "Compared with 2025, the number of high incidents fell from four to two, multi-factor authentication now covers all accounts, and the ISMS had its first full internal audit",
+    "The ISMS is largely in place. The auditors recommend closing the four nonconformities before the external pre-audit."
+   ],
+   "rationale": "The ISMS Manual defines the ISMS processes, with owners, inputs, outputs and links set out in annex C, and assigns their maintenance. The 2026 internal audit and management review show the system being run, and the review records improvement and decisions with owners and due dates; the individual lapses noted (e.g. spot checks, access review) concern specific activities rather than the absence of a working system.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:5.1": {
+   "basis": "quote",
+   "documents": [
+    "S1",
+    "S15"
+   ],
+   "quotes": [
+    "The CEO confirmed the security budget for 2027 of EUR 160,000, including the certification audit, and asked every team lead to include the security actions in their quarterly plans.",
+    "The Security and Privacy Officer works on the ISMS four days a week, and an external consultant supports the preparation for certification.",
+    "The CEO is accountable for information security and chairs the yearly management review."
+   ],
+   "rationale": "The documents show the CEO giving direction (approves the policy, is accountable, chairs the management review), providing resources (2027 budget, a Security and Privacy Officer four days a week, an external consultant) and asking team leads to build security actions into their quarterly plans. The gaps noted in the minutes on competence records and spot checks concern other matters than the main elements of this question.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:5.2": {
+   "basis": "quote",
+   "documents": [
+    "S1"
+   ],
+   "quotes": [
+    "Version 3.0. Approved by the CEO, Femke Aldering, on 12 February 2026.",
+    "Our customers keep their invoices, bank transactions and payroll figures with us, so the confidentiality, integrity and availability of that data is the core of our business.",
+    "Every approved version is published on the company wiki, and every employee and contractor confirms in the HR system that they have read it, when they join and after each new version."
+   ],
+   "rationale": "The Information Security Policy v3.0 was approved by the CEO, is tailored to Kestrel Ledger's bookkeeping service and customer data, and contains commitments and direction for the ISMS. It is published on the wiki with read confirmation by all employees and contractors, and security awareness training explains it.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:5.3": {
+   "basis": "quote",
+   "documents": [
+    "S1",
+    "S2"
+   ],
+   "quotes": [
+    "The Security and Privacy Officer, Noor Lindqvist, coordinates the ISMS day to day, keeps the risk assessment current and reports on the performance of the ISMS to the CEO every quarter.",
+    "The tasks that follow from this policy are assigned per role in the responsibility table in annex A of the ISMS Manual; each role holder confirmed the table in March 2026.",
+    "The Security and Privacy Officer maintains the processes, and the CEO looks at how well they work at the management review."
+   ],
+   "rationale": "The policy assigns security responsibilities to named people and roles, including the Security and Privacy Officer who coordinates the ISMS and reports on its performance to the CEO quarterly. A responsibility table in the ISMS Manual assigns tasks per role, and the policy states that each role holder confirmed it in March 2026.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:6.1.1": {
+   "basis": "quote",
+   "documents": [
+    "S2",
+    "S3"
+   ],
+   "quotes": [
+    "The opportunities we chose to act on are certification as a sales argument towards accountancy firms, and single sign-on for customers.",
+    "Which of these expectations the ISMS will address has not been decided yet; the Security and Privacy Officer will make a proposal for the management review of 2027.",
+    "The risks and opportunities in this assessment start from the issues and interested parties in the ISMS Manual; each one is linked to the issue it comes from."
+   ],
+   "rationale": "The risk assessment links risks to the context and interested parties, names two chosen opportunities and gives treatments for risks. No passage plans how the two opportunities (certification as a sales argument, customer single sign-on) will be pursued, and the manual says it is still undecided which interested-party expectations the ISMS will address.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:6.1.2": {
+   "basis": "quote",
+   "documents": [
+    "S3"
+   ],
+   "quotes": [
+    "Each risk is scored for likelihood and impact on a scale of 1 to 5; the risk score is likelihood times impact. Risks with a score of 12 or higher are above our acceptance level and need a treatment plan; risks below 12 may be accepted by the risk owner.",
+    "The assessment is repeated every year in September and after a major change to the platform or the organisation; the results are kept in this document and in the risk register on the wiki.",
+    "The risks and opportunities in this assessment start from the issues and interested parties in the ISMS Manual; each one is linked to the issue it comes from."
+   ],
+   "rationale": "The risk assessment documents a repeatable method: risks are linked to context issues, scored for likelihood times impact on 1 to 5 scales, compared against an acceptance threshold of 12, assigned to owners, and reassessed every September and after major changes. A register shows the method applied.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:6.1.3": {
+   "basis": "quote",
+   "documents": [
+    "S3"
+   ],
+   "quotes": [
+    "Of the nine risks above the acceptance level, the risk owners have approved the remaining risk for six; for R4, R7 and R9 the approval is still open.",
+    "The Statement of Applicability v1.1 lists all 93 Annex A controls with, for each, whether it applies, the reason, and whether it is implemented.",
+    "3 are in progress with a new date, and 2 are overdue without a new date: the hardware security keys for administrators and the yearly restore exercise with the customer success team."
+   ],
+   "rationale": "The risk register gives a treatment and owner per risk, and a Statement of Applicability is described as listing all Annex A controls with reasons and implementation status. Risk owners' approval of the remaining risk is still open for R4, R7 and R9, and parts of the treatment are unsettled (R9's wiping procedure is not yet arranged, two actions are overdue without a new date).",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:6.2": {
+   "basis": "quote",
+   "documents": [
+    "S4"
+   ],
+   "quotes": [
+    "| O2 | Fewer people fall for phishing | Click rate in the phishing exercise below 5 % | Security and Privacy Officer | 31 December 2026 |",
+    "Each objective has an owner, a target date and a measure; progress is reported in the quarterly security report to the CEO.",
+    "The monthly figures are shown in the engineering meeting but are not kept; only the quarterly report of the third quarter of 2026 is on file."
+   ],
+   "rationale": "The 2026 objectives have measures, owners and due dates, and metrics are to be collected monthly and evaluated quarterly. However, no plan sets out the actions, and who takes them by when, to reach each objective. Tracking evidence is also thin: monthly figures are not kept and only the Q3 2026 quarterly report is on file.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:6.3": {
+   "basis": "quote",
+   "documents": [
+    "S15",
+    "S2"
+   ],
+   "quotes": [
+    "Changes to the ISMS itself, such as a new scope or a new process, are prepared as a change plan with the reason, the effects, the resources needed and the people responsible, and are approved by the CEO before they are carried out.",
+    "Extend the ISMS scope to the payroll module, following the change plan of section 6 of the ISMS Manual"
+   ],
+   "rationale": "The ISMS Manual requires changes to the ISMS to be prepared as a change plan with reason, effects, resources and responsibilities, and approved by the CEO before they are carried out. The management review minutes show a planned scope extension, with owner and due date, that is to follow this process.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:7.1": {
+   "basis": "quote",
+   "documents": [
+    "S15"
+   ],
+   "quotes": [
+    "The CEO confirmed the security budget for 2027 of EUR 160,000, including the certification audit, and asked every team lead to include the security actions in their quarterly plans.",
+    "The Security and Privacy Officer works on the ISMS four days a week, and an external consultant supports the preparation for certification."
+   ],
+   "rationale": "The management review records a confirmed 2027 security budget including certification, dedicated ISMS time for the Security and Privacy Officer and external consultant support. The ISMS Manual's role tasks are also referenced as assigned and confirmed by role holders; the competence and spot-check gaps noted in the minutes are separate subjects from making resources available.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:7.2": {
+   "basis": "quote",
+   "documents": [
+    "S15"
+   ],
+   "quotes": [
+    "No competence requirements have been defined yet for the security roles, and no records are kept of the training or experience of the Security and Privacy Officer and the on-call engineers.",
+    "| D2 | Define competence requirements for the security roles and keep training records | Finance and HR lead | Q1 2027 |"
+   ],
+   "rationale": "The minutes state that no competence requirements have been defined for the security roles and that no training or experience records are kept for the Security and Privacy Officer and on-call engineers. Action D2 only plans this for Q1 2027, and the general awareness training (p5) does not establish or evidence the skills needed for security roles.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:7.3": {
+   "basis": "quote",
+   "documents": [
+    "S1",
+    "S11"
+   ],
+   "quotes": [
+    "The training explains the Information Security Policy, how each role contributes to it, and what happens when rules are broken.",
+    "Every approved version is published on the company wiki, and every employee and contractor confirms in the HR system that they have read it, when they join and after each new version.",
+    "Breaches of the security rules are handled by the Finance and HR lead through the disciplinary procedure: a talk, a written warning, and in serious cases dismissal."
+   ],
+   "rationale": "The documents show that employees and contractors confirm they have read the policy on joining and after each new version, and that induction and yearly training explain the policy, each role's contribution and what happens when rules are broken (39 of 40 employees completed it in 2026). A disciplinary procedure for breaches is also set out.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:7.4": {
+   "basis": "quote",
+   "documents": [
+    "S1",
+    "S8"
+   ],
+   "quotes": [
+    "The incident lead forms a response team, informs the CEO of every high or critical incident within two hours, and informs customers when their data is affected.",
+    "Every approved version is published on the company wiki, and every employee and contractor confirms in the HR system that they have read it, when they join and after each new version.",
+    "Anyone who notices something that may be a security event reports it at once in the #security channel or to the Security and Privacy Officer by phone"
+   ],
+   "rationale": "Communication is decided for particular cases: reporting security events, informing the CEO and customers about incidents, notifying the data protection authority, and publishing the policy to staff and contractors. There is no overall decision on security communication inside and outside the organisation beyond these (such as routine communication with partners, investors or customers), and no timing or channel is set for informing customers of incidents.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:7.5.1": {
+   "basis": "quote",
+   "documents": [
+    "S15",
+    "S2",
+    "S4"
+   ],
+   "quotes": [
+    "No competence requirements have been defined yet for the security roles, and no records are kept of the training or experience of the Security and Privacy Officer and the on-call engineers.",
+    "The monthly figures are shown in the engineering meeting but are not kept; only the quarterly report of the third quarter of 2026 is on file.",
+    "Annex B lists the documented information the ISMS needs, both what the standard asks for and what we decided we need ourselves, with the place where each item is kept."
+   ],
+   "rationale": "The ISMS Manual says Annex B lists the documented information required by the standard and by the organisation, with storage locations, and several such documents exist. However, some records are not held: none of the training or experience of key security roles, monthly security metrics are not kept, and cause analysis and corrective action are recorded for only one of four audit nonconformities.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:7.5.2": {
+   "basis": "quote",
+   "documents": [
+    "S14",
+    "S2"
+   ],
+   "quotes": [
+    "| NC-2 | Three procedures in the wiki have no owner and no approval date | Owners to be named |",
+    "Every ISMS document carries a title, version, date, owner and approval on its first lines. A new version is reviewed by its owner and approved by the CEO before it is published."
+   ],
+   "rationale": "The ISMS Manual requires title, version, date, owner and approval on every ISMS document, with CEO approval before publication. However, the 2026 internal audit found three procedures in the wiki with no owner and no approval date, a lapse in exactly this element, and the documents show only that owners are still to be named.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:7.5.3": {
+   "basis": "quote",
+   "documents": [
+    "S1",
+    "S2"
+   ],
+   "quotes": [
+    "All ISMS documents are kept in the ISMS space of the company wiki, which keeps every earlier version; only the Security and Privacy Officer and the CEO can publish there, and all staff can read.",
+    "Documents from outside, such as customer contracts and supplier certificates, are kept in the same space with their source and date.",
+    "Every approved version is published on the company wiki, and every employee and contractor confirms in the HR system that they have read it, when they join and after each new version."
+   ],
+   "rationale": "The ISMS Manual places all ISMS documents in a wiki space that all staff can read, keeps every earlier version and limits publishing to two roles, and it keeps external documents in the same space with source and date. The audit finding about three procedures lacking an owner and approval date concerns how those documents were identified and approved, not their availability or protection.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:8.1": {
+   "basis": "quote",
+   "documents": [
+    "S14",
+    "S2",
+    "S7"
+   ],
+   "quotes": [
+    "| NC-1 | The access review of the first half of 2026 was not carried out | Review planned for December 2026 |",
+    "Critical vulnerabilities are fixed within 14 days. The scan report of October 2026 shows three critical vulnerabilities that were open for more than 14 days.",
+    "The table in annex C shows for each process its owner, its inputs and outputs and the other processes it feeds."
+   ],
+   "rationale": "The documents plan the ISMS processes with owners, inputs and outputs (p2) and set controls for changes (p3, p8) and suppliers, including cloud services (p12, p14, p15). Running them to the set criteria shows lapses: a planned access review was not carried out (p1) and critical vulnerabilities stayed open beyond the 14-day limit (p4).",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:8.2": {
+   "basis": "quote",
+   "documents": [
+    "S3"
+   ],
+   "quotes": [
+    "The assessment is repeated every year in September and after a major change to the platform or the organisation; the results are kept in this document and in the risk register on the wiki.",
+    "After the move of the production platform to two availability zones in February 2026 the affected risks were assessed again; that update is included here.",
+    "Version 1.0, 14 September 2026. Approved by the CEO on 21 September 2026."
+   ],
+   "rationale": "The risk assessment sets a yearly repeat in September and after major changes, and says results are kept in the document and the wiki risk register. It is dated and approved for 2026, and records that affected risks were reassessed after the February 2026 move to two availability zones.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:8.3": {
+   "basis": "quote",
+   "documents": [
+    "S11",
+    "S3",
+    "S6"
+   ],
+   "quotes": [
+    "Of the 14 treatment actions agreed in 2025, 9 are completed, 3 are in progress with a new date, and 2 are overdue without a new date: the hardware security keys for administrators and the yearly restore exercise with the customer success team.",
+    "wiping them before they are sold or recycled has not yet been arranged, and 11 old laptops are waiting.",
+    "engineers sometimes load a copy of a customer administration into the test environment without masking; a rule to stop this is being written."
+   ],
+   "rationale": "The treatment plan is largely being carried out and its progress is recorded (9 of 14 actions completed, 3 rescheduled). However, 2 actions are overdue without a new date, and treatments such as laptop wiping (R9) and the test data rule (R7) are not yet in place.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:9.1": {
+   "basis": "quote",
+   "documents": [
+    "S14",
+    "S4"
+   ],
+   "quotes": [
+    "The monthly figures are shown in the engineering meeting but are not kept; only the quarterly report of the third quarter of 2026 is on file.",
+    "The CTO and the Security and Privacy Officer evaluate the figures every quarter and report the result to the CEO.",
+    "| NC-3 | The monthly security metrics are not kept | Figures to be stored in the ISMS space |"
+   ],
+   "rationale": "The documents define what is measured, that it is collected monthly and evaluated quarterly, and that the CTO and Security and Privacy Officer evaluate it and report to the CEO. Keeping evidence of results has lapsed: the monthly figures are not retained (also raised as NC-3), and only the Q3 2026 quarterly report is on file.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:9.2.1": {
+   "basis": "quote",
+   "documents": [
+    "S14"
+   ],
+   "quotes": [
+    "The audit programme 2026-2028 sets one full internal audit per year, with the criteria and the scope of each audit, the auditors, and the method (interviews, document review and sampling)",
+    "The internal audit of 2026 took place from 7 to 18 September and covered all clauses of the ISMS and the Annex A controls in the Statement of Applicability, measured against our own policies and against ISO/IEC 27001.",
+    "The audit found four nonconformities; each is in the nonconformity register with a correction."
+   ],
+   "rationale": "An audit programme for 2026-2028 sets one full internal audit per year, and the September 2026 audit covered all ISMS clauses and applicable Annex A controls against the organisation's own policies and ISO/IEC 27001, using interviews, document review and sampling, with findings recorded. The CTO auditing his own process and the incomplete corrective actions concern neighbouring matters rather than whether audits are held at planned intervals.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:9.2.2": {
+   "basis": "quote",
+   "documents": [
+    "S14"
+   ],
+   "quotes": [
+    "Because the team is small, the CTO audited the change management process, which he owns himself.",
+    "The audit programme 2026-2028 sets one full internal audit per year, with the criteria and the scope of each audit, the auditors, and the method (interviews, document review and sampling)"
+   ],
+   "rationale": "The 2026-2028 audit programme sets yearly frequency, method, criteria and scope, auditors, reporting to the CEO and retention of reports, and the September 2026 audit was carried out and discussed at management review (p7). Auditor objectivity lapsed, however, because the CTO audited the change management process that he owns.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:9.3.1": {
+   "basis": "quote",
+   "documents": [
+    "S1",
+    "S15"
+   ],
+   "quotes": [
+    "The management review of the ISMS is held once a year in November; this is the review of 2026. Its purpose is to decide whether the ISMS still fits Kestrel, is sufficient, and works.",
+    "The CEO is accountable for information security and chairs the yearly management review.",
+    "the CEO concluded that the ISMS became more effective in 2026."
+   ],
+   "rationale": "The documents set a yearly management review in November, chaired by the CEO, to decide whether the ISMS still fits the organisation, is sufficient and works. Minutes of 24 November 2026 show it was held with top management present, and they record a conclusion on effectiveness.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:9.3.2": {
+   "basis": "quote",
+   "documents": [
+    "S15",
+    "S4"
+   ],
+   "quotes": [
+    "Feedback from customers and other interested parties was not discussed.",
+    "Inputs discussed: the status of the actions from the 2025 review, the changes in our context (the move to two availability zones and the growth to 40 staff), the objectives for 2026, the incidents of 2026",
+    "The monthly figures are shown in the engineering meeting but are not kept; only the quarterly report of the third quarter of 2026 is on file."
+   ],
+   "rationale": "The 2026 management review took in earlier actions, context changes, objectives, incidents, the internal audit, the risk assessment and improvement proposals. The minutes state that feedback from customers and other interested parties was not discussed, and monitoring and measurement results are not listed among the inputs, with monthly figures not kept.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:9.3.3": {
+   "basis": "quote",
+   "documents": [
+    "S15"
+   ],
+   "quotes": [
+    "| D4 | Extend the ISMS scope to the payroll module, following the change plan of section 6 of the ISMS Manual | Security and Privacy Officer | February 2027 |",
+    "| D2 | Define competence requirements for the security roles and keep training records | Finance and HR lead | Q1 2027 |",
+    "The decisions and actions are recorded in these minutes and in the action list in the ISMS space."
+   ],
+   "rationale": "The minutes of the 24 November 2026 management review end in decisions with owners and due dates, covering improvements (D1–D3, D5) and a change to the ISMS (D4, scope extension under the change plan). The outcome is retained in the minutes and in the action list in the ISMS space.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.1": {
+   "basis": "quote",
+   "documents": [
+    "S1"
+   ],
+   "quotes": [
+    "Version 3.0. Approved by the CEO, Femke Aldering, on 12 February 2026.",
+    "The Security and Privacy Officer reviews it every year in January, and earlier after a serious incident or a major change, and proposes changes to the CEO. Every approved version is published on the company wiki",
+    "Each topic-specific policy has an owner, is approved by the CEO and is reviewed every year."
+   ],
+   "rationale": "The Information Security Policy v3.0 is written, approved by the CEO on 12 February 2026, published on the company wiki with read confirmation by employees and contractors, and reviewed every January and after serious incidents or major changes. It also states that each topic-specific policy has an owner, CEO approval and a yearly review.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.10": {
+   "basis": "quote",
+   "documents": [
+    "S11",
+    "S12"
+   ],
+   "quotes": [
+    "The acceptable use rules in this section say what company equipment and information may be used for, and staff confirm them when they join:",
+    "Customer data is exchanged only through the Kestrel Books portal or by encrypted file transfer; it is never sent as an e-mail attachment.",
+    "Every new employee completes the security awareness training in the first week, and all staff repeat the online training every October; in 2026, 39 of 40 employees completed it."
+   ],
+   "rationale": "The handbook sets out written acceptable use rules for company equipment and information, confirmed by staff on joining, with further rules for remote work, devices and removable media. The classification standard adds handling and exchange rules, mainly for customer data, and security awareness training with an annual repeat supports users' knowledge of the policy.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.11": {
+   "basis": "quote",
+   "documents": [
+    "S11"
+   ],
+   "quotes": [
+    "On the last working day the manager collects the laptop, the security key and the office badge, and HR records the return in the offboarding ticket."
+   ],
+   "rationale": "The handbook shows that on the last working day the manager collects the laptop, security key and badge, and HR records the return. No passage says this also applies to contractors, or that property is handed back when a role or contract changes; p1 mentions role changes only for accounts.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.12": {
+   "basis": "quote",
+   "documents": [
+    "S12"
+   ],
+   "quotes": [
+    "Information is classified as Public, Internal, Confidential or Secret; customer data is always Confidential.",
+    "The class is set by the owner of the information and determines the handling rules in section 3, and the class of each item is recorded in the asset register.",
+    "Documents in the wiki carry their class in the header; exports, spreadsheets and e-mails are not yet labelled."
+   ],
+   "rationale": "The standard sets a four-level classification scheme, has the information owner assign the class, links it to handling rules and records it in the asset register, and wiki documents carry their class. The unlabelled exports, spreadsheets and e-mails (p2) and the devices missing from the register (p4) concern labelling and inventory completeness, and do not show that information itself is left unclassified.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.13": {
+   "basis": "quote",
+   "documents": [
+    "S12"
+   ],
+   "quotes": [
+    "Documents in the wiki carry their class in the header; exports, spreadsheets and e-mails are not yet labelled.",
+    "Information is classified as Public, Internal, Confidential or Secret; customer data is always Confidential."
+   ],
+   "rationale": "The classification standard defines four classes and wiki documents show their class in the header, but it states that exports, spreadsheets and e-mails are not yet labelled. Marking therefore covers only part of the information, and the labels section sets out no procedure for marking these other formats.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.14": {
+   "basis": "quote",
+   "documents": [
+    "S11",
+    "S12"
+   ],
+   "quotes": [
+    "Customer data is exchanged only through the Kestrel Books portal or by encrypted file transfer; it is never sent as an e-mail attachment.",
+    "Agreements with accountancy partners on exchanging data are part of the partner contract.",
+    "USB storage is blocked on all company laptops; customer data may not be stored on removable media."
+   ],
+   "rationale": "The documents set rules for exchanging customer data (portal or encrypted file transfer, never as an e-mail attachment) and place exchange agreements with accountancy partners in the partner contract. Paper and removable media are covered by bans on printing customer data and storing it on removable media.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.15": {
+   "basis": "quote",
+   "documents": [
+    "S14",
+    "S5"
+   ],
+   "quotes": [
+    "Access to systems and data is granted per role, on the basis of what the work requires, as set out in the role matrix in annex 1.",
+    "| NC-1 | The access review of the first half of 2026 was not carried out | Review planned for December 2026 |",
+    "Every access request needs the approval of the employee's manager and of the system owner, recorded in the ticket."
+   ],
+   "rationale": "Role-based, need-based access rules with request, approval and removal steps are documented, but the internal audit shows they were not fully followed because the access review for the first half of 2026 was not carried out. The documents also disagree on how often access is reviewed (every six months in the procedure, every quarter in the policy).",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.16": {
+   "basis": "quote",
+   "documents": [
+    "S5"
+   ],
+   "quotes": [
+    "Every account belongs to one named person or one named system; shared accounts are not allowed. Accounts are created from the HR onboarding ticket, changed on a role change ticket and disabled on the last working day from the offboarding ticket.",
+    "Access is removed on the last working day, and on a change of role the rights of the old role are removed within five working days."
+   ],
+   "rationale": "The Access Control Procedure requires each account to belong to one named person or system, forbids shared accounts, and ties creation, change and disabling to HR onboarding, role change and offboarding tickets. The missed access review and the differing review frequencies concern periodic review of access rights, not the identity lifecycle asked about here.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.17": {
+   "basis": "quote",
+   "documents": [
+    "S5"
+   ],
+   "quotes": [
+    "Initial passwords are sent through the company password manager and must be changed at the first sign-in; resets are done by IT only after the user has been verified by video call.",
+    "Staff keep all passwords in the company password manager and never share them; API keys and other secrets of the platform are kept in the secrets vault."
+   ],
+   "rationale": "The Access Control Procedure sets how initial passwords are issued and changed at first sign-in, and limits resets to IT after the user is verified by video call. It also tells staff to keep passwords in the company password manager and never share them, and places platform API keys and other secrets in the secrets vault.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.18": {
+   "basis": "quote",
+   "documents": [
+    "S1",
+    "S14",
+    "S5"
+   ],
+   "quotes": [
+    "Access rights are reviewed by the system owners every six months; the review is recorded in the access review log.",
+    "Access rights are reviewed every quarter by the system owner.",
+    "| NC-1 | The access review of the first half of 2026 was not carried out | Review planned for December 2026 |"
+   ],
+   "rationale": "Approval by manager and system owner and timely removal on leaving or role change are documented. The review interval is contradictory (six months in the procedure, quarterly in the policy), and the internal audit reports that the first-half 2026 access review was not carried out.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.19": {
+   "basis": "quote",
+   "documents": [
+    "S10"
+   ],
+   "quotes": [
+    "Before we start using a supplier that will process customer data or run part of our service, the Security and Privacy Officer assesses its security risks",
+    "Contracts with such suppliers contain security requirements that fit the service: confidentiality, notification of incidents within 24 hours, the right to audit or to receive audit reports",
+    "Every year in the first quarter the Security and Privacy Officer reviews the certificates and audit reports of the critical suppliers, and changes that a supplier announces to its service are assessed before we accept them."
+   ],
+   "rationale": "The procedure requires a security risk assessment before a relevant supplier is used, with contractual security requirements and yearly follow-up of critical suppliers, and the annex shows all five critical suppliers assessed. The stated gap on sub-suppliers concerns the wider supply chain, not the organisation's direct suppliers that this question addresses.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.2": {
+   "basis": "quote",
+   "documents": [
+    "S1",
+    "S2"
+   ],
+   "quotes": [
+    "The tasks that follow from this policy are assigned per role in the responsibility table in annex A of the ISMS Manual; each role holder confirmed the table in March 2026.",
+    "| Risk assessment and Statement of Applicability | Security and Privacy Officer |\n| Platform security, change management, backups | CTO |\n| Access requests and reviews | System owners |",
+    "The Security and Privacy Officer, Noor Lindqvist, coordinates the ISMS day to day, keeps the risk assessment current and reports on the performance of the ISMS to the CEO every quarter."
+   ],
+   "rationale": "The policy sets out the main security roles, some by name, and assigns the resulting tasks per role in the ISMS Manual's responsibility table, which role holders confirmed in March 2026. The internal audit notes three wiki procedures without owners (NC-2), but it does not say that any security task lacks someone to carry it out.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.20": {
+   "basis": "quote",
+   "documents": [
+    "S10"
+   ],
+   "quotes": [
+    "Contracts with such suppliers contain security requirements that fit the service: confidentiality, notification of incidents within 24 hours, the right to audit or to receive audit reports, and a data processing agreement where personal data is processed.",
+    "For cloud services, the supplier register records the security requirements we set, which party is responsible for which controls, and how we get our data out if we stop using the service."
+   ],
+   "rationale": "The supplier procedure states that contracts with suppliers that process customer data or run part of the service contain security requirements fitting the service, including confidentiality, incident notification, audit rights or reports, and data processing agreements. The unassessed sub-suppliers noted in p3 concern the wider supply chain rather than the terms in direct supplier contracts.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.21": {
+   "basis": "quote",
+   "documents": [
+    "S10"
+   ],
+   "quotes": [
+    "The assessment covers our direct suppliers only; the sub-suppliers of Nimbara Cloud and of our payment service provider have not been looked at."
+   ],
+   "rationale": "The procedure states that assessments cover direct suppliers only and that the sub-suppliers of Nimbara Cloud and the payment service provider have not been looked at. The pre-engagement assessment and annual follow-up of direct suppliers do not show that sub-supplier risks are identified or handled.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.5.22": {
+   "basis": "quote",
+   "documents": [
+    "S10"
+   ],
+   "quotes": [
+    "Every year in the first quarter the Security and Privacy Officer reviews the certificates and audit reports of the critical suppliers, and changes that a supplier announces to its service are assessed before we accept them.",
+    "The review of the first quarter of 2026 covered all five critical suppliers."
+   ],
+   "rationale": "The procedure requires a yearly first-quarter review of critical suppliers' certificates and audit reports and assessment of announced service changes before acceptance, and states that the Q1 2026 review covered all five critical suppliers. The unassessed sub-suppliers noted in p4 concern the wider supply chain rather than the follow-up this question asks about.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.23": {
+   "basis": "quote",
+   "documents": [
+    "S10"
+   ],
+   "quotes": [
+    "For cloud services, the supplier register records the security requirements we set, which party is responsible for which controls, and how we get our data out if we stop using the service. The exit plan for Nimbara Cloud was last reviewed in April 2026.",
+    "Before we start using a supplier that will process customer data or run part of our service, the Security and Privacy Officer assesses its security risks",
+    "changes that a supplier announces to its service are assessed before we accept them. The review of the first quarter of 2026 covered all five critical suppliers."
+   ],
+   "rationale": "The documents require a security risk assessment before a supplier is used, contractual security requirements, yearly follow-up of critical suppliers, and for cloud services a register of requirements, control responsibilities and how data is retrieved on exit. Application is shown by Nimbara Cloud's assessment in February 2026, the Q1 2026 review of all critical suppliers and the April 2026 review of the Nimbara Cloud exit plan.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.24": {
+   "basis": "quote",
+   "documents": [
+    "S8"
+   ],
+   "quotes": [
+    "Anyone who notices something that may be a security event reports it at once in the #security channel or to the Security and Privacy Officer by phone",
+    "The Security and Privacy Officer is the incident lead; the CTO stands in. The incident lead forms a response team, informs the CEO of every high or critical incident within two hours, and informs customers when their data is affected.",
+    "Each incident is handled in the steps of this section (contain, investigate, fix, recover, close) and recorded in the incident register."
+   ],
+   "rationale": "The Incident Response Procedure defines how staff report events and to whom, names the incident lead and deputy, sets escalation to the CEO and notification of customers and the authority, and gives assessment criteria and handling steps. The incomplete register entries for two incidents concern how incidents were recorded, not whether roles, steps and reporting lines are defined.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.25": {
+   "basis": "quote",
+   "documents": [
+    "S8"
+   ],
+   "quotes": [
+    "The incident lead assesses every reported event within four hours against the criteria below and records whether it is an incident, and with which priority.",
+    "In 2026 staff reported 23 events through the #security channel; six of them were treated as incidents."
+   ],
+   "rationale": "The procedure has the incident lead assess every reported event within four hours against priority criteria and record whether it is an incident and with which priority. The 2026 register summary shows this applied, with six of 23 reported events treated as incidents and each given a priority.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.26": {
+   "basis": "quote",
+   "documents": [
+    "S8"
+   ],
+   "quotes": [
+    "Of the six incidents in 2026, four are recorded with all steps; for INC-2026-03 and INC-2026-05 only the report and the closing date are recorded.",
+    "Each incident is handled in the steps of this section (contain, investigate, fix, recover, close) and recorded in the incident register."
+   ],
+   "rationale": "A written procedure requires each incident to be handled in set steps and recorded in the register, and four of the six incidents in 2026 are recorded with all steps. For INC-2026-03 (High priority) and INC-2026-05 only the report and closing date are recorded, so the records do not show that these two were handled according to the procedure.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.27": {
+   "basis": "quote",
+   "documents": [
+    "S8"
+   ],
+   "quotes": [
+    "After every high or critical incident the team discusses what can be learned in the weekly engineering meeting; the lessons are not recorded.",
+    "Of the six incidents in 2026, four are recorded with all steps; for INC-2026-03 and INC-2026-05 only the report and the closing date are recorded."
+   ],
+   "rationale": "The procedure has the team discuss lessons after high or critical incidents, but states that these lessons are not recorded. No passage shows that lessons from an incident are used to change or strengthen controls, and the register notes that INC-2026-03 (High) and INC-2026-05 have only the report and closing date recorded.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.28": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses collecting or preserving evidence after a security event for later use, such as in a legal case. The neighbouring passages cover incident handling steps and the incident register (p1, p3), police and authority contacts (p2), and protected, retained logs (p4), but none sets out how evidence is collected or kept intact; the auditor should ask about this.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.5.29": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage says how information security is kept at an acceptable level during a disruption, for example access control, logging or protection of data during a rebuild, restore or emergency working. The neighbouring passages cover service recovery, backups, redundancy and working from home with company laptops (p1-p6) and an overdue restore exercise (p7), so the auditor should ask how security is handled in these situations.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.5.3": {
+   "basis": "quote",
+   "documents": [
+    "S1",
+    "S5"
+   ],
+   "quotes": [
+    "Requests and approvals are kept apart: nobody approves their own access request, their own pull request or their own expense claim.",
+    "In the finance team the same employee can currently create a new supplier and approve its payment; as a compensating control the CEO checks every payment above EUR 5,000 each month.",
+    "Every access request needs the approval of the employee's manager and of the system owner, recorded in the ticket."
+   ],
+   "rationale": "The policy keeps requests and approvals apart, and the access procedure requires approval by the manager and the system owner. The one stated exception, a finance employee who can both create a supplier and approve its payment, is openly recorded with a compensating monthly CEO check on payments above EUR 5,000; the auditor may wish to test whether that threshold is adequate.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.30": {
+   "basis": "quote",
+   "documents": [
+    "S9"
+   ],
+   "quotes": [
+    "The critical services are the Kestrel Books application, the customer database and the login service; their recovery time objective is 4 hours and their recovery point objective is 1 hour.",
+    "When both zones fail, the platform is rebuilt from code in another region of the cloud provider and the database is restored from the latest backup.",
+    "The recovery of the platform into the second availability zone was tested on 17 March 2026; the test met both objectives and is recorded in the test report."
+   ],
+   "rationale": "A continuity and disaster recovery plan names the critical services with recovery objectives and recovery steps, a zone recovery test on 17 March 2026 met them, and quarterly database restore tests are recorded. The auditor may follow up that no test of the rebuild in another region is mentioned and that a yearly restore exercise with customer success is reported overdue (p8).",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.31": {
+   "basis": "quote",
+   "documents": [
+    "S13"
+   ],
+   "quotes": [
+    "This register lists the laws and regulations that affect our security: the GDPR and the Dutch GDPR Implementation Act, the record-keeping obligations for tax purposes, and the rules on electronic invoicing. For each, the register names the owner and how we meet it.",
+    "The security clauses of customer and partner contracts are not yet included in the register."
+   ],
+   "rationale": "The Privacy and Legal Register 2026 lists the laws and regulations that affect security, with an owner and how each is met. It states that the security clauses of customer and partner contracts are not yet included, so the contractual part of the overview is missing.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.32": {
+   "basis": "quote",
+   "documents": [
+    "S13"
+   ],
+   "quotes": [
+    "Kestrel keeps no inventory of software licences, and the licences of the open-source libraries in Kestrel Books have not been checked."
+   ],
+   "rationale": "The legal register states that no inventory of software licences is kept and that the licences of the open-source libraries in Kestrel Books have not been checked. No other passage shows any rule or measure for respecting software licences or others' intellectual property; the asset register (p1) does not mention licences.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.5.33": {
+   "basis": "quote",
+   "documents": [
+    "S12",
+    "S2",
+    "S4"
+   ],
+   "quotes": [
+    "The monthly figures are shown in the engineering meeting but are not kept; only the quarterly report of the third quarter of 2026 is on file.",
+    "The accounting records of Kestrel itself are kept for seven years in the finance system, with access limited to the finance staff and backups in the second availability zone.",
+    "All ISMS documents are kept in the ISMS space of the company wiki, which keeps every earlier version; only the Security and Privacy Officer and the CEO can publish there, and all staff can read."
+   ],
+   "rationale": "Protection is shown for accounting records (seven years, restricted access, backups), logs (protected against change, 12 months) and ISMS documents (versioned wiki with restricted publishing). However, the monthly security metrics are not kept, which the internal audit raised as a nonconformity, and no retention period is stated for ISMS records or for the contracts and certificates held in the wiki.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.34": {
+   "basis": "quote",
+   "documents": [
+    "S13"
+   ],
+   "quotes": [
+    "For the automatic categorisation of bank transactions introduced in 2026, the data protection impact assessment has not been carried out yet, although the Security and Privacy Officer judged that one is needed.",
+    "This register lists the laws and regulations that affect our security: the GDPR and the Dutch GDPR Implementation Act, the record-keeping obligations for tax purposes, and the rules on electronic invoicing.",
+    "The record of processing activities lists every processing of personal data, with its purpose, legal basis, retention period and the measures taken; the privacy notice for customers was updated in May 2026."
+   ],
+   "rationale": "The register identifies the GDPR and Dutch implementation act, and the documents describe a processing record, an updated privacy notice, breach reporting and technical protections such as masking. However, a data protection impact assessment judged necessary for the automatic categorisation of bank transactions has not yet been carried out, which is a lapse in meeting a privacy obligation.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.35": {
+   "basis": "quote",
+   "documents": [
+    "S14",
+    "S15"
+   ],
+   "quotes": [
+    "No independent review of our information security has taken place so far; the first will be the external pre-audit planned for March 2027.",
+    "The auditors were the Security and Privacy Officer and the Head of Customer Success. Because the team is small, the CTO audited the change management process, which he owns himself."
+   ],
+   "rationale": "The minutes state that no independent review of information security has taken place, with only a first external pre-audit planned for March 2027. No passage sets up recurring independent reviews at planned intervals or after significant changes; the policy review and spot checks are by the Security and Privacy Officer, and the 2026 internal audit used internal staff, including the CTO auditing his own process.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.5.36": {
+   "basis": "quote",
+   "documents": [
+    "S1",
+    "S14",
+    "S15"
+   ],
+   "quotes": [
+    "Apart from the internal audit, no checks of whether staff follow the security rules were carried out in 2026; the quarterly spot checks did not take place.",
+    "The Security and Privacy Officer checks every quarter, by spot checks, whether the rules of this policy and the topic-specific policies are followed, and reports the outcome to the CEO.",
+    "covered all clauses of the ISMS and the Annex A controls in the Statement of Applicability, measured against our own policies and against ISO/IEC 27001."
+   ],
+   "rationale": "The policy sets quarterly spot checks of compliance, but the management review states they did not take place in 2026. The 2026 internal audit did measure against the organisation's own policies, recorded findings with corrections and led to a decision to close them, so checking is covered in part, not missing altogether.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.37": {
+   "basis": "quote",
+   "documents": [
+    "S7"
+   ],
+   "quotes": [
+    "The runbooks for operating the platform (deployment, scaling, restore, certificate renewal and on-call) are kept in the operations space of the wiki and are linked from every alert."
+   ],
+   "rationale": "The Platform Operations Standard states that runbooks for the main platform operating tasks (deployment, scaling, restore, certificate renewal and on-call) are kept in the wiki's operations space and linked from every alert. This shows that operating procedures are written down and available to those who need them.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.4": {
+   "basis": "quote",
+   "documents": [
+    "S1",
+    "S11",
+    "S15"
+   ],
+   "quotes": [
+    "Apart from the internal audit, no checks of whether staff follow the security rules were carried out in 2026; the quarterly spot checks did not take place.",
+    "The Security and Privacy Officer checks every quarter, by spot checks, whether the rules of this policy and the topic-specific policies are followed, and reports the outcome to the CEO.",
+    "Breaches of the security rules are handled by the Finance and HR lead through the disciplinary procedure: a talk, a written warning, and in serious cases dismissal."
+   ],
+   "rationale": "Staff are required to follow the security policy, and breaches go to a disciplinary procedure run by the Finance and HR lead. The planned quarterly spot checks on whether the rules are followed did not take place in 2026, and apart from the internal audit no other such checks were made, which is a lapse in following up. The passages also do not describe what line managers themselves are expected to do to hold their teams to the rules.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.5": {
+   "basis": "quote",
+   "documents": [
+    "S8"
+   ],
+   "quotes": [
+    "The contacts at the Dutch Data Protection Authority, the police cybercrime desk, the national CERT and the cloud provider's security team are listed in annex 2; the list was last checked on 5 November 2026."
+   ],
+   "rationale": "The incident response procedure states that contacts at the Dutch Data Protection Authority, police cybercrime desk, national CERT and the cloud provider's security team are listed in annex 2, and that the list was last checked on 5 November 2026. Annex 2 itself is not among the passages provided, so the auditor may want to see it.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.6": {
+   "basis": "quote",
+   "documents": [
+    "S2"
+   ],
+   "quotes": [
+    "Kestrel is a member of a peer group of Dutch SaaS security officers that meets every quarter, and the Security and Privacy Officer attends two security conferences a year."
+   ],
+   "rationale": "The ISMS manual shows membership of a quarterly peer group of SaaS security officers and attendance at two security conferences a year, which covers keeping knowledge current through peers and forums. The unanalysed advisories noted in p3 concern the handling of threat information rather than whether these links are maintained.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.7": {
+   "basis": "quote",
+   "documents": [
+    "S7"
+   ],
+   "quotes": [
+    "The Security and Privacy Officer receives the security advisories of the national CERT and of the cloud provider; they are read when time allows, but there is no analysis of what they mean for Kestrel and no record of the actions taken."
+   ],
+   "rationale": "Security advisories from the national CERT and the cloud provider are received and read when time allows, so threat information is partly gathered. The documents state that it is not analysed for its meaning for Kestrel and that actions taken are not recorded, so use of it to adjust protection is not shown.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.5.8": {
+   "basis": "quote",
+   "documents": [
+    "S6"
+   ],
+   "quotes": [
+    "Every product or internal project starts with a short security and privacy assessment in the project template, which the Security and Privacy Officer reviews before work starts and checks again at delivery."
+   ],
+   "rationale": "Every product or internal project starts with a security and privacy assessment that the Security and Privacy Officer reviews before work starts and checks again at delivery. The discretionary, unreviewed security requirements for new features (p3) are a weakness in feature-level development practice, but do not remove this project-level coverage from start to delivery.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.5.9": {
+   "basis": "quote",
+   "documents": [
+    "S12",
+    "S13"
+   ],
+   "quotes": [
+    "The asset register on the wiki lists information, systems, cloud services and devices, each with an owner.",
+    "The laptops and phones were last added to the register in January 2025; the 12 devices bought since then are not yet in it.",
+    "Kestrel keeps no inventory of software licences"
+   ],
+   "rationale": "An asset register on the wiki covers information, systems, cloud services and devices, each with an owner, and the policy requires a named owner for every system. It is not up to date, since 12 devices bought since January 2025 are missing; the privacy and legal register also states that no software licence inventory is kept.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.6.1": {
+   "basis": "quote",
+   "documents": [
+    "S11"
+   ],
+   "quotes": [
+    "New employees give two references, which HR checks before the contract is signed.",
+    "Kestrel does not ask for a certificate of conduct (VOG) or other background checks, also not for engineers with access to production."
+   ],
+   "rationale": "HR checks two references before the contract is signed, so there is some pre-employment screening. No further checks are made even for engineers with production access, so screening is not shown to be proportionate to the role, and the documents say nothing about legal limits on checks or when checks are repeated.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.6.2": {
+   "basis": "quote",
+   "documents": [
+    "S11"
+   ],
+   "quotes": [
+    "The employment contract and the contractor agreement set out the employee's security duties (following the Information Security Policy, confidentiality and reporting incidents) and Kestrel's duties (training, equipment and clear rules)."
+   ],
+   "rationale": "The handbook states that the employment contract and contractor agreement set out the employee's security duties and the organisation's duties, with examples of each. The noted gap in confidentiality agreements for some contractors and interns concerns a neighbouring subject and does not show that employment contracts lack these responsibilities; the contracts themselves can be sampled at the audit.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.6.3": {
+   "basis": "quote",
+   "documents": [
+    "S11"
+   ],
+   "quotes": [
+    "Every new employee completes the security awareness training in the first week, and all staff repeat the online training every October; in 2026, 39 of 40 employees completed it."
+   ],
+   "rationale": "The handbook requires security awareness training for every new employee in the first week and an online repeat for all staff every October, with 39 of 40 employees completing it in 2026. Both elements of the question, training at joining and at regular intervals, are covered.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.6.4": {
+   "basis": "quote",
+   "documents": [
+    "S1",
+    "S11"
+   ],
+   "quotes": [
+    "A breach of this policy or of a topic-specific policy is handled through the disciplinary procedure in the People and Workplace Handbook.",
+    "Breaches of the security rules are handled by the Finance and HR lead through the disciplinary procedure: a talk, a written warning, and in serious cases dismissal.",
+    "The training explains the Information Security Policy, how each role contributes to it, and what happens when rules are broken."
+   ],
+   "rationale": "The policy routes breaches to the disciplinary procedure, and the handbook sets out who handles them and the steps from a talk to a written warning and dismissal. Staff training explains the policy and what happens when rules are broken, so the process is formal and communicated.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.6.5": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage says which security duties continue after someone leaves or changes job, or that the person is told. Neighbouring passages cover contractual security duties and confidentiality agreements without stating that they survive (p4), and access removal and equipment return (p1, p2, p5); the auditor should ask whether the agreements or exit steps include continuing duties, noting that p4 reports some contractors have not signed.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.6.6": {
+   "basis": "quote",
+   "documents": [
+    "S10",
+    "S11"
+   ],
+   "quotes": [
+    "Employees sign a confidentiality agreement with their contract.",
+    "Contractors and interns do not always sign one; in 2026 two of five contractors had not signed, and the text of the agreement has not been reviewed since 2021.",
+    "Contracts with such suppliers contain security requirements that fit the service: confidentiality, notification of incidents within 24 hours"
+   ],
+   "rationale": "A confidentiality agreement exists and employees sign it with their contract, and supplier contracts include confidentiality requirements. However, contractors and interns do not always sign it (two of five contractors had not in 2026), and the agreement text has not been reviewed since 2021.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.6.7": {
+   "basis": "quote",
+   "documents": [
+    "S11"
+   ],
+   "quotes": [
+    "At home and on the road staff use only company laptops, connect through the company VPN for management tasks, do not work on customer data in public places where others can see the screen, and never print customer data.",
+    "All laptops and phones are enrolled in device management, which enforces disk encryption, a screen lock and the latest updates, and can wipe a lost device remotely.",
+    "Laptops and phones that leave the office are protected by that encryption and screen lock and may not be left in a car."
+   ],
+   "rationale": "The handbook sets out measures for working at home and on the road: company laptops only, VPN for management tasks, limits on screen viewing and printing, and device management with encryption, screen lock and remote wipe. It also covers devices left in cars and blocks removable storage.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.6.8": {
+   "basis": "quote",
+   "documents": [
+    "S1",
+    "S8"
+   ],
+   "quotes": [
+    "Anyone who notices something that may be a security event reports it at once in the #security channel or to the Security and Privacy Officer by phone; reporting without blame is encouraged.",
+    "In 2026 staff reported 23 events through the #security channel; six of them were treated as incidents.",
+    "Every employee follows this policy and reports anything that looks wrong."
+   ],
+   "rationale": "The documents give staff a simple, immediate reporting route (the #security channel or a phone call to the Security and Privacy Officer), encourage blame-free reporting, and make reporting a duty for every employee. The 2026 register summary shows the channel is used, with 23 events reported by staff; the incomplete records for two incidents concern incident handling, not the reporting channel.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.7.1": {
+   "basis": "quote",
+   "documents": [
+    "S11"
+   ],
+   "quotes": [
+    "The Utrecht office on the third floor of a shared building is reached with a personal badge; visitors are met at the building reception and accompanied by an employee.",
+    "Outside office hours the floor is protected by the landlord's alarm system, and the entrances are watched by cameras.",
+    "The office network equipment is in a locked cabinet in the storage room, to which only the office manager and the CTO have a key."
+   ],
+   "rationale": "The handbook identifies the Utrecht office floor and storage room as the places concerned and shows protection at their edges: personal badge entry, accompanied visitors, an out-of-hours alarm, cameras on the entrances and a locked cabinet for network equipment. The main elements of the question are covered.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.7.10": {
+   "basis": "quote",
+   "documents": [
+    "S11",
+    "S3"
+   ],
+   "quotes": [
+    "USB storage is blocked on all company laptops; customer data may not be stored on removable media.",
+    "Laptops that are no longer used are kept in the storage cupboard; wiping them before they are sold or recycled has not yet been arranged, and 11 old laptops are waiting.",
+    "| R9 | Old laptops with data are lost | 12 | Wiping procedure still to be arranged | Finance and HR lead |"
+   ],
+   "rationale": "USB storage is blocked, customer data is barred from removable media, and laptops that leave the office are protected by encryption and screen lock. Secure disposal is not in place: wiping before sale or recycling has not been arranged and 11 old laptops are waiting, with certified wiping only planned for January 2027.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.7.11": {
+   "basis": "quote",
+   "documents": [
+    "S2",
+    "S7",
+    "S9"
+   ],
+   "quotes": [
+    "When an availability zone fails, the platform continues in the second zone. When both zones fail, the platform is rebuilt from code in another region of the cloud provider",
+    "The platform runs in two availability zones; the database has a standby copy in the second zone that takes over automatically.",
+    "its main effect for us would be extreme heat or flooding at the cloud provider's data centres, which the use of two availability zones addresses"
+   ],
+   "rationale": "The documents show the platform running in two availability zones of the cloud provider, with automatic database failover and continued operation if a zone fails, plus a rebuild in another region if both fail; recovery into the second zone was tested in March 2026. Power and cooling are not itemised, but zone redundancy covers outages of the supplies the hosted systems depend on, and the context analysis links it to extreme heat or flooding at the data centres.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.7.12": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage from the 15 documents was selected as addressing protection of power or network cables against tapping, interference or damage, and there are no neighbouring passages to name. The auditor should clarify this by interview and site inspection.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.7.13": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses maintenance or repair of equipment, such as a schedule, who may carry it out, or how data is protected during repair. Neighbouring passages cover device management with enforced updates and encryption (p3), storage and pending wiping of old laptops (p4, p5) and the asset register (p1), so the auditor should establish in interview how repairs and maintenance are handled.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.7.14": {
+   "basis": "quote",
+   "documents": [
+    "S11",
+    "S15",
+    "S3"
+   ],
+   "quotes": [
+    "Laptops that are no longer used are kept in the storage cupboard; wiping them before they are sold or recycled has not yet been arranged, and 11 old laptops are waiting.",
+    "| R9 | Old laptops with data are lost | 12 | Wiping procedure still to be arranged | Finance and HR lead |",
+    "| D3 | Arrange wiping of old laptops by a certified company | Finance and HR lead | January 2027 |"
+   ],
+   "rationale": "The documents state that wiping old laptops before sale or recycling has not been arranged, with 11 waiting; certified wiping is only planned for January 2027 and the risk register still lists the procedure as to be arranged. No passage describes wiping before reuse or removal of licensed software; remote wipe of lost devices (p4) does not cover this.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.7.2": {
+   "basis": "quote",
+   "documents": [
+    "S11"
+   ],
+   "quotes": [
+    "The Utrecht office on the third floor of a shared building is reached with a personal badge; visitors are met at the building reception and accompanied by an employee.",
+    "The office network equipment is in a locked cabinet in the storage room, to which only the office manager and the CTO have a key.",
+    "On the last working day the manager collects the laptop, the security key and the office badge, and HR records the return in the offboarding ticket."
+   ],
+   "rationale": "The handbook shows that entry to the office is by personal badge, visitors are met at reception and accompanied, and an alarm and cameras cover out-of-hours access. The network equipment is further restricted in a locked cabinet with keys held by two named roles, and badges are collected when staff leave.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.7.3": {
+   "basis": "quote",
+   "documents": [
+    "S11"
+   ],
+   "quotes": [
+    "The Utrecht office on the third floor of a shared building is reached with a personal badge; visitors are met at the building reception and accompanied by an employee.",
+    "The office network equipment is in a locked cabinet in the storage room, to which only the office manager and the CTO have a key.",
+    "Outside office hours the floor is protected by the landlord's alarm system, and the entrances are watched by cameras."
+   ],
+   "rationale": "The handbook shows the Utrecht office is set up with protective measures: badge access, escorted visitors, a landlord alarm and cameras at the entrances, and network equipment in a locked cabinet with restricted keys. These cover the main elements of protecting information in the offices and rooms for a remote-first organisation.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.7.4": {
+   "basis": "quote",
+   "documents": [
+    "S11"
+   ],
+   "quotes": [
+    "Outside office hours the floor is protected by the landlord's alarm system, and the entrances are watched by cameras."
+   ],
+   "rationale": "The handbook states that outside office hours the office floor is protected by the landlord's alarm system and the entrances are watched by cameras, with badge access and accompanied visitors in addition. This covers the question of whether unauthorised entry to the premises would be noticed.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.7.5": {
+   "basis": "quote",
+   "documents": [
+    "S11",
+    "S2"
+   ],
+   "quotes": [
+    "its main effect for us would be extreme heat or flooding at the cloud provider's data centres, which the use of two availability zones addresses",
+    "Outside office hours the floor is protected by the landlord's alarm system, and the entrances are watched by cameras.",
+    "The office network equipment is in a locked cabinet in the storage room, to which only the office manager and the CTO have a key."
+   ],
+   "rationale": "The documents cover flooding and heat at the cloud data centres through two availability zones, and give some protection against deliberate interference at the office (alarm, cameras, locked network cabinet). No passage addresses protection against fire or power surges, for the office or its network equipment.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.7.6": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage defines a secure area or sets rules for working inside one, so the auditor needs to establish whether such areas exist, for example the storage room with the network cabinet. Neighbouring passages cover office entry, visitors, the locked cabinet, screen locking and clear desk (p4), remote working (p3) and general rule checks that did not take place in 2026 (p1, p2).",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.7.7": {
+   "basis": "quote",
+   "documents": [
+    "S11"
+   ],
+   "quotes": [
+    "Staff lock their screen when they leave their laptop and leave no papers with customer data on their desk; laptops lock automatically after five minutes.",
+    "USB storage is blocked on all company laptops; customer data may not be stored on removable media."
+   ],
+   "rationale": "The handbook requires staff to lock their screen when leaving the laptop and to leave no papers with customer data on desks, backed by automatic locking after five minutes. Removable media are covered by USB storage being blocked and customer data being barred from removable media.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.7.8": {
+   "basis": "quote",
+   "documents": [
+    "S11"
+   ],
+   "quotes": [
+    "The office network equipment is in a locked cabinet in the storage room, to which only the office manager and the CTO have a key.",
+    "Outside office hours the floor is protected by the landlord's alarm system, and the entrances are watched by cameras."
+   ],
+   "rationale": "Protection against unauthorised access is shown: office network equipment is in a locked cabinet with two keyholders, on a badge-controlled floor with alarm and cameras. Nothing addresses how this equipment is sited or shielded against environmental damage such as heat, water, fire or power problems; the note on data-centre heat and flooding (p1) concerns the cloud provider and does not cover the office equipment.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.7.9": {
+   "basis": "quote",
+   "documents": [
+    "S11"
+   ],
+   "quotes": [
+    "All laptops and phones are enrolled in device management, which enforces disk encryption, a screen lock and the latest updates, and can wipe a lost device remotely.",
+    "Laptops and phones that leave the office are protected by that encryption and screen lock and may not be left in a car.",
+    "do not work on customer data in public places where others can see the screen, and never print customer data."
+   ],
+   "rationale": "The handbook protects off-site laptops and phones through device management with disk encryption, screen lock, updates and remote wipe for lost devices, and bans leaving them in a car. It also addresses prying eyes by forbidding work on customer data in public places where others can see the screen.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.1": {
+   "basis": "quote",
+   "documents": [
+    "S11"
+   ],
+   "quotes": [
+    "All laptops and phones are enrolled in device management, which enforces disk encryption, a screen lock and the latest updates, and can wipe a lost device remotely.",
+    "Staff lock their screen when they leave their laptop and leave no papers with customer data on their desk; laptops lock automatically after five minutes.",
+    "Laptops that are no longer used are kept in the storage cupboard; wiping them before they are sold or recycled has not yet been arranged, and 11 old laptops are waiting."
+   ],
+   "rationale": "The handbook shows that all laptops and phones are in device management that enforces disk encryption, screen lock and updates and allows remote wipe, with further rules for remote working and automatic locking. The unarranged wiping of 11 retired laptops (p5, p7 R9) is a gap in secure disposal, which does not remove the protection described for devices in use.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.10": {
+   "basis": "quote",
+   "documents": [
+    "S11",
+    "S7"
+   ],
+   "quotes": [
+    "Customer data is deleted from the production database 90 days after the end of the contract. The data of customers who left before 2024 has not yet been deleted; the clean-up is planned.",
+    "Laptops that are no longer used are kept in the storage cupboard; wiping them before they are sold or recycled has not yet been arranged, and 11 old laptops are waiting."
+   ],
+   "rationale": "A rule deletes customer data from the production database 90 days after contract end, but data of customers who left before 2024 has not yet been deleted. Wiping of unused laptops before sale or recycling is not yet arranged and 11 are waiting, with wiping by a certified company only planned (p2, p9 risk R9 in p5).",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.11": {
+   "basis": "quote",
+   "documents": [
+    "S6",
+    "S7"
+   ],
+   "quotes": [
+    "To reproduce customer problems, engineers sometimes load a copy of a customer administration into the test environment without masking; a rule to stop this is being written.",
+    "In the support console, bank account numbers and citizen service numbers are masked except for the last four digits."
+   ],
+   "rationale": "Masking is shown for bank account and citizen service numbers in the support console, and test environments normally use generated data. However, engineers sometimes load unmasked copies of customer administrations into the test environment, and the rule to stop this is still being written.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.12": {
+   "basis": "quote",
+   "documents": [
+    "S11",
+    "S3",
+    "S7"
+   ],
+   "quotes": [
+    "For R4 there are no measures against customer data leaving the company through e-mail, file sharing or uploads; the CEO decided on 21 September 2026 not to take such measures before 2027.",
+    "USB storage is blocked on all company laptops; customer data may not be stored on removable media.",
+    "The monitoring service watches the network, the servers and the application for unusual behaviour, such as sign-in spikes or data exports out of the ordinary, and alerts the on-call engineer"
+   ],
+   "rationale": "USB storage is blocked (p4) and monitoring alerts on unusual data exports (p5), so some prevention and detection exist. However, the risk assessment states there are no measures against customer data leaving by e-mail, file sharing or uploads, and that none will be taken before 2027, so prevention on these main channels is missing.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.13": {
+   "basis": "quote",
+   "documents": [
+    "S3",
+    "S7",
+    "S9"
+   ],
+   "quotes": [
+    "Backups of the production database are made every hour and kept for 35 days in a second availability zone. A restore test is done every quarter and recorded in the restore log",
+    "the platform is rebuilt from code in another region of the cloud provider and the database is restored from the latest backup. Backups are kept for 30 days.",
+    "2 are overdue without a new date: the hardware security keys for administrators and the yearly restore exercise with the customer success team."
+   ],
+   "rationale": "Hourly production database backups and quarterly restore tests are documented, with the last successful test on 8 October 2026. The retention period is unsettled: the Platform Operations Standard says 35 days, while the Business Continuity and Disaster Recovery Plan says 30 days. The risk assessment also shows a yearly restore exercise with customer success as overdue without a new date.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.14": {
+   "basis": "quote",
+   "documents": [
+    "S7",
+    "S9"
+   ],
+   "quotes": [
+    "The platform runs in two availability zones; the database has a standby copy in the second zone that takes over automatically.",
+    "The critical services are the Kestrel Books application, the customer database and the login service; their recovery time objective is 4 hours and their recovery point objective is 1 hour.",
+    "The recovery of the platform into the second availability zone was tested on 17 March 2026; the test met both objectives and is recorded in the test report."
+   ],
+   "rationale": "The documents set recovery objectives for the critical services and show the platform running in two availability zones with an automatically failing-over database standby. Recovery into the second zone was tested on 17 March 2026 and is reported to have met both objectives.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.15": {
+   "basis": "quote",
+   "documents": [
+    "S7"
+   ],
+   "quotes": [
+    "Application, access and administrator events are sent to the central log service, protected against change, and kept for 12 months. Alerts from the logs are reviewed by the on-call engineer every day."
+   ],
+   "rationale": "The Platform Operations Standard states that application, access and administrator events are logged centrally, protected against change, kept for 12 months and that alerts are reviewed daily by the on-call engineer. Monitoring for unusual behaviour also alerts the on-call engineer, so all elements of the question are covered.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.16": {
+   "basis": "quote",
+   "documents": [
+    "S7",
+    "S8"
+   ],
+   "quotes": [
+    "The monitoring service watches the network, the servers and the application for unusual behaviour, such as sign-in spikes or data exports out of the ordinary, and alerts the on-call engineer, who opens an incident where needed.",
+    "Alerts from the logs are reviewed by the on-call engineer every day.",
+    "The incident lead assesses every reported event within four hours against the criteria below and records whether it is an incident, and with which priority."
+   ],
+   "rationale": "The Platform Operations Standard shows monitoring of network, servers and application for unusual behaviour, daily review of log alerts, and alerts to the on-call engineer, who opens incidents where needed; the Incident Response Procedure sets assessment of reported events. The incomplete register entries for INC-2026-03 and INC-2026-05 concern incident-handling records and do not show that monitoring alerts go without follow-up.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.17": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses time synchronisation or an agreed time source for systems. The neighbouring passage p1 (Platform Operations Standard v1.5) covers central logging, log protection, retention and monitoring, but says nothing about clocks, so the auditor should ask about this.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.8.18": {
+   "basis": "quote",
+   "documents": [
+    "S5",
+    "S6",
+    "S7"
+   ],
+   "quotes": [
+    "Direct database consoles on production can only be opened through the break-glass procedure, which alerts the Security and Privacy Officer and is reviewed within one business day.",
+    "Application, access and administrator events are sent to the central log service, protected against change, and kept for 12 months. Alerts from the logs are reviewed by the on-call engineer every day.",
+    "Software reaches production only through the deployment pipeline; no one installs software on production servers by hand, and the server images are rebuilt from code."
+   ],
+   "rationale": "Direct production database consoles, which can bypass application controls, open only through a break-glass procedure that alerts the Security and Privacy Officer and is reviewed within one business day. Administrator rights are limited to four named engineers with separate accounts and quarterly review, administrator events are logged with daily alert review, and manual software installation on production servers is not allowed.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.19": {
+   "basis": "quote",
+   "documents": [
+    "S5",
+    "S6"
+   ],
+   "quotes": [
+    "Software reaches production only through the deployment pipeline; no one installs software on production servers by hand, and the server images are rebuilt from code.",
+    "Every change to code or infrastructure goes through a pull request with a description, is approved by a second engineer, passes the automated tests and is deployed by the pipeline, which records who deployed what and when.",
+    "Administrator rights on the production platform are held by four named engineers, each with a separate administrator account that is used only for administration"
+   ],
+   "rationale": "The documents show that software reaches production only through the deployment pipeline, with no manual installation, and that changes need a second engineer's approval, automated tests and a record of who deployed what and when. Emergency changes have a defined approval and later review, and production administrator rights are limited to four named engineers.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.2": {
+   "basis": "quote",
+   "documents": [
+    "S5",
+    "S7"
+   ],
+   "quotes": [
+    "Administrator rights on the production platform are held by four named engineers, each with a separate administrator account that is used only for administration; the CTO reviews the list every quarter.",
+    "Direct database consoles on production can only be opened through the break-glass procedure, which alerts the Security and Privacy Officer and is reviewed within one business day.",
+    "Application, access and administrator events are sent to the central log service, protected against change, and kept for 12 months."
+   ],
+   "rationale": "Production administrator rights are limited to four named engineers with separate admin-only accounts, the CTO reviews the list quarterly, and direct database access goes through a monitored break-glass procedure. The missed first-half 2026 access review (p7) concerns the general access review, and no passage says the CTO's quarterly review of administrators was missed.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.20": {
+   "basis": "quote",
+   "documents": [
+    "S7"
+   ],
+   "quotes": [
+    "The platform networks are closed by default; only the load balancer accepts traffic from the internet, and management access goes through the VPN with multi-factor authentication.",
+    "All servers, databases and network settings are defined as code in the infrastructure repository, including the security settings; changes go through the change process of the Secure Development Standard.",
+    "The monitoring service watches the network, the servers and the application for unusual behaviour, such as sign-in spikes or data exports out of the ordinary, and alerts the on-call engineer"
+   ],
+   "rationale": "The documents show that networks are closed by default, segmented, reached for management only through VPN with MFA, configured as code with nightly checks, monitored, and that data in transit is encrypted; office network equipment is kept in a locked cabinet. The statement in p8 that test can reach the production database concerns environment separation and should be followed up separately, but it does not remove the coverage of network security and management.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.21": {
+   "basis": "quote",
+   "documents": [
+    "S10",
+    "S7"
+   ],
+   "quotes": [
+    "The platform networks are closed by default; only the load balancer accepts traffic from the internet, and management access goes through the VPN with multi-factor authentication.",
+    "The monitoring service watches the network, the servers and the application for unusual behaviour, such as sign-in spikes or data exports out of the ordinary",
+    "Contracts with such suppliers contain security requirements that fit the service: confidentiality, notification of incidents within 24 hours, the right to audit or to receive audit reports"
+   ],
+   "rationale": "The documents set security features for the platform and office networks (closed by default, VPN with MFA, segmentation) and monitor the network for unusual behaviour. No passage sets or monitors service levels for any network service, in-house or bought in, and the general supplier contract and review clauses (p4, p6) do not mention service levels.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.22": {
+   "basis": "quote",
+   "documents": [
+    "S6",
+    "S7"
+   ],
+   "quotes": [
+    "The office network is separate from the platform, and within the platform the web tier and the database tier are in separate network segments.",
+    "Development, test and production run in the same cloud account and the same network, so the test environment can reach the production database."
+   ],
+   "rationale": "The documents show a separate office network and separate web and database segments within the platform. However, development, test and production share one network, so test can reach the production database, which is a gap in separating systems by risk.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.23": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses web filtering, blocked site categories or any other control over access to outside websites. The neighbouring passages cover acceptable use of company equipment (p1) and endpoint protection, image scanning and awareness of malicious links (p2), so the auditor needs to ask how web access is managed.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.8.24": {
+   "basis": "quote",
+   "documents": [
+    "S11",
+    "S12",
+    "S7"
+   ],
+   "quotes": [
+    "Data is encrypted in transit with TLS 1.2 or higher and at rest with the cloud provider's key management service. The keys are rotated every year, and only the CTO and one platform engineer can manage them.",
+    "All laptops and phones are enrolled in device management, which enforces disk encryption, a screen lock and the latest updates, and can wipe a lost device remotely.",
+    "Customer data is exchanged only through the Kestrel Books portal or by encrypted file transfer; it is never sent as an e-mail attachment."
+   ],
+   "rationale": "The documents set rules for encryption in transit (TLS 1.2 or higher), at rest (cloud key management service), on laptops and phones, and for customer data exchange. Key handling is addressed through yearly rotation and restriction of key management to the CTO and one platform engineer.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.25": {
+   "basis": "quote",
+   "documents": [
+    "S6"
+   ],
+   "quotes": [
+    "The secure design principles in annex B (least privilege, defence in depth, secure defaults and tenant isolation) are a draft from April 2026 and have not been approved yet",
+    "For a new feature the engineer writes the security requirements in the ticket when they think it is relevant; there is no review or approval of those requirements.",
+    "Security is part of each stage of our development process: design, build, review, test and release, as described in this standard."
+   ],
+   "rationale": "An approved Secure Development Standard sets rules across the stages, with project assessments, code review, static analysis, security testing and pipeline-only deployment. The design end is not settled: the secure design principles are an unapproved draft that engineers are only asked to follow, and feature security requirements are written only when the engineer thinks it relevant, without review or approval.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.26": {
+   "basis": "quote",
+   "documents": [
+    "S10",
+    "S6"
+   ],
+   "quotes": [
+    "For a new feature the engineer writes the security requirements in the ticket when they think it is relevant; there is no review or approval of those requirements.",
+    "Every product or internal project starts with a short security and privacy assessment in the project template, which the Security and Privacy Officer reviews before work starts and checks again at delivery.",
+    "Before we start using a supplier that will process customer data or run part of our service, the Security and Privacy Officer assesses its security risks"
+   ],
+   "rationale": "Projects start with a security and privacy assessment reviewed before work begins, but for new features security requirements are written only when the engineer thinks it relevant and are neither reviewed nor approved. The supplier assessment before use covers supplier risk and does not show that security requirements for bought applications are specified and approved.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.27": {
+   "basis": "quote",
+   "documents": [
+    "S6"
+   ],
+   "quotes": [
+    "The secure design principles in annex B (least privilege, defence in depth, secure defaults and tenant isolation) are a draft from April 2026 and have not been approved yet; engineers are asked to follow them.",
+    "The rules are checked in every code review and by static analysis in the pipeline."
+   ],
+   "rationale": "Secure design principles are named (least privilege, defence in depth, secure defaults, tenant isolation), but they are an unapproved draft that engineers are only asked to follow, so they are not settled as the organisation's principles. The secure coding rules are checked in reviews and static analysis, but no passage shows how the design principles are applied or kept current.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.28": {
+   "basis": "quote",
+   "documents": [
+    "S6"
+   ],
+   "quotes": [
+    "Engineers follow the secure coding rules of this section: validate all input, use parameterised queries, encode output, and never put secrets in code. The rules are checked in every code review and by static analysis in the pipeline.",
+    "Every change passes automated security tests in the pipeline (static analysis and dependency scanning)",
+    "Every change to code or infrastructure goes through a pull request with a description, is approved by a second engineer, passes the automated tests and is deployed by the pipeline"
+   ],
+   "rationale": "The development standard sets secure coding rules (input validation, parameterised queries, output encoding, no secrets in code) and states they are checked in every code review and by static analysis in the pipeline. Weaknesses elsewhere in the document (draft design principles, security requirements, environment separation, test data) concern other subjects than secure coding practice.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.29": {
+   "basis": "quote",
+   "documents": [
+    "S6"
+   ],
+   "quotes": [
+    "Every change passes automated security tests in the pipeline (static analysis and dependency scanning), and every release goes through a dynamic scan of the acceptance environment before it is accepted.",
+    "An external penetration test of Kestrel Books is carried out every year; the last one was in June 2026.",
+    "The rules are checked in every code review and by static analysis in the pipeline."
+   ],
+   "rationale": "The Secure Development Standard shows automated security tests on every change, a dynamic scan of the acceptance environment before each release is accepted, and a yearly external penetration test. Static analysis in the pipeline also checks the secure coding rules, so testing is covered both during development and before acceptance.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.3": {
+   "basis": "quote",
+   "documents": [
+    "S5",
+    "S7"
+   ],
+   "quotes": [
+    "Kestrel Books separates customer administrations at database level; a user sees only the administrations they have been invited to, with the role the customer gave them.",
+    "In the support console, bank account numbers and citizen service numbers are masked except for the last four digits.",
+    "Customer data in production is accessible only to the on-call engineers and, through the support console, to the support staff."
+   ],
+   "rationale": "The documents show role-based access, with Kestrel Books separating customer administrations so users see only those they are invited to, in their assigned role, plus masking in the support console and controlled production database access. The 29 April cross-customer invoice exposure (p4) and the test environment's reach into production (p10, p11) are worth following up at audit, but do not show that the application's access restriction is missing.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.30": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses outsourced software development, and the documents do not show whether any development is done by others. Neighbouring passages cover supplier security assessment, contracts and follow-up (p2, p3, p5) and contractors' security duties and confidentiality (p1), but none sets development requirements, follows development work or checks its result.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.8.31": {
+   "basis": "quote",
+   "documents": [
+    "S15",
+    "S6"
+   ],
+   "quotes": [
+    "Development, test and production run in the same cloud account and the same network, so the test environment can reach the production database.",
+    "To reproduce customer problems, engineers sometimes load a copy of a customer administration into the test environment without masking; a rule to stop this is being written.",
+    "Separate development and test from production into their own cloud accounts | CTO | Q2 2027"
+   ],
+   "rationale": "The documents state that development, test and production share one cloud account and network, that test can reach the production database, and that unmasked customer data is sometimes loaded into test. Production deployment is controlled through a pipeline, but separation is not in place; it is only a decision due in Q2 2027.",
+   "reason_code": null,
+   "state": "major"
+  },
+  "iso27001-2022:A.8.32": {
+   "basis": "quote",
+   "documents": [
+    "S6",
+    "S7"
+   ],
+   "quotes": [
+    "Every change to code or infrastructure goes through a pull request with a description, is approved by a second engineer, passes the automated tests and is deployed by the pipeline, which records who deployed what and when.",
+    "All servers, databases and network settings are defined as code in the infrastructure repository, including the security settings; changes go through the change process of the Secure Development Standard.",
+    "Software reaches production only through the deployment pipeline; no one installs software on production servers by hand, and the server images are rebuilt from code."
+   ],
+   "rationale": "Code and infrastructure changes, including configuration, are raised as described pull requests, approved by a second engineer, tested, and deployed only through a pipeline that records who deployed what and when. Emergency changes have a defined CTO approval with a second-engineer review afterwards.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.33": {
+   "basis": "quote",
+   "documents": [
+    "S3",
+    "S6"
+   ],
+   "quotes": [
+    "Test environments use generated test data. To reproduce customer problems, engineers sometimes load a copy of a customer administration into the test environment without masking; a rule to stop this is being written.",
+    "| R7 | Test environments hold real customer data | 12 | Rule on test data being written | CTO |",
+    "Of the nine risks above the acceptance level, the risk owners have approved the remaining risk for six; for R4, R7 and R9 the approval is still open."
+   ],
+   "rationale": "Test environments normally use generated data, but engineers sometimes load unmasked copies of real customer administrations, and the rule to stop this is still being written. The risk register also records real customer data in test environments as a risk (R7) whose remaining risk is not yet approved.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.34": {
+   "basis": "absence",
+   "documents": [],
+   "quotes": [],
+   "rationale": "No passage addresses how audit tests on live systems are planned, agreed with management or kept from disrupting operations. Neighbouring passages cover the internal audit programme (p1), weekly platform vulnerability scans (p2), and a dynamic scan of the acceptance environment and an annual penetration test (p3), so the auditor should ask whether live systems are tested and how that is agreed.",
+   "reason_code": null,
+   "state": "unclear_interview"
+  },
+  "iso27001-2022:A.8.4": {
+   "basis": "quote",
+   "documents": [
+    "S5"
+   ],
+   "quotes": [
+    "Write access to the source code repositories is limited to the engineering team; the main branch is protected, and third-party libraries come only from the approved package registry.",
+    "Multi-factor authentication is required for every staff account, the cloud console, the code repositories and the VPN to the management network.",
+    "Every access request needs the approval of the employee's manager and of the system owner, recorded in the ticket."
+   ],
+   "rationale": "Write access to repositories is limited to engineering, the main branch is protected, libraries come only from an approved registry, and repository sign-in requires MFA. General rules add role-based access, approval, removal and periodic review; read access and development tools are not singled out, and the differing review intervals (p3, p5) are a separate contradiction matter.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.5": {
+   "basis": "quote",
+   "documents": [
+    "S15",
+    "S3",
+    "S5"
+   ],
+   "quotes": [
+    "Multi-factor authentication is required for every staff account, the cloud console, the code repositories and the VPN to the management network.",
+    "multi-factor authentication now covers all accounts",
+    "2 are overdue without a new date: the hardware security keys for administrators and the yearly restore exercise with the customer success team."
+   ],
+   "rationale": "The access procedure requires multi-factor authentication for all staff accounts, the cloud console, code repositories and management VPN, and the management review states it now covers all accounts. The overdue hardware security keys for administrators (p5) are an open risk treatment item the auditor may follow up, but the documents do not show that administrators lack multi-factor authentication.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.6": {
+   "basis": "quote",
+   "documents": [
+    "S7"
+   ],
+   "quotes": [
+    "CPU, memory, storage and database load are monitored; the platform scales out automatically, and the CTO reviews the capacity forecast every quarter against the expected customer growth."
+   ],
+   "rationale": "The documents show that CPU, memory, storage and database load are monitored, that the platform scales out automatically, and that the CTO reviews the capacity forecast quarterly against expected customer growth. This covers both current and expected demand.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.7": {
+   "basis": "quote",
+   "documents": [
+    "S7"
+   ],
+   "quotes": [
+    "All staff laptops run the company endpoint protection, managed centrally, and production images are scanned for malware before release.",
+    "The security awareness training covers how to recognise malicious attachments and links."
+   ],
+   "rationale": "The documents show centrally managed endpoint protection on all staff laptops and malware scanning of production images before release. They also state that security awareness training covers recognising malicious attachments and links, so both elements of the question are addressed.",
+   "reason_code": null,
+   "state": "conform"
+  },
+  "iso27001-2022:A.8.8": {
+   "basis": "quote",
+   "documents": [
+    "S7"
+   ],
+   "quotes": [
+    "Vulnerability scans of the platform run every week, and dependencies are scanned on every build. Critical vulnerabilities are fixed within 14 days.",
+    "The scan report of October 2026 shows three critical vulnerabilities that were open for more than 14 days.",
+    "they are read when time allows, but there is no analysis of what they mean for Kestrel and no record of the actions taken."
+   ],
+   "rationale": "Weekly vulnerability scans, dependency scanning and a 14-day fix target for critical vulnerabilities are documented, but the October 2026 scan report shows three critical vulnerabilities open beyond that target. Security advisories are read only when time allows, with no analysis of what they mean for the organisation and no record of actions, so judging exposure to them is not settled.",
+   "reason_code": null,
+   "state": "minor"
+  },
+  "iso27001-2022:A.8.9": {
+   "basis": "quote",
+   "documents": [
+    "S6",
+    "S7"
+   ],
+   "quotes": [
+    "All servers, databases and network settings are defined as code in the infrastructure repository, including the security settings; changes go through the change process of the Secure Development Standard.",
+    "A configuration check runs every night and reports any difference from the code to the on-call engineer; the baselines are reviewed every year.",
+    "Software reaches production only through the deployment pipeline; no one installs software on production servers by hand, and the server images are rebuilt from code."
+   ],
+   "rationale": "Server, database and network settings, including security settings, are defined as code, changed through a change process, checked nightly for differences and reviewed yearly. Software is deployed only through the pipeline and server images are rebuilt from code, which shows the settings being applied.",
+   "reason_code": null,
+   "state": "conform"
+  }
+ },
+ "scan_id": "9cd39764-c970-4fa9-8f52-da2dfc6ea04c",
+ "state": "partial",
+ "tokens_in": 2493767,
+ "tokens_out": 163334
+}

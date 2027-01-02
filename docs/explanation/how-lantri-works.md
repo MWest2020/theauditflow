@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 # How it works, end to end
@@ -140,6 +140,7 @@ auditor yet.
 | What | Set | Result | Report |
 |---|---|---|---|
 | ISO/IEC 27001:2022, 15 requirements in scope | Demo set: 18 files of a fictional company, Noordwal Demo B.V. | Every threshold of the demo spec met; 5 of 5 planted contradictions found | [25 Dec](../reference/eval-2026-12-25.md), [variance](../reference/eval-2026-12-25-variance.md) |
+| ISO/IEC 27001:2022, all 123 requirements | Two fictional organisations, a 40-person SaaS company and a 200-person logistics company, 15 and 14 documents | **Not passed**: the logistics set met every threshold in five of five runs; the SaaS set proposed two physical controls as covered that only an interview can settle, in every run; no gold major gap proposed as covered | [2 Jan](../reference/eval-2027-01-02-iso27001-full.md) |
 | ISO 9001:2015, 12 requirements in scope | Same demo set | 9 of 12 within the accepted states (75 %); the demo spec sets no threshold for it | [25 Dec](../reference/eval-2026-12-25.md) |
 | SOC 2, BIO 1.04, ENSIA (BIO2, DigiD, Suwinet), NEN 7510, ISO/IEC 27017, 27018, 27701 | One small synthetic set per framework | Each passed its thresholds, five runs | [framework evaluations](../reference/framework-evals.md) |
 | An organisation's own standard | Three fictional companies | Passed, five runs each | [25 Dec](../reference/eval-2026-12-25-own-standard.md) |
@@ -147,8 +148,9 @@ auditor yet.
 
 Limits, said plainly:
 
-- **Scope is a subset.** The demo scope is 15 of 120 requirements of ISO/IEC 27001 and 12 of 53 of
-  ISO 9001; the framework sets test 6 to 18 requirements per pack ([norm packs](../reference/norm-packs.md)).
+- **Scope is a subset, except once.** The demo scope is 15 of 123 requirements of ISO/IEC 27001 and 12 of 53
+  of ISO 9001; the framework sets test 6 to 18 requirements per pack; only the full ISO/IEC 27001 evaluation
+  covers every requirement of a pack, and it did not pass ([norm packs](../reference/norm-packs.md)).
 - **Our own gold.** The gold answers are ours; for the cloud and privacy packs they were re-graded blind
   by another model after a first failed run ([blind re-grade](../reference/framework-evals.md#blind-re-grade-of-a-gold-set)).
   No independent auditor has compared them yet; an evaluation on a public real document set against an

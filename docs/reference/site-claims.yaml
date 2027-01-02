@@ -505,8 +505,12 @@ C44:
 - 11 van 12; andere drempel gemist
 - 9 of 12, need 10
 - 9 van 12, nodig 10
-- Measured so far on 15 of its 123 requirements (the demo set).
-- Tot nu toe gemeten op 15 van de 123 eisen (de demoset).
+- 119 of 123; another threshold missed
+- 119 van 123; andere drempel gemist
+- 'All 123 requirements measured on two fictional organisations: passed at the logistics company, not at the cloud company, where two physical controls (A.7.3 and A.7.11) were proposed covered on the strength of neighbouring measures.'
+- 'Alle 123 eisen gemeten bij twee fictieve organisaties: geslaagd bij het logistieke bedrijf, niet bij het cloudbedrijf, waar twee fysieke maatregelen (A.7.3 en A.7.11) als gedekt werden voorgesteld op grond van aangrenzende maatregelen.'
+- De verwachte antwoorden zijn van ons, één keer nagekeken door een tweede AI-model; nog geen auditor heeft ze gecontroleerd.
+- The expected answers are ours, reviewed once by a second AI model; no auditor has checked them.
 - A pack passes when at least 80 % of the measured requirements land within the expected answers and every other threshold is met.
 - 'A selection: 14 of the 26 measures; a small sample.'
 - 'A selection: 15 of the 21 norms; a small sample.'

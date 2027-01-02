@@ -1,6 +1,6 @@
 ---
 status: current
-last_reviewed: 2026-12-25
+last_reviewed: 2027-01-02
 ---
 
 # Framework evaluations
@@ -19,6 +19,7 @@ recognised by `kind: framework` in its `expected.yaml` and evaluated by
 | `eval/frameworks/bio104/` | `bio-1-04` (the ENSIA set's documents, its own scope and gold) | [2026-12-25](eval-2026-12-25-bio104.md): passed, five runs, each on its own |
 | `eval/frameworks/nen7510/` | `nen7510-2024` | [2026-12-25](eval-2026-12-25-nen7510.md): passed, five runs, each on its own |
 | `eval/frameworks/soc2/` | `soc2-tsc-2017` | [2026-12-25](eval-2026-12-25-soc2.md): passed, five runs, each on its own; before: [2026-12-24](eval-2026-12-24-soc2.md), passed |
+| `eval/frameworks/iso27001-saas/`, `eval/frameworks/iso27001-logistics/` | `iso27001-2022` 1.1.0, **all 123 requirements**, on a 40-person SaaS company (English) and a 200-person logistics company (Dutch); gold authored in `gold.yaml` and converted by `scripts/framework_gold_build.py`, frozen before the run (`eval/iso27001-full/2027-01-02/freeze.sha256`) | [2027-01-02](eval-2027-01-02-iso27001-full.md): **not passed**; logistics 5 of 5 runs on their own, SaaS 0 of 5 (A.7.3 and A.7.11 conform); 0 conform on a gold major gap; scored with `scripts/iso27001_full_score.py` |
 | `notebooks/generated/<company>/` (own standard) | a workspace's own standard (Nordkade 2.1, fictional) | [2026-12-25](eval-2026-12-25-own-standard.md): all three companies passed, five runs each, every run on its own (the third's planted contradiction is a rule and its breach, found as a minor nonconformity: [ADR 0013](../explanation/adr/0013-a-rule-and-its-breach-is-a-minor-nonconformity.md)); before: [2026-12-24](eval-2026-12-24-own-standard.md) |
 
 The latest result per pack, with a link to its report, is in the table of [norm packs](norm-packs.md).
@@ -55,7 +56,13 @@ requirements:
 must_not_be_conform:
   ensia-bio2: ["8.13.01"]
 thresholds: {}     # defaults below; a set may only make them stricter
+token_budget: 6000000   # optional: the budget per scan a large scope needs (TOKEN_BUDGET for a real run)
 ```
+
+A set with a large scope may keep its gold in a shorter authoring file, `gold.yaml` (state, accepted states,
+evidence, quotes, rationale, action and questions per clause), and generate `sample.yaml` and `expected.yaml`
+from it with `scripts/framework_gold_build.py`, which stops on any quote that is not literally in its document
+and prints the SHA-256 of every file of the set with `--hashes`. The full ISO/IEC 27001 sets do so.
 
 A planted contradiction with `kind: lapse` is a rule in one document and a record in another that it
 is not followed. The product does not list that as a contradiction but as a minor nonconformity

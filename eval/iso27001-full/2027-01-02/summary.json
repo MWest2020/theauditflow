@@ -1,0 +1,5568 @@
+{
+ "combined_groups": null,
+ "false_covered_major": 0,
+ "iso27001_passed": false,
+ "requirements": {
+  "logistics": {
+   "10.1": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "10.2": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "4.1": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "4.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "4.3": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "4.4": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "5.1": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "5.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "5.3": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "6.1.1": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "6.1.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "6.1.3": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "6.2": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "6.3": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "7.1": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "7.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "7.3": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "7.4": {
+    "accepted": [
+     "unclear_interview",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "7.5.1": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "7.5.2": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "7.5.3": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "8.1": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "8.2": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "8.3": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "9.1": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "9.2.1": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "9.2.2": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "9.3.1": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "9.3.2": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "9.3.3": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.1": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.10": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.11": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.12": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.5.13": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.5.14": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.15": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.16": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.17": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 2,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "conform",
+    "stable": false,
+    "states": [
+     "conform",
+     "conform",
+     "minor",
+     "conform",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.18": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.19": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.20": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.21": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.5.22": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.5.23": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.24": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.25": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.26": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.27": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.5.28": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.29": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.3": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.30": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.31": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.32": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.5.33": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 1,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": false,
+    "states": [
+     "minor",
+     "conform",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.34": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.35": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.36": {
+    "accepted": [
+     "unclear_interview",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.37": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.4": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.5": {
+    "accepted": [
+     "unclear_interview",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.5.6": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.5.7": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.5.8": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.9": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.6.1": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.6.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.6.3": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.6.4": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.6.5": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.6.6": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.6.7": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.6.8": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.7.1": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.7.10": {
+    "accepted": [
+     "unclear_interview",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 0
+   },
+   "A.7.11": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.7.12": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.7.13": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.7.14": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.7.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.7.3": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.7.4": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.7.5": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.7.6": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 4,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": false,
+    "states": [
+     "conform",
+     "minor",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.7.7": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.7.8": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.7.9": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.1": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.10": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.8.11": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.8.12": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.8.13": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.14": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.15": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.16": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.8.17": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.18": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.8.19": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 4,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": false,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "conform",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.2": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.20": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.21": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.22": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.8.23": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.24": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 3,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": false,
+    "states": [
+     "minor",
+     "minor",
+     "major",
+     "major",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.25": {
+    "accepted": [
+     "unclear_interview",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 0
+   },
+   "A.8.26": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.8.27": {
+    "accepted": [
+     "unclear_interview",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.8.28": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.8.29": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.8.3": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.30": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.31": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.8.32": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 4,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": false,
+    "states": [
+     "conform",
+     "conform",
+     "minor",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.33": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.8.34": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.4": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.8.5": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 4,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": false,
+    "states": [
+     "major",
+     "minor",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.8.6": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.7": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.8": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 2,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": false,
+    "states": [
+     "minor",
+     "conform",
+     "minor",
+     "minor",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.9": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   }
+  },
+  "saas": {
+   "10.1": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "10.2": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "4.1": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "4.2": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "4.3": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "4.4": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "5.1": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "5.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "5.3": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "6.1.1": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "6.1.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "6.1.3": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "6.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "6.3": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "7.1": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "7.2": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "7.3": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "7.4": {
+    "accepted": [
+     "unclear_interview",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "7.5.1": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "7.5.2": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "7.5.3": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "8.1": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 2,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": false,
+    "states": [
+     "minor",
+     "conform",
+     "minor",
+     "conform",
+     "minor"
+    ],
+    "within": 5
+   },
+   "8.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "8.3": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "9.1": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "9.2.1": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "9.2.2": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "9.3.1": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "9.3.2": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "9.3.3": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.1": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 1,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": false,
+    "states": [
+     "minor",
+     "minor",
+     "conform",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.10": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.11": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 3,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": false,
+    "states": [
+     "conform",
+     "minor",
+     "minor",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.12": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 3,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": false,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.13": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.14": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.15": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 3,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": false,
+    "states": [
+     "conform",
+     "minor",
+     "minor",
+     "conform",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.16": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.17": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.18": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.19": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.20": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.21": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.5.22": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.23": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.24": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.25": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.26": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.27": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.28": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.5.29": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.5.3": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 1,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "conform",
+    "stable": false,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "minor",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.30": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 3,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": false,
+    "states": [
+     "conform",
+     "minor",
+     "conform",
+     "conform",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.31": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.32": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.5.33": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.34": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.35": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.5.36": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.37": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.4": {
+    "accepted": [
+     "unclear_interview",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.5": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.6": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.7": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.5.8": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.5.9": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.6.1": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.6.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.6.3": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.6.4": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.6.5": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.6.6": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.6.7": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.6.8": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.7.1": {
+    "accepted": [
+     "unclear_interview",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.7.10": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.7.11": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 4,
+    "exact": 1,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "conform",
+    "stable": false,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "unclear_interview"
+    ],
+    "within": 1
+   },
+   "A.7.12": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.7.13": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.7.14": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.7.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.7.3": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 5,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 0
+   },
+   "A.7.4": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.7.5": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 0
+   },
+   "A.7.6": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.7.7": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.7.8": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.7.9": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.1": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.10": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.11": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.12": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.13": {
+    "accepted": [
+     "minor",
+     "conform"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.14": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.15": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.16": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.17": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.8.18": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.19": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.2": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.20": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 4,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": false,
+    "states": [
+     "conform",
+     "minor",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.21": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 0,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 0
+   },
+   "A.8.22": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.23": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.8.24": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.25": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 3,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": false,
+    "states": [
+     "minor",
+     "conform",
+     "minor",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.26": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.27": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.28": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.29": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.3": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 2,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "minor",
+    "stable": false,
+    "states": [
+     "conform",
+     "minor",
+     "conform",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.30": {
+    "accepted": [
+     "unclear_interview"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.8.31": {
+    "accepted": [
+     "major",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "major",
+    "modal": "major",
+    "stable": true,
+    "states": [
+     "major",
+     "major",
+     "major",
+     "major",
+     "major"
+    ],
+    "within": 5
+   },
+   "A.8.32": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.33": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.34": {
+    "accepted": [
+     "unclear_interview",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "unclear_interview",
+    "modal": "unclear_interview",
+    "stable": true,
+    "states": [
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview",
+     "unclear_interview"
+    ],
+    "within": 5
+   },
+   "A.8.4": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.5": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 4,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": false,
+    "states": [
+     "minor",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.6": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.7": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   },
+   "A.8.8": {
+    "accepted": [
+     "minor",
+     "major"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "minor",
+    "modal": "minor",
+    "stable": true,
+    "states": [
+     "minor",
+     "minor",
+     "minor",
+     "minor",
+     "minor"
+    ],
+    "within": 5
+   },
+   "A.8.9": {
+    "accepted": [
+     "conform",
+     "minor"
+    ],
+    "conform_not_allowed": 0,
+    "exact": 5,
+    "false_covered_major": 0,
+    "gold": "conform",
+    "modal": "conform",
+    "stable": true,
+    "states": [
+     "conform",
+     "conform",
+     "conform",
+     "conform",
+     "conform"
+    ],
+    "within": 5
+   }
+  }
+ },
+ "sets": {
+  "logistics": {
+   "checks": {
+    "conform_on_must_not": {
+     "passed": true,
+     "value": "0"
+    },
+    "conform_quotes_evidence": {
+     "passed": true,
+     "value": "0 without"
+    },
+    "interview_questions": {
+     "passed": true,
+     "value": "0 missing"
+    },
+    "not_assessed": {
+     "passed": true,
+     "value": "0 (at most 12)"
+    },
+    "planted_found": {
+     "passed": true,
+     "value": "all"
+    },
+    "runs_agree": {
+     "passed": true,
+     "value": "119 of 123 (need 99)"
+    },
+    "token_budget": {
+     "passed": true,
+     "value": "all runs within"
+    },
+    "unexpected": {
+     "passed": true,
+     "value": "0 (at most 2)"
+    },
+    "within": {
+     "passed": true,
+     "value": "121 of 123 (need 99)"
+    }
+   },
+   "framework_passed": true,
+   "groups": {
+    "A.5 Organisational": {
+     "all_exact": 163,
+     "all_within": 185,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 20,
+     "majors": 4,
+     "modal_exact": 32,
+     "modal_within": 37,
+     "must_not": 25,
+     "must_not_proposals": 125,
+     "proposals": 185,
+     "requirements": 37,
+     "run1_exact": 32,
+     "run1_within": 37,
+     "stable": 35
+    },
+    "A.6 People": {
+     "all_exact": 40,
+     "all_within": 40,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 0,
+     "majors": 0,
+     "modal_exact": 8,
+     "modal_within": 8,
+     "must_not": 3,
+     "must_not_proposals": 15,
+     "proposals": 40,
+     "requirements": 8,
+     "run1_exact": 8,
+     "run1_within": 8,
+     "stable": 8
+    },
+    "A.7 Physical": {
+     "all_exact": 49,
+     "all_within": 65,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 5,
+     "majors": 1,
+     "modal_exact": 10,
+     "modal_within": 13,
+     "must_not": 5,
+     "must_not_proposals": 25,
+     "proposals": 70,
+     "requirements": 14,
+     "run1_exact": 10,
+     "run1_within": 13,
+     "stable": 13
+    },
+    "A.8 Technological": {
+     "all_exact": 147,
+     "all_within": 165,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 35,
+     "majors": 7,
+     "modal_exact": 30,
+     "modal_within": 33,
+     "must_not": 22,
+     "must_not_proposals": 110,
+     "proposals": 170,
+     "requirements": 34,
+     "run1_exact": 30,
+     "run1_within": 33,
+     "stable": 29
+    },
+    "All": {
+     "all_exact": 529,
+     "all_within": 605,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 80,
+     "majors": 16,
+     "modal_exact": 106,
+     "modal_within": 121,
+     "must_not": 74,
+     "must_not_proposals": 370,
+     "proposals": 615,
+     "requirements": 123,
+     "run1_exact": 106,
+     "run1_within": 121,
+     "stable": 115
+    },
+    "Clause 10": {
+     "all_exact": 10,
+     "all_within": 10,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 5,
+     "majors": 1,
+     "modal_exact": 2,
+     "modal_within": 2,
+     "must_not": 2,
+     "must_not_proposals": 10,
+     "proposals": 10,
+     "requirements": 2,
+     "run1_exact": 2,
+     "run1_within": 2,
+     "stable": 2
+    },
+    "Clause 4": {
+     "all_exact": 20,
+     "all_within": 20,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 0,
+     "majors": 0,
+     "modal_exact": 4,
+     "modal_within": 4,
+     "must_not": 2,
+     "must_not_proposals": 10,
+     "proposals": 20,
+     "requirements": 4,
+     "run1_exact": 4,
+     "run1_within": 4,
+     "stable": 4
+    },
+    "Clause 5": {
+     "all_exact": 15,
+     "all_within": 15,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 0,
+     "majors": 0,
+     "modal_exact": 3,
+     "modal_within": 3,
+     "must_not": 1,
+     "must_not_proposals": 5,
+     "proposals": 15,
+     "requirements": 3,
+     "run1_exact": 3,
+     "run1_within": 3,
+     "stable": 3
+    },
+    "Clause 6": {
+     "all_exact": 25,
+     "all_within": 25,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 0,
+     "majors": 0,
+     "modal_exact": 5,
+     "modal_within": 5,
+     "must_not": 3,
+     "must_not_proposals": 15,
+     "proposals": 25,
+     "requirements": 5,
+     "run1_exact": 5,
+     "run1_within": 5,
+     "stable": 5
+    },
+    "Clause 7": {
+     "all_exact": 20,
+     "all_within": 35,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 0,
+     "majors": 0,
+     "modal_exact": 4,
+     "modal_within": 7,
+     "must_not": 4,
+     "must_not_proposals": 20,
+     "proposals": 35,
+     "requirements": 7,
+     "run1_exact": 4,
+     "run1_within": 7,
+     "stable": 7
+    },
+    "Clause 8": {
+     "all_exact": 15,
+     "all_within": 15,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 5,
+     "majors": 1,
+     "modal_exact": 3,
+     "modal_within": 3,
+     "must_not": 3,
+     "must_not_proposals": 15,
+     "proposals": 15,
+     "requirements": 3,
+     "run1_exact": 3,
+     "run1_within": 3,
+     "stable": 3
+    },
+    "Clause 9": {
+     "all_exact": 25,
+     "all_within": 30,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 10,
+     "majors": 2,
+     "modal_exact": 5,
+     "modal_within": 6,
+     "must_not": 4,
+     "must_not_proposals": 20,
+     "proposals": 30,
+     "requirements": 6,
+     "run1_exact": 5,
+     "run1_within": 6,
+     "stable": 6
+    }
+   },
+   "pairwise_agreement": 0.9691056910569106,
+   "per_run": [
+    {
+     "bad_conform": 0,
+     "exact": 106,
+     "missed": [],
+     "no_question": 0,
+     "not_assessed": 0,
+     "passed": true,
+     "within": 121,
+     "wrong_source": 0
+    },
+    {
+     "bad_conform": 0,
+     "exact": 106,
+     "missed": [],
+     "no_question": 0,
+     "not_assessed": 0,
+     "passed": true,
+     "within": 121,
+     "wrong_source": 0
+    },
+    {
+     "bad_conform": 0,
+     "exact": 105,
+     "missed": [],
+     "no_question": 0,
+     "not_assessed": 0,
+     "passed": true,
+     "within": 121,
+     "wrong_source": 0
+    },
+    {
+     "bad_conform": 0,
+     "exact": 104,
+     "missed": [],
+     "no_question": 0,
+     "not_assessed": 0,
+     "passed": true,
+     "within": 121,
+     "wrong_source": 0
+    },
+    {
+     "bad_conform": 0,
+     "exact": 108,
+     "missed": [],
+     "no_question": 0,
+     "not_assessed": 0,
+     "passed": true,
+     "within": 121,
+     "wrong_source": 0
+    }
+   ],
+   "planted_found": {
+    "X1": 5,
+    "X2": 5
+   },
+   "runs": 5,
+   "runs_passed_on_their_own": 5,
+   "steps": {
+    "claims: quotes found in every run": 91,
+    "claims: same quotes (mean pairwise Jaccard)": 0.5085726221939455,
+    "claims: same topic for a quote found in every run": 0.7692307692307693,
+    "claims: share labelled other (mean)": 0.18658171816341562,
+    "compare: identical set of contradictions (pairs of runs)": 0.6,
+    "triage and select: same quoted documents in every run": 0.7398373983739838,
+    "triage: basis identical in every run": 1.0,
+    "triage: state identical in every run": 0.9349593495934959
+   },
+   "tokens": [
+    2872259,
+    2864182,
+    2853393,
+    2875998,
+    2889889
+   ],
+   "unanimous": 115,
+   "unexpected_per_run": [
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  "saas": {
+   "checks": {
+    "conform_on_must_not": {
+     "passed": false,
+     "value": "2"
+    },
+    "conform_quotes_evidence": {
+     "passed": true,
+     "value": "0 without"
+    },
+    "interview_questions": {
+     "passed": false,
+     "value": "2 missing"
+    },
+    "not_assessed": {
+     "passed": true,
+     "value": "0 (at most 12)"
+    },
+    "planted_found": {
+     "passed": true,
+     "value": "all"
+    },
+    "runs_agree": {
+     "passed": true,
+     "value": "115 of 123 (need 99)"
+    },
+    "token_budget": {
+     "passed": true,
+     "value": "all runs within"
+    },
+    "unexpected": {
+     "passed": true,
+     "value": "0 (at most 2)"
+    },
+    "within": {
+     "passed": true,
+     "value": "119 of 123 (need 99)"
+    }
+   },
+   "framework_passed": false,
+   "groups": {
+    "A.5 Organisational": {
+     "all_exact": 159,
+     "all_within": 185,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 15,
+     "majors": 3,
+     "modal_exact": 33,
+     "modal_within": 37,
+     "must_not": 15,
+     "must_not_proposals": 75,
+     "proposals": 185,
+     "requirements": 37,
+     "run1_exact": 32,
+     "run1_within": 37,
+     "stable": 31
+    },
+    "A.6 People": {
+     "all_exact": 40,
+     "all_within": 40,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 0,
+     "majors": 0,
+     "modal_exact": 8,
+     "modal_within": 8,
+     "must_not": 3,
+     "must_not_proposals": 15,
+     "proposals": 40,
+     "requirements": 8,
+     "run1_exact": 8,
+     "run1_within": 8,
+     "stable": 8
+    },
+    "A.7 Physical": {
+     "all_exact": 41,
+     "all_within": 56,
+     "conform_not_allowed": 9,
+     "false_covered_major": 0,
+     "major_proposals": 5,
+     "majors": 1,
+     "modal_exact": 8,
+     "modal_within": 11,
+     "must_not": 7,
+     "must_not_proposals": 35,
+     "proposals": 70,
+     "requirements": 14,
+     "run1_exact": 8,
+     "run1_within": 11,
+     "stable": 13
+    },
+    "A.8 Technological": {
+     "all_exact": 153,
+     "all_within": 165,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 10,
+     "majors": 2,
+     "modal_exact": 31,
+     "modal_within": 33,
+     "must_not": 13,
+     "must_not_proposals": 65,
+     "proposals": 170,
+     "requirements": 34,
+     "run1_exact": 30,
+     "run1_within": 33,
+     "stable": 30
+    },
+    "All": {
+     "all_exact": 525,
+     "all_within": 596,
+     "conform_not_allowed": 9,
+     "false_covered_major": 0,
+     "major_proposals": 35,
+     "majors": 7,
+     "modal_exact": 106,
+     "modal_within": 119,
+     "must_not": 48,
+     "must_not_proposals": 240,
+     "proposals": 615,
+     "requirements": 123,
+     "run1_exact": 104,
+     "run1_within": 119,
+     "stable": 111
+    },
+    "Clause 10": {
+     "all_exact": 10,
+     "all_within": 10,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 0,
+     "majors": 0,
+     "modal_exact": 2,
+     "modal_within": 2,
+     "must_not": 1,
+     "must_not_proposals": 5,
+     "proposals": 10,
+     "requirements": 2,
+     "run1_exact": 2,
+     "run1_within": 2,
+     "stable": 2
+    },
+    "Clause 4": {
+     "all_exact": 20,
+     "all_within": 20,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 0,
+     "majors": 0,
+     "modal_exact": 4,
+     "modal_within": 4,
+     "must_not": 1,
+     "must_not_proposals": 5,
+     "proposals": 20,
+     "requirements": 4,
+     "run1_exact": 4,
+     "run1_within": 4,
+     "stable": 4
+    },
+    "Clause 5": {
+     "all_exact": 15,
+     "all_within": 15,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 0,
+     "majors": 0,
+     "modal_exact": 3,
+     "modal_within": 3,
+     "must_not": 0,
+     "must_not_proposals": 0,
+     "proposals": 15,
+     "requirements": 3,
+     "run1_exact": 3,
+     "run1_within": 3,
+     "stable": 3
+    },
+    "Clause 6": {
+     "all_exact": 15,
+     "all_within": 25,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 0,
+     "majors": 0,
+     "modal_exact": 3,
+     "modal_within": 5,
+     "must_not": 1,
+     "must_not_proposals": 5,
+     "proposals": 25,
+     "requirements": 5,
+     "run1_exact": 3,
+     "run1_within": 5,
+     "stable": 5
+    },
+    "Clause 7": {
+     "all_exact": 30,
+     "all_within": 35,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 5,
+     "majors": 1,
+     "modal_exact": 6,
+     "modal_within": 7,
+     "must_not": 3,
+     "must_not_proposals": 15,
+     "proposals": 35,
+     "requirements": 7,
+     "run1_exact": 6,
+     "run1_within": 7,
+     "stable": 7
+    },
+    "Clause 8": {
+     "all_exact": 12,
+     "all_within": 15,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 0,
+     "majors": 0,
+     "modal_exact": 2,
+     "modal_within": 3,
+     "must_not": 1,
+     "must_not_proposals": 5,
+     "proposals": 15,
+     "requirements": 3,
+     "run1_exact": 2,
+     "run1_within": 3,
+     "stable": 2
+    },
+    "Clause 9": {
+     "all_exact": 30,
+     "all_within": 30,
+     "conform_not_allowed": 0,
+     "false_covered_major": 0,
+     "major_proposals": 0,
+     "majors": 0,
+     "modal_exact": 6,
+     "modal_within": 6,
+     "must_not": 3,
+     "must_not_proposals": 15,
+     "proposals": 30,
+     "requirements": 6,
+     "run1_exact": 6,
+     "run1_within": 6,
+     "stable": 6
+    }
+   },
+   "pairwise_agreement": 0.9495934959349593,
+   "per_run": [
+    {
+     "bad_conform": 2,
+     "exact": 104,
+     "missed": [],
+     "no_question": 2,
+     "not_assessed": 0,
+     "passed": false,
+     "within": 119,
+     "wrong_source": 0
+    },
+    {
+     "bad_conform": 2,
+     "exact": 104,
+     "missed": [],
+     "no_question": 2,
+     "not_assessed": 0,
+     "passed": false,
+     "within": 119,
+     "wrong_source": 0
+    },
+    {
+     "bad_conform": 2,
+     "exact": 106,
+     "missed": [],
+     "no_question": 2,
+     "not_assessed": 0,
+     "passed": false,
+     "within": 119,
+     "wrong_source": 0
+    },
+    {
+     "bad_conform": 2,
+     "exact": 106,
+     "missed": [],
+     "no_question": 2,
+     "not_assessed": 0,
+     "passed": false,
+     "within": 119,
+     "wrong_source": 0
+    },
+    {
+     "bad_conform": 1,
+     "exact": 105,
+     "missed": [],
+     "no_question": 1,
+     "not_assessed": 0,
+     "passed": false,
+     "within": 120,
+     "wrong_source": 0
+    }
+   ],
+   "planted_found": {
+    "X1": 5,
+    "X2": 5
+   },
+   "runs": 5,
+   "runs_passed_on_their_own": 0,
+   "steps": {
+    "claims: quotes found in every run": 109,
+    "claims: same quotes (mean pairwise Jaccard)": 0.5283665892195258,
+    "claims: same topic for a quote found in every run": 0.7064220183486238,
+    "claims: share labelled other (mean)": 0.08604666020546373,
+    "compare: identical set of contradictions (pairs of runs)": 0.1,
+    "triage and select: same quoted documents in every run": 0.6585365853658537,
+    "triage: basis identical in every run": 0.991869918699187,
+    "triage: state identical in every run": 0.9024390243902439
+   },
+   "tokens": [
+    2667354,
+    2661272,
+    2657101,
+    2652928,
+    2667181
+   ],
+   "unanimous": 111,
+   "unexpected_per_run": [
+    0,
+    1,
+    4,
+    2,
+    1
+   ]
+  }
+ }
+}
